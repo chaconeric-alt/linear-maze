@@ -73,6 +73,7 @@ static func _try(written: Dictionary, arch: Dictionary, contra: Dictionary, s: i
 		return {}
 	var history := InstallationOverlays.lay(ctx, where, written.get("installation", {}).get("overlays", []),
 		InstallationContents.new(arch, contra, arch.get("words", {}), Dice.derive(s, "installation history said"), ctx.rng))
+	InstallationNames.lay(ctx, history)      # names that change the look, after the histories
 	ctx.stage("balconies")
 	Contents.balconies(ctx)                  # something worth the climb
 	ctx.stage("hazards")
@@ -337,6 +338,8 @@ static func _named(ctx: GenContext, a: Dictionary, room: Dictionary, cluster: St
 	e.erase("quiet")
 	e.merge({"id": room.get("id", ""), "name": room.get("name", ""), "style": st, "purpose": room.get("purpose", ""),
 		"role": room.get("role", ""), "cluster": cluster}, true)
+	if room.has("look"):                          # a name that changes the look (InstallationNames)
+		e["look"] = room["look"]
 
 
 ## A quiet room: in the look of a room of its block (any of the setting's, if its block has none here), named from

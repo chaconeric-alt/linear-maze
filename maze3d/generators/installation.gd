@@ -40,6 +40,7 @@ static func write(level: Dictionary, seed_value: int, on_rooms := false) -> Dict
 	var systems := InstallationGen._systems(arch, Dice.derive(seed_value, "installation systems"))
 	var w := InstallationWriter.new(arch, contra, words, said, Dice.derive(seed_value, "installation rooms"))
 	w.on_rooms = on_rooms
+	w.names = Dice.derive(seed_value, "installation names %s" % arch.get("id", "")) if on_rooms else null
 	var prog := w.programme(systems)
 	var drawn := Dice.derive(seed_value, "installation history %s" % arch.get("id", ""))      # (one setting's, not another's)
 	var history: Array = InstallationOverlays.words(InstallationOverlays.choose(arch, drawn), words,

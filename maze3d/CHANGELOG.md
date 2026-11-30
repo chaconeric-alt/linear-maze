@@ -4,6 +4,17 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-11-30
 
+- **Step 6 of the grandeur build order, second set: names that change the look** (Eric, 30 Nov: "Let's go on to step 6!"; SPEC 6.3, 6.4, 9).
+  - **Name looks** (`defs/overlays.json` `name_looks`, `name_rules`; `InstallationNames`, `generators/installation/names.gd`). A name look is a word ("Crimson", "Abandoned") and a history's look in small: lights, stripped or charred furniture, dressing. HaveNot's seven: crimson, abandoned (half its lights out and failing, stripped, debris and rubble), blue, golden, green, dark and white.
+    - **A written room** (not the way in or the core) has one in eight as it is written, from a stream of the setting's own: "Red Collaboration Floor". The word is in its name before anything is said of it, so the announcements, memos and the gate's name all say it. Its programme room carries the look's id as `look`, and the placer lays it.
+    - **A quiet room** has one in four as it is laid, its word in its name ("Disused Bunded Store").
+    - **A quiet room under a history** is named for it instead: each overlay's `room_name` ("Burned-Out Hot Desks", "Plant Space (Squatted)", "Sanctum").
+    - **A room under a history** keeps its word but shows the history's look, which came after ("Bright Corner Office", flooded, is lit like the flood).
+  - **`InstallationOverlays.over` and `dress`** are the overlay's lights, stripping and dressing as two public steps, so a name look is laid the same way. The levels are byte for byte as they were before names went in.
+  - **The schema** knows `name_looks` (their keys, their look's, their dressing's), `name_rules` `chance`, an overlay's `room_name` and a programme room's `look`.
+  - **An Installation's test** has one new check over its 24 worlds (`History.names`), with its own list of what is wrong. Each room with a look is a written room (not the way in or the core) or a quiet one; one of the look's words is in its name; not under a history, it has the look's lights and some of its dressing if it always brings some. A quiet room under a history that names its rooms is named so. It counts 16 written rooms and 23 quiet ones with a look, every look among them, and 47 quiet rooms named for their history. Each setting's line is word for word as it was.
+  - **Baseline item80:** 32 runs, 4410 checks, none failing. Changed: An Installation, its one new check. Every other level is as it was, line for line (the button's level too: its rooms' names are not in its checks).
+
 - **Step 6 of the grandeur build order, first set: a place's history** (Eric, 30 Nov: "Let's go on to step 6!"; SPEC 2.5, 4, 6.2, 6.4, 7). One or two layers of a later life over an installation's purpose: flooded, burned, overgrown, a cult moved in, a scavenger camp, robots still renovating.
   - **Overlays** (`defs/overlays.json`; `InstallationOverlays`, `generators/installation/overlays.gd`). Each says:
     - where it goes: `reach` a wing (one cluster's rooms) or the `place` here and there (each room at its `share`), at most `most` rooms, never the way in or the core, and only a room with four cells of free floor;

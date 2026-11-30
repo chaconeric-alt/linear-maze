@@ -25,6 +25,7 @@ var _spine: Array = []
 var _wings: Array = []
 var _far := ""                   # the wing past the gate
 var contents: InstallationContents   # what each room holds
+var names: RandomNumberGenerator = null   # the names' stream (InstallationNames): only for a place on the rooms geometry
 var on_rooms := false            # laid on the rooms generator's geometry (InstallationPlace): its form decides where the
                                  # gate goes, so the locked wing is never the far one (InstallationGate)
 
@@ -234,6 +235,11 @@ func _room(role_id: String) -> String:
 	var r := {"id": id, "role": role_id, "name": InstallationWords.expand(str(Dice.pick(rng, role.get("name", [id]))), words, said),
 		"style": str(Dice.pick(rng, style) if style is Array else style), "size": role.get("size", [3, 3]).duplicate(true),
 		"purpose": str(role.get("purpose", "")), "things": []}      # "role": what it was written as (the layout ignores it)
+	if names != null and not role.get("way_in", false) and not role.get("core", false):     # a name that changes the look
+		var nl := InstallationNames.written(str(r["name"]), names)
+		r["name"] = nl[0]
+		if nl[1] != "":
+			r["look"] = nl[1]
 	rooms[id] = r
 	r["things"] = contents.things(role)
 	return id

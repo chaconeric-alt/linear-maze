@@ -76,6 +76,48 @@ static func in_room(lv: Dictionary, room: Dictionary, ov: Dictionary) -> String:
 	return ""
 
 
+## What is wrong with the world's room names that change the look (InstallationNames), or "". A room with a "look": a
+## written room not the way in or the core, or a quiet one; one of the look's words in its name; not under a history,
+## the look's lights in the room's and, if it always brings some, some of its dressing there. A quiet room under a
+## history that names its rooms, named so. Counts into `seen` ("written", "quiet": rooms with a look; "for": quiet rooms
+## named for their history; each look's id).
+static func names(lv: Dictionary, arch: Dictionary, seen: Dictionary) -> String:
+	var under := {}
+	for o in lv.get("installation", {}).get("overlays", []):
+		for i in o["rooms"]:
+			under[i] = str(o["id"])
+	for i in lv["rooms"].size():
+		var r: Dictionary = lv["rooms"][i]
+		var nm := str(r.get("name", ""))
+		var quiet: bool = r.get("quiet", false)
+		if quiet and under.has(i) and not LM.defs["overlays"][under[i]].get("room_name", []).is_empty():
+			if not LM.defs["overlays"][under[i]]["room_name"].any(func(t: String) -> bool: return said_as(nm, t)):
+				return "%s, under the %s history, not named for it" % [nm, under[i]]
+			seen["for"] = int(seen.get("for", 0)) + 1
+		if not r.has("look"):
+			continue
+		var nl: Dictionary = LM.defs["name_looks"].get(r["look"], {})
+		var role: Dictionary = arch.get("roles", {}).get(str(r.get("role", "")), {})
+		if nl.is_empty() or not nl.get("word", []).any(func(w: String) -> bool: return nm.contains(w)) \
+			or role.get("way_in", false) or role.get("core", false) or (not quiet and role.is_empty()):
+			return "%s with the look %s" % [nm, r["look"]]
+		if not under.has(i):
+			var why := in_room(lv, r, nl)
+			if why != "":
+				return "%s, its look %s: %s" % [nm, r["look"], why]
+		seen["quiet" if quiet else "written"] = int(seen.get("quiet" if quiet else "written", 0)) + 1
+		seen[r["look"]] = int(seen.get(r["look"], 0)) + 1
+	return ""
+
+
+## Is the name one a history's words for a room could make ("#room#" any name)?
+static func said_as(name: String, words: String) -> bool:
+	for part in words.split("#room#", false):
+		if not name.contains(part.strip_edges()):
+			return false
+	return true
+
+
 ## Is a memo of that title in one of those rooms (indices into the level's)?
 static func memo_in(lv: Dictionary, title: String, at: Array) -> bool:
 	for t in lv["things"]:

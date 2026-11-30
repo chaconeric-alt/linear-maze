@@ -20,7 +20,7 @@ const DENSITIES := ["sparse", "normal", "cluttered", "crowded", "crammed"]
 const FEATURE := ["name", "kind", "needs", "power", "models"]   # defs "features": grand architecture a room may carry
 const FEATURE_NEEDS := ["storeys"]
 const FEATURE_KINDS := ["wall", "floor", "row", "ceiling"]
-const OVERLAY := ["name", "reach", "share", "most", "look", "strip", "char", "burn_out", "dressing", "contents", "words"]
+const OVERLAY := ["name", "room_name", "reach", "share", "most", "look", "strip", "char", "burn_out", "dressing", "contents", "words"]
 const OVERLAY_LOOK := ["lights", "water", "fluid"]               # defs "overlays": a layer of history over a place
 const OVERLAY_DRESSING := ["prop", "count", "at"]
 const OVERLAY_CONTENTS := ["actors", "count", "swap", "loot"]
@@ -28,6 +28,9 @@ const OVERLAY_WORDS := ["intro", "pa", "memo_title", "memo"]
 const OVERLAY_REACHES := ["wing", "place"]
 const OVERLAY_PLACES := ["floor", "wall", "corner", "shrine"]
 const OVERLAY_LAYERS := ["second"]                               # defs "overlay_rules" "layers"
+const NAME_LOOK := ["word", "weight", "look", "strip", "char", "dressing"]    # defs "name_looks": a name that changes the look
+const NAME_LOOK_LOOK := ["lights"]
+const NAME_CHANCES := ["written", "quiet"]                        # defs "name_rules" "chance"
 const CORE_LOCK := ["when", "flag", "need", "color", "interlock"]
 const INTERLOCK := ["chance", "keys", "need"]                  # a core shut on two keys turned in two wings, at times
 const OCCUPANTS := ["per_room", "empty", "actors"]
@@ -40,7 +43,8 @@ const ARCH_WINGS := ["count", "always", "list"]
 const ARCH_WING := ["name", "corridor", "rooms"]
 const ARCH_STEP := ["role", "chance", "door_to", "next_to"]
 const KEYS := SETTING + SETTING_CLUSTERS + SETTING_CLUSTER + SPINE_STEP + CLUSTER + CLUSTER_ROOM + ROOM_TYPE + ROOM_FIT + ROOM_CONTENTS + CORE_LOCK + INTERLOCK \
-	+ OCCUPANTS + GATE + WAY_ROUND + CONTRADICTION + ARCHETYPE + ARCH_WINGS + ARCH_WING + ARCH_STEP + FEATURE + FEATURE_NEEDS + OVERLAY + OVERLAY_LOOK + OVERLAY_DRESSING + OVERLAY_CONTENTS + OVERLAY_WORDS + OVERLAY_LAYERS
+	+ OCCUPANTS + GATE + WAY_ROUND + CONTRADICTION + ARCHETYPE + ARCH_WINGS + ARCH_WING + ARCH_STEP + FEATURE + FEATURE_NEEDS + OVERLAY + OVERLAY_LOOK + OVERLAY_DRESSING + OVERLAY_CONTENTS + OVERLAY_WORDS + OVERLAY_LAYERS \
+	+ NAME_LOOK + NAME_LOOK_LOOK + NAME_CHANCES
 
 
 ## Problems with what writes an installation: unknown keys, and ids named that the defs do not have.
@@ -71,6 +75,11 @@ static func check(defs: Dictionary) -> Array:
 	for id in defs.get("overlays", {}):
 		out += SchemaSettings._overlay(defs, id, pairs)
 	pairs.append([defs.get("overlay_rules", {}).get("layers", {}), OVERLAY_LAYERS, "overlay_rules, layers"])
+	for id in defs.get("name_looks", {}):
+		var nl: Dictionary = defs["name_looks"][id]
+		pairs.append_array([[nl, NAME_LOOK, "name look '%s'" % id], [nl.get("look", {}), NAME_LOOK_LOOK, "name look '%s', look" % id]])
+		out += SchemaSettings._dressing(nl, "name look '%s'" % id, pairs)
+	pairs.append([defs.get("name_rules", {}).get("chance", {}), NAME_CHANCES, "name_rules, chance"])
 	for id in defs.get("settings", {}):
 		out += SchemaSettings._setting(defs, id, pairs)
 		for oid in defs["settings"][id].get("overlays", {}):
@@ -154,11 +163,18 @@ static func _overlay(defs: Dictionary, id: String, pairs: Array) -> Array:
 		[o.get("contents", {}), OVERLAY_CONTENTS, at + ", contents"], [o.get("words", {}), OVERLAY_WORDS, at + ", words"]])
 	if not str(o.get("reach", "wing")) in OVERLAY_REACHES:
 		out.append("%s: no reach '%s' (%s)" % [at, o["reach"], ", ".join(OVERLAY_REACHES)])
+	out += SchemaSettings._dressing(o, at, pairs)
+	for e in o.get("contents", {}).get("actors", []):
+		if not defs.get("actors", {}).has(str(e[0])):
+			out.append("%s: no actor '%s'" % [at, e[0]])
+	return out
+
+
+## The keys of a look's dressing (an overlay's, a name look's) and that each goes somewhere there is.
+static func _dressing(o: Dictionary, at: String, pairs: Array) -> Array:
+	var out: Array = []
 	for d in o.get("dressing", []):
 		pairs.append([d, OVERLAY_DRESSING, at + ", dressing"])
 		if not str(d.get("at", "floor")) in OVERLAY_PLACES:
 			out.append("%s: dressing at '%s' (%s)" % [at, d["at"], ", ".join(OVERLAY_PLACES)])
-	for e in o.get("contents", {}).get("actors", []):
-		if not defs.get("actors", {}).has(str(e[0])):
-			out.append("%s: no actor '%s'" % [at, e[0]])
 	return out

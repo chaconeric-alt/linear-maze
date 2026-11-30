@@ -35,7 +35,7 @@ func run() -> void:
 		"written from the world's seed (%d): %s (%s), built to %s and now %s; the same seed writes it the same, another another" % [
 		seed_value, level.data.get("name", "?"), _kind(info), info.get("mandate", "?"), info.get("now", "?")])
 	var tally := {"rooms": 0, "quiet": 0, "tall": 0, "three": 0, "decks": 0, "storeys": 0, "worlds": 0, "written": 0, "wings": 0, "keyed": 0, "zones": 0,
-		"common": 0, "uncommon": 0, "rare": 0, "anomalous": 0, "density": {}, "features": {}, "history": {}}
+		"common": 0, "uncommon": 0, "rare": 0, "anomalous": 0, "density": {}, "features": {}, "history": {}, "names": {}}
 	for id in InstallationSettings.ids():
 		_worlds(id)
 		_on_rooms(id, tally)
@@ -58,6 +58,13 @@ func run() -> void:
 		"  their histories: %d kinds of the %d over those worlds (%s), over %d rooms; two in %d worlds, one in the rest" % [
 		kinds.size(), LM.defs.get("overlays", {}).size(), ", ".join(kinds.map(func(id: String) -> String: return "%s %d" % [id, hs[id]])),
 		hs.get("rooms", 0), hs.get("two", 0)])
+	var ns: Dictionary = tally["names"]
+	say(ns.get("bad", []).is_empty() and ns.get("written", 0) > 0 and ns.get("quiet", 0) > 0 and ns.get("crimson", 0) > 0
+		and ns.get("abandoned", 0) > 0 and ns.get("for", 0) > 0,
+		"  names that change the look, each as it says: %d written rooms and %d quiet ones (%s); %d quiet rooms named for their history%s" % [
+		ns.get("written", 0), ns.get("quiet", 0), ", ".join(LM.defs.get("name_looks", {}).keys().filter(func(id: String) -> bool: return ns.has(id)).map(
+		func(id: String) -> String: return "%s %d" % [id, ns[id]])), ns.get("for", 0),
+		"" if ns.get("bad", []).is_empty() else "; not: " + "; ".join(ns["bad"].slice(0, 3))])
 	say(fs.get("hex", 0) > 0 and fs.get("tri", 0) > 0,
 		"  rooms on the slant: %d six-sided and %d triangular, each cut as it should be, no doorway opening on to a slant" % [fs.get("hex", 0), fs.get("tri", 0)])
 	var per := {}
@@ -147,6 +154,9 @@ func _on_rooms(arch_id: String, tally: Dictionary) -> void:
 		var past := History.wrong(lv, w, arch, tally["history"])
 		if past != "":
 			bad.append("seed %d: %s" % [s, past])
+		var named := History.names(lv, arch, tally["names"])         # (said over all the worlds, in run())
+		if named != "":
+			tally["names"]["bad"] = tally["names"].get("bad", []) + ["%s seed %d: %s" % [arch_id, s, named]]
 		for r in lv["rooms"]:
 			tally["rooms"] += 1
 			tally["quiet"] += 0 if r.has("role") else 1

@@ -31,7 +31,8 @@ const DANGER := ["name", "kicker", "sign", "title", "notice", "open", "opened", 
 	"treasure", "prizes"]                                          # defs "danger": a danger zone's set (SPEC.md 4.13)
 const PIECE := ["piece", "seat", "around", "chairs", "foot", "turn", "count", "side_by_side", "per_cell"]   # a purpose's piece written out
 const PROG_SPINE := ["gap"]
-const PROG_ROOM := ["id", "name", "style", "size", "things", "next_to", "door_to", "height", "purpose", "chance", "down", "lifts", "door_above", "role"]
+const PROG_ROOM := ["id", "name", "style", "size", "things", "next_to", "door_to", "height", "purpose", "chance", "down", "lifts", "door_above", "role",
+	"look"]
 const PROG_WING := ["id", "name", "style", "corridor", "after", "side", "door", "rooms", "danger"]
 const PROG_LOCK := ["room", "wing", "link", "color", "card", "door", "flag", "need", "release"]
 const PROG_LINK := ["id", "from", "to", "name", "corridor", "door"]

@@ -106,13 +106,7 @@ static func _region(ctx: GenContext, where: Array, ov: Dictionary, held: Diction
 
 ## One room under an overlay (see the top of this file).
 static func _room(ctx: GenContext, a: Dictionary, ov: Dictionary, contents: InstallationContents) -> void:
-	var look: Dictionary = ov.get("look", {})
-	var e: Dictionary = ctx.rooms[a["room"]]
-	var lights: Dictionary = e.get("lights", {}).duplicate()
-	lights.merge(look.get("lights", {}), true)
-	if not lights.is_empty():
-		e["lights"] = lights
-	InstallationOverlays._clear(ctx, a, ov)
+	InstallationOverlays.over(ctx, a, ov, false)
 	var c: Dictionary = ov.get("contents", {})               # who lives there first: they matter more than the dressing
 	if c.get("swap", false):
 		ctx.things = ctx.things.filter(func(t: Dictionary) -> bool:            # (one the level needs stays: tagged)
@@ -121,13 +115,32 @@ static func _room(ctx: GenContext, a: Dictionary, ov: Dictionary, contents: Inst
 	for k in ctx.rng.randi_range(int(span[0]), int(span[1])) if c.has("actors") else 0:
 		for t in contents.occupant(InstallationContents.weighted(c["actors"], {}, ctx.rng)):
 			InstallationPut.put(ctx, a, t)
+	InstallationOverlays.dress(ctx, a, ov)
+	var loot: Array = c.get("loot", [0, 0])
+	for k in ctx.rng.randi_range(int(loot[0]), int(loot[1])):
+		InstallationPut.put(ctx, a, {"item": InstallationContents.weighted(contents.arch.get("loot", []), {}, ctx.rng), "rest": true})
+
+
+## A room under a look, an overlay's or a name's (InstallationNames): its "look" "lights" laid over the room's, its
+## furniture stripped and charred and its grand architecture burnt out as it says (_clear), then, if `dressed`, its
+## dressing.
+static func over(ctx: GenContext, a: Dictionary, ov: Dictionary, dressed := true) -> void:
+	var e: Dictionary = ctx.rooms[a["room"]]
+	var lights: Dictionary = e.get("lights", {}).duplicate()
+	lights.merge(ov.get("look", {}).get("lights", {}), true)
+	if not lights.is_empty():
+		e["lights"] = lights
+	InstallationOverlays._clear(ctx, a, ov)
+	if dressed:
+		InstallationOverlays.dress(ctx, a, ov)
+
+
+## The look's "dressing" in the room, each piece as many times as its "count" draws, where its "at" says.
+static func dress(ctx: GenContext, a: Dictionary, ov: Dictionary) -> void:
 	for d in ov.get("dressing", []):
 		var dn: Array = d.get("count", [1, 1])
 		for k in ctx.rng.randi_range(int(dn[0]), int(dn[1])):
 			InstallationOverlays._dress(ctx, a, str(d["prop"]), str(d.get("at", "floor")))
-	var loot: Array = c.get("loot", [0, 0])
-	for k in ctx.rng.randi_range(int(loot[0]), int(loot[1])):
-		InstallationPut.put(ctx, a, {"item": InstallationContents.weighted(contents.arch.get("loot", []), {}, ctx.rng), "rest": true})
 
 
 ## Its furniture stripped ("strip": taken away) or charred ("char": a charred husk where it stood), its grand
