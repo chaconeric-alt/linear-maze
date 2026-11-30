@@ -100,13 +100,13 @@ RW = 32                         # cells of rooms in a wing
 SX = RW + 2                     # the spine: two columns, with a wall between it and the rooms either side
 BAND = 9                        # wall, five rows of rooms, wall with the doors in it, two rows of corridor
 kit_wings = [k for k in KITS if k in HALLS]
-SPECIAL = ['SHAPES', 'EXIT', 'BREAK', 'RANGE', 'STORES', 'NEST', 'DEPOT', 'FITTINGS', 'GRAND']
+SPECIAL = ['SHAPES', 'EXIT', 'BREAK', 'RANGE', 'STORES', 'NEST', 'DEPOT', 'FITTINGS', 'GRAND', 'ANGLES']
 unknown = [k for k in KITS if KITS[k]['styles'] and k not in HALLS]
 for k in unknown:               # a new kit: its first style is its hall
     HALLS[k] = KITS[k]['styles'][0]
     kit_wings.append(k)
 # west and east of the spine, north to south. The break room and the range are in the middle.
-order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT', 'FITTINGS', 'GRAND']
+order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT', 'FITTINGS', 'GRAND', 'ANGLES']
 if len(order) % 2:
     order.append('SPARE')
 NB = len(order) // 2
@@ -285,6 +285,8 @@ for i, what in enumerate(order):
         fittings_at = (b, side)                   # laid out last, after the monsters (fittings_room below)
     elif what == 'GRAND':
         grand_at = (b, side)                      # so is this (grand_room below)
+    elif what == 'ANGLES':
+        angles_at = (b, side)                     # and the rooms on the slant
     elif what in KITS:
         _, _, left = kit_wing(b, side, what)
         if what == 'hightech':
@@ -529,6 +531,7 @@ if 'grand' in KITS:
     import types
     import staffonly_grand
     staffonly_grand.lay(types.SimpleNamespace(**globals()), *grand_at)
+    staffonly_grand.lay_angles(types.SimpleNamespace(**globals()), *angles_at)
 
 ONLY = os.environ.get('SO_ACTORS')                  # for looking at part of it: SO_ACTORS=monoid,sphinx keeps just those monsters
 if ONLY is not None:

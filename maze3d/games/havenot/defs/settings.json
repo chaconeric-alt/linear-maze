@@ -216,7 +216,10 @@
     "campus": 1,
     "twin": 1
    },
-   "look": "atrium"
+   "look": "atrium",
+   "shapes": {
+    "angled": 0.6
+   }
   },
   "medical": {
    "name": "Regional Medical Centre",
@@ -461,7 +464,10 @@
    "look": [
     "atrium",
     "ballroom"
-   ]
+   ],
+   "shapes": {
+    "angled": 0.35
+   }
   },
   "reclamation": {
    "name": "Industrial Reclamation Plant",
@@ -726,7 +732,10 @@
     "twin": 1,
     "stack": 1
    },
-   "look": "works"
+   "look": "works",
+   "shapes": {
+    "angled": 0.25
+   }
   }
  },
  "clusters": {

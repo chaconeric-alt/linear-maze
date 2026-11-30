@@ -89,7 +89,8 @@ static func _try(written: Dictionary, arch: Dictionary, contra: Dictionary, s: i
 
 ## The rooms generator's params for an installation laid out for `plan` (its groups of rooms, _plan): the game's, with
 ## the setting's look (its kit, its corridors, its doors, its rooms' styles), its people (by the contradiction's bias)
-## and its loot; its layout forms ("forms", by weight) and how faithfully they are kept ("follow"), where it gives them
+## and its loot; its layout forms ("forms", by weight) and how faithfully they are kept ("follow"), and its "shapes"
+## over the game's (how often a room is six-sided or triangular), where it gives them
 ## (a "form" the params name already is kept: the test's); and a map sized for its rooms.
 static func params(written: Dictionary, arch: Dictionary, contra: Dictionary, base: Dictionary, plan: Array, s: int) -> Dictionary:
 	var p: Dictionary = base.duplicate(true)
@@ -99,6 +100,10 @@ static func params(written: Dictionary, arch: Dictionary, contra: Dictionary, ba
 	for k in ["forms", "follow"]:
 		if arch.has(k):
 			p[k] = arch[k]
+	if arch.has("shapes"):                          # the setting's own shape chances over the game's (its angled rooms)
+		var sh: Dictionary = p.get("shapes", {}).duplicate()
+		sh.merge(arch["shapes"], true)
+		p["shapes"] = sh
 	p["plan"] = plan
 	var side := sqrt(want * CELLS / (36.0 * 28.0))      # (on a layout form the rooms generator makes it larger)
 	p.merge({"kit": written.get("kit", p.get("kit", "")), "corridor": written.get("style", "corridor"),

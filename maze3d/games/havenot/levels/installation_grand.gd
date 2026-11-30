@@ -11,6 +11,8 @@ extends RefCounted
 ##   - row: each column as tall as the room, on the room's plain floor with no balcony or ramp over it;
 ##   - ceiling: a room with a ceiling of its own is as tall as the feature needs, its ceiling the look's glass and its
 ##     lights the look's lit glass.
+## And its angled rooms (RoomAngles): a six-sided room has all four corners cut on the slant, a triangular one one or
+## two; each has corners cut away to rock; and no doorway or corridor opens on to what was cut (`angles`).
 
 
 ## What is wrong with the world's grand architecture, or "". Counts what it saw into `seen` (feature id -> how many;
@@ -140,3 +142,33 @@ static func room_at(lv: Dictionary, c: Vector2i) -> Dictionary:
 		if inside(r, c):
 			return r
 	return {}
+
+
+## The world's angled rooms (see the top of this file): what is wrong, or "". Counts them into `seen` ("hex", "tri").
+static func angles(lv: Dictionary, seen: Dictionary) -> String:
+	var rows: Array = lv["map"]
+	var slant := {}
+	for e in lv.get("diags", []):
+		slant[Vector2i(int(e["at"][0]), int(e["at"][1]))] = str(e["corner"])
+	for r in lv["rooms"]:
+		if not r.has("shape"):
+			continue
+		var corners := {}
+		var cut := 0
+		var rc: Array = r["rect"]
+		for y in range(rc[1], rc[1] + rc[3]):
+			for x in range(rc[0], rc[0] + rc[2]):
+				var c := Vector2i(x, y)
+				if slant.has(c):
+					corners[slant[c]] = true
+				elif rows[y][x] != "#":
+					continue
+				cut += 1 if rows[y][x] == "#" else 0
+				for d in LevelData.DIRS:
+					if not inside(r, c + d) and rows[c.y + d.y][c.x + d.x] != "#":
+						return "%s: a way opens on to its slant at %s" % [r["name"], c]
+		var want: Array = [4, 4] if r["shape"] == "hex" else [1, 2]
+		if cut == 0 or corners.size() < want[0] or corners.size() > want[1]:
+			return "%s is not %s: %d cells cut away, its slant on %s" % [r["name"], r["shape"], cut, corners.keys()]
+		seen[r["shape"]] = int(seen.get(r["shape"], 0)) + 1
+	return ""

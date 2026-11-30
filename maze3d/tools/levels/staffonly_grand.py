@@ -61,3 +61,47 @@ def lay(so, b, side):
         for n, dx, row in columns:
             so.prop(n, x + dx, y0 + row)
         so.sign(look.upper(), x + w // 2, y0 + 5, 'n', size=34, yy=3.3, color=(0.9, 0.85, 0.5))
+
+
+# ---------------------------------------------------------------- rooms on the slant
+CORNERS = {'nw': (0, 0), 'ne': (1, 0), 'sw': (0, 1), 'se': (1, 1)}
+ANGLED = [
+    # name, width, storeys, its cuts ([corner, k, deepest, deepest counted down y]), its shape, where its door is
+    ("Six-Sided Hall", 15, 2, [[c, 2, 1, True] for c in CORNERS], 'hex', 7),
+    ("Triangular Room", 5, 2, [['ne', 4, 5, True]], 'tri', 2),
+    ("Triangular Hall", 10, 3, [['nw', 4, 5, True], ['ne', 4, 5, True]], 'tri', 5),
+]
+
+
+def cells_of(x0, y0, w, h, cut):
+    """The cells one cut takes, as the rooms generator's RoomAngles.cells_of: [(x, y, cut away?)]."""
+    corner, k, deepest, down_y = cut
+    ex, ey = CORNERS[corner]
+    out = []
+    for dy in range(k + 1):
+        for dx in range(k + 1 - dy):
+            if (dy if down_y else dx) > deepest and dx + dy == k:
+                continue
+            out.append((x0 + dx if ex == 0 else x0 + w - 1 - dx, y0 + dy if ey == 0 else y0 + h - 1 - dy, dx + dy < k))
+    return out
+
+
+def lay_angles(so, b, side):
+    """Rooms on the slant (the grandeur design's step 5): a six-sided hall, a square room cut corner to corner and a
+    long one whose two corners at one end meet at a point, cut as the rooms generator cuts them (rock where the corner
+    goes, a wall across the cells along the slant), each with its door where the slant does not reach."""
+    x0, y0 = so.wing_x(side), so.band_y(b)
+    so.corridor(b, side, 'corridor', 'Rooms on the Slant')
+    x = x0
+    for name, w, storeys, cuts, shape, door_dx in ANGLED:
+        so.carve(so.g0, x, y0 + 1, w, 5)
+        so.room(name, x, y0 + 1, w, 5, 'lab', height=storeys, shape=shape)
+        for cut in cuts:
+            for cx, cy, away in cells_of(x, y0 + 1, w, 5, cut):
+                if away:
+                    so.g0[cy][cx] = '#'
+                else:
+                    so.diags.append({"at": [cx, cy], "corner": cut[0]})
+        so.door(x + door_dx, y0 + 6)
+        so.sign(name.upper(), x + door_dx, y0 + 5, 'n', size=30, yy=3.3, color=(0.9, 0.85, 0.5))
+        x += w + 1

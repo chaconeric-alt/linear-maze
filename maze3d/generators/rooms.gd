@@ -96,6 +96,7 @@ static func geometry(ctx: GenContext) -> bool:
 	Layout.corridors(ctx)                    # carve only; doors come afterwards
 	if not Layout.thresholds(ctx):           # doors, and where the red card can go
 		return false
+	RoomAngles.cut(ctx)                      # six-sided and triangular rooms, where the params ask for them
 	Galleries.cut_corners(ctx)
 	Galleries.galleries(ctx)                 # balconies and ramps, before the furniture
 	return true

@@ -51,6 +51,8 @@ func run() -> void:
 	say(fs.get("machine_block", 0) > 0 and fs.get("fountain", 0) > 0 and fs.get("colonnade", 0) > 0 and fs.get("glass_ceiling", 0) > 0,
 		"  and %d machines, %d fountains, %d colonnades (%d columns) and %d glass ceilings" % [fs.get("machine_block", 0), fs.get("fountain", 0),
 		fs.get("colonnade", 0), fs.get("columns", 0), fs.get("glass_ceiling", 0)])
+	say(fs.get("hex", 0) > 0 and fs.get("tri", 0) > 0,
+		"  rooms on the slant: %d six-sided and %d triangular, each cut as it should be, no doorway opening on to a slant" % [fs.get("hex", 0), fs.get("tri", 0)])
 	var per := {}
 	for den in tally["density"]:
 		per[den] = float(tally["density"][den][0]) / maxf(1.0, tally["density"][den][1])
@@ -102,7 +104,7 @@ func _worlds(arch_id: String) -> void:
 ## (InstallationPlace, SPEC 6.4): each laid out and finishable; every cluster with the rooms it must have, and every
 ## spine room; within a cluster, no two rooms that would fit better swapped; its core shut the way its power says (and
 ## not reached without that key); its people its own; every word written out; its grand architecture only where its
-## needs are met (Grand.wrong); and its gate, its locked wing, the
+## needs are met and its rooms on the slant cut as they should be (Grand.wrong, Grand.angles); and its gate, its locked wing, the
 ## core's two keys and its danger zone, if it has them, as they must be (Rooms.gate, interlock, detour). Adds what it
 ## saw to `tally`.
 func _on_rooms(arch_id: String, tally: Dictionary) -> void:
@@ -131,6 +133,9 @@ func _on_rooms(arch_id: String, tally: Dictionary) -> void:
 		var grand := Grand.wrong(lv, arch, tally["features"])
 		if grand != "":
 			bad.append("seed %d: %s" % [s, grand])
+		var slant := Grand.angles(lv, tally["features"])
+		if slant != "":
+			bad.append("seed %d: %s" % [s, slant])
 		for r in lv["rooms"]:
 			tally["rooms"] += 1
 			tally["quiet"] += 0 if r.has("role") else 1

@@ -4,6 +4,23 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-11-30
 
+- **Step 5 of the grandeur build order, third set: rooms on the slant** (Eric, 30 Nov: "Do the grand architecture"; SPEC 4, 6.2, 6.4, 7).
+  - **Six-sided and triangular rooms** (`RoomAngles`, `generators/rooms/angles.gd`). The rooms generator's `shapes` param `angled` is the chance a plain or eight-sided room (five cells across or more, on a layout form, not the way in or the core) is tried on the slant. It is tried after the corridors and doors are in, so the joins between rooms are as they were.
+    - **Six-sided**, if all four corners can be cut back towards a point at either end of the room's long axis.
+    - **Triangular**, otherwise: a square room (or one a cell off square) cut corner to corner, or a long room whose two corners at one end meet over the far side. The room's own numbers set the order the ways round are tried in.
+    - The cells cut away become rock; the cells along the slant are cut across (`diags`). Nothing is cut where a doorway or corridor opens on to it. A room so cut has its `shape` in its entry.
+    - Its numbers are its own, and `angled` defaults to 0, so Mixed, the themes and every level without it are as they were.
+  - **First try, given up:** choosing the shape before the corridors and keeping the corridors off the slant. That made more six-sided rooms but bent the layout forms: a spine lost a step and a tree grew three loops, and An Installation's form checks failed. Cutting after the doors leaves the forms alone.
+  - **A setting's `shapes`** lie over the game's. HaveNot's settings give `angled`: the lab 0.6, the medical centre 0.35, the reclamation plant 0.25.
+  - **Staff Only** has a new band, Rooms on the Slant (`staffonly_grand.lay_angles`): a six-sided hall, a square room cut corner to corner, and a triangular hall three storeys tall, cut as the generator cuts them. It is laid out last, and everything else on the floor is where it was. The spine is a band longer and the map nine rows taller.
+  - **An Installation's test** checks each room on the slant over its 24 worlds (`Grand.angles`). A six-sided room has all four corners on the slant, a triangular one one or two. Each has corners cut away to rock, and no way opens on to any of it. That goes into each setting's line. A new check counts them: 2 six-sided and 19 triangular.
+  - **Baseline item78:** 32 runs, 4393 checks, none failing. Changed:
+    - An Installation: its one new check.
+    - Staff Only: six more door checks, for the three new rooms' doors.
+    - The button's level at seed 5 (a medical centre, now with rooms on the slant). Its basement is back, with its lift-down check and three pit checks. Its fights are with others again: six more Custodian checks, four more Gladiator Roach, one more Fouler, and one fewer Knife Fighter.
+    - Every other level is as it was, check for check.
+
+
 - **Step 5 of the grandeur build order, second set: machines, fountains, columns and glass ceilings** (Eric, 30 Nov: "Do the grand architecture"; SPEC 2.3, 2.4, 2.5, 3, 4, 6.4, 7).
   - **The Grand Architecture kit's second half** (`tools/blender/kits_grand2.py`, which the build now uses for the whole kit).
     - Machines two cells square, each humming, lit and on power: the turbine (a storey, its rotor spinning) and the press (two storeys) for the works; the scanner (a storey) and the engine (two storeys, three rings spinning round a column of light) for a lab or a hospital.
