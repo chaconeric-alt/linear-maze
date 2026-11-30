@@ -3,15 +3,6 @@ extends Node
 ## kits (tile sets and their models and materials), definitions (weapons, actors, items)
 ## and levels. The engine has no game content of its own. See SPEC.md.
 
-const SHADERS := {
-	"worn": preload("res://engine/shaders/worn.gdshader"),
-	"screen": preload("res://engine/shaders/screen.gdshader"),
-	"glow": preload("res://engine/shaders/glow.gdshader"),
-	"glass": preload("res://engine/shaders/glass.gdshader"),
-	"flesh": preload("res://engine/shaders/flesh.gdshader"),
-	"ad": preload("res://engine/shaders/ad.gdshader"),
-}
-
 var game: Dictionary = {}
 var kits: Dictionary = {}        # id -> { cell, height, tiles, models, styles, materials }
 var defs: Dictionary = {}        # kind -> { id -> def }   (weapons, actors, items, sounds ...)
@@ -147,46 +138,7 @@ func material(kit_id: String, name: String, world_space := true) -> Material:
 	if p == null:
 		_mat_cache[key] = null
 		return null
-	var mat: Material
-	var sh: String = p.get("shader", "")
-	if SHADERS.has(sh):
-		var sm := ShaderMaterial.new()
-		sm.shader = SHADERS[sh]
-		match sh:
-			"worn":
-				sm.set_shader_parameter("albedo", col(p.get("color")))
-				sm.set_shader_parameter("metallic", p.get("metal", 0.2))
-				sm.set_shader_parameter("roughness", p.get("rough", 0.5))
-				sm.set_shader_parameter("grime", p.get("grime", 0.5) * kit.get("grime", 1.0))
-				sm.set_shader_parameter("world_space", world_space)
-			"flesh":
-				sm.set_shader_parameter("albedo", col(p.get("color")))
-				sm.set_shader_parameter("metallic", p.get("metal", 0.0))
-				sm.set_shader_parameter("roughness", p.get("rough", 0.3))
-			"screen", "ad":
-				sm.set_shader_parameter("albedo", col(p.get("color")))
-				sm.set_shader_parameter("emission", col(p.get("emit")))
-				sm.set_shader_parameter("energy", p.get("energy", 1.6))
-			"glow":
-				sm.set_shader_parameter("emission", col(p.get("emit", p.get("color"))))
-				sm.set_shader_parameter("energy", p.get("energy", 4.0))
-				sm.set_shader_parameter("pulse", p.get("pulse", 0.08))
-				sm.set_shader_parameter("flicker", p.get("flicker", 0.0))
-			"glass":
-				var c := col(p.get("color"))
-				c.a = p.get("alpha", 0.22)
-				sm.set_shader_parameter("albedo", c)
-		mat = sm
-	else:
-		var st := StandardMaterial3D.new()
-		st.albedo_color = col(p.get("color"))
-		st.metallic = p.get("metal", 0.0)
-		st.roughness = p.get("rough", 0.6)
-		if p.has("emit"):
-			st.emission_enabled = true
-			st.emission = col(p["emit"])
-			st.emission_energy_multiplier = p.get("energy", 2.0)
-		mat = st
+	var mat := KitMaterials.make(p, kit.get("grime", 1.0), world_space)
 	mat.resource_name = name
 	_mat_cache[key] = mat
 	return mat
@@ -346,6 +298,7 @@ func _synth(d: Dictionary) -> AudioStreamWAV:
 	var ph := 0.0
 	var lp := 0.0
 	var cutoff: float = d.get("lowpass", 1.0)
+	var looped: bool = d.get("loop", false)          # a hum or running water: played round and round, no fade
 	for i in n:
 		var t := float(i) / n
 		var f: float = lerp(f0, f1, t) * (1.0 + vib * sin(t * dur * 40.0))
@@ -357,14 +310,30 @@ func _synth(d: Dictionary) -> AudioStreamWAV:
 			_: s = sin(ph * TAU)
 		s = s * (1.0 - noise_amt) + rng.randf_range(-1.0, 1.0) * noise_amt
 		lp += (s - lp) * cutoff
-		var env: float = exp(-decay * t) * minf(1.0, t * n / 60.0)
+		var env: float = 1.0 if looped else exp(-decay * t) * minf(1.0, t * n / 60.0)
 		var v := int(clamp(lp * env * d.get("gain", 0.6), -1.0, 1.0) * 32000.0)
 		data.encode_s16(i * 2, v)
 	var w := AudioStreamWAV.new()
 	w.format = AudioStreamWAV.FORMAT_16_BITS
 	w.mix_rate = rate
 	w.data = data
+	if looped:
+		w.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		w.loop_end = n
 	return w
+
+
+## A player for a looping sound (one whose def says "loop"), to put on what makes it and play; null headless or if
+## there is no such sound.
+func loop(id: String, volume_db := 0.0) -> AudioStreamPlayer3D:
+	if not _sounds.has(id) or DisplayServer.get_name() == "headless":
+		return null
+	var p := AudioStreamPlayer3D.new()
+	p.stream = _sounds[id]
+	p.volume_db = volume_db
+	p.unit_size = 6.0
+	p.max_distance = 40.0
+	return p
 
 
 func sound(id: String, at: Variant = null, volume_db := 0.0, pitch := 1.0) -> void:

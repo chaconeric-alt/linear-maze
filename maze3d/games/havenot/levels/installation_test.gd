@@ -33,7 +33,7 @@ func run() -> void:
 		"written from the world's seed (%d): %s (%s), built to %s and now %s; the same seed writes it the same, another another" % [
 		seed_value, level.data.get("name", "?"), _kind(info), info.get("mandate", "?"), info.get("now", "?")])
 	var tally := {"rooms": 0, "quiet": 0, "tall": 0, "three": 0, "decks": 0, "storeys": 0, "worlds": 0, "written": 0, "wings": 0, "keyed": 0, "zones": 0,
-		"common": 0, "uncommon": 0, "rare": 0, "anomalous": 0, "density": {}}
+		"common": 0, "uncommon": 0, "rare": 0, "anomalous": 0, "density": {}, "features": {}}
 	for id in InstallationSettings.ids():
 		_worlds(id)
 		_on_rooms(id, tally)
@@ -44,6 +44,9 @@ func run() -> void:
 	say(tally["wings"] > 0, "  the generator's wing locked by a yellow card in another wing in %d of those %d worlds" % [tally["wings"], tally["worlds"]])
 	say(tally["keyed"] > 0 and tally["zones"] > 0,
 		"  the core shut on two keys turned in two clusters in %d; a danger zone, a tempting detour in a quiet room off the way, in %d" % [tally["keyed"], tally["zones"]])
+	var fs: Dictionary = tally["features"]
+	say(fs.get("tall_window", 0) > 0 and fs.get("screen_wall", 0) > 0,
+		"  grand architecture where its needs are met, over those worlds: %d tall windows, %d walls of screens" % [fs.get("tall_window", 0), fs.get("screen_wall", 0)])
 	var per := {}
 	for den in tally["density"]:
 		per[den] = float(tally["density"][den][0]) / maxf(1.0, tally["density"][den][1])
@@ -94,7 +97,8 @@ func _worlds(arch_id: String) -> void:
 ## WORLDS seeds of one setting laid on the rooms generator's geometry, as the title screen's button lays them
 ## (InstallationPlace, SPEC 6.4): each laid out and finishable; every cluster with the rooms it must have, and every
 ## spine room; within a cluster, no two rooms that would fit better swapped; its core shut the way its power says (and
-## not reached without that key); its people its own; every word written out; and its gate, its locked wing, the
+## not reached without that key); its people its own; every word written out; its grand architecture only where its
+## needs are met (Rooms.features); and its gate, its locked wing, the
 ## core's two keys and its danger zone, if it has them, as they must be (Rooms.gate, interlock, detour). Adds what it
 ## saw to `tally`.
 func _on_rooms(arch_id: String, tally: Dictionary) -> void:
@@ -120,12 +124,15 @@ func _on_rooms(arch_id: String, tally: Dictionary) -> void:
 		tally["decks"] += 1 if not lv.get("decks", []).is_empty() else 0
 		tally["storeys"] += 1 if not lv.get("floors", []).is_empty() else 0
 		Rooms.contents_seen(lv, arch, tally)
+		var grand := Rooms.features(lv, arch, tally["features"])
+		if grand != "":
+			bad.append("seed %d: %s" % [s, grand])
 		for r in lv["rooms"]:
 			tally["rooms"] += 1
 			tally["quiet"] += 0 if r.has("role") else 1
 			tally["tall"] += 1 if int(r.get("height", 1)) >= 2 else 0
 			tally["three"] += 1 if int(r.get("height", 1)) >= 3 else 0
-	say(bad.is_empty(), "%s on the rooms generator's geometry: %d worlds, each laid out and finishable, every cluster with the rooms it must have, no two of a cluster's rooms that would fit better swapped, its core shut the way its power says, its people its own%s" % [
+	say(bad.is_empty(), "%s on the rooms generator's geometry: %d worlds, each laid out and finishable, every cluster with the rooms it must have, no two of a cluster's rooms that would fit better swapped, its core shut the way its power says, its people its own, its grand architecture where its needs are met%s" % [
 		arch_id, WORLDS, "" if bad.is_empty() else "; not: " + "; ".join(bad.slice(0, 3))])
 	say(graph["bad"].is_empty() and graph["by"].size() == 2,
 		"  its ways through on that geometry: in every world a loop (%d at least), its gate held shut without its own way and the way round, passed by either alone (a card in %d, security shut down in %d); the way round, taken, makes the gate a short way back (%d steps saved at least); a locked wing shut without its card in %d%s" % [

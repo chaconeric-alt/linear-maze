@@ -1,0 +1,275 @@
+{
+ "gr_alu": {
+  "color": [
+   0.7,
+   0.72,
+   0.75
+  ],
+  "grime": 0.3,
+  "metal": 0.9,
+  "rough": 0.25,
+  "shader": "worn"
+ },
+ "gr_bezel": {
+  "color": [
+   0.03,
+   0.03,
+   0.035
+  ],
+  "metal": 0.2,
+  "rough": 0.4
+ },
+ "gr_cable": {
+  "color": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "metal": 0.0,
+  "rough": 0.6
+ },
+ "gr_feed": {
+  "advert": [
+   1.0,
+   0.25,
+   0.6
+  ],
+  "color": [
+   0.01,
+   0.02,
+   0.03
+  ],
+  "emit": [
+   0.15,
+   0.9,
+   0.8
+  ],
+  "energy": 1.5,
+  "offset": [
+   0.0,
+   0.35
+  ],
+  "panel": [
+   1.95,
+   1.5
+  ],
+  "shader": "feed"
+ },
+ "gr_gilt": {
+  "color": [
+   0.82,
+   0.62,
+   0.26
+  ],
+  "grime": 0.35,
+  "metal": 0.95,
+  "rough": 0.28,
+  "shader": "worn"
+ },
+ "gr_glass_atrium": {
+  "c2": [
+   0.35,
+   0.6,
+   0.95
+  ],
+  "color": [
+   0.6,
+   0.8,
+   1.0
+  ],
+  "emit": [
+   0.6,
+   0.8,
+   1.0
+  ],
+  "energy": 1.4,
+  "lead": [
+   0.5,
+   0.52,
+   0.55
+  ],
+  "look": 2,
+  "shader": "stained"
+ },
+ "gr_glass_ball": {
+  "c3": [
+   1.0,
+   0.78,
+   0.45
+  ],
+  "color": [
+   1.0,
+   0.9,
+   0.7
+  ],
+  "emit": [
+   1.0,
+   0.9,
+   0.7
+  ],
+  "energy": 1.5,
+  "lead": [
+   0.12,
+   0.1,
+   0.06
+  ],
+  "look": 1,
+  "shader": "stained"
+ },
+ "gr_glass_cath": {
+  "c1": [
+   0.78,
+   0.07,
+   0.06
+  ],
+  "c2": [
+   0.07,
+   0.18,
+   0.78
+  ],
+  "c3": [
+   0.98,
+   0.72,
+   0.12
+  ],
+  "c4": [
+   0.1,
+   0.5,
+   0.22
+  ],
+  "color": [
+   0.7,
+   0.2,
+   0.2
+  ],
+  "emit": [
+   0.7,
+   0.2,
+   0.2
+  ],
+  "energy": 1.7,
+  "look": 0,
+  "shader": "stained"
+ },
+ "gr_glass_works": {
+  "c4": [
+   0.55,
+   0.75,
+   0.55
+  ],
+  "color": [
+   0.8,
+   1.0,
+   0.85
+  ],
+  "emit": [
+   0.8,
+   1.0,
+   0.85
+  ],
+  "energy": 1.3,
+  "lead": [
+   0.1,
+   0.11,
+   0.1
+  ],
+  "look": 3,
+  "shader": "stained"
+ },
+ "gr_glow_amber": {
+  "color": [
+   1.0,
+   0.7,
+   0.3
+  ],
+  "emit": [
+   1.0,
+   0.65,
+   0.25
+  ],
+  "energy": 2.4,
+  "pulse": 0.05,
+  "shader": "glow"
+ },
+ "gr_glow_cool": {
+  "color": [
+   0.75,
+   0.9,
+   1.0
+  ],
+  "emit": [
+   0.7,
+   0.88,
+   1.0
+  ],
+  "energy": 2.2,
+  "pulse": 0.02,
+  "shader": "glow"
+ },
+ "gr_hazard": {
+  "color": [
+   0.9,
+   0.7,
+   0.05
+  ],
+  "grime": 0.5,
+  "metal": 0.2,
+  "rough": 0.6,
+  "shader": "worn"
+ },
+ "gr_plaster": {
+  "color": [
+   0.88,
+   0.86,
+   0.8
+  ],
+  "grime": 0.4,
+  "metal": 0.0,
+  "rough": 0.7,
+  "shader": "worn"
+ },
+ "gr_rust": {
+  "color": [
+   0.42,
+   0.2,
+   0.09
+  ],
+  "grime": 0.7,
+  "metal": 0.4,
+  "rough": 0.8,
+  "shader": "worn"
+ },
+ "gr_steel_dark": {
+  "color": [
+   0.17,
+   0.18,
+   0.19
+  ],
+  "grime": 0.7,
+  "metal": 0.8,
+  "rough": 0.5,
+  "shader": "worn"
+ },
+ "gr_stone": {
+  "color": [
+   0.58,
+   0.55,
+   0.5
+  ],
+  "grime": 0.55,
+  "metal": 0.0,
+  "rough": 0.85,
+  "shader": "worn"
+ },
+ "gr_stone_dark": {
+  "color": [
+   0.36,
+   0.34,
+   0.31
+  ],
+  "grime": 0.6,
+  "metal": 0.0,
+  "rough": 0.9,
+  "shader": "worn"
+ }
+}

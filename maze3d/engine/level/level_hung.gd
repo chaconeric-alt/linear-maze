@@ -3,7 +3,8 @@ extends RefCounted
 ## wall tile): those with a sign or a wall-mounted prop on them, or a piece of furniture standing back against them, so
 ## what hangs there is not lost among pipes and screens, and nothing stands in front of lockers or shelves that are part
 ## of the wall (Eric, 22 Nov: "if an object is meant to be against a wall, it should be against a bare wall"). A thing
-## marked "crammed" (a room meant to be crammed full) stands in front of whatever the wall shows.
+## marked "crammed" (a room meant to be crammed full) stands in front of whatever the wall shows. A wall piece taller
+## than a storey (grand architecture) gets the plain wall behind it on every storey it covers.
 class_name LevelHung
 
 ## How near the wall's face the back of a piece of furniture must come to stand against it, in metres.
@@ -22,7 +23,8 @@ static func find(ld: LevelData) -> Dictionary:
 		if e.has("sign") or meta.get("mount", "") == "wall":
 			var d := ld.wall_side(p, e.get("face", ""), s)
 			for q in along(ld, e, meta, p, d):
-				hung[Vector4i(q.x, q.y, s, d)] = true
+				for k in up(ld, meta):
+					hung[Vector4i(q.x, q.y, s + k, d)] = true
 		elif e.has("prop"):
 			for d in _backed(ld, e, meta, p, s):
 				hung[Vector4i(p.x, p.y, s, d)] = true
@@ -41,6 +43,13 @@ static func along(ld: LevelData, e: Dictionary, meta: Dictionary, p: Vector2i, d
 		if absf(k * ld.C - mid) < half + ld.C / 2.0 - 0.1:
 			out.append(p + side * k)
 	return out
+
+
+## The storeys, counted up from its own, whose wall a thing hung there covers: its own, and as many more as its
+## height ("solid" in its model's meta) reaches into (a stained-glass window three storeys tall).
+static func up(ld: LevelData, meta: Dictionary) -> Array:
+	var tall: float = float(meta.get("solid", [1.0, 1.0, 1.0])[1])
+	return range(maxi(1, ceili(tall / ld.H - 0.05)))
 
 
 ## The walls round its cell a piece of furniture stands back against: within AGAINST metres of the wall's face, by its

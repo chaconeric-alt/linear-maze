@@ -1,0 +1,318 @@
+{
+ "models": {
+  "gr_screens_2": {
+   "dark": [
+    "gr_feed",
+    "gr_glow_cool"
+   ],
+   "light": {
+    "at": [
+     0,
+     1.85,
+     1.4
+    ],
+    "color": [
+     0.4,
+     0.8,
+     0.9
+    ],
+    "energy": 0.7,
+    "range": 12.0
+   },
+   "model": "models/gr_screens_2.glb",
+   "mount": "wall",
+   "name": "Screen Wall",
+   "solid": [
+    7.9,
+    3.65,
+    0.4
+   ],
+   "type": "prop"
+  },
+  "gr_screens_3": {
+   "dark": [
+    "gr_feed",
+    "gr_glow_cool"
+   ],
+   "light": {
+    "at": [
+     0,
+     1.85,
+     1.4
+    ],
+    "color": [
+     0.4,
+     0.8,
+     0.9
+    ],
+    "energy": 0.7,
+    "range": 14.0
+   },
+   "model": "models/gr_screens_3.glb",
+   "mount": "wall",
+   "name": "Screen Wall",
+   "solid": [
+    11.9,
+    3.65,
+    0.4
+   ],
+   "type": "prop"
+  },
+  "gr_screens_4": {
+   "dark": [
+    "gr_feed",
+    "gr_glow_cool"
+   ],
+   "light": {
+    "at": [
+     0,
+     1.85,
+     1.4
+    ],
+    "color": [
+     0.4,
+     0.8,
+     0.9
+    ],
+    "energy": 0.7,
+    "range": 16.0
+   },
+   "model": "models/gr_screens_4.glb",
+   "mount": "wall",
+   "name": "Screen Wall",
+   "solid": [
+    15.9,
+    3.65,
+    0.4
+   ],
+   "type": "prop"
+  },
+  "gr_window_atrium_2": {
+   "dark": [
+    "gr_glass_atrium",
+    "gr_glow_cool"
+   ],
+   "light": {
+    "at": [
+     0,
+     4.235,
+     1.6
+    ],
+    "color": [
+     0.8,
+     0.9,
+     1.0
+    ],
+    "energy": 1.2,
+    "range": 18.0
+   },
+   "model": "models/gr_window_atrium_2.glb",
+   "mount": "wall",
+   "name": "Atrium Curtain Wall",
+   "solid": [
+    7.9,
+    7.7,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "gr_window_atrium_3": {
+   "dark": [
+    "gr_glass_atrium",
+    "gr_glow_cool"
+   ],
+   "light": {
+    "at": [
+     0,
+     6.435,
+     1.6
+    ],
+    "color": [
+     0.8,
+     0.9,
+     1.0
+    ],
+    "energy": 1.2,
+    "range": 21.0
+   },
+   "model": "models/gr_window_atrium_3.glb",
+   "mount": "wall",
+   "name": "Atrium Curtain Wall",
+   "solid": [
+    7.9,
+    11.7,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "gr_window_ballroom_2": {
+   "dark": [
+    "gr_glass_ball"
+   ],
+   "light": {
+    "at": [
+     0,
+     4.235,
+     1.6
+    ],
+    "color": [
+     1.0,
+     0.82,
+     0.55
+    ],
+    "energy": 1.3,
+    "range": 18.0
+   },
+   "model": "models/gr_window_ballroom_2.glb",
+   "mount": "wall",
+   "name": "Ballroom Window",
+   "solid": [
+    7.9,
+    7.7,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "gr_window_ballroom_3": {
+   "dark": [
+    "gr_glass_ball"
+   ],
+   "light": {
+    "at": [
+     0,
+     6.435,
+     1.6
+    ],
+    "color": [
+     1.0,
+     0.82,
+     0.55
+    ],
+    "energy": 1.3,
+    "range": 21.0
+   },
+   "model": "models/gr_window_ballroom_3.glb",
+   "mount": "wall",
+   "name": "Ballroom Window",
+   "solid": [
+    7.9,
+    11.7,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "gr_window_cathedral_2": {
+   "dark": [
+    "gr_glass_cath"
+   ],
+   "light": {
+    "at": [
+     0,
+     4.235,
+     1.6
+    ],
+    "color": [
+     1.0,
+     0.55,
+     0.4
+    ],
+    "energy": 1.4,
+    "range": 18.0
+   },
+   "model": "models/gr_window_cathedral_2.glb",
+   "mount": "wall",
+   "name": "Stained Glass Window",
+   "solid": [
+    7.9,
+    7.7,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "gr_window_cathedral_3": {
+   "dark": [
+    "gr_glass_cath"
+   ],
+   "light": {
+    "at": [
+     0,
+     6.435,
+     1.6
+    ],
+    "color": [
+     1.0,
+     0.55,
+     0.4
+    ],
+    "energy": 1.4,
+    "range": 21.0
+   },
+   "model": "models/gr_window_cathedral_3.glb",
+   "mount": "wall",
+   "name": "Stained Glass Window",
+   "solid": [
+    7.9,
+    11.7,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "gr_window_works_2": {
+   "dark": [
+    "gr_glass_works"
+   ],
+   "light": {
+    "at": [
+     0,
+     4.235,
+     1.6
+    ],
+    "color": [
+     0.85,
+     1.0,
+     0.85
+    ],
+    "energy": 1.0,
+    "range": 18.0
+   },
+   "model": "models/gr_window_works_2.glb",
+   "mount": "wall",
+   "name": "Works Window",
+   "solid": [
+    7.9,
+    7.7,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "gr_window_works_3": {
+   "dark": [
+    "gr_glass_works"
+   ],
+   "light": {
+    "at": [
+     0,
+     6.435,
+     1.6
+    ],
+    "color": [
+     0.85,
+     1.0,
+     0.85
+    ],
+    "energy": 1.0,
+    "range": 21.0
+   },
+   "model": "models/gr_window_works_3.glb",
+   "mount": "wall",
+   "name": "Works Window",
+   "solid": [
+    7.9,
+    11.7,
+    0.6
+   ],
+   "type": "prop"
+  }
+ },
+ "tiles": {}
+}

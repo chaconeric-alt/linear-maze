@@ -215,7 +215,8 @@
     "concentric": 1,
     "campus": 1,
     "twin": 1
-   }
+   },
+   "look": "atrium"
   },
   "medical": {
    "name": "Regional Medical Centre",
@@ -456,7 +457,11 @@
     "hub": 1,
     "ring": 1,
     "stack": 1
-   }
+   },
+   "look": [
+    "atrium",
+    "ballroom"
+   ]
   },
   "reclamation": {
    "name": "Industrial Reclamation Plant",
@@ -720,7 +725,8 @@
     "tree": 1,
     "twin": 1,
     "stack": 1
-   }
+   },
+   "look": "works"
   }
  },
  "clusters": {
@@ -929,7 +935,11 @@
      "bb_font"
     ]
    },
-   "density": "sparse"
+   "density": "sparse",
+   "features": {
+    "tall_window": 0.8,
+    "screen_wall": 0.4
+   }
   },
   "open_plan": {
    "name": [
@@ -974,7 +984,10 @@
      "punching_bag"
     ]
    },
-   "density": "cluttered"
+   "density": "cluttered",
+   "features": {
+    "screen_wall": 0.5
+   }
   },
   "test_chamber": {
    "name": [
@@ -1017,7 +1030,11 @@
      "hm_cradle"
     ]
    },
-   "density": "normal"
+   "density": "normal",
+   "features": {
+    "screen_wall": 0.5,
+    "tall_window": 0.3
+   }
   },
   "observation": {
    "name": [
@@ -1059,7 +1076,10 @@
      "hm_gramophone"
     ]
    },
-   "density": "normal"
+   "density": "normal",
+   "features": {
+    "screen_wall": 0.7
+   }
   },
   "core": {
    "name": [
@@ -1099,7 +1119,10 @@
      "cr_candles"
     ]
    },
-   "density": "normal"
+   "density": "normal",
+   "features": {
+    "screen_wall": 0.8
+   }
   },
   "corner_office": {
    "name": [
@@ -1188,7 +1211,11 @@
      "cr_statue"
     ]
    },
-   "density": "normal"
+   "density": "normal",
+   "features": {
+    "screen_wall": 0.6,
+    "tall_window": 0.3
+   }
   },
   "archive": {
    "name": [
@@ -1271,7 +1298,10 @@
      "bb_pulpit"
     ]
    },
-   "density": "normal"
+   "density": "normal",
+   "features": {
+    "tall_window": 0.5
+   }
   },
   "kitchen": {
    "name": [
@@ -1479,7 +1509,10 @@
      "bb_font"
     ]
    },
-   "density": "crowded"
+   "density": "crowded",
+   "features": {
+    "tall_window": 0.3
+   }
   },
   "generator": {
    "name": [
@@ -1561,7 +1594,10 @@
      "hm_aquarium"
     ]
    },
-   "density": "normal"
+   "density": "normal",
+   "features": {
+    "screen_wall": 0.8
+   }
   },
   "admissions": {
    "name": [
@@ -1606,7 +1642,11 @@
      "ex_bar"
     ]
    },
-   "density": "sparse"
+   "density": "sparse",
+   "features": {
+    "tall_window": 0.7,
+    "screen_wall": 0.4
+   }
   },
   "main_ward": {
    "name": [
@@ -1650,7 +1690,10 @@
      "hm_gramophone"
     ]
    },
-   "density": "cluttered"
+   "density": "cluttered",
+   "features": {
+    "tall_window": 0.4
+   }
   },
   "theatre": {
    "name": [
@@ -1693,7 +1736,11 @@
      "ex_bar"
     ]
    },
-   "density": "normal"
+   "density": "normal",
+   "features": {
+    "screen_wall": 0.6,
+    "tall_window": 0.2
+   }
   },
   "pharmacy": {
    "name": [
@@ -1897,7 +1944,10 @@
      "hm_cradle"
     ]
    },
-   "density": "normal"
+   "density": "normal",
+   "features": {
+    "screen_wall": 0.4
+   }
   },
   "morgue": {
    "name": [
@@ -2066,7 +2116,10 @@
      "bb_pulpit"
     ]
    },
-   "density": "normal"
+   "density": "normal",
+   "features": {
+    "screen_wall": 0.5
+   }
   },
   "loading_gate": {
    "name": [
@@ -2111,7 +2164,10 @@
      "ag_kiosk"
     ]
    },
-   "density": "sparse"
+   "density": "sparse",
+   "features": {
+    "tall_window": 0.6
+   }
   },
   "sorting": {
    "name": [
@@ -2154,7 +2210,11 @@
      "bb_altar"
     ]
    },
-   "density": "cluttered"
+   "density": "cluttered",
+   "features": {
+    "tall_window": 0.5,
+    "screen_wall": 0.3
+   }
   },
   "crusher_hall": {
    "name": [
@@ -2196,7 +2256,10 @@
      "ag_sofa"
     ]
    },
-   "density": "normal"
+   "density": "normal",
+   "features": {
+    "tall_window": 0.4
+   }
   },
   "sump": {
    "name": [
@@ -2331,7 +2394,10 @@
      "hm_armchair"
     ]
    },
-   "density": "cluttered"
+   "density": "cluttered",
+   "features": {
+    "tall_window": 0.4
+   }
   },
   "decon": {
    "name": [

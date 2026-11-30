@@ -1,0 +1,25 @@
+{
+ "features": {
+  "tall_window": {
+   "name": "A tall window, lit from behind",
+   "kind": "wall",
+   "needs": {"storeys": 2},
+   "power": true,
+   "models": {
+    "cathedral": ["gr_window_cathedral_2", "gr_window_cathedral_3"],
+    "ballroom": ["gr_window_ballroom_2", "gr_window_ballroom_3"],
+    "atrium": ["gr_window_atrium_2", "gr_window_atrium_3"],
+    "works": ["gr_window_works_2", "gr_window_works_3"]
+   }
+  },
+  "screen_wall": {
+   "name": "A wall of screens",
+   "kind": "wall",
+   "needs": {"storeys": 1},
+   "power": true,
+   "models": {
+    "*": ["gr_screens_2", "gr_screens_3", "gr_screens_4"]
+   }
+  }
+ }
+}

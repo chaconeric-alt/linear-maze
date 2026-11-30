@@ -78,6 +78,14 @@ func _console() -> Array:
 
 
 ## The robot station (its robot carries its tag too).
+## The Lab's wall of screens: [its screens showing (none of its materials gone dark), its light on].
+func _screens_lit() -> Array:
+	var p: Prop = thing("screens") as Prop
+	if p == null or p.power == null:
+		return []
+	return [p.power.on and not p.power.is_dark(), p.power.light != null and p.power.light.visible]
+
+
 func _station() -> Station:
 	for n in level.things_by_tag.get("station", []):
 		if n is Station:
@@ -101,6 +109,7 @@ func _unpowered() -> void:
 	say(rose < 0.1, "  the lift, which needs power, stays put with you on it (rose %.1f m)" % rose)
 	var con := await _console()
 	say(not con[0], "  the lab console, which needs power, does not answer")
+	say(_screens_lit() == [false, false], "  the wall of screens in the Lab, which needs power, is dark: its screens black, its light out")
 	var gen: Node = thing("gen_panel")
 	gen.use(pl)
 	await frames(2)
@@ -130,6 +139,7 @@ func _powered(told: Array) -> void:
 	say(rose > 2.0, "  the lift takes you up (%.1f m)" % rose)
 	var con := await _console()
 	say(con[0] and str(con[1]).contains("Main power: ON"), "  the lab console answers, with the power's state in its words (\"%s\")" % str(con[1]).strip_edges())
+	say(_screens_lit() == [true, true], "  the wall of screens lights up: its screens on, its light on")
 	var fab: Maker = thing("fab") as Maker
 	await frames(240)
 	say(fab.count >= 1, "  the fabricator makes (%d in 4 s)" % fab.count)

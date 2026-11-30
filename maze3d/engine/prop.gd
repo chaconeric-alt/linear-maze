@@ -28,6 +28,7 @@ var _layer_was := 0
 var _lights: Array = []
 var _hp0 := 0.0                 # its health as placed, and its arch's charges: the memory keeps what it has lost
 var _charges0 := -1
+var power: PropPower             # how it looks without the level's power, if it runs on it (its model's "dark", "hum")
 
 
 func setup(lv: Level, entry: Dictionary, kit: String) -> void:
@@ -48,9 +49,12 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	collision_mask = 0
 	if meta.has("solid") and e.get("solid", true):
 		_add_solid()
+	var l: Light3D = null
 	if meta.has("light") and e.get("lit", true):
-		var l := level.make_light(meta["light"], global_transform, level.room_at(level.cell_of(global_position)), 0.0, false)
+		l = level.make_light(meta["light"], global_transform, level.room_at(level.cell_of(global_position)), 0.0, false)
 		l.set_meta("prop", true)
+	if meta.has("dark") or meta.get("hum") is Dictionary:      # it runs on the level's power (grand architecture)
+		power = PropPower.new(self, inst, meta, l)
 	for name in meta.get("spin", {}):
 		var n := LM.find_node(inst, name)
 		if n:
@@ -126,7 +130,8 @@ func _glow(c: Color, k := 2.5) -> void:
 
 func _process(dt: float) -> void:
 	for s in _spin:
-		s[0].rotate_y(s[1] * dt)
+		if power == null or power.on:
+			s[0].rotate_y(s[1] * dt)
 	if not _walk.is_empty():
 		_walk_tick(dt)
 	if e.get("rattle", false) and used == 0 and Game.player:
@@ -255,6 +260,8 @@ func show_up(on: bool) -> void:
 
 
 func set_enabled(on: bool) -> void:
+	if power != null:
+		power.set_on(on)
 	if not on and not _walk.is_empty():
 		_walk_left = 0
 		_glow(Color(0.25, 0.25, 0.28), 1.0)

@@ -6,17 +6,20 @@ extends RefCounted
 class_name SchemaSettings
 
 const SETTING := ["name", "kit", "style", "systems", "core_lock", "spine", "clusters", "rooms", "occupants", "loot",
-	"contradictions", "words", "hub", "gate", "way_round", "containers", "doors", "dressing", "forms", "follow"]     # defs "settings": what a place was
+	"contradictions", "words", "hub", "gate", "way_round", "containers", "doors", "dressing", "forms", "follow", "look"]     # defs "settings": what a place was
 const SETTING_CLUSTERS := ["count", "always", "list"]
 const SETTING_CLUSTER := ["name", "corridor"]                     # a setting's own view of a cluster it has
 const SPINE_STEP := ["room"]
 const CLUSTER := ["name", "corridor", "rooms"]                    # defs "clusters": rooms that work together
 const CLUSTER_ROOM := ["room", "chance", "door_to", "next_to"]
 const ROOM_TYPE := ["name", "style", "purpose", "size", "way_in", "empty", "memos", "card", "loot", "trap", "core",
-	"generator", "security", "fit", "contents", "density"]      # defs "room_types": what a room is for
+	"generator", "security", "fit", "contents", "density", "features"]      # defs "room_types": what a room is for
 const ROOM_FIT := ["size", "storeys"]                            # the room it suits on the rooms generator's geometry
 const ROOM_CONTENTS := ["common", "uncommon", "rare", "anomalous"]   # what may stand in it, by how often
 const DENSITIES := ["sparse", "normal", "cluttered", "crowded", "crammed"]
+const FEATURE := ["name", "kind", "needs", "power", "models"]   # defs "features": grand architecture a room may carry
+const FEATURE_NEEDS := ["storeys"]
+const FEATURE_KINDS := ["wall"]
 const CORE_LOCK := ["when", "flag", "need", "color", "interlock"]
 const INTERLOCK := ["chance", "keys", "need"]                  # a core shut on two keys turned in two wings, at times
 const OCCUPANTS := ["per_room", "empty", "actors"]
@@ -29,7 +32,7 @@ const ARCH_WINGS := ["count", "always", "list"]
 const ARCH_WING := ["name", "corridor", "rooms"]
 const ARCH_STEP := ["role", "chance", "door_to", "next_to"]
 const KEYS := SETTING + SETTING_CLUSTERS + SETTING_CLUSTER + SPINE_STEP + CLUSTER + CLUSTER_ROOM + ROOM_TYPE + ROOM_FIT + ROOM_CONTENTS + CORE_LOCK + INTERLOCK \
-	+ OCCUPANTS + GATE + WAY_ROUND + CONTRADICTION + ARCHETYPE + ARCH_WINGS + ARCH_WING + ARCH_STEP
+	+ OCCUPANTS + GATE + WAY_ROUND + CONTRADICTION + ARCHETYPE + ARCH_WINGS + ARCH_WING + ARCH_STEP + FEATURE + FEATURE_NEEDS
 
 
 ## Problems with what writes an installation: unknown keys, and ids named that the defs do not have.
@@ -49,6 +52,14 @@ static func check(defs: Dictionary) -> Array:
 		var den := str(defs["room_types"][id].get("density", "normal"))
 		if not den in DENSITIES:
 			out.append("room type '%s': no density '%s' (%s)" % [id, den, ", ".join(DENSITIES)])
+		for fid in defs["room_types"][id].get("features", {}):
+			if not defs.get("features", {}).has(fid):
+				out.append("room type '%s': no feature '%s'" % [id, fid])
+	for id in defs.get("features", {}):
+		var f: Dictionary = defs["features"][id]
+		pairs.append_array([[f, FEATURE, "feature '%s'" % id], [f.get("needs", {}), FEATURE_NEEDS, "feature '%s', its needs" % id]])
+		if not str(f.get("kind", "")) in FEATURE_KINDS:
+			out.append("feature '%s': no kind '%s' (%s)" % [id, f.get("kind", ""), ", ".join(FEATURE_KINDS)])
 	for id in defs.get("settings", {}):
 		out += SchemaSettings._setting(defs, id, pairs)
 	for id in defs.get("archetypes", {}):

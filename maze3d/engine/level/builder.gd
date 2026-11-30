@@ -124,7 +124,7 @@ func _walls(batches: Dictionary, c: Dictionary, x: int, y: int, f: int, d: int, 
 		var need: bool = not (edge == "window" and lv == 0) if edge != "" else not ld.open_s(n.x, n.y, f + lv)
 		if need:
 			var tile := ld.pick(st.get("wall") if lv == 0 else st.get("wall_upper", st.get("wall")))
-			if lv == 0 and ld.hung.has(Vector4i(x, y, f, d)):      # something hangs here: the plain wall, so it is not lost among pipes and screens
+			if ld.hung.has(Vector4i(x, y, f + lv, d)):      # something hangs here: the plain wall, so it is not lost among pipes and screens
 				tile = LevelHung.plain_wall(st)
 			_add(batches, tile, Transform3D(Basis(Vector3.UP, LevelData.DIR_ROT[d]), wp + Vector3(0, lv * ld.H, 0)), x, y, c["room"], st)
 

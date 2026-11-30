@@ -346,6 +346,24 @@
    }
   },
   {
+   "prop": "gr_screens_2",
+   "at": [
+    2,
+    10
+   ],
+   "face": "n",
+   "offset": [
+    2.0,
+    0,
+    0
+   ],
+   "blocks": false,
+   "tag": "screens",
+   "needs": {
+    "power": "on"
+   }
+  },
+  {
    "lift": [
     0,
     1

@@ -5,8 +5,9 @@ generation review, 25 Nov: "treat infrastructure as a gameplay mechanic"; SPEC 5
 Three systems run through it: main power (it starts off: the emergency lights only), security (normal) and the
 ventilation (running). Storey 0: a corridor along the middle, the Generator Hall (its panel starts and stops the
 generator) and the Security Office (its panel raises the alert, stands down, or shuts security off) north of it; south
-of it the Lab, behind a door that needs power, with a console that needs power, and the Vent Room, whose gas vent only
-breathes while the air runs and whose laser fires only while security is on; a robot in a station that needs power;
+of it the Lab, behind a door that needs power, with a console and a wall of screens that need power (the screens go
+dark without it), and the Vent Room, whose gas vent only breathes while the air runs and whose laser fires only while
+security is on; a robot in a station that needs power;
 a fabricator that makes a roach while there is power; and in the east a lift, which needs power, up to the Loft.
 
 The level has no monsters of its own: its test (plant_test.gd) makes and watches each one it needs.
@@ -57,6 +58,8 @@ T.add({"trap": "vent", "at": [9, 9], "damage": 4, "period": 2.0, "on": 1.2, "tag
 T.add({"trap": "laser", "at": [11, 9], "damage": 6, "tag": "laser", "needs": {"security": ["normal", "alert"]}})
 T.add({"station": "rb_station_custodian", "actor": "custodian", "at": [13, 6], "face": "w", "tag": "station", "needs": POWER})
 T.add({"maker": ["roach"], "at": [5, 10], "every": 3, "max": 1, "model": "fabricator", "tag": "fab", "needs": POWER})
+T.add({"prop": "gr_screens_2", "at": [2, 10], "face": "n", "offset": [2.0, 0, 0], "blocks": False, "tag": "screens",
+       "needs": POWER})                            # a wall of screens on the Lab's south wall, dark without power
 T.add({"lift": [0, 1], "at": [14, 8], "home": 0, "tag": "lift", "needs": POWER})
 L = {"id": "plant", "name": "The Pumping Station (a level's systems)", "kit": "omni", "style": "corridor",
      "intro": "Nothing here works until something does.", "ambient_energy": 0.8,

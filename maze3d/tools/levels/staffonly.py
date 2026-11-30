@@ -100,13 +100,13 @@ RW = 32                         # cells of rooms in a wing
 SX = RW + 2                     # the spine: two columns, with a wall between it and the rooms either side
 BAND = 9                        # wall, five rows of rooms, wall with the doors in it, two rows of corridor
 kit_wings = [k for k in KITS if k in HALLS]
-SPECIAL = ['SHAPES', 'EXIT', 'BREAK', 'RANGE', 'STORES', 'NEST', 'DEPOT', 'FITTINGS']
+SPECIAL = ['SHAPES', 'EXIT', 'BREAK', 'RANGE', 'STORES', 'NEST', 'DEPOT', 'FITTINGS', 'GRAND']
 unknown = [k for k in KITS if KITS[k]['styles'] and k not in HALLS]
 for k in unknown:               # a new kit: its first style is its hall
     HALLS[k] = KITS[k]['styles'][0]
     kit_wings.append(k)
 # west and east of the spine, north to south. The break room and the range are in the middle.
-order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT', 'FITTINGS']
+order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT', 'FITTINGS', 'GRAND']
 if len(order) % 2:
     order.append('SPARE')
 NB = len(order) // 2
@@ -283,6 +283,8 @@ for i, what in enumerate(order):
     x0, y0 = wing_x(side), band_y(b)
     if what == 'FITTINGS':
         fittings_at = (b, side)                   # laid out last, after the monsters (fittings_room below)
+    elif what == 'GRAND':
+        grand_at = (b, side)                      # so is this (grand_room below)
     elif what in KITS:
         _, _, left = kit_wing(b, side, what)
         if what == 'hightech':
@@ -495,29 +497,38 @@ for aid in settled + DANGER:
         more['lounge'] = 'none'                   # this one is up and about; the loungers are in the break room
     actor(aid, spot[0], spot[1], **more)
 
-def fittings_room(b, side):
-    """Fittings: the furniture every installation has (the Fittings kit, which every other kit uses), one of each
-    along the north wall of a room of its own in the last band. Laid out after the monsters, so that adding it moved
-    nothing already on the floor."""
+def wall_room(b, side, label, pieces, style, doors, sign_text, sign_dx, height=1, gap=None):
+    """A room of its own in the last band (`label`, in `style`, `height` storeys) with one of each of `pieces` along
+    its north wall, in that order, each across as many cells as it is wide (a shutter, a tall window), `gap` cells of
+    pier before each (piece -> cells); `doors`, its doorways' x along its south wall from its west end. Laid out after
+    the monsters, so that adding it moved nothing already on the floor."""
     x0, y0 = wing_x(side), band_y(b)
-    corridor(b, side, 'corridor', 'Fittings')
+    corridor(b, side, 'corridor', label)
     carve(g0, x0, y0 + 1, RW, 5)
-    room("Fittings", x0, y0 + 1, RW, 5, 'vault')
-    for dx in (x0 + 5, x0 + 21):
-        door(dx, y0 + 6)
-    pieces = sorted(n for n in KITS['fittings']['props'] if not NOT_FURNITURE(n))
+    room(label, x0, y0 + 1, RW, 5, style, height=height)
+    for dx in doors:
+        door(x0 + dx, y0 + 6)
     span = {n: max(1, math.ceil(META.get(n, {}).get('solid', [1.0])[0] / 4.0 - 0.05)) for n in pieces}
-    if sum(span.values()) > RW:
-        sys.exit("staffonly.py: more fittings than the Fittings room's wall holds; widen RW")
+    gap = gap or {}
+    if sum(span.values()) + sum(gap.values()) > RW:
+        sys.exit("staffonly.py: more than the %s room's wall holds; widen RW" % label)
     x = x0
-    for n in pieces:                                 # one wider than a cell (a shutter) across as many as it needs
+    for n in pieces:
+        x += gap.get(n, 0)
         prop(n, x, y0 + 1, 'n', **({"offset": [2.0 * (span[n] - 1), 0, 0], "blocks": False} if span[n] > 1 else {}))
         x += span[n]
-    sign("FITTINGS\nwhat every installation is furnished with", x0 + 13, y0 + 5, 'n', size=40, color=(0.9, 0.85, 0.5))
+    sign(sign_text, x0 + sign_dx, y0 + 5, 'n', size=40, color=(0.9, 0.85, 0.5))
 
 
+# Fittings: the furniture every installation has (the Fittings kit, which every other kit uses). Grand Architecture:
+# the tall windows two and three storeys high, side by side, then the walls of screens, a pier between each.
 if 'fittings' in KITS:
-    fittings_room(*fittings_at)
+    wall_room(*fittings_at, 'Fittings', sorted(n for n in KITS['fittings']['props'] if not NOT_FURNITURE(n)), 'vault', (5, 21),
+              "FITTINGS\nwhat every installation is furnished with", 13)
+if 'grand' in KITS:
+    grand = sorted(KITS['grand']['props'], key=lambda n: (not n.startswith('gr_window'), n))
+    wall_room(*grand_at, 'Grand Architecture', grand, 'lab', (5, 26), "GRAND ARCHITECTURE\ntall windows and walls of screens", 16,
+              height=3, gap={n: 1 for n in grand if n.startswith('gr_screens')})
 
 ONLY = os.environ.get('SO_ACTORS')                  # for looking at part of it: SO_ACTORS=monoid,sphinx keeps just those monsters
 if ONLY is not None:

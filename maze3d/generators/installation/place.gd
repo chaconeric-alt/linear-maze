@@ -233,6 +233,7 @@ static func _fill(ctx: GenContext, written: Dictionary, arch: Dictionary, contra
 	var card_at := InstallationPlace._card_room(ctx, where, lock)
 	var wing_at := InstallationPlace._card_room(ctx, where, sides["wing"]) if not sides["wing"].is_empty() else -1
 	var stray := InstallationGate.stray_card(ctx, written.get("installation", {}).get("gate", {}))
+	InstallationFeatures.place(ctx, where, arch, spine)      # grand architecture first: the rooms' things keep clear of it
 	for i in ctx.areas.size():
 		var a: Dictionary = ctx.areas[i]
 		ctx.stage("installation room %d %s" % [i, a["rect"].position])     # each room its own numbers

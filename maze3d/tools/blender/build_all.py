@@ -99,7 +99,7 @@ def main():
     mz.define_materials(palette.MATERIALS)
     mz.define_materials(agency.MATERIALS)
     import kits_works_bunker_crypt, kits_executive_megaplex_hospital_basilica, kits_robots_loot, kits_drowned_dust, kits_home, kits_anomalous, actors2
-    import actors_collections, actors_overgrowth, kits_fittings2
+    import actors_collections, actors_overgrowth, kits_fittings2, kits_grand
     later = dict(kits_works_bunker_crypt.KITS)
     later.update(kits_executive_megaplex_hospital_basilica.KITS)
     later.update(kits_robots_loot.KITS)
@@ -107,6 +107,7 @@ def main():
     later.update(kits_home.KITS)
     later.update(kits_anomalous.KITS)
     later.update(kits_fittings2.KITS)
+    later.update(kits_grand.KITS)
     just = [k for k in os.environ.get('MZ_KITS', '').split(',') if k]        # MZ_KITS=hospital,basilica: only those kits, no actors
     acts = [k for k in os.environ.get('MZ_ACTORS', '').split(',') if k]     # MZ_ACTORS=heavy,emitter: only those actors, no kits
     if acts:

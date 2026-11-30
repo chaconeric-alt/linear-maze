@@ -32,6 +32,7 @@
   "robots",
   "loot",
   "fittings",
+  "grand",
   "home",
   "anomalous"
  ],
@@ -45,7 +46,8 @@
   "defs/character.json",
   "defs/purposes.json",
   "defs/danger.json",
-  "defs/settings.json"
+  "defs/settings.json",
+  "defs/features.json"
  ],
  "levels": [
   "levels/home.json",
