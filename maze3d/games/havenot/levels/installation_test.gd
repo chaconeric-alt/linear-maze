@@ -16,6 +16,7 @@ const WORLDS := 8
 const FORM_WORLDS := 4           # worlds for each layout form, kept to and let go
 const FAITHFUL := 0.8            # of the ways a form means, the share that must join just their two rooms when kept to
 const Rooms := preload("res://games/havenot/levels/installation_rooms.gd")      # what it asks of the rooms geometry
+const Grand := preload("res://games/havenot/levels/installation_grand.gd")      # and of its grand architecture
 
 
 func replaces_standard() -> bool:
@@ -47,6 +48,9 @@ func run() -> void:
 	var fs: Dictionary = tally["features"]
 	say(fs.get("tall_window", 0) > 0 and fs.get("screen_wall", 0) > 0,
 		"  grand architecture where its needs are met, over those worlds: %d tall windows, %d walls of screens" % [fs.get("tall_window", 0), fs.get("screen_wall", 0)])
+	say(fs.get("machine_block", 0) > 0 and fs.get("fountain", 0) > 0 and fs.get("colonnade", 0) > 0 and fs.get("glass_ceiling", 0) > 0,
+		"  and %d machines, %d fountains, %d colonnades (%d columns) and %d glass ceilings" % [fs.get("machine_block", 0), fs.get("fountain", 0),
+		fs.get("colonnade", 0), fs.get("columns", 0), fs.get("glass_ceiling", 0)])
 	var per := {}
 	for den in tally["density"]:
 		per[den] = float(tally["density"][den][0]) / maxf(1.0, tally["density"][den][1])
@@ -98,7 +102,7 @@ func _worlds(arch_id: String) -> void:
 ## (InstallationPlace, SPEC 6.4): each laid out and finishable; every cluster with the rooms it must have, and every
 ## spine room; within a cluster, no two rooms that would fit better swapped; its core shut the way its power says (and
 ## not reached without that key); its people its own; every word written out; its grand architecture only where its
-## needs are met (Rooms.features); and its gate, its locked wing, the
+## needs are met (Grand.wrong); and its gate, its locked wing, the
 ## core's two keys and its danger zone, if it has them, as they must be (Rooms.gate, interlock, detour). Adds what it
 ## saw to `tally`.
 func _on_rooms(arch_id: String, tally: Dictionary) -> void:
@@ -124,7 +128,7 @@ func _on_rooms(arch_id: String, tally: Dictionary) -> void:
 		tally["decks"] += 1 if not lv.get("decks", []).is_empty() else 0
 		tally["storeys"] += 1 if not lv.get("floors", []).is_empty() else 0
 		Rooms.contents_seen(lv, arch, tally)
-		var grand := Rooms.features(lv, arch, tally["features"])
+		var grand := Grand.wrong(lv, arch, tally["features"])
 		if grand != "":
 			bad.append("seed %d: %s" % [s, grand])
 		for r in lv["rooms"]:

@@ -314,6 +314,32 @@ func pick(list: Variant) -> String:
 	return last[0] if last is Array else last
 
 
+## A room can have a ceiling of its own over its style's: "ceiling": [tile, ...] (a glass ceiling, SPEC 6.4).
+func ceiling_for(st: Dictionary, room: String) -> Variant:
+	for rm in rooms:
+		if rm.get("name", "") == room and rm.has("ceiling"):
+			return rm["ceiling"]
+	return st.get("ceiling")
+
+
+## The cells a thing stands across: its own, or for a model whose meta has "cells" ([across, deep], across along the
+## way it faces: a machine two cells square), that many east and south of its own, which is the north-west corner.
+## Turned east or west, across and deep change places.
+static func footprint(p: Vector2i, meta: Dictionary, face: Variant) -> Array:
+	var size := LevelData.cells_of(meta, face)
+	var out: Array = []
+	for j in size.y:
+		for i in size.x:
+			out.append(p + Vector2i(i, j))
+	return out
+
+
+## Its size in cells, east by south (see footprint).
+static func cells_of(meta: Dictionary, face: Variant) -> Vector2i:
+	var c: Array = meta.get("cells", [1, 1])
+	return Vector2i(int(c[1]), int(c[0])) if str(face) in ["e", "w"] else Vector2i(int(c[0]), int(c[1]))
+
+
 ## A room can adjust its style's lighting: "lights": { "ox": 1, "every": 3, "flicker": 1.0 }
 func lights_for(st: Dictionary, room: String) -> Dictionary:
 	var li: Dictionary = st.get("lights", {})

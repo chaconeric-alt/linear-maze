@@ -46,7 +46,7 @@ maze3d is a data-driven first-person engine in Godot 4 (GDScript; built and test
 ## Budgets
 
 - No file over about 400 lines; no function over about 60 lines. Cut by job, not by line count: a new file for a new job, a function per step.
-- Still over (to be cut when next touched): `tools/levels/staffonly.py` (568 lines; `kit_wing` 265) and `anomalous.py` (633 lines of layout); the Blender kit scripts (one model per function, many files over 400 lines).
+- Still over (to be cut when next touched): `tools/levels/staffonly.py` (567 lines; `kit_wing` 265; its Grand Architecture rooms are `staffonly_grand.py`) and `anomalous.py` (633 lines of layout); the Blender kit scripts (one model per function, many files over 400 lines).
 
 ## Running the tests
 

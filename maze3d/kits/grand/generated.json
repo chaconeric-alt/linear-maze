@@ -1,5 +1,366 @@
 {
  "models": {
+  "gr_column_classic_1": {
+   "model": "models/gr_column_classic_1.glb",
+   "name": "Column",
+   "solid": [
+    0.9,
+    4.0,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "gr_column_classic_2": {
+   "model": "models/gr_column_classic_2.glb",
+   "name": "Column",
+   "solid": [
+    0.9,
+    8.0,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "gr_column_classic_3": {
+   "model": "models/gr_column_classic_3.glb",
+   "name": "Column",
+   "solid": [
+    0.9,
+    12.0,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "gr_column_modern_1": {
+   "dark": [
+    "gr_glow_cool"
+   ],
+   "light": {
+    "at": [
+     0,
+     1.6,
+     0
+    ],
+    "color": [
+     0.6,
+     0.85,
+     1.0
+    ],
+    "energy": 0.4,
+    "range": 5.0
+   },
+   "model": "models/gr_column_modern_1.glb",
+   "name": "Column",
+   "solid": [
+    0.9,
+    4.0,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "gr_column_modern_2": {
+   "dark": [
+    "gr_glow_cool"
+   ],
+   "light": {
+    "at": [
+     0,
+     1.6,
+     0
+    ],
+    "color": [
+     0.6,
+     0.85,
+     1.0
+    ],
+    "energy": 0.4,
+    "range": 5.0
+   },
+   "model": "models/gr_column_modern_2.glb",
+   "name": "Column",
+   "solid": [
+    0.9,
+    8.0,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "gr_column_modern_3": {
+   "dark": [
+    "gr_glow_cool"
+   ],
+   "light": {
+    "at": [
+     0,
+     1.6,
+     0
+    ],
+    "color": [
+     0.6,
+     0.85,
+     1.0
+    ],
+    "energy": 0.4,
+    "range": 5.0
+   },
+   "model": "models/gr_column_modern_3.glb",
+   "name": "Column",
+   "solid": [
+    0.9,
+    12.0,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "gr_column_works_1": {
+   "model": "models/gr_column_works_1.glb",
+   "name": "Column",
+   "solid": [
+    0.8,
+    4.0,
+    0.8
+   ],
+   "type": "prop"
+  },
+  "gr_column_works_2": {
+   "model": "models/gr_column_works_2.glb",
+   "name": "Column",
+   "solid": [
+    0.8,
+    8.0,
+    0.8
+   ],
+   "type": "prop"
+  },
+  "gr_column_works_3": {
+   "model": "models/gr_column_works_3.glb",
+   "name": "Column",
+   "solid": [
+    0.8,
+    12.0,
+    0.8
+   ],
+   "type": "prop"
+  },
+  "gr_fountain_classic": {
+   "cells": [
+    2,
+    2
+   ],
+   "dark": [
+    "gr_glow_pool"
+   ],
+   "hum": {
+    "db": -12.0,
+    "sound": "fountain"
+   },
+   "light": {
+    "at": [
+     0,
+     0.8,
+     0
+    ],
+    "color": [
+     0.6,
+     0.85,
+     1.0
+    ],
+    "energy": 0.8,
+    "range": 8.0
+   },
+   "model": "models/gr_fountain_classic.glb",
+   "name": "Fountain",
+   "solid": [
+    6.8,
+    3.5,
+    6.8
+   ],
+   "type": "prop"
+  },
+  "gr_fountain_modern": {
+   "cells": [
+    2,
+    2
+   ],
+   "dark": [
+    "gr_glow_pool"
+   ],
+   "hum": {
+    "db": -12.0,
+    "sound": "fountain"
+   },
+   "light": {
+    "at": [
+     0,
+     1.2,
+     1.2
+    ],
+    "color": [
+     0.55,
+     0.8,
+     1.0
+    ],
+    "energy": 0.8,
+    "range": 8.0
+   },
+   "model": "models/gr_fountain_modern.glb",
+   "name": "Water Wall",
+   "solid": [
+    7.5,
+    3.9,
+    5.5
+   ],
+   "type": "prop"
+  },
+  "gr_machine_core": {
+   "cells": [
+    2,
+    2
+   ],
+   "dark": [
+    "gr_glow_core"
+   ],
+   "hum": {
+    "db": -10.0,
+    "sound": "machine_hum"
+   },
+   "light": {
+    "at": [
+     0,
+     4.0,
+     0
+    ],
+    "color": [
+     0.5,
+     0.9,
+     1.0
+    ],
+    "energy": 2.0,
+    "range": 14.0
+   },
+   "model": "models/gr_machine_core.glb",
+   "name": "Engine",
+   "solid": [
+    6.9,
+    7.7,
+    6.9
+   ],
+   "spin": {
+    "spin0": 40,
+    "spin1": -65,
+    "spin2": 90
+   },
+   "type": "prop"
+  },
+  "gr_machine_press": {
+   "cells": [
+    2,
+    2
+   ],
+   "dark": [
+    "gr_glow_hot",
+    "gr_glow_amber"
+   ],
+   "hum": {
+    "db": -10.0,
+    "sound": "machine_hum"
+   },
+   "light": {
+    "at": [
+     0,
+     2.0,
+     2.0
+    ],
+    "color": [
+     1.0,
+     0.45,
+     0.2
+    ],
+    "energy": 1.4,
+    "range": 10.0
+   },
+   "model": "models/gr_machine_press.glb",
+   "name": "Press",
+   "solid": [
+    7.5,
+    7.7,
+    6.3
+   ],
+   "type": "prop"
+  },
+  "gr_machine_scanner": {
+   "cells": [
+    2,
+    2
+   ],
+   "dark": [
+    "gr_glow_core",
+    "gr_feed"
+   ],
+   "hum": {
+    "db": -10.0,
+    "sound": "machine_hum"
+   },
+   "light": {
+    "at": [
+     0,
+     2.2,
+     1.0
+    ],
+    "color": [
+     0.5,
+     0.9,
+     1.0
+    ],
+    "energy": 0.9,
+    "range": 8.0
+   },
+   "model": "models/gr_machine_scanner.glb",
+   "name": "Scanner",
+   "solid": [
+    7.5,
+    3.8,
+    5.9
+   ],
+   "type": "prop"
+  },
+  "gr_machine_turbine": {
+   "cells": [
+    2,
+    2
+   ],
+   "dark": [
+    "gr_glow_amber"
+   ],
+   "hum": {
+    "db": -10.0,
+    "sound": "machine_hum"
+   },
+   "light": {
+    "at": [
+     0,
+     2.6,
+     0
+    ],
+    "color": [
+     1.0,
+     0.65,
+     0.3
+    ],
+    "energy": 1.2,
+    "range": 9.0
+   },
+   "model": "models/gr_machine_turbine.glb",
+   "name": "Turbine",
+   "solid": [
+    7.5,
+    3.7,
+    7.5
+   ],
+   "spin": {
+    "spin0": 240
+   },
+   "type": "prop"
+  },
   "gr_screens_2": {
    "dark": [
     "gr_feed",
@@ -314,5 +675,72 @@
    "type": "prop"
   }
  },
- "tiles": {}
+ "tiles": {
+  "ceil_gr_atrium": {
+   "kind": "ceiling",
+   "model": "models/ceil_gr_atrium.glb"
+  },
+  "ceil_gr_atrium_lit": {
+   "kind": "ceiling",
+   "light": {
+    "at": [
+     0,
+     -0.4,
+     0
+    ],
+    "color": [
+     0.75,
+     0.88,
+     1.0
+    ],
+    "energy": 2.4,
+    "range": 14
+   },
+   "model": "models/ceil_gr_atrium_lit.glb"
+  },
+  "ceil_gr_lattice": {
+   "kind": "ceiling",
+   "model": "models/ceil_gr_lattice.glb"
+  },
+  "ceil_gr_lattice_lit": {
+   "kind": "ceiling",
+   "light": {
+    "at": [
+     0,
+     -0.4,
+     0
+    ],
+    "color": [
+     1.0,
+     0.85,
+     0.6
+    ],
+    "energy": 2.4,
+    "range": 14
+   },
+   "model": "models/ceil_gr_lattice_lit.glb"
+  },
+  "ceil_gr_works": {
+   "kind": "ceiling",
+   "model": "models/ceil_gr_works.glb"
+  },
+  "ceil_gr_works_lit": {
+   "kind": "ceiling",
+   "light": {
+    "at": [
+     0,
+     -0.4,
+     0
+    ],
+    "color": [
+     0.75,
+     0.88,
+     1.0
+    ],
+    "energy": 2.4,
+    "range": 14
+   },
+   "model": "models/ceil_gr_works_lit.glb"
+  }
+ }
 }

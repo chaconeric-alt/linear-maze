@@ -81,7 +81,7 @@ func _shell_cell(batches: Dictionary, styles: Dictionary, x: int, y: int, f: int
 	if not c.get("pit", false):                          # a pit has a trapdoor for a floor; a pool's floor is down in the pool
 		# a floor above the lowest is laid 12 mm proud: the walls of a narrower room below reach exactly to its top face, and two faces in one plane flicker
 		_add(batches, ld.pick(st.get("floor")), Transform3D(Basis(Vector3.UP, quarter), p - Vector3(0, sunk if c["fluid"] else (-0.012 if f > ld.f_min else 0.0), 0)), x, y, room)
-	var ceil_tile := ld.pick(st.get("ceiling"))
+	var ceil_tile := ld.pick(ld.ceiling_for(st, room))     # the room's own ceiling, if it has one (glass)
 	var li: Dictionary = ld.lights_for(st, room)
 	if not li.is_empty() and c["door"] == "":
 		var every: int = int(li.get("every", 3))

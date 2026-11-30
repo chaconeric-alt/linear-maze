@@ -938,7 +938,10 @@
    "density": "sparse",
    "features": {
     "tall_window": 0.8,
-    "screen_wall": 0.4
+    "screen_wall": 0.4,
+    "fountain": 0.4,
+    "colonnade": 0.4,
+    "glass_ceiling": 0.5
    }
   },
   "open_plan": {
@@ -986,7 +989,8 @@
    },
    "density": "cluttered",
    "features": {
-    "screen_wall": 0.5
+    "screen_wall": 0.5,
+    "colonnade": 0.3
    }
   },
   "test_chamber": {
@@ -1032,8 +1036,9 @@
    },
    "density": "normal",
    "features": {
+    "tall_window": 0.3,
     "screen_wall": 0.5,
-    "tall_window": 0.3
+    "machine_block": 0.6
    }
   },
   "observation": {
@@ -1121,7 +1126,8 @@
    },
    "density": "normal",
    "features": {
-    "screen_wall": 0.8
+    "screen_wall": 0.8,
+    "machine_block": 0.8
    }
   },
   "corner_office": {
@@ -1213,8 +1219,8 @@
    },
    "density": "normal",
    "features": {
-    "screen_wall": 0.6,
-    "tall_window": 0.3
+    "tall_window": 0.3,
+    "screen_wall": 0.6
    }
   },
   "archive": {
@@ -1300,7 +1306,9 @@
    },
    "density": "normal",
    "features": {
-    "tall_window": 0.5
+    "tall_window": 0.5,
+    "fountain": 0.3,
+    "glass_ceiling": 0.5
    }
   },
   "kitchen": {
@@ -1428,7 +1436,10 @@
      "mp_vendor"
     ]
    },
-   "density": "cluttered"
+   "density": "cluttered",
+   "features": {
+    "machine_block": 0.4
+   }
   },
   "isolation": {
    "name": [
@@ -1511,7 +1522,9 @@
    },
    "density": "crowded",
    "features": {
-    "tall_window": 0.3
+    "tall_window": 0.3,
+    "colonnade": 0.5,
+    "glass_ceiling": 0.3
    }
   },
   "generator": {
@@ -1555,7 +1568,10 @@
      "hm_radio"
     ]
    },
-   "density": "cluttered"
+   "density": "cluttered",
+   "features": {
+    "machine_block": 0.9
+   }
   },
   "security": {
    "name": [
@@ -1645,7 +1661,10 @@
    "density": "sparse",
    "features": {
     "tall_window": 0.7,
-    "screen_wall": 0.4
+    "screen_wall": 0.4,
+    "fountain": 0.4,
+    "colonnade": 0.4,
+    "glass_ceiling": 0.5
    }
   },
   "main_ward": {
@@ -1692,7 +1711,8 @@
    },
    "density": "cluttered",
    "features": {
-    "tall_window": 0.4
+    "tall_window": 0.4,
+    "colonnade": 0.4
    }
   },
   "theatre": {
@@ -1738,8 +1758,9 @@
    },
    "density": "normal",
    "features": {
+    "tall_window": 0.2,
     "screen_wall": 0.6,
-    "tall_window": 0.2
+    "machine_block": 0.5
    }
   },
   "pharmacy": {
@@ -1946,7 +1967,8 @@
    },
    "density": "normal",
    "features": {
-    "screen_wall": 0.4
+    "screen_wall": 0.4,
+    "machine_block": 0.5
    }
   },
   "morgue": {
@@ -2166,7 +2188,9 @@
    },
    "density": "sparse",
    "features": {
-    "tall_window": 0.6
+    "tall_window": 0.6,
+    "colonnade": 0.4,
+    "glass_ceiling": 0.4
    }
   },
   "sorting": {
@@ -2213,7 +2237,9 @@
    "density": "cluttered",
    "features": {
     "tall_window": 0.5,
-    "screen_wall": 0.3
+    "screen_wall": 0.3,
+    "machine_block": 0.5,
+    "glass_ceiling": 0.4
    }
   },
   "crusher_hall": {
@@ -2258,7 +2284,9 @@
    },
    "density": "normal",
    "features": {
-    "tall_window": 0.4
+    "tall_window": 0.4,
+    "machine_block": 0.8,
+    "colonnade": 0.5
    }
   },
   "sump": {
@@ -2301,7 +2329,10 @@
      "hm_aquarium"
     ]
    },
-   "density": "normal"
+   "density": "normal",
+   "features": {
+    "machine_block": 0.6
+   }
   },
   "stores": {
    "name": [
@@ -2396,7 +2427,9 @@
    },
    "density": "cluttered",
    "features": {
-    "tall_window": 0.4
+    "tall_window": 0.4,
+    "colonnade": 0.5,
+    "glass_ceiling": 0.4
    }
   },
   "decon": {

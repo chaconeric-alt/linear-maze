@@ -320,12 +320,14 @@ func _prop(e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Node3D:
 		var d := ld.wall_side(p, e.get("face", ""), s)
 		pr.position = ld.center(p, s * ld.H) + Vector3(LevelData.DIRS[d].x, 0, LevelData.DIRS[d].y) * (ld.C / 2) + LM.vec(e.get("offset"), Vector3.ZERO)
 		pr.rotation.y = LevelData.DIR_ROT[d]
-	else:
-		pr.position = pos
+	else:                                               # one across several cells stands in the middle of them
+		var size := LevelData.cells_of(meta, e.get("face", "s"))
+		pr.position = pos + Vector3((size.x - 1) * ld.C / 2.0, 0, (size.y - 1) * ld.C / 2.0)
 		pr.rotation.y = ld.face_yaw(e.get("face", "s")) + deg_to_rad(e.get("turn", 0.0))
 	pr.setup(level, e, ld.kit_id)
 	if e.get("blocks", meta.has("solid") and meta["solid"][0] >= 1.4):
-		level.block(p, true, s)
+		for q in LevelData.footprint(p, meta, e.get("face", "s")):
+			level.block(q, true, s)
 	PropParts.make(self, e, pr, meta)                   # its chair, chairs round it, footlocker, the goods it holds
 	return pr
 

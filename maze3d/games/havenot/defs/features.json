@@ -3,22 +3,142 @@
   "tall_window": {
    "name": "A tall window, lit from behind",
    "kind": "wall",
-   "needs": {"storeys": 2},
+   "needs": {
+    "storeys": 2
+   },
    "power": true,
    "models": {
-    "cathedral": ["gr_window_cathedral_2", "gr_window_cathedral_3"],
-    "ballroom": ["gr_window_ballroom_2", "gr_window_ballroom_3"],
-    "atrium": ["gr_window_atrium_2", "gr_window_atrium_3"],
-    "works": ["gr_window_works_2", "gr_window_works_3"]
+    "cathedral": [
+     "gr_window_cathedral_2",
+     "gr_window_cathedral_3"
+    ],
+    "ballroom": [
+     "gr_window_ballroom_2",
+     "gr_window_ballroom_3"
+    ],
+    "atrium": [
+     "gr_window_atrium_2",
+     "gr_window_atrium_3"
+    ],
+    "works": [
+     "gr_window_works_2",
+     "gr_window_works_3"
+    ]
    }
   },
   "screen_wall": {
    "name": "A wall of screens",
    "kind": "wall",
-   "needs": {"storeys": 1},
+   "needs": {
+    "storeys": 1
+   },
    "power": true,
    "models": {
-    "*": ["gr_screens_2", "gr_screens_3", "gr_screens_4"]
+    "*": [
+     "gr_screens_2",
+     "gr_screens_3",
+     "gr_screens_4"
+    ]
+   }
+  },
+  "machine_block": {
+   "name": "A machine two cells square",
+   "kind": "floor",
+   "needs": {
+    "storeys": 1
+   },
+   "power": true,
+   "models": {
+    "atrium": [
+     "gr_machine_scanner",
+     "gr_machine_core"
+    ],
+    "ballroom": [
+     "gr_machine_scanner",
+     "gr_machine_core"
+    ],
+    "cathedral": [
+     "gr_machine_core"
+    ],
+    "works": [
+     "gr_machine_turbine",
+     "gr_machine_press"
+    ]
+   }
+  },
+  "fountain": {
+   "name": "A fountain",
+   "kind": "floor",
+   "needs": {
+    "storeys": 1
+   },
+   "power": false,
+   "models": {
+    "atrium": [
+     "gr_fountain_modern"
+    ],
+    "ballroom": [
+     "gr_fountain_classic"
+    ],
+    "cathedral": [
+     "gr_fountain_classic"
+    ]
+   }
+  },
+  "colonnade": {
+   "name": "Columns in two rows",
+   "kind": "row",
+   "needs": {
+    "storeys": 1
+   },
+   "power": false,
+   "models": {
+    "atrium": [
+     "gr_column_modern_1",
+     "gr_column_modern_2",
+     "gr_column_modern_3"
+    ],
+    "ballroom": [
+     "gr_column_classic_1",
+     "gr_column_classic_2",
+     "gr_column_classic_3"
+    ],
+    "cathedral": [
+     "gr_column_classic_1",
+     "gr_column_classic_2",
+     "gr_column_classic_3"
+    ],
+    "works": [
+     "gr_column_works_1",
+     "gr_column_works_2",
+     "gr_column_works_3"
+    ]
+   }
+  },
+  "glass_ceiling": {
+   "name": "A glass ceiling",
+   "kind": "ceiling",
+   "needs": {
+    "storeys": 2
+   },
+   "power": false,
+   "models": {
+    "atrium": [
+     "ceil_gr_atrium",
+     "ceil_gr_atrium_lit"
+    ],
+    "ballroom": [
+     "ceil_gr_lattice",
+     "ceil_gr_lattice_lit"
+    ],
+    "cathedral": [
+     "ceil_gr_lattice",
+     "ceil_gr_lattice_lit"
+    ],
+    "works": [
+     "ceil_gr_works",
+     "ceil_gr_works_lit"
+    ]
    }
   }
  }

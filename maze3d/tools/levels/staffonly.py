@@ -128,8 +128,8 @@ def door(x, y, model=None, g=None, **more):
     doors_used.add(model)
 
 
-def room(name, x0, y0, w, h, style, height=1, into=None):
-    (rooms if into is None else into).append(lk.room(name, x0, y0, w, h, style, height))
+def room(name, x0, y0, w, h, style, height=1, into=None, **more):
+    (rooms if into is None else into).append(lk.room(name, x0, y0, w, h, style, height, **more))
     styles_used.add(style)
 
 
@@ -521,14 +521,14 @@ def wall_room(b, side, label, pieces, style, doors, sign_text, sign_dx, height=1
 
 
 # Fittings: the furniture every installation has (the Fittings kit, which every other kit uses). Grand Architecture:
-# the tall windows two and three storeys high, side by side, then the walls of screens, a pier between each.
+# three rooms three storeys tall, one to a look (staffonly_grand.py).
 if 'fittings' in KITS:
     wall_room(*fittings_at, 'Fittings', sorted(n for n in KITS['fittings']['props'] if not NOT_FURNITURE(n)), 'vault', (5, 21),
               "FITTINGS\nwhat every installation is furnished with", 13)
 if 'grand' in KITS:
-    grand = sorted(KITS['grand']['props'], key=lambda n: (not n.startswith('gr_window'), n))
-    wall_room(*grand_at, 'Grand Architecture', grand, 'lab', (5, 26), "GRAND ARCHITECTURE\ntall windows and walls of screens", 16,
-              height=3, gap={n: 1 for n in grand if n.startswith('gr_screens')})
+    import types
+    import staffonly_grand
+    staffonly_grand.lay(types.SimpleNamespace(**globals()), *grand_at)
 
 ONLY = os.environ.get('SO_ACTORS')                  # for looking at part of it: SO_ACTORS=monoid,sphinx keeps just those monsters
 if ONLY is not None:

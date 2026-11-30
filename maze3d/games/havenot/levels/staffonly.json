@@ -168,12 +168,12 @@
   "#....................................................................#",
   "#....................................................................#",
   "##################################..##################################",
-  "#................................#..#................................#",
-  "#................................#..#................................#",
-  "#................................#..#................................#",
-  "#................................#..#................................#",
-  "#................................#..#................................#",
-  "######C###############E###########..######D####################G######",
+  "#................................#..#..........#..........#..........#",
+  "#................................#..#..........#..........#..........#",
+  "#................................#..#..........#..........#..........#",
+  "#................................#..#..........#..........#..........#",
+  "#................................#..#..........#..........#..........#",
+  "######C###############E###########..######D##########G##########H#####",
   "#....................................................................#",
   "#....................................................................#",
   "######################################################################"
@@ -1092,15 +1092,61 @@
    "height": 1
   },
   {
-   "name": "Grand Architecture",
+   "name": "Grand Architecture · atrium",
    "rect": [
     37,
     91,
-    32,
+    10,
     5
    ],
    "style": "lab",
-   "height": 3
+   "height": 3,
+   "ceiling": [
+    "ceil_gr_atrium"
+   ],
+   "lights": {
+    "tile": "ceil_gr_atrium_lit",
+    "every": 3,
+    "dead": 0.0
+   }
+  },
+  {
+   "name": "Grand Architecture · ballroom and cathedral",
+   "rect": [
+    48,
+    91,
+    10,
+    5
+   ],
+   "style": "bb_nave",
+   "height": 3,
+   "ceiling": [
+    "ceil_gr_lattice"
+   ],
+   "lights": {
+    "tile": "ceil_gr_lattice_lit",
+    "every": 3,
+    "dead": 0.0
+   }
+  },
+  {
+   "name": "Grand Architecture · works",
+   "rect": [
+    59,
+    91,
+    10,
+    5
+   ],
+   "style": "foundry",
+   "height": 3,
+   "ceiling": [
+    "ceil_gr_works"
+   ],
+   "lights": {
+    "tile": "ceil_gr_works_lit",
+    "every": 3,
+    "dead": 0.0
+   }
   }
  ],
  "decks": [
@@ -6803,9 +6849,86 @@
    "blocks": false
   },
   {
+   "prop": "gr_screens_4",
+   "at": [
+    42,
+    91
+   ],
+   "face": "s",
+   "offset": [
+    6.0,
+    0,
+    0
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "gr_fountain_modern",
+   "at": [
+    37,
+    93
+   ],
+   "blocks": true
+  },
+  {
+   "prop": "gr_machine_scanner",
+   "at": [
+    40,
+    93
+   ],
+   "blocks": true
+  },
+  {
+   "prop": "gr_machine_core",
+   "at": [
+    44,
+    93
+   ],
+   "blocks": true
+  },
+  {
+   "prop": "gr_column_modern_1",
+   "at": [
+    38,
+    95
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "gr_column_modern_2",
+   "at": [
+    40,
+    95
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "gr_column_modern_3",
+   "at": [
+    45,
+    95
+   ],
+   "blocks": false
+  },
+  {
+   "sign": "ATRIUM",
+   "face": "n",
+   "color": [
+    0.9,
+    0.85,
+    0.5
+   ],
+   "size": 34,
+   "y": 3.3,
+   "at": [
+    42,
+    95
+   ]
+  },
+  {
    "prop": "gr_window_ballroom_2",
    "at": [
-    41,
+    48,
     91
    ],
    "face": "s",
@@ -6819,7 +6942,7 @@
   {
    "prop": "gr_window_ballroom_3",
    "at": [
-    43,
+    50,
     91
    ],
    "face": "s",
@@ -6833,7 +6956,7 @@
   {
    "prop": "gr_window_cathedral_2",
    "at": [
-    45,
+    52,
     91
    ],
    "face": "s",
@@ -6847,7 +6970,7 @@
   {
    "prop": "gr_window_cathedral_3",
    "at": [
-    47,
+    54,
     91
    ],
    "face": "s",
@@ -6859,9 +6982,56 @@
    "blocks": false
   },
   {
-   "prop": "gr_window_works_2",
+   "prop": "gr_fountain_classic",
+   "at": [
+    52,
+    93
+   ],
+   "blocks": true
+  },
+  {
+   "prop": "gr_column_classic_1",
    "at": [
     49,
+    95
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "gr_column_classic_2",
+   "at": [
+    49,
+    93
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "gr_column_classic_3",
+   "at": [
+    56,
+    94
+   ],
+   "blocks": false
+  },
+  {
+   "sign": "BALLROOM AND CATHEDRAL",
+   "face": "n",
+   "color": [
+    0.9,
+    0.85,
+    0.5
+   ],
+   "size": 34,
+   "y": 3.3,
+   "at": [
+    53,
+    95
+   ]
+  },
+  {
+   "prop": "gr_window_works_2",
+   "at": [
+    59,
     91
    ],
    "face": "s",
@@ -6875,21 +7045,7 @@
   {
    "prop": "gr_window_works_3",
    "at": [
-    51,
-    91
-   ],
-   "face": "s",
-   "offset": [
-    2.0,
-    0,
-    0
-   ],
-   "blocks": false
-  },
-  {
-   "prop": "gr_screens_2",
-   "at": [
-    54,
+    61,
     91
    ],
    "face": "s",
@@ -6903,7 +7059,7 @@
   {
    "prop": "gr_screens_3",
    "at": [
-    57,
+    64,
     91
    ],
    "face": "s",
@@ -6915,31 +7071,71 @@
    "blocks": false
   },
   {
-   "prop": "gr_screens_4",
+   "prop": "gr_screens_2",
    "at": [
-    61,
-    91
+    60,
+    95
    ],
-   "face": "s",
+   "face": "n",
    "offset": [
-    6.0,
+    2.0,
     0,
     0
    ],
    "blocks": false
   },
   {
-   "sign": "GRAND ARCHITECTURE\ntall windows and walls of screens",
+   "prop": "gr_machine_turbine",
+   "at": [
+    60,
+    93
+   ],
+   "blocks": true
+  },
+  {
+   "prop": "gr_machine_press",
+   "at": [
+    65,
+    93
+   ],
+   "blocks": true
+  },
+  {
+   "prop": "gr_column_works_1",
+   "at": [
+    63,
+    93
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "gr_column_works_2",
+   "at": [
+    68,
+    93
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "gr_column_works_3",
+   "at": [
+    68,
+    95
+   ],
+   "blocks": false
+  },
+  {
+   "sign": "WORKS",
    "face": "n",
    "color": [
     0.9,
     0.85,
     0.5
    ],
-   "size": 40,
-   "y": 3.0,
+   "size": 34,
+   "y": 3.3,
    "at": [
-    53,
+    64,
     95
    ]
   }

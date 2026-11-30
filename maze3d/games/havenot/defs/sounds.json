@@ -396,6 +396,25 @@
    "decay": 3,
    "gain": 0.9,
    "lowpass": 0.4
+  },
+  "machine_hum": {
+   "freq": 55,
+   "to": 55,
+   "dur": 2.0,
+   "wave": "saw",
+   "noise": 0.25,
+   "gain": 0.35,
+   "lowpass": 0.12,
+   "loop": true
+  },
+  "fountain": {
+   "freq": 200,
+   "to": 200,
+   "dur": 2.0,
+   "noise": 1.0,
+   "gain": 0.3,
+   "lowpass": 0.22,
+   "loop": true
   }
  }
 }

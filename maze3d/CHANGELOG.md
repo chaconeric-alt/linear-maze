@@ -4,6 +4,39 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-11-30
 
+- **Step 5 of the grandeur build order, second set: machines, fountains, columns and glass ceilings** (Eric, 30 Nov: "Do the grand architecture"; SPEC 2.3, 2.4, 2.5, 3, 4, 6.4, 7).
+  - **The Grand Architecture kit's second half** (`tools/blender/kits_grand2.py`, which the build now uses for the whole kit).
+    - Machines two cells square, each humming, lit and on power: the turbine (a storey, its rotor spinning) and the press (two storeys) for the works; the scanner (a storey) and the engine (two storeys, three rings spinning round a column of light) for a lab or a hospital.
+    - Fountains two cells square: a tiered one in marble and gilt, and a water wall over a granite pool.
+    - Columns one, two and three storeys tall in three looks: classical, modern (rings of light on power) and the works' (riveted, braced).
+    - Glass ceilings, plain and lit, in three looks: an atrium's grid, a winter garden's iron lattice, a works' sawtooth roof.
+    - The 5a models are byte for byte as they were.
+  - **A water shader** (`water`): still water in a basin with rings spreading, or water falling in streaks, in the model's own metres.
+  - **Pieces across several cells.** A model's `cells` ([across, deep]) says how many cells it stands across. The engine puts it in the middle of them and blocks them all (`LevelData.footprint`, `cells_of`; `Spawner`).
+  - **A room's own ceiling.** A room entry's `ceiling` (tiles) replaces its style's ceiling (`LevelData.ceiling_for`). With its `lights` (which a room could already have), the lit glass goes every third cell.
+  - **Looped sounds.** `loop` in a sound's def: HaveNot's `machine_hum` and `fountain`, played by a model's `hum` (5a's `PropPower`). Each is two seconds of a whole number of cycles, so it loops without a click.
+  - **Features of three new kinds** (`InstallationFeatures`):
+    - `floor`: a machine or a fountain, the tallest the room has the storeys for, on free floor nearest the room's middle with the room's floor all round it.
+    - `row`: a colonnade, columns as tall as the room in two rows one cell in from its long walls, every other cell, away from doorways; four at least.
+    - `ceiling`: the room's ceiling its look's glass.
+    - Room types name them: the generator room, a core, a test chamber, a theatre, a crusher hall take machines; a reception, an admissions hall, a cafeteria take fountains and glass ceilings; the big halls take colonnades.
+  - **Staff Only's Grand Architecture is now three rooms, one to a look** (`tools/levels/staffonly_grand.py`), with every piece of the kit between them:
+    - the atrium, its glass ceiling, the scanner, the engine and the water wall;
+    - the ballroom and cathedral, its lattice, the tiered fountain and classical columns;
+    - the works, its sawtooth roof, the turbine, the press and its columns.
+    - It is still laid out after the monsters: everything else on the floor is where it was.
+  - **An Installation's test.** Its grand architecture check moved to its own file (`installation_grand.gd`) and checks the new kinds:
+    - a floor piece on the room's clear floor, with floor all round it (a pool laid later round it is floor: it is waded);
+    - a column as tall as its room, on its floor;
+    - a room with its own ceiling, one whose type may have it, in its look's glass.
+    - One new check counts them over the 24 worlds: 31 machines, 4 fountains, 14 colonnades (65 columns), 14 glass ceilings. The 5a checks are word for word as they were.
+  - **`KitMaterials.make`** was 61 lines: the grand shaders' numbers are now `_grand`.
+  - **Baseline item77:** 32 runs, 4372 checks, none failing. Changed:
+    - An Installation: its one new check.
+    - Staff Only: two more door checks, for the third room's door.
+    - The button's level at seed 5, which now has two engines as well. They and its screens took the nooks the lift down to its basement needed, so this world has no basement. Its lift-down and pit checks (three) are gone with it. Its fights are with fewer of its monsters: three fewer Custodian, three fewer Mourner, five fewer Gladiator Roach and one fewer Fouler checks; one more Eggbot.
+    - Every other level is as it was, check for check.
+
 - **Step 5 of the grandeur build order, first set: tall windows and walls of screens** (Eric, 30 Nov: "Do the grand architecture"; SPEC 2.3, 2.4, 2.5, 4.5, 5.25, 6.4, 7). Pieces that span storeys and cells, a new kit for them, and the written installations putting them only where their needs are met.
   - **The Grand Architecture kit** (`kits/grand`, `tools/blender/kits_grand.py`; `fittings` uses it, so every kit but `hightech` has it). Tall windows two cells wide, two and three storeys tall, in four looks: cathedral (stained glass in pointed arches), ballroom (round-arched, gilt), atrium (a corporate curtain wall) and works (wired glass in rusted steel). Walls of screens a storey tall, two, three and four cells wide. Each window throws a coloured light into the room.
   - **Two new shaders.** `stained`: glass lit from behind, its pattern drawn in the model's own metres, so a window three storeys tall is not a stretched window two storeys tall (cathedral cells in lead, ballroom diamonds, atrium panes with sky, works wired panes with grime). `feed`: a wall of screens, each showing signals, an advert, a wave or a face in turn, one now and then dead. Kit materials are made by `KitMaterials` (`engine/kit_materials.gd`), moved out of `LM` to keep it under its budget.

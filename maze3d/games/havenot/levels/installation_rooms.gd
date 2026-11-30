@@ -4,7 +4,7 @@ extends RefCounted
 ## people and its words; what stands in its rooms by their tiers; how faithfully a layout form is kept and whether it
 ## has its shape; and the mission graph: its gate held without both its ways (its own and the way round), passed by
 ## either alone, with a short way back from its release, and its locked wing shut without its card; the core's two
-## keys in two clusters; a danger zone a detour off the way; grand architecture only where its needs are met.
+## keys in two clusters; a danger zone a detour off the way. (Its grand architecture: installation_grand.gd.)
 
 
 ## What share of the ways the form meant ("form_ways") join their two rooms directly in the level.
@@ -327,55 +327,3 @@ static func cluster_at(lv: Dictionary, c: Vector2i) -> String:
 			return str(r.get("cluster", ""))
 	return ""
 
-
-## The grand architecture in a world (InstallationFeatures): each piece where its needs are met. It is one its room's
-## type may carry, in a model its setting's look has; the room is as tall as the model; every cell it covers is the
-## room's own plain floor with no balcony, ramp or cut corner on it; the wall behind is wall at every storey the model
-## spans, with no door or window in it; one that runs on power is dark without it. Counts what it saw into `seen`
-## (feature id -> how many), and returns what is wrong, or "".
-static func features(lv: Dictionary, arch: Dictionary, seen: Dictionary) -> String:
-	var rows: Array = lv["map"]
-	var up: Array = lv.get("floors", []).filter(func(f: Dictionary) -> bool: return int(f["level"]) == 1)
-	var lofts := {}
-	for e in lv.get("decks", []) + lv.get("ramps", []) + lv.get("diags", []):
-		lofts[Vector2i(int(e["at"][0]), int(e["at"][1]))] = true
-	var wins := {}
-	for wv in lv.get("windows", []):
-		wins[Vector2i(int(wv[0]), int(wv[1]))] = true
-	var looks: Variant = arch.get("look", "*")
-	for t in lv.get("things", []):
-		if not t.has("feature"):
-			continue
-		var f: Dictionary = LM.defs["features"][t["feature"]]
-		var at := Vector2i(int(t["at"][0]), int(t["at"][1]))
-		var room: Dictionary = room_at(lv, at)
-		var models: Array = []
-		for lk in (looks if looks is Array else [looks]):
-			models += f["models"].get(lk, f["models"].get("*", []))
-		if not arch["roles"].get(str(room.get("role", "")), {}).get("features", {}).has(t["feature"]) or not models.has(t["prop"]):
-			return "a %s (%s) in %s, which may not have it" % [t["feature"], t["prop"], room.get("name", "no room")]
-		var solid: Array = LM.model_meta(str(lv.get("kit", "")), t["prop"])["solid"]
-		var span := ceili(float(solid[0]) / 4.0 - 0.05)
-		var tall := ceili(float(solid[1]) / 4.0 - 0.05)
-		var wall: int = (LevelData.DIR_NAMES[t["face"]] + 2) % 4
-		if int(room.get("height", 1)) < tall or bool(f.get("power", false)) != (t.get("needs", {}).get("power", "") == "on"):
-			return "a %s %d storeys tall in %s, %d storeys tall (power %s)" % [t["prop"], tall, room["name"], room.get("height", 1), t.get("needs", {})]
-		for k in span:
-			var q: Vector2i = at + LevelData.DIRS[(wall + 1) % 4] * k
-			var b: Vector2i = q + LevelData.DIRS[wall]
-			var r: Array = room["rect"]
-			var inside: bool = q.x >= r[0] and q.y >= r[1] and q.x < r[0] + r[2] and q.y < r[1] + r[3]
-			var behind_up: bool = tall < 2 or up.is_empty() or up[0]["map"][b.y][b.x] == "#"
-			if not inside or rows[q.y][q.x] != "." or lofts.has(q) or rows[b.y][b.x] != "#" or wins.has(b) or not behind_up:
-				return "a %s in %s at %s, not on a plain wall there" % [t["prop"], room["name"], q]
-		seen[t["feature"]] = int(seen.get(t["feature"], 0)) + 1
-	return ""
-
-
-## The room a cell is in ({} if none).
-static func room_at(lv: Dictionary, c: Vector2i) -> Dictionary:
-	for r in lv["rooms"]:
-		var rc: Array = r["rect"]
-		if c.x >= rc[0] and c.y >= rc[1] and c.x < rc[0] + rc[2] and c.y < rc[1] + rc[3]:
-			return r
-	return {}
