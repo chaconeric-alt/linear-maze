@@ -40,7 +40,8 @@ const PROG_LINK := ["id", "from", "to", "name", "corridor", "door"]
 const PROG_RELEASE := ["side", "thing"]
 # Every thing takes these; then the keys of its kind. A thing's kind is the first of these keys it has (as Spawner
 # decides what to make), except that a "trap": "pit" is a pit.
-const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "find"]     # (find: a place's gear of its threat level, for the test)
+const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "find", "curio"]     # (find: a place's gear of its threat
+	# level; curio: one of the very Have-Not things; both for the test)
 const LEVEL_SYSTEM := ["start", "rooms", "do"]                   # a level's systems (SPEC.md 5.25)
 const SYSTEM := ["name", "states"]                               # the game's systems
 const LEVEL_THREAT := ["level", "cleared"]                        # a level's threat level (SPEC.md 5.26)

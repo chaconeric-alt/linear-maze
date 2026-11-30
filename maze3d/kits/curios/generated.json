@@ -1,0 +1,802 @@
+{
+ "models": {
+  "cu_assessor": {
+   "light": {
+    "at": [
+     0,
+     2.2,
+     0
+    ],
+    "color": [
+     0.4,
+     0.9,
+     1.0
+    ],
+    "energy": 0.5,
+    "range": 3.5
+   },
+   "model": "models/cu_assessor.glb",
+   "name": "Employee Assessor",
+   "solid": [
+    2.6,
+    2.6,
+    1.6
+   ],
+   "type": "prop"
+  },
+  "cu_autobar": {
+   "light": {
+    "at": [
+     0,
+     2.2,
+     0.6
+    ],
+    "color": [
+     1.0,
+     0.4,
+     0.7
+    ],
+    "energy": 0.7,
+    "range": 5.0
+   },
+   "model": "models/cu_autobar.glb",
+   "name": "Mix-Master 8000",
+   "solid": [
+    3.0,
+    3.0,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "cu_automat": {
+   "light": {
+    "at": [
+     0,
+     1.2,
+     0.6
+    ],
+    "color": [
+     1.0,
+     0.7,
+     0.4
+    ],
+    "energy": 0.6,
+    "range": 4.0
+   },
+   "model": "models/cu_automat.glb",
+   "name": "The Automat",
+   "solid": [
+    2.2,
+    2.2,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "cu_camera_arm": {
+   "blocks": false,
+   "model": "models/cu_camera_arm.glb",
+   "mount": "wall",
+   "name": "Camera",
+   "solid": [
+    0.4,
+    0.4,
+    0.7
+   ],
+   "type": "prop"
+  },
+  "cu_camera_dome": {
+   "blocks": false,
+   "model": "models/cu_camera_dome.glb",
+   "mount": "wall",
+   "name": "Camera",
+   "solid": [
+    0.4,
+    0.4,
+    0.45
+   ],
+   "type": "prop"
+  },
+  "cu_complaints": {
+   "blocks": false,
+   "light": {
+    "at": [
+     0,
+     2.0,
+     0.6
+    ],
+    "color": [
+     1.0,
+     0.5,
+     0.4
+    ],
+    "energy": 0.3,
+    "range": 3.0
+   },
+   "model": "models/cu_complaints.glb",
+   "mount": "wall",
+   "name": "Complaints Window",
+   "solid": [
+    1.5,
+    2.5,
+    0.3
+   ],
+   "type": "prop"
+  },
+  "cu_dial_monster": {
+   "light": {
+    "at": [
+     0,
+     1.4,
+     0.6
+    ],
+    "color": [
+     1.0,
+     0.9,
+     0.3
+    ],
+    "energy": 0.4,
+    "range": 3.0
+   },
+   "model": "models/cu_dial_monster.glb",
+   "name": "Dial-A-Monster",
+   "solid": [
+    1.2,
+    2.0,
+    0.7
+   ],
+   "type": "prop"
+  },
+  "cu_eval_booth": {
+   "light": {
+    "at": [
+     0,
+     2.0,
+     0
+    ],
+    "color": [
+     0.6,
+     1.0,
+     0.3
+    ],
+    "energy": 0.4,
+    "range": 3.0
+   },
+   "model": "models/cu_eval_booth.glb",
+   "name": "Employee Evaluation Station",
+   "solid": [
+    1.4,
+    2.6,
+    1.4
+   ],
+   "type": "prop"
+  },
+  "cu_fabricator": {
+   "light": {
+    "at": [
+     -0.2,
+     1.0,
+     0.6
+    ],
+    "color": [
+     0.4,
+     0.85,
+     1.0
+    ],
+    "energy": 0.35,
+    "range": 3.0
+   },
+   "model": "models/cu_fabricator.glb",
+   "name": "Fabricator",
+   "solid": [
+    1.6,
+    2.1,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "cu_gumball": {
+   "model": "models/cu_gumball.glb",
+   "name": "Bubblegum Machine",
+   "solid": [
+    1.0,
+    1.9,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "cu_hologram": {
+   "blocks": false,
+   "light": {
+    "at": [
+     0,
+     1.6,
+     0.4
+    ],
+    "color": [
+     0.4,
+     0.85,
+     1.0
+    ],
+    "energy": 0.6,
+    "range": 4.0
+   },
+   "model": "models/cu_hologram.glb",
+   "name": "Welcome Hologram",
+   "type": "prop"
+  },
+  "cu_kiosk_shop": {
+   "light": {
+    "at": [
+     0,
+     1.6,
+     0
+    ],
+    "color": [
+     0.4,
+     0.85,
+     1.0
+    ],
+    "energy": 0.5,
+    "range": 3.5
+   },
+   "model": "models/cu_kiosk_shop.glb",
+   "name": "Shopping Kiosk",
+   "solid": [
+    1.0,
+    2.4,
+    0.8
+   ],
+   "type": "prop"
+  },
+  "cu_loyalty": {
+   "blocks": false,
+   "light": {
+    "at": [
+     0,
+     2.3,
+     0.5
+    ],
+    "color": [
+     1.0,
+     0.15,
+     0.1
+    ],
+    "energy": 0.35,
+    "range": 3.5
+   },
+   "model": "models/cu_loyalty.glb",
+   "mount": "wall",
+   "name": "System Speaker",
+   "screen": {
+    "at": [
+     0,
+     0.32,
+     -1.18
+    ],
+    "size": [
+     0.46,
+     0.2
+    ],
+    "tilt": -15
+   },
+   "solid": [
+    1.0,
+    1.8,
+    0.35
+   ],
+   "type": "prop"
+  },
+  "cu_machine_block": {
+   "model": "models/cu_machine_block.glb",
+   "name": "Machinery",
+   "solid": [
+    1.8,
+    2.0,
+    1.6
+   ],
+   "type": "prop"
+  },
+  "cu_med_capsule": {
+   "light": {
+    "at": [
+     0,
+     1.0,
+     0.8
+    ],
+    "color": [
+     0.5,
+     0.9,
+     1.0
+    ],
+    "energy": 0.3,
+    "range": 3.0
+   },
+   "model": "models/cu_med_capsule.glb",
+   "name": "Med Capsule",
+   "solid": [
+    2.5,
+    1.4,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "cu_medicare": {
+   "light": {
+    "at": [
+     0,
+     1.4,
+     0.5
+    ],
+    "color": [
+     1.0,
+     0.6,
+     0.6
+    ],
+    "energy": 0.3,
+    "range": 3.0
+   },
+   "model": "models/cu_medicare.glb",
+   "name": "Medicare Station",
+   "solid": [
+    1.0,
+    1.9,
+    0.5
+   ],
+   "type": "prop"
+  },
+  "cu_monty": {
+   "blocks": false,
+   "light": {
+    "at": [
+     0,
+     2.6,
+     0.8
+    ],
+    "color": [
+     1.0,
+     0.8,
+     0.4
+    ],
+    "energy": 0.6,
+    "range": 5.0
+   },
+   "model": "models/cu_monty.glb",
+   "mount": "wall",
+   "name": "Three Doors",
+   "solid": [
+    3.6,
+    3.0,
+    0.2
+   ],
+   "type": "prop"
+  },
+  "cu_obelisk": {
+   "light": {
+    "at": [
+     0.55,
+     0.8,
+     0.55
+    ],
+    "color": [
+     1.0,
+     0.75,
+     0.45
+    ],
+    "energy": 0.35,
+    "range": 4.0
+   },
+   "model": "models/cu_obelisk.glb",
+   "name": "Historical Marker",
+   "solid": [
+    1.2,
+    3.3,
+    1.2
+   ],
+   "type": "prop"
+  },
+  "cu_pedestal": {
+   "light": {
+    "at": [
+     0,
+     1.8,
+     0
+    ],
+    "color": [
+     1.0,
+     0.85,
+     0.5
+    ],
+    "energy": 0.4,
+    "range": 3.5
+   },
+   "model": "models/cu_pedestal.glb",
+   "name": "Treasure Pedestal",
+   "slots": [
+    [
+     0,
+     1.32,
+     0
+    ]
+   ],
+   "solid": [
+    0.9,
+    1.2,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "cu_plant_case": {
+   "model": "models/cu_plant_case.glb",
+   "name": "Broken Plant Case",
+   "solid": [
+    1.4,
+    1.75,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "cu_plaque": {
+   "blocks": false,
+   "light": {
+    "at": [
+     0,
+     2.2,
+     0.4
+    ],
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "energy": 0.25,
+    "range": 2.5
+   },
+   "model": "models/cu_plaque.glb",
+   "mount": "wall",
+   "name": "Soldier of the Month",
+   "solid": [
+    0.9,
+    1.2,
+    0.2
+   ],
+   "type": "prop"
+  },
+  "cu_pleasure_pill": {
+   "light": {
+    "at": [
+     0,
+     1.9,
+     0.8
+    ],
+    "color": [
+     1.0,
+     0.4,
+     0.7
+    ],
+    "energy": 0.35,
+    "range": 3.0
+   },
+   "model": "models/cu_pleasure_pill.glb",
+   "name": "Pleasure Capsule",
+   "solid": [
+    1.2,
+    2.7,
+    1.2
+   ],
+   "type": "prop"
+  },
+  "cu_poker_table": {
+   "model": "models/cu_poker_table.glb",
+   "name": "Poker Table",
+   "solid": [
+    1.7,
+    0.85,
+    1.7
+   ],
+   "type": "prop"
+  },
+  "cu_poster_glorph": {
+   "blocks": false,
+   "model": "models/cu_poster_glorph.glb",
+   "mount": "wall",
+   "name": "Poster",
+   "solid": [
+    1.0,
+    1.4,
+    0.1
+   ],
+   "type": "prop"
+  },
+  "cu_poster_warlord": {
+   "blocks": false,
+   "model": "models/cu_poster_warlord.glb",
+   "mount": "wall",
+   "name": "Poster",
+   "solid": [
+    1.0,
+    1.4,
+    0.1
+   ],
+   "type": "prop"
+  },
+  "cu_poster_weapon": {
+   "blocks": false,
+   "model": "models/cu_poster_weapon.glb",
+   "mount": "wall",
+   "name": "Poster",
+   "solid": [
+    1.0,
+    1.4,
+    0.1
+   ],
+   "type": "prop"
+  },
+  "cu_poster_work": {
+   "blocks": false,
+   "model": "models/cu_poster_work.glb",
+   "mount": "wall",
+   "name": "Poster",
+   "solid": [
+    1.0,
+    1.4,
+    0.1
+   ],
+   "type": "prop"
+  },
+  "cu_pump": {
+   "model": "models/cu_pump.glb",
+   "name": "Pump",
+   "screen": {
+    "at": [
+     0.5,
+     0.35,
+     -1.4
+    ],
+    "size": [
+     0.5,
+     0.3
+    ],
+    "tilt": 0
+   },
+   "solid": [
+    1.8,
+    1.7,
+    1.1
+   ],
+   "type": "prop"
+  },
+  "cu_recliner": {
+   "model": "models/cu_recliner.glb",
+   "name": "Recliner",
+   "solid": [
+    1.2,
+    1.3,
+    1.3
+   ],
+   "type": "prop"
+  },
+  "cu_reward": {
+   "blocks": false,
+   "light": {
+    "at": [
+     0,
+     1.8,
+     0.5
+    ],
+    "color": [
+     1.0,
+     0.8,
+     0.3
+    ],
+    "energy": 0.5,
+    "range": 3.5
+   },
+   "model": "models/cu_reward.glb",
+   "mount": "wall",
+   "name": "Reward Monitor",
+   "screen": {
+    "at": [
+     0,
+     0.13,
+     -1.75
+    ],
+    "size": [
+     1.25,
+     0.72
+    ],
+    "tilt": 0
+   },
+   "solid": [
+    1.6,
+    1.2,
+    0.2
+   ],
+   "type": "prop"
+  },
+  "cu_sleep_pod": {
+   "light": {
+    "at": [
+     0,
+     1.6,
+     0
+    ],
+    "color": [
+     0.6,
+     0.4,
+     1.0
+    ],
+    "energy": 0.3,
+    "range": 3.0
+   },
+   "model": "models/cu_sleep_pod.glb",
+   "name": "Sleep Bar Tube",
+   "solid": [
+    1.1,
+    1.9,
+    2.9
+   ],
+   "type": "prop"
+  },
+  "cu_soylent": {
+   "light": {
+    "at": [
+     0,
+     1.6,
+     0
+    ],
+    "color": [
+     0.6,
+     1.0,
+     0.6
+    ],
+    "energy": 0.4,
+    "range": 3.0
+   },
+   "model": "models/cu_soylent.glb",
+   "name": "Soylent-Service Tube",
+   "solid": [
+    1.6,
+    2.3,
+    1.1
+   ],
+   "type": "prop"
+  },
+  "cu_stalactite": {
+   "blocks": false,
+   "light": {
+    "at": [
+     0,
+     2.5,
+     0
+    ],
+    "color": [
+     0.4,
+     0.85,
+     1.0
+    ],
+    "energy": 0.4,
+    "range": 4.0
+   },
+   "model": "models/cu_stalactite.glb",
+   "name": "Machine Stalactite",
+   "type": "prop"
+  },
+  "cu_stalagmite": {
+   "light": {
+    "at": [
+     0,
+     1.9,
+     0
+    ],
+    "color": [
+     1.0,
+     0.7,
+     0.3
+    ],
+    "energy": 0.35,
+    "range": 3.5
+   },
+   "model": "models/cu_stalagmite.glb",
+   "name": "Machine Stalagmite",
+   "solid": [
+    1.2,
+    1.8,
+    1.2
+   ],
+   "type": "prop"
+  },
+  "cu_theory": {
+   "light": {
+    "at": [
+     0,
+     1.6,
+     0.5
+    ],
+    "color": [
+     1.0,
+     0.85,
+     0.3
+    ],
+    "energy": 0.4,
+    "range": 3.5
+   },
+   "model": "models/cu_theory.glb",
+   "name": "Game Theory Console",
+   "solid": [
+    2.0,
+    2.0,
+    0.7
+   ],
+   "type": "prop"
+  },
+  "cu_ticket_board": {
+   "blocks": false,
+   "model": "models/cu_ticket_board.glb",
+   "mount": "wall",
+   "name": "Trouble-Ticket Board",
+   "solid": [
+    2.4,
+    1.4,
+    0.15
+   ],
+   "type": "prop"
+  },
+  "cu_vend_nosleep": {
+   "light": {
+    "at": [
+     0,
+     1.3,
+     0.7
+    ],
+    "color": [
+     1.0,
+     0.85,
+     0.4
+    ],
+    "energy": 0.5,
+    "range": 3.5
+   },
+   "model": "models/cu_vend_nosleep.glb",
+   "name": "NoSleep Vending Machine",
+   "solid": [
+    1.1,
+    2.1,
+    0.95
+   ],
+   "type": "prop"
+  },
+  "item_ink": {
+   "model": "models/item_ink.glb",
+   "type": "item"
+  },
+  "item_insurance": {
+   "model": "models/item_insurance.glb",
+   "type": "item"
+  },
+  "item_nda": {
+   "model": "models/item_nda.glb",
+   "type": "item"
+  },
+  "item_nosleep": {
+   "model": "models/item_nosleep.glb",
+   "type": "item"
+  },
+  "item_null_sphere": {
+   "model": "models/item_null_sphere.glb",
+   "type": "item"
+  },
+  "item_ration": {
+   "model": "models/item_ration.glb",
+   "type": "item"
+  },
+  "item_recipe": {
+   "model": "models/item_recipe.glb",
+   "type": "item"
+  },
+  "item_sandwich": {
+   "model": "models/item_sandwich.glb",
+   "type": "item"
+  }
+ },
+ "tiles": {}
+}

@@ -34,6 +34,13 @@ const NAME_CHANCES := ["written", "quiet"]                        # defs "name_r
 const ANOMALY_RULES := ["budget", "look", "words"]                # defs "anomaly_rules": the anomaly budget
 const ANOMALY_BUDGET := ["first", "second"]
 const ANOMALY_WORDS := ["memo_title", "memo"]
+const CURIO := ["name", "weight", "rooms", "decor", "again", "threat", "things"]     # defs "curios": the very Have-Not things
+const CURIO_THING := ["at", "chance", "back", "lean"]            # where one of its things goes (with a level thing's keys)
+const CURIO_AT := ["wall", "hang", "middle", "along", "beside", "same", "elsewhere"]
+const CURIO_RULES := ["budget", "neon", "hints", "words", "prices"]   # defs "curio_rules"
+const CURIO_BUDGET := ["curios", "decor"]
+const CURIO_HINTS := ["monster", "card", "none"]
+const CURIO_PRICES := ["armour"]
 const CORE_LOCK := ["when", "flag", "need", "color", "interlock"]
 const INTERLOCK := ["chance", "keys", "need"]                  # a core shut on two keys turned in two wings, at times
 const OCCUPANTS := ["per_room", "empty", "actors"]
@@ -47,7 +54,8 @@ const ARCH_WING := ["name", "corridor", "rooms"]
 const ARCH_STEP := ["role", "chance", "door_to", "next_to"]
 const KEYS := SETTING + SETTING_CLUSTERS + SETTING_CLUSTER + SPINE_STEP + CLUSTER + CLUSTER_ROOM + ROOM_TYPE + ROOM_FIT + ROOM_CONTENTS + CORE_LOCK + INTERLOCK \
 	+ OCCUPANTS + GATE + WAY_ROUND + CONTRADICTION + ARCHETYPE + ARCH_WINGS + ARCH_WING + ARCH_STEP + FEATURE + FEATURE_NEEDS + OVERLAY + OVERLAY_LOOK + OVERLAY_DRESSING + OVERLAY_CONTENTS + OVERLAY_WORDS + OVERLAY_LAYERS \
-	+ NAME_LOOK + NAME_LOOK_LOOK + NAME_CHANCES + ANOMALY_RULES + ANOMALY_BUDGET + ANOMALY_WORDS
+	+ NAME_LOOK + NAME_LOOK_LOOK + NAME_CHANCES + ANOMALY_RULES + ANOMALY_BUDGET + ANOMALY_WORDS + CURIO + CURIO_THING + CURIO_RULES + CURIO_BUDGET \
+	+ CURIO_HINTS + CURIO_PRICES
 
 
 ## Problems with what writes an installation: unknown keys, and ids named that the defs do not have.
@@ -76,6 +84,7 @@ static func check(defs: Dictionary) -> Array:
 		if not str(f.get("kind", "")) in FEATURE_KINDS:
 			out.append("feature '%s': no kind '%s' (%s)" % [id, f.get("kind", ""), ", ".join(FEATURE_KINDS)])
 	out += SchemaSettings._history(defs, pairs)
+	out += SchemaSettings._curios(defs, pairs)
 	for id in defs.get("settings", {}):
 		out += SchemaSettings._setting(defs, id, pairs)
 		for oid in defs["settings"][id].get("overlays", {}):
@@ -191,3 +200,25 @@ static func _dressing(o: Dictionary, at: String, pairs: Array) -> Array:
 		if not str(d.get("at", "floor")) in OVERLAY_PLACES:
 			out.append("%s: dressing at '%s' (%s)" % [at, d["at"], ", ".join(OVERLAY_PLACES)])
 	return out
+
+
+## The curios' rules, and each curio: the rooms it fits are purposes the game has ("quiet": a quiet room, "*": any),
+## each of its things goes somewhere there is, and its first needs no other to go by.
+static func _curios(defs: Dictionary, pairs: Array) -> Array:
+	var out: Array = []
+	var cr: Dictionary = defs.get("curio_rules", {})
+	pairs.append_array([[cr, CURIO_RULES, "curio_rules"], [cr.get("budget", {}), CURIO_BUDGET, "curio_rules, budget"],
+		[cr.get("hints", {}), CURIO_HINTS, "curio_rules, hints"], [cr.get("prices", {}), CURIO_PRICES, "curio_rules, prices"]])
+	for id in defs.get("curios", {}):
+		var c: Dictionary = defs["curios"][id]
+		pairs.append([c, CURIO, "curio '%s'" % id])
+		for r in c.get("rooms", []):
+			if r != "quiet" and r != "*" and not defs.get("purposes", {}).has(r):
+				out.append("curio '%s': no room purpose '%s'" % [id, r])
+		var things: Array = c.get("things", [])
+		for i in things.size():
+			var at := str(things[i].get("at", "wall"))
+			if not at in CURIO_AT or (i == 0 and at in ["along", "beside", "same"]):
+				out.append("curio '%s', thing %d: at '%s' (%s; the first not by another)" % [id, i, at, ", ".join(CURIO_AT)])
+	return out
+

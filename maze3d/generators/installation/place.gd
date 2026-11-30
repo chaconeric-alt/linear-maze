@@ -16,7 +16,7 @@ extends RefCounted
 ##     type's anomalous tier). Each room's things go in as written (InstallationPut); then what may stand there by its
 ##     type's tiers (common, uncommon and rare, each at its chance); then it is furnished for its purpose (the rooms
 ##     generator's furnishing), as fully as its type's density says, with dressing in its corners if that says so; a
-##     quiet room is dressed in its corners. Then its history (InstallationOverlays) and its names (InstallationNames);
+##     quiet room is dressed in its corners. Its curios (InstallationCurios); its history (InstallationOverlays), its names;
 ##     then, as the rooms generator does: something on the balconies, windows, pools, the storeys above and below
 ##     (their rooms quiet too).
 ##   - The level is proved finishable (ProgrammeCheck); a seed whose is not, or that fits too few rooms, gives way to
@@ -69,11 +69,10 @@ static func _try(written: Dictionary, arch: Dictionary, contra: Dictionary, s: i
 	if not RoomsGen.geometry(ctx):
 		return {}
 	var where := InstallationPlace._assign(ctx, blocks, plan, arch.get("roles", {}))
-	if where.is_empty():
-		return {}
-	var sides := InstallationGate.lay(ctx, prog, written.get("installation", {}).get("gate", {}))
+	var sides := InstallationGate.lay(ctx, prog, written.get("installation", {}).get("gate", {})) if not where.is_empty() else {"ok": false}
 	if not sides["ok"] or not InstallationPlace._fill(ctx, written, arch, contra, where, sides):
 		return {}
+	var curios := InstallationCurios.lay(ctx, where, written, arch, contra)      # the very Have-Not things, in what room is left
 	var history := InstallationOverlays.lay(ctx, where, written.get("installation", {}).get("overlays", []),
 		InstallationContents.new(arch, contra, arch.get("words", {}), Dice.derive(s, "installation history said"), ctx.rng))
 	InstallationNames.lay(ctx, history)      # names that change the look, after the histories
@@ -88,7 +87,7 @@ static func _try(written: Dictionary, arch: Dictionary, contra: Dictionary, s: i
 	ctx.needed = InstallationPlace._needed(ctx, where)
 	Danger.zone(ctx)                         # a tempting detour: a danger zone in a quiet dead end, now and then
 	var out := InstallationPlace._level(RoomsGen.assemble(ctx), written, where, ctx, sides)
-	out["installation"]["overlays"] = history            # each with the rooms it lies over
+	out["installation"].merge({"overlays": history, "curios": curios}, true)      # each with the rooms it lies over
 	if not ProgrammeCheck.solve(out).get("ok", false):
 		return {}
 	return out if InstallationGate.holds(out, sides["wing"], InstallationPlace._wing_rooms(ctx)) else {}

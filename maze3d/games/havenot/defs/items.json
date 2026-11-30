@@ -38,5 +38,17 @@
   "smart_mesh": {"name": "Smart Mesh", "kind": "gear", "wear": "body", "armor": {"points": 130, "soak": 0.7}, "tier": 3, "bulk": 4, "model": "item_armor_smartmesh", "kit": "arms", "glow": [0.3, 0.9, 0.95]},
   "battle_dress": {"name": "Lambda Battle Dress", "kind": "gear", "wear": "body", "armor": {"points": 175, "soak": 0.74}, "tier": 4, "bulk": 4, "model": "item_armor_battledress", "kit": "arms", "glow": [0.7, 0.85, 0.4]},
   "assault_shell": {"name": "Assault Shell", "kind": "gear", "wear": "body", "armor": {"points": 230, "soak": 0.78}, "tier": 5, "bulk": 4, "model": "item_armor_assault", "kit": "arms", "glow": [1.0, 0.6, 0.2]}
+,
+  "nosleep": {"name": "NoSleep (60+ Hours)", "kind": "health", "amount": 15, "model": "item_nosleep", "kit": "curios", "glow": [1.0, 0.85, 0.2], "sound": "heal", "effects": [{"type": "message", "text": "Your eyes will not close for sixty hours. That is the point.", "kind": "info"}]},
+  "officers_tonic": {"name": "Officers' Tonic", "kind": "health", "amount": 25, "model": "item_nosleep", "kit": "curios", "glow": [1.0, 0.4, 0.7], "sound": "heal"},
+  "sandwich": {"name": "Automat Wedge (something in aspic)", "kind": "health", "amount": 20, "model": "item_sandwich", "kit": "curios", "glow": [1.0, 0.7, 0.4], "sound": "heal"},
+  "glorph_loaf": {"name": "Glorph Loaf", "kind": "health", "amount": 35, "model": "item_sandwich", "kit": "curios", "glow": [0.4, 1.0, 0.3], "sound": "heal", "effects": [{"type": "chance", "p": 0.5, "do": [{"type": "hurt", "amount": 15}, {"type": "message", "text": "It was still alive.", "kind": "warn"}]}]},
+  "ration": {"name": "Soylent-Service Ration", "kind": "health", "amount": 25, "model": "item_ration", "kit": "curios", "glow": [0.4, 1.0, 0.4], "sound": "heal"},
+  "null_sphere": {"bulk": 1, "name": "Null-Sphere", "kind": "treasure", "value": 0, "model": "item_null_sphere", "kit": "curios", "glow": [0.85, 0.9, 1.0]},
+  "div0": {"bulk": 1, "name": "Null-Sphere", "kind": "treasure", "value": 0, "model": "item_null_sphere", "kit": "curios", "glow": [0.85, 0.9, 1.0], "effects": [{"type": "message", "text": "DIVIDE BY ZERO", "kind": "warn"}, {"type": "explode", "radius": 3.0, "damage": 45}]},
+  "ink": {"bulk": 1, "trophy": true, "name": "Ink Cartridge (Genuine)", "kind": "treasure", "value": 220, "model": "item_ink", "kit": "curios", "glow": [0.55, 0.5, 1.0], "scale": 1.6},
+  "recipe": {"bulk": 1, "name": "Fabricator Order", "kind": "treasure", "value": 5, "model": "item_recipe", "kit": "curios", "glow": [0.3, 0.9, 1.0], "scale": 1.6},
+  "insurance": {"bulk": 1, "name": "Medicare Premium Card", "kind": "treasure", "value": 5, "model": "item_insurance", "kit": "curios", "glow": [1.0, 0.3, 0.3], "scale": 1.6},
+  "nda": {"bulk": 1, "trophy": true, "name": "Non-Disclosure Agreement", "kind": "treasure", "value": 0, "model": "item_nda", "kit": "curios", "glow": [1.0, 0.8, 0.3], "scale": 1.6}
  }
 }

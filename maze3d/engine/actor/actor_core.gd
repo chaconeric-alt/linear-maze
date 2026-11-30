@@ -126,6 +126,8 @@ func setup(lv: Level, def: Dictionary, entry: Dictionary) -> void:
 func _body() -> void:
 	collision_layer = 4
 	collision_mask = 1 | 2 | 4 | Level.GLASS
+	platform_floor_layers = 1         # it rides lifts, never another body: a flyer hovering on a walker's head was flung
+	                                  # with it when the walker was moved at once (a drill), Godot's leaving-a-platform push
 	var r: float = d.get("radius", 0.5)
 	var hgt: float = d.get("height", 1.6)
 	cs = CollisionShape3D.new()

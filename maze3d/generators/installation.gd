@@ -64,9 +64,19 @@ static func write(level: Dictionary, seed_value: int, on_rooms := false) -> Dict
 	out["objectives"] = [{"text": "Find out what %s is doing: reach %s." % [name, core], "done": "core_reached"},
 		{"text": "Leave the way you came in."}]
 	out["installation"] = {"archetype": arch_id, "contradiction": contra_id, "core_lock": w.core_lock,
-		"mandate": words["mandate"][0], "now": words["now"][0], "gate": w.gate}
+		"mandate": words["mandate"][0], "now": words["now"][0], "gate": w.gate, "words": InstallationGen._fixed(words)}
 	if not history.is_empty():
 		out["installation"]["overlays"] = history
+	return out
+
+
+## The words chosen once for the whole place (FIXED, its mandate and what it does now), for what is written into it as
+## it is laid (InstallationCurios): its name, its firm.
+static func _fixed(words: Dictionary) -> Dictionary:
+	var out := {}
+	for k in FIXED + ["mandate", "now"]:
+		if words.has(k):
+			out[k] = words[k]
 	return out
 
 

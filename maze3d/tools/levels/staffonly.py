@@ -100,13 +100,14 @@ RW = 32                         # cells of rooms in a wing
 SX = RW + 2                     # the spine: two columns, with a wall between it and the rooms either side
 BAND = 9                        # wall, five rows of rooms, wall with the doors in it, two rows of corridor
 kit_wings = [k for k in KITS if k in HALLS]
-SPECIAL = ['SHAPES', 'EXIT', 'BREAK', 'RANGE', 'STORES', 'NEST', 'DEPOT', 'FITTINGS', 'GRAND', 'ANGLES', 'AFTERMATH']
+SPECIAL = ['SHAPES', 'EXIT', 'BREAK', 'RANGE', 'STORES', 'NEST', 'DEPOT', 'FITTINGS', 'GRAND', 'ANGLES', 'AFTERMATH', 'CURIOS']
+LATER = SPECIAL[-5:]            # laid out last, after the monsters, so adding one moved nothing already on the floor
 unknown = [k for k in KITS if KITS[k]['styles'] and k not in HALLS]
 for k in unknown:               # a new kit: its first style is its hall
     HALLS[k] = KITS[k]['styles'][0]
     kit_wings.append(k)
 # west and east of the spine, north to south. The break room and the range are in the middle.
-order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT'] + SPECIAL[-4:]
+order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT'] + LATER
 if len(order) % 2:
     order.append('SPARE')
 NB = len(order) // 2
@@ -277,18 +278,12 @@ def kit_wing(b, side, kid):
 
 
 # ------------------------------------------------------------------ the wings
-vault_free = []
+vault_free, later = [], {}
 for i, what in enumerate(order):
     b, side = i // 2, i % 2
     x0, y0 = wing_x(side), band_y(b)
-    if what == 'FITTINGS':
-        fittings_at = (b, side)                   # laid out last, after the monsters (fittings_room below)
-    elif what == 'GRAND':
-        grand_at = (b, side)                      # so is this (grand_room below)
-    elif what == 'ANGLES':
-        angles_at = (b, side)                     # and the rooms on the slant
-    elif what == 'AFTERMATH':
-        aftermath_at = (b, side)                  # and a place's later life
+    if what in LATER:
+        later[what] = (b, side)                   # the Fittings, Grand Architecture, the slant, Aftermath, Curios: below
     elif what in KITS:
         _, _, left = kit_wing(b, side, what)
         if what == 'hightech':
@@ -526,16 +521,18 @@ def wall_room(b, side, label, pieces, style, doors, sign_text, sign_dx, height=1
 
 # Fittings: the furniture every installation has (the Fittings kit, which every other kit uses). Grand Architecture:
 # three rooms three storeys tall, one to a look (staffonly_grand.py). Aftermath: a room to each history of a place
-# (staffonly_aftermath.py). Each is given this script's helpers.
+# (staffonly_aftermath.py). Curios: every very Have-Not thing (staffonly_curios.py). Each is given this script's helpers.
 if 'fittings' in KITS:
-    wall_room(*fittings_at, 'Fittings', sorted(n for n in KITS['fittings']['props'] if not NOT_FURNITURE(n)), 'vault', (5, 21),
+    wall_room(*later['FITTINGS'], 'Fittings', sorted(n for n in KITS['fittings']['props'] if not NOT_FURNITURE(n)), 'vault', (5, 21),
               "FITTINGS\nwhat every installation is furnished with", 13)
-import types, staffonly_grand, staffonly_aftermath
+import types, staffonly_grand, staffonly_aftermath, staffonly_curios
 if 'grand' in KITS:
-    staffonly_grand.lay(types.SimpleNamespace(**globals()), *grand_at)
-    staffonly_grand.lay_angles(types.SimpleNamespace(**globals()), *angles_at)
+    staffonly_grand.lay(types.SimpleNamespace(**globals()), *later['GRAND'])
+    staffonly_grand.lay_angles(types.SimpleNamespace(**globals()), *later['ANGLES'])
 if 'aftermath' in KITS:
-    staffonly_aftermath.lay(types.SimpleNamespace(**globals()), *aftermath_at)
+    staffonly_aftermath.lay(types.SimpleNamespace(**globals()), *later['AFTERMATH'])
+if 'curios' in KITS:
+    staffonly_curios.lay(types.SimpleNamespace(**globals()), *later['CURIOS'])
 
 ONLY = os.environ.get('SO_ACTORS')                  # for looking at part of it: SO_ACTORS=monoid,sphinx keeps just those monsters
 if ONLY is not None:

@@ -19,6 +19,7 @@ const Rooms := preload("res://games/havenot/levels/installation_rooms.gd")      
 const Grand := preload("res://games/havenot/levels/installation_grand.gd")      # and of its grand architecture
 const History := preload("res://games/havenot/levels/installation_history.gd")  # and of its history
 const Threats := preload("res://games/havenot/levels/installation_threat.gd")   # and of threat levels
+const Curios := preload("res://games/havenot/levels/installation_curios.gd")     # and of its curios
 
 
 func replaces_standard() -> bool:
@@ -36,7 +37,7 @@ func run() -> void:
 		"written from the world's seed (%d): %s (%s), built to %s and now %s; the same seed writes it the same, another another" % [
 		seed_value, level.data.get("name", "?"), _kind(info), info.get("mandate", "?"), info.get("now", "?")])
 	var tally := {"rooms": 0, "quiet": 0, "tall": 0, "three": 0, "decks": 0, "storeys": 0, "worlds": 0, "written": 0, "wings": 0, "keyed": 0, "zones": 0,
-		"common": 0, "uncommon": 0, "rare": 0, "anomalous": 0, "density": {}, "features": {}, "history": {}, "names": {}, "odd": {}}
+		"common": 0, "uncommon": 0, "rare": 0, "anomalous": 0, "density": {}, "features": {}, "history": {}, "names": {}, "odd": {}, "curios": {}}
 	for id in InstallationSettings.ids():
 		_worlds(id)
 		_on_rooms(id, tally)
@@ -54,6 +55,8 @@ func run() -> void:
 		"  and %d machines, %d fountains, %d colonnades (%d columns) and %d glass ceilings" % [fs.get("machine_block", 0), fs.get("fountain", 0),
 		fs.get("colonnade", 0), fs.get("columns", 0), fs.get("glass_ceiling", 0)])
 	_later_life(tally)
+	var cu: Array = Curios.report(tally["curios"])
+	say(cu[0], cu[1])
 	say(fs.get("hex", 0) > 0 and fs.get("tri", 0) > 0,
 		"  rooms on the slant: %d six-sided and %d triangular, each cut as it should be, no doorway opening on to a slant" % [fs.get("hex", 0), fs.get("tri", 0)])
 	var per := {}
@@ -68,6 +71,9 @@ func run() -> void:
 	_forms()
 	_threat()
 	await _played(info)
+	for played in [Curios.medicare, Curios.dial]:                 # (each taken away again before the parts)
+		var c: Array = await played.call(self, level, pl)
+		say(c[0], "played: " + c[1])
 	for p in PARTS:
 		await runner.part(p).run()
 
@@ -191,6 +197,7 @@ func _on_rooms(arch_id: String, tally: Dictionary) -> void:
 		var odd := History.anomalies(lv, arch, tally["odd"])            # (so is this)
 		if odd != "":
 			tally["odd"]["bad"] = tally["odd"].get("bad", []) + ["%s seed %d: %s" % [arch_id, s, odd]]
+		Curios.tally(lv, arch, tally["curios"])
 		for r in lv["rooms"]:
 			tally["rooms"] += 1
 			tally["quiet"] += 0 if r.has("role") else 1

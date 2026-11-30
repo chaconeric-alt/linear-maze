@@ -35,6 +35,7 @@
   "grand",
   "aftermath",
   "arms",
+  "curios",
   "home",
   "anomalous"
  ],
@@ -50,7 +51,8 @@
   "defs/danger.json",
   "defs/settings.json",
   "defs/features.json",
-  "defs/overlays.json"
+  "defs/overlays.json",
+  "defs/curios.json"
  ],
  "levels": [
   "levels/home.json",

@@ -13,7 +13,8 @@ extends RefCounted
 ##     grand architecture burnt out ("burn_out": features of those ids), its dressing ("dressing": a prop, how many,
 ##     where: "floor", "wall", "corner" or "shrine", beside the room's grand architecture), who lives there ("contents":
 ##     the room's own sent away if "swap", the overlay's "actors" in, "loot" left about). Its memo in its first room.
-## What the level needs is never touched: panels, cards, anything tagged, containers with loot, the way in, the core.
+## What the level needs is never touched: panels, cards, anything tagged, containers with loot, the way in, the core;
+## nor are the place's curios (InstallationCurios).
 class_name InstallationOverlays
 
 const DIRS := GenContext.DIRS
@@ -110,7 +111,7 @@ static func _room(ctx: GenContext, a: Dictionary, ov: Dictionary, contents: Inst
 	var c: Dictionary = ov.get("contents", {})               # who lives there first: they matter more than the dressing
 	if c.get("swap", false):
 		ctx.things = ctx.things.filter(func(t: Dictionary) -> bool:            # (one the level needs stays: tagged)
-			return not (t.has("actor") and not t.has("tag") and InstallationOverlays._in(ctx, a, t)))
+			return not (t.has("actor") and not t.has("tag") and not t.has("curio") and InstallationOverlays._in(ctx, a, t)))
 	var span: Array = c.get("count", [0, 0])
 	for k in ctx.rng.randi_range(int(span[0]), int(span[1])) if c.has("actors") else 0:
 		for t in contents.occupant(InstallationContents.weighted(c["actors"], {}, ctx.rng)):
@@ -151,7 +152,7 @@ static func _clear(ctx: GenContext, a: Dictionary, ov: Dictionary) -> void:
 	var burn: Array = ov.get("burn_out", [])
 	for t in ctx.things:
 		if not InstallationOverlays._in(ctx, a, t) or not t.has("prop") or t.has("tag") or t.has("holds") or t.has("use") \
-			or t.has("actor") or t.has("station"):
+			or t.has("actor") or t.has("station") or t.has("curio"):
 			keep.append(t)
 			continue
 		if t.has("feature"):

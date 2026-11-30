@@ -54,7 +54,7 @@ static func _spot(ctx: GenContext, a: Dictionary, by_wall: bool) -> Vector2i:
 	var near := InstallationPut.by_doors(ctx)
 	var free: Array = InstallationPut.floor_of(ctx, a).filter(func(c: Vector2i) -> bool: return not ctx.used.has(c) and not near.has(c))
 	if by_wall:
-		var walled: Array = free.filter(func(c: Vector2i) -> bool: return InstallationPut._wall(ctx, c) >= 0)
+		var walled: Array = free.filter(func(c: Vector2i) -> bool: return InstallationPut.wall_side(ctx, c) >= 0)
 		free = walled if not walled.is_empty() else free
 	if free.is_empty():
 		return Vector2i(-1, -1)
@@ -62,7 +62,7 @@ static func _spot(ctx: GenContext, a: Dictionary, by_wall: bool) -> Vector2i:
 
 
 ## The direction of a wall beside the cell (solid rock, not a doorway), or -1.
-static func _wall(ctx: GenContext, c: Vector2i) -> int:
+static func wall_side(ctx: GenContext, c: Vector2i) -> int:
 	for d in 4:
 		var n: Vector2i = c + DIRS[d]
 		if ctx.g[n.y][n.x] == "#":
@@ -86,7 +86,7 @@ static func _turn(ctx: GenContext, a: Dictionary, at: Vector2i, e: Dictionary, m
 	var meta: Dictionary = LM.model_meta(ctx.kit_name, model)
 	if meta.get("mount", "") == "wall":
 		return
-	var d := InstallationPut._wall(ctx, at)
+	var d := InstallationPut.wall_side(ctx, at)
 	if d >= 0:
 		e["face"] = NAMES[(d + 2) % 4]
 		ctx.no_win[at + DIRS[d]] = true

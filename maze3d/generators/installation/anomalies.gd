@@ -28,7 +28,7 @@ static func lay(ctx: GenContext, where: Array, arch: Dictionary, contents: Insta
 		var role: Dictionary = arch.get("roles", {}).get(str(room.get("role", "")), {})
 		var tier: Array = role.get("contents", {}).get("anomalous", [])
 		if a["unit"] != 0 and a["unit"] != ctx.last and not tier.is_empty() and not role.get("core", false) \
-			and not room.has("look") and InstallationAnomalies._middle(ctx, a).x >= 0:      # (a name's look is its own)
+			and not room.has("look") and InstallationAnomalies.middle(ctx, a).x >= 0:      # (a name's look is its own)
 			open.append([a, tier])
 	var n := 0
 	for chance in [float(rules.get("budget", {}).get("first", 0.0)), float(rules.get("budget", {}).get("second", 0.0))]:
@@ -43,7 +43,7 @@ static func lay(ctx: GenContext, where: Array, arch: Dictionary, contents: Insta
 static func _set_piece(ctx: GenContext, a: Dictionary, tier: Array, rules: Dictionary, contents: InstallationContents) -> bool:
 	var e: Variant = tier[ctx.rng.randi() % tier.size()]
 	var t: Dictionary = (e as Dictionary).duplicate(true) if e is Dictionary else {"prop": str(e)}
-	var at := InstallationAnomalies._middle(ctx, a)
+	var at := InstallationAnomalies.middle(ctx, a)
 	if at.x < 0:
 		return false
 	t.merge({"at": [at.x, at.y], "face": "s", "tag": TAG}, true)
@@ -70,7 +70,7 @@ static func _set_piece(ctx: GenContext, a: Dictionary, tier: Array, rules: Dicti
 
 ## The cell of the room nearest its middle with free plain floor all round it as well as under it (so the piece can
 ## be walked round and never cuts the room in two), not beside a doorway; (-1, -1) if none.
-static func _middle(ctx: GenContext, a: Dictionary) -> Vector2i:
+static func middle(ctx: GenContext, a: Dictionary) -> Vector2i:
 	var near := InstallationPut.by_doors(ctx)
 	var free := {}
 	for c in InstallationPut.floor_of(ctx, a):

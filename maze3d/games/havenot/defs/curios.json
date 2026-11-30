@@ -1,0 +1,173 @@
+{
+ "curio_rules": {
+  "budget": {"curios": [3, 5], "decor": [3, 6]},
+  "neon": {"colors": [[1.0, 0.3, 0.7], [0.3, 1.0, 0.9], [1.0, 0.85, 0.2], [0.55, 1.0, 0.3], [1.0, 0.35, 0.2], [0.7, 0.45, 1.0]]},
+  "hints": {
+   "monster": ["Ticket #num#: {what} reported loose. Location: {where}. Cannot be serviced until the complainant #feat#. Status: #status#.", "Ticket #num#: Complaint re: {what} (location: {where}). It ate the last technician we sent. Status: #status#.", "Ticket #num#: Requesting removal of {what} from {where}. It is not on the rota. Status: #status#."],
+   "card": ["Ticket #num#: Lost: one {what} key card. Last seen: {where}. Finder please do not use it to open anything. Status: #status#.", "Ticket #num#: Somebody left a {what} key card lying about in {where} again. Status: #status#."],
+   "none": ["Ticket #num#: The ceiling is crying again. Cannot be serviced until the complainant #feat#. Status: #status#.", "Ticket #num#: Vending machine took my hours. Status: #status#.", "Ticket #num#: Requesting a door that opens. Status: #status#.", "Ticket #num#: Somebody keeps filing tickets. Status: #status#."]},
+  "words": {
+   "soldier": ["Pvt. Dorrin Vask", "Cpl. Amity Fell", "PFC Lorne Haskett", "Sgt. Benedetta Oyelaran", "Spc. Tobin Marchetti", "Pvt. Ottoline Rusk"],
+   "unit": ["3rd Expendables", "Volunteer Detonation Corps", "Morale Battalion (Forward)", "Rapid Sacrifice Company", "the Glorious Ninth"],
+   "deed": ["the premature detonation of his own suicide device in the motor pool", "detonating early, in the mess hall, to spare the enemy the walk", "volunteering his device to test the device", "going off a full day ahead of schedule", "an act of selflessness that also took the east stairwell"],
+   "epitaph": ["Dismissed with honour.", "Next of kin to be notified when located.", "His locker is now available.", "Remains on file.", "Promoted posthumously to Soldier of Next Month."],
+   "warlord": ["General Varnum Kask", "the Iron Margrave", "Supreme Director Holloway", "Warlord Ostrava the Unrefunded", "Marshal Pell, Defender of Shareholders", "the Lambda Patriarch"],
+   "event": ["first declared this floor sovereign territory", "accepted the surrender of the cafeteria", "signed the Treaty of Aisle Nine", "stood upon this spot and was not shot", "reassigned three thousand associates to the front by memo", "won the Battle of the Loading Dock (casualties: all)"],
+   "feat": ["submits form 11-B in triplicate, in person, at the bottom of the sump", "produces the original purchase receipt", "defeats a Heavy Security Drone in hand-to-hand combat", "obtains a signature from a department that was dissolved", "waits", "provides proof of having been born", "reaches the roof, which is no longer attached"],
+   "status": ["WON'T FIX", "CANNOT REPRODUCE", "WORKING AS INTENDED", "ESCALATED TO NOBODY", "CLOSED (COMPLAINANT DECEASED)", "PENDING"],
+   "num": ["4471", "0002", "88213", "1006", "51197", "6660", "30441", "77", "12-B", "90210", "31337", "5005", "2112", "404"],
+   "faction": ["the Shareholders' Liberation Front", "the Ninth Fiscal Quarter", "the Sons of the Escalator", "the Glorph Collective", "the Unrefunded", "the Lambda Confederacy", "the Middle Management Insurgency"],
+   "slogan": ["#warlord# NEEDS YOU", "GLORPH SPORES: THE NEW FACE OF BATTLE", "WORK IS FREEDOM", "BUY BONDS. BE BONDS.", "A HAPPY WORKER IS A LOYAL WORKER", "REPORT IDLE HANDS", "THE MISSILE LOVES YOU BACK", "SLEEP IS DESERTION"],
+   "neon": ["SALE", "BAR", "WELCOME", "COMMISSION", "SIN", "SOOTHE", "TOOTH", "FLEX", "BARRYCENTER", "WIDDERSHINS", "MOLT", "SWUMP", "MUMBLE", "OPEN 25 HRS", "VALUE", "GRIEF", "NOTARY", "MORE"],
+   "tape": ["two men eating soup, slowly, for four hours", "MOTIVATIONAL (warped)", "a training film: How To Be Inspected", "the sea, recorded from inside a filing cabinet", "a children's show in which the puppet is audited", "static, with a woman counting backwards from a number that keeps getting larger", "#warlord#: The Musical (Act Two only)"],
+   "grade": ["Initiative: LOW. Loyalty: UNMEASURABLE. Damage to company property: NOTED. Overall: MEETS EXPECTATIONS (expectations lowered).", "Punctuality: NOT APPLICABLE. Smile: INSUFFICIENT. Weaponry: EXCESSIVE. Overall: PROBATION, INDEFINITE.", "Teamwork: You have no team. Overall: EXCEEDS EXPECTATIONS, as there were none.", "Devices destroyed this shift: TOO MANY. Robots retired: SEE ATTACHED. Overall: PROMOTION DENIED, BONUS APPROVED (clerical error)."],
+   "insult": ["\"Oh look. Another one. Let me guess: it's broken.\"", "\"Take a number. The number is minus one.\"", "\"If you're here about the tickets, you are the problem.\"", "\"Your complaint has been received, laughed at, and lost.\""]},
+  "prices": {"armour": 110}
+ },
+ "curios": {
+  "nosleep": {"name": "NoSleep vending machine", "weight": 3, "rooms": ["mess_hall", "kitchen", "locker_room", "office", "gatehouse", "ward", "generator_room", "quiet"], "things": [
+    {"prop": "cu_vend_nosleep", "at": "wall", "screen": "NO SLEEP", "use": {"type": "terminal", "prompt": "Use the NoSleep machine", "kicker": "NOSLEEP", "title": "60+ HOURS OF NO SLEEPING", "text": "Sleep is a choice. Choose NoSleep. Side effects may include: wakefulness, further wakefulness, seeing the sounds.", "options": [
+      {"label": "Buy a can (10 cr)", "cost": 10, "once": true, "effects": [{"type": "drop", "items": ["nosleep"]}], "result": "A can drops, warm."},
+      {"label": "Buy the last can (25 cr)", "cost": 25, "once": true, "effects": [{"type": "drop", "items": ["nosleep"]}], "result": "SOLD OUT. Thank you for not sleeping."},
+      {"label": "Walk away", "close": true}]}}]},
+  "automat": {"name": "The Automat", "weight": 3, "rooms": ["mess_hall", "kitchen", "locker_room", "gatehouse", "quiet"], "things": [
+    {"prop": "cu_automat", "at": "wall", "use": {"type": "terminal", "prompt": "Look into the Automat", "kicker": "AUTOMAT", "title": "FRESH SINCE THE WAR", "text": "Twenty little glass doors, each with something behind it. Most of the things have stopped moving.", "options": [
+      {"label": "Door 3: something in aspic (5 cr)", "cost": 5, "once": true, "effects": [{"type": "drop", "items": ["sandwich"]}], "result": "The door clicks. It is cold and it wobbles."},
+      {"label": "Door 7: Glorph Loaf (5 cr)", "cost": 5, "once": true, "effects": [{"type": "drop", "items": ["glorph_loaf"]}], "result": "The loaf leans against the glass before it falls."},
+      {"label": "Door 12: SPECIAL (1 cr)", "cost": 1, "once": true, "effects": [{"type": "hurt", "amount": 8}, {"type": "message", "text": "The special bites.", "kind": "warn"}], "result": "The door was the special."},
+      {"label": "Walk away", "close": true}]}}]},
+  "soylent": {"name": "Soylent-Service tube", "weight": 2, "rooms": ["mess_hall", "kitchen", "decon", "morgue", "quiet"], "things": [
+    {"prop": "cu_soylent", "at": "wall", "use": {"type": "terminal", "prompt": "Use the Soylent-Service tube", "kicker": "SOYLENT-SERVICE", "title": "NUTRITION, DIRECT", "text": "A cheerful hatch vends rations. The tube beside it has a step up into it, a seat, and a sign: PLEASE REMAIN SEATED.", "options": [
+      {"label": "Vend a ration (8 cr)", "cost": 8, "effects": [{"type": "drop", "items": ["ration"]}], "result": "A green bar slides out, half unwrapped."},
+      {"label": "Climb into the tube", "once": true, "effects": [{"type": "hurt", "amount": 55}, {"type": "message", "text": "The blades at its foot start up. You get out, mostly.", "kind": "warn"}], "result": "THANK YOU FOR YOUR CONTRIBUTION.", "close": true},
+      {"label": "Walk away", "close": true}]}}]},
+  "autobar": {"name": "Mix-Master 8000", "weight": 2, "rooms": ["mess_hall", "meeting_room", "corner_office", "quiet"], "things": [
+    {"prop": "cu_autobar", "at": "wall", "use": {"type": "terminal", "prompt": "Talk to the bartender", "kicker": "MIX-MASTER 8000", "title": "THE OFFICERS' BAR", "text": "The arm swings round and looks you up and down. \"Rank?\"", "options": [
+      {"label": "\"A drink, please.\"", "results": ["\"These are for OFFICERS.\"", "\"You are not an officer. I can tell. It is the posture.\"", "\"I don't serve your kind. Your kind is 'thirsty'.\""]},
+      {"label": "\"I'm an officer.\"", "risk": 0.6, "once": true, "effects": [{"type": "drop", "items": ["officers_tonic"]}], "result": "\"...Of course, sir. My apologies, sir.\" A can rattles down the bar.", "fail": [{"type": "hurt", "amount": 10}], "fail_result": "\"LIAR.\" The arm throws a glass at your head."},
+      {"label": "Walk away", "close": true}]}}]},
+  "medicare": {"name": "Medicare station", "weight": 3, "rooms": ["ward", "pharmacy", "operating_theatre", "gatehouse", "locker_room", "quiet"], "things": [
+    {"prop": "cu_medicare", "at": "wall", "use": {"type": "terminal", "prompt": "Use the Medicare station", "kicker": "MEDICARE", "title": "YOUR HEALTH IS OUR BUSINESS", "text": "Please insert your insurance card. Uninsured patients may pay the co-pay. Patients may not bleed on the machine.", "options": [
+      {"label": "Insert an insurance card", "carrying": "insurance", "missing": "PLEASE INSERT YOUR INSURANCE CARD.", "once": true, "effects": [{"type": "heal", "amount": 100}], "result": "COVERED. The needle finds you. You feel insured."},
+      {"label": "Pay the co-pay (60 cr)", "cost": 60, "effects": [{"type": "heal", "amount": 50}], "result": "PARTIALLY COVERED. Half of you feels better."},
+      {"label": "Ask about coverage", "results": ["\"Your plan covers: nothing. Your plan is a picture of a plan.\"", "\"Pre-existing condition: being alive.\""]},
+      {"label": "Walk away", "close": true}]}},
+    {"item": "insurance", "at": "elsewhere", "rest": true, "chance": 0.4}]},
+  "dial_monster": {"name": "Dial-A-Monster", "weight": 2, "rooms": ["specimen_hall", "gatehouse", "mess_hall", "quiet"], "things": [
+    {"prop": "cu_dial_monster", "at": "wall", "use": {"type": "terminal", "prompt": "Turn the dial", "kicker": "DIAL-A-MONSTER", "title": "PICK YOUR PAL", "text": "Turn the dial to the picture you like. Your pal is vended right away! No refunds. No returns. No.", "options": [
+      {"label": "Dial: @monster1_name", "once": true, "effects": [{"type": "spawn", "here": true, "actor": "@monster1"}], "result": "VENDING. ENJOY YOUR PAL.", "close": true},
+      {"label": "Dial: @monster2_name", "once": true, "effects": [{"type": "spawn", "here": true, "actor": "@monster2"}], "result": "VENDING. ENJOY YOUR PAL.", "close": true},
+      {"label": "Walk away", "close": true}]}}]},
+  "gumball": {"name": "Bubblegum machine", "weight": 2, "rooms": ["gatehouse", "mess_hall", "office", "quiet"], "things": [
+    {"prop": "cu_gumball", "at": "wall", "use": {"type": "terminal", "prompt": "Look at the bubblegum machine", "kicker": "BUBBLE-BOTS", "title": "ONE CREDIT. ONE FRIEND.", "text": "The balls in the globe are all colours. Some of them are looking at you.", "options": [
+      {"label": "Put in a credit", "cost": 1, "once": true, "effects": [{"type": "spawn", "here": true, "actor": "defender", "count": 3}, {"type": "message", "text": "Three balls come out. They have legs.", "kind": "warn"}], "close": true},
+      {"label": "Walk away", "close": true}]}}]},
+  "kiosk": {"name": "Shopping kiosk", "weight": 2, "rooms": ["quartermaster", "locker_room", "gatehouse", "quiet"], "things": [
+    {"prop": "cu_kiosk_shop", "at": "wall", "use": {"type": "terminal", "prompt": "Use the shopping kiosk", "kicker": "PRINT-A-MART", "title": "WHAT DO YOU DESIRE?", "text": "A hologram turns slowly in the tube: body armour, a running suit, a pair of boots that climb walls. Only the armour says IN STOCK.", "options": [
+      {"label": "Print the @armour_name (@armour_cost cr)", "cost": "@armour_cost", "once": true, "needs": {"power": "on"}, "effects": [{"type": "drop", "items": ["@armour"]}], "result": "The printer mouth hums for a long time. It is warm when it comes out."},
+      {"label": "Print the running suit", "result": "OUT OF STOCK SINCE THE WAR."},
+      {"label": "Print some slick duds", "result": "\"You couldn't pull them off.\""},
+      {"label": "Walk away", "close": true}]}}]},
+  "eval_booth": {"name": "Employee Evaluation Station", "weight": 3, "rooms": ["office", "interview_room", "meeting_room", "corner_office", "quiet"], "things": [
+    {"prop": "cu_eval_booth", "at": "wall", "use": {"type": "terminal", "prompt": "Step into the evaluation booth", "kicker": "HUMAN ASSETS", "title": "EMPLOYEE EVALUATION STATION", "text": "Answer honestly. Low grades are processed on site. The floor of the booth is wet and green.", "options": [
+      {"label": "Begin the evaluation", "risk": 0.4, "once": true, "effects": [{"type": "credits", "amount": 40}], "result": "GRADE: B+. A bonus of 40 credits has been credited. Your next evaluation is in ninety days.", "fail": [{"type": "cloud", "radius": 2.0, "time": 5, "damage": 8, "color": [0.45, 0.85, 0.2]}], "fail_result": "GRADE: F. PROCESSING. The nozzles in the ceiling hiss.", "fail_close": true},
+      {"label": "Ask how it is graded", "results": ["\"On a curve. The curve is a cliff.\"", "\"Grades are final. So are some of the employees.\""]},
+      {"label": "Walk away", "close": true}]}}]},
+  "pleasure_pill": {"name": "Pleasure capsule", "weight": 2, "rooms": ["locker_room", "ward", "showers", "quiet"], "things": [
+    {"prop": "cu_pleasure_pill", "at": "wall", "use": {"type": "terminal", "prompt": "Climb into the capsule", "kicker": "MORALE", "title": "PLEASURE CAPSULE", "text": "For soldiers who fought well. A plaque inside: YOU HAVE EARNED THIS. The upholstery has earned it too, many times.", "options": [
+      {"label": "Lie back and press the button", "once": true, "risk": 0.75, "effects": [{"type": "heal", "amount": 20}], "result": "Warm light, a hum, a smell of oranges. You feel almost appreciated.", "fail_result": "Nothing happens. A recording thanks you for your service. It thanks you again. It does not stop."},
+      {"label": "Walk away", "close": true}]}}]},
+  "med_capsule": {"name": "Med capsule", "weight": 2, "rooms": ["ward", "operating_theatre", "pharmacy", "neurology", "quiet"], "things": [
+    {"prop": "cu_med_capsule", "at": "wall", "use": {"type": "terminal", "prompt": "Climb into the med capsule", "kicker": "AUTO-DOC", "title": "MED CAPSULE", "text": "A giant pill on a cradle, its lid up. Inside, padding the shape of somebody else.", "options": [
+      {"label": "Climb in and close the lid", "once": true, "effects": [{"type": "heal", "amount": 100}], "result": "Needles, a hum, a jolt. You climb out whole, and very slightly taller.", "needs": {"power": "on"}},
+      {"label": "Walk away", "close": true}]}}]},
+  "sleep_bar": {"name": "Sleep Bar", "weight": 2, "rooms": ["locker_room", "ward", "mess_hall", "quiet"], "things": [
+    {"prop": "cu_sleep_pod", "at": "wall", "use": {"type": "terminal", "prompt": "Look at the Sleep Bar menu", "kicker": "SLEEP BAR", "title": "TONIGHT'S SLEEPS", "text": "Lie down in the tube. Choose your sleep. All sleeps are final.", "options": [
+      {"label": "Dreamless (20 cr)", "cost": 20, "once": true, "effects": [{"type": "heal", "amount": 25}], "result": "Nothing at all, for an hour. Bliss."},
+      {"label": "Deep REM, premium (45 cr)", "cost": 45, "once": true, "effects": [{"type": "heal", "amount": 60}], "result": "You dream of a field with no walls. You wake up rested and suspicious."},
+      {"label": "The house nightmare (free)", "once": true, "effects": [{"type": "hurt", "amount": 10}, {"type": "credits", "amount": 15}], "result": "You dream about the tube. You wake in the tube. The tube pays you for your trouble."},
+      {"label": "Walk away", "close": true}]}},
+    {"prop": "cu_sleep_pod", "at": "along"}]},
+  "recliner": {"name": "Recliner", "weight": 2, "rooms": ["corner_office", "meeting_room", "neurology", "archive", "quiet"], "things": [
+    {"prop": "cu_recliner", "at": "middle", "use": {"type": "terminal", "prompt": "Sit in the recliner", "kicker": "TAPE LIBRARY", "title": "WHAT SHALL WE PLAY?", "text": "The chair swivels you round to the console. It is very, very soft.", "options": [
+      {"label": "Play a tape", "results": ["Tape 7: #tape#.", "Tape 12: #tape#.", "Tape 31: #tape#.", "Tape 2: #tape#."]},
+      {"label": "Play another", "results": ["You watch #tape#. You understand less than before.", "#tape#. It ends. It starts again."]},
+      {"label": "Walk away", "close": true}]}}]},
+  "theory": {"name": "Game Theory console", "weight": 2, "rooms": ["meeting_room", "office", "mess_hall", "lab", "quiet"], "things": [
+    {"prop": "cu_theory", "at": "wall", "use": {"type": "terminal", "prompt": "Play the Game Theory console", "kicker": "GAME THEORY", "title": "THE LOWEST NUMBER WINS", "text": "Three players choose a number from 1 to 100. The lowest wins, UNLESS another player chose it too. Players who match are corrected. The other two players have been waiting a long time.", "options": [
+      {"label": "Choose 1", "risk": 0.7, "final": true, "once": true, "effects": [{"type": "drop", "items": ["cookies"]}], "result": "Nobody else dared. You win a cookie.", "fail": [{"type": "hurt", "amount": 35}], "fail_result": "Player 2 also chose 1. CORRECTION APPLIED."},
+      {"label": "Choose 7", "risk": 0.35, "final": true, "once": true, "effects": [{"type": "drop", "items": ["cookies"]}], "result": "The others chose 3 and 3. They are corrected. You win a cookie.", "fail": [{"type": "hurt", "amount": 35}], "fail_result": "Player 3 also chose 7. CORRECTION APPLIED."},
+      {"label": "Choose 64", "risk": 0.1, "final": true, "once": true, "result": "Player 2 chose 5 and wins. Player 2 is a skeleton. It wins anyway."},
+      {"label": "Leave the game", "after": true, "close": true}]}}]},
+  "assessor": {"name": "Employee Assessor", "weight": 2, "rooms": ["office", "gatehouse", "interview_room", "communications", "quiet"], "things": [
+    {"prop": "cu_assessor", "at": "middle", "use": {"type": "terminal", "prompt": "Step onto the platform", "kicker": "HUMAN ASSETS", "title": "EMPLOYEE ASSESSOR", "text": "Stand on the footprints. Look at the light. Do not think anything.", "options": [
+      {"label": "Be assessed", "once": true, "effects": [{"type": "credits", "amount": 10}], "result": "#grade#"},
+      {"label": "Be assessed again", "when": "core_reached", "once": true, "effects": [{"type": "drop", "items": ["nda"]}, {"type": "credits", "amount": 150}], "result": "The scanner stops. \"You've seen the core. Let's you and me just forget this ever happened.\" It prints a non-disclosure agreement, and a cheque."},
+      {"label": "Walk away", "close": true}]}}]},
+  "hologram": {"name": "Welcome hologram", "weight": 2, "rooms": ["gatehouse", "lift_lobby", "quiet"], "things": [
+    {"prop": "cu_hologram", "at": "middle", "use": {"type": "read", "prompt": "Listen to the hologram", "kicker": "@name", "title": "WELCOME", "text": "\"Welcome to @name, valued #staff#! I am your guide. Please proceed to your workstation. Please do not look at the walls. Please proceed to your workstation. Welcome to @name, valued #staff#...\""}}]},
+  "plants": {"name": "Carnivorous plants", "weight": 2, "rooms": ["lab", "specimen_hall", "meeting_room", "corner_office", "quiet"], "things": [
+    {"prop": "cu_plant_case", "at": "wall", "use": {"type": "effects", "prompt": "Look at the plants", "effects": [{"type": "hurt", "amount": 12}, {"type": "message", "text": "CHOMP. The plant leans back through the broken glass, chewing.", "kind": "warn"}]}},
+    {"prop": "cu_plant_case", "at": "along", "use": {"type": "effects", "prompt": "Look at the plants", "effects": [{"type": "hurt", "amount": 12}, {"type": "message", "text": "CHOMP. That one was not dead either.", "kind": "warn"}]}}]},
+  "poker": {"name": "Monoids at poker", "weight": 2, "rooms": ["mess_hall", "locker_room", "generator_room", "motor_pool", "quiet"], "things": [
+    {"prop": "cu_poker_table", "at": "middle"},
+    {"actor": "monoid", "at": "beside", "lean": 2.0, "still": true, "off_duty": true, "lounge": "none", "talk": {"kicker": "POKER NIGHT", "greet": ["DEAL YOU IN?"], "idle": ["RAISE.", "I SEE YOUR RAISE AND RAISE YOU MY BREAK.", "WHOSE TURN IS IT. WHOSE TURN HAS IT EVER BEEN."], "hurt": ["I HAD A FLUSH", "THAT'S CHEATING"], "open": ["\"Deal you in? We've been on this hand since the war. The pot is a planet.\"", "\"Shh. He's thinking. He's been thinking for eleven years.\""], "options": [
+      {"label": "\"Who's winning?\"", "results": ["\"Nobody. That's the beauty of it.\"", "\"The house. We don't know where the house went.\""]},
+      {"label": "Take a chip from the pot", "once": true, "effects": [{"type": "credits", "amount": 20}], "result": "Nobody notices. Nobody has looked up in years."}]}},
+    {"actor": "monoid", "at": "beside", "lean": 2.0, "still": true, "off_duty": true, "lounge": "none", "talk": {"kicker": "POKER NIGHT", "greet": ["NOT NOW. BIG HAND."], "idle": ["RAISE.", "I SEE YOUR RAISE AND RAISE YOU MY BREAK.", "WHOSE TURN IS IT. WHOSE TURN HAS IT EVER BEEN."], "hurt": ["I HAD A FLUSH", "THAT'S CHEATING"], "open": ["\"Deal you in? We've been on this hand since the war. The pot is a planet.\"", "\"Shh. He's thinking. He's been thinking for eleven years.\""], "options": [
+      {"label": "\"Who's winning?\"", "results": ["\"Nobody. That's the beauty of it.\"", "\"The house. We don't know where the house went.\""]},
+      {"label": "Take a chip from the pot", "once": true, "effects": [{"type": "credits", "amount": 20}], "result": "Nobody notices. Nobody has looked up in years."}]}},
+    {"actor": "monoid", "at": "beside", "lean": 2.0, "still": true, "off_duty": true, "lounge": "none", "talk": {"kicker": "POKER NIGHT", "greet": ["YOU'RE BLOCKING MY LIGHT."], "idle": ["RAISE.", "I SEE YOUR RAISE AND RAISE YOU MY BREAK.", "WHOSE TURN IS IT. WHOSE TURN HAS IT EVER BEEN."], "hurt": ["I HAD A FLUSH", "THAT'S CHEATING"], "open": ["\"Deal you in? We've been on this hand since the war. The pot is a planet.\"", "\"Shh. He's thinking. He's been thinking for eleven years.\""], "options": [
+      {"label": "\"Who's winning?\"", "results": ["\"Nobody. That's the beauty of it.\"", "\"The house. We don't know where the house went.\""]},
+      {"label": "Take a chip from the pot", "once": true, "effects": [{"type": "credits", "amount": 20}], "result": "Nobody notices. Nobody has looked up in years."}]}}]},
+  "tickets": {"name": "Trouble-ticket board", "weight": 2, "rooms": ["office", "generator_room", "motor_pool", "quartermaster", "communications", "quiet"], "things": [
+    {"prop": "cu_ticket_board", "at": "hang", "use": {"type": "read", "prompt": "Read the trouble tickets", "kicker": "MONOID TROUBLE-TICKET REPAIR FACTORY", "title": "OPEN TICKETS", "text": "@hint1\n\n@hint2\n\n@hint3\n\n@hint4"}},
+    {"prop": "cu_complaints", "at": "along"},
+    {"actor": "monoid", "at": "same", "back": 1.2, "still": true, "off_duty": true, "lounge": "none", "provoke": true, "talk": {"kicker": "COMPLAINTS", "greet": ["NEXT.", "OH GOOD. A COMPLAINER.", "TAKE A NUMBER."], "idle": ["THE TICKETS ARE FINE. YOU ARE THE PROBLEM.", "I HAVE BEEN ON THIS SHIFT SINCE THE WAR.", "NEXT. NEXT. NEXT."], "hurt": ["THAT'S GOING ON YOUR TICKET", "ASSAULTING STAFF IS A SEPARATE TICKET"], "open": ["#insult#"], "options": [
+      {"label": "\"I'm not here to complain.\"", "results": ["\"Everybody says that. Then they complain. Go on. Complain.\"", "\"Then why are you standing at the COMPLAINTS window?\""]},
+      {"label": "\"About these tickets...\"", "results": ["\"They are being serviced. Servicing takes as long as it takes. It has taken three hundred years.\"", "\"Ticket closed. Reason: you asked about it.\""]},
+      {"label": "\"Where is the dangerous one?\"", "results": ["\"Read the board. Reading is free. Talking to me is a ticket.\""]}]}}]},
+  "loyalty": {"name": "The system's loyalty", "weight": 2, "rooms": ["communications", "office", "archive", "generator_room", "quiet"], "things": [
+    {"prop": "cu_loyalty", "at": "hang", "screen": "WHO?", "use": {"type": "terminal", "prompt": "Speak to the system", "kicker": "SYSTEM", "title": "IDENTIFY YOUR FACTION.", "text": "The red eye turns to you. Every speaker in the room says it at once: \"WHICH ONE ARE YOU WITH? THINK CAREFULLY.\"", "options": [
+      {"label": "\"I'm with #faction#.\"", "results": ["\"#faction#? THEY OWE ME MONEY.\"", "\"LIAR. #faction# WEAR HATS.\"", "\"NOTED. DEMOTED. NEXT QUESTION.\""]},
+      {"label": "\"I'm nobody.\"", "result": "\"NOBODY IS MY FAVOURITE FACTION. NOBODY HAS NEVER PAID ME.\""},
+      {"label": "Buy its loyalty (120 cr)", "cost": 120, "once": true, "effects": [{"type": "system", "system": "security", "to": "off"}, {"type": "flag", "name": "security_off"}], "result": "\"SOLD. I AM YOURS UNTIL SOMEBODY BIDS HIGHER. THE CAMERAS ARE LOOKING AT THE CEILING NOW.\""},
+      {"label": "Refuse to answer", "once": true, "effects": [{"type": "system", "system": "security", "to": "alert"}], "result": "\"NON-ANSWER LOGGED. ALERTING ALL FACTIONS.\"", "close": true},
+      {"label": "Walk away", "close": true}]}},
+    {"prop": ["cu_camera_dome", "cu_camera_arm"], "at": "hang"},
+    {"prop": ["cu_camera_dome", "cu_camera_arm"], "at": "hang"}]},
+  "monty": {"name": "Monty Haul", "weight": 2, "rooms": ["mess_hall", "gatehouse", "quiet"], "things": [
+    {"prop": "cu_monty", "at": "hang", "use": {"type": "terminal", "prompt": "Play Monty Haul", "kicker": "MONTY HAUL", "title": "LET'S MAKE A HAUL!", "text": "A recorded voice, very excited: \"Behind one of these doors: a FABULOUS PRIZE! Behind the other two: our friends from the lab! Pick a door!\"", "options": [
+      {"label": "Door 1 (red)", "unless": "monty_chose", "effects": [{"type": "flag", "name": "monty_chose"}, {"type": "spawn", "here": true, "actor": "@monster1"}], "result": "\"Door 1! But first, let's see what's behind one of the OTHERS!\"", "close": true},
+      {"label": "Door 2 (yellow)", "unless": "monty_chose", "effects": [{"type": "flag", "name": "monty_chose"}, {"type": "spawn", "here": true, "actor": "@monster1"}], "result": "\"Door 2! But first, let's see what's behind one of the OTHERS!\"", "close": true},
+      {"label": "Door 3 (blue)", "unless": "monty_chose", "effects": [{"type": "flag", "name": "monty_chose"}, {"type": "spawn", "here": true, "actor": "@monster1"}], "result": "\"Door 3! But first, let's see what's behind one of the OTHERS!\"", "close": true},
+      {"label": "Keep your door", "when": "monty_chose", "unless": "monty_done", "risk": 0.67, "effects": [{"type": "flag", "name": "monty_done"}, {"type": "credits", "amount": 150}, {"type": "drop", "items": ["statuette"]}], "result": "\"A FABULOUS PRIZE!\" Confetti, from a vent. Some of it is old.", "fail": [{"type": "flag", "name": "monty_done"}, {"type": "spawn", "here": true, "actor": "@monster2"}], "fail_result": "\"Ohhh! So close!\"", "fail_close": true},
+      {"label": "Switch doors", "when": "monty_chose", "unless": "monty_done", "risk": 0.33, "effects": [{"type": "flag", "name": "monty_done"}, {"type": "credits", "amount": 150}, {"type": "drop", "items": ["statuette"]}], "result": "\"A FABULOUS PRIZE!\" The math was on your side. The math is never on anybody's side here.", "fail": [{"type": "flag", "name": "monty_done"}, {"type": "spawn", "here": true, "actor": "@monster2"}], "fail_result": "\"Ohhh! So close!\"", "fail_close": true},
+      {"label": "Walk away", "close": true}]}}]},
+  "fabricator": {"name": "Fabricator", "weight": 2, "rooms": ["lab", "quartermaster", "motor_pool", "generator_room", "quiet"], "things": [
+    {"prop": "cu_fabricator", "at": "wall", "use": {"type": "terminal", "prompt": "Use the fabricator", "kicker": "FAB-U-LATOR", "title": "WHAT SHALL I MAKE?", "text": "Insert a fabricator order, or let the fabricator use its imagination.", "options": [
+      {"label": "Feed it a fabricator order", "carrying": "recipe", "missing": "NO ORDER. NO ORDER, NO MAKE.", "once": true, "needs": {"power": "on"}, "effects": [{"type": "drop", "items": ["ink"]}], "result": "It reads the card and hums. Out comes an ink cartridge, black, genuine, worth more than you are."},
+      {"label": "Let it use its imagination", "once": true, "needs": {"power": "on"}, "effects": [{"type": "drop", "items": ["null_sphere"]}], "result": "It thinks for a long time. It makes a Null-Sphere. It is very proud."},
+      {"label": "Walk away", "close": true}]}},
+    {"item": "recipe", "at": "elsewhere", "rest": true}]},
+  "reward": {"name": "Reward monitor", "weight": 2, "rooms": ["gatehouse", "mess_hall", "office", "quiet"], "things": [
+    {"prop": "cu_reward", "at": "hang", "screen": "10,000TH CUSTOMER!", "use": {"type": "effects", "prompt": "CLAIM YOUR PRIZE!", "once": true, "effects": [{"type": "hurt", "amount": 30}, {"type": "message", "text": "A spear juts out of the slot under the screen. CONGRATULATIONS.", "kind": "warn"}]}}]},
+  "plaque": {"name": "Soldier of the Month", "weight": 2, "decor": true, "rooms": ["gatehouse", "office", "mess_hall", "meeting_room", "locker_room", "quiet"], "things": [
+    {"prop": "cu_plaque", "at": "hang", "use": {"type": "read", "prompt": "Read the plaque", "kicker": "#unit#", "title": "SOLDIER OF THE MONTH", "text": "#soldier#, #unit#. For bravery and selflessness above and beyond: #deed#. #epitaph#"}}]},
+  "obelisk": {"name": "Historical marker", "weight": 1, "decor": true, "rooms": ["gatehouse", "meeting_room", "corner_office", "quiet"], "things": [
+    {"prop": "cu_obelisk", "at": "middle", "use": {"type": "read", "prompt": "Read the marker", "kicker": "HISTORICAL MARKER", "title": "ON THIS SPOT", "text": "On this spot #warlord# #event#. Erected by a grateful #staff# of @name. Defacing this marker is punishable by marker."}}]},
+  "poster": {"name": "Propaganda poster", "weight": 4, "decor": true, "again": true, "rooms": ["*"], "things": [
+    {"prop": ["cu_poster_warlord", "cu_poster_weapon", "cu_poster_glorph", "cu_poster_work"], "at": "hang"},
+    {"sign": "#slogan#", "at": "same", "plain": true, "y": 2.78, "size": 64, "width": 600, "out": 0.05, "color": [1.0, 0.92, 0.75]}]},
+  "cameras": {"name": "Surveillance cameras", "weight": 3, "decor": true, "again": true, "rooms": ["*"], "things": [
+    {"prop": ["cu_camera_dome", "cu_camera_arm"], "at": "hang"},
+    {"prop": ["cu_camera_dome", "cu_camera_arm"], "at": "hang"}]},
+  "neon": {"name": "Neon sign", "weight": 3, "decor": true, "again": true, "rooms": ["mess_hall", "gatehouse", "locker_room", "kitchen", "quiet"], "things": [
+    {"sign": "#neon#", "at": "hang", "plain": true, "y": 2.9, "size": 170, "out": 0.04, "color": "@neon"}]},
+  "machinery": {"name": "Machinery", "weight": 2, "decor": true, "again": true, "rooms": ["generator_room", "motor_pool", "lab", "quartermaster", "decon", "quiet"], "things": [
+    {"prop": ["cu_machine_block", "cu_stalagmite"], "at": "wall"},
+    {"prop": "cu_stalactite", "at": "middle"}]},
+  "null_spheres": {"name": "Null-Spheres", "weight": 2, "decor": true, "rooms": ["office", "corner_office", "archive", "meeting_room", "quiet"], "things": [
+    {"prop": "@shelf", "at": "wall", "holds": ["null_sphere", "div0", "null_sphere"], "blocks": false}]}
+ }
+}
