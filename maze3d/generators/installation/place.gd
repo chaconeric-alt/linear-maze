@@ -12,11 +12,13 @@ extends RefCounted
 ##     taken in the order the corridors join its rooms. The way in is its first room, the core its last, behind the
 ##     vault door, which the core's lock shuts (on the generator's flag, or a card's colour).
 ##   - Within its block a room type takes the room that fits it best (InstallationFit), the quiet ones what is left.
-##   - Each room's things go in as written (InstallationPut); then what may stand there by its type's tiers (common,
-##     uncommon, rare and anomalous, each at its chance); then it is furnished for its purpose (the rooms generator's
-##     furnishing), as fully as its type's density says, with dressing in its corners if that says so; a quiet room is
-##     dressed in its corners. Then, as the rooms generator does: something on the balconies, windows, pools, the
-##     storeys above and below (their rooms quiet too).
+##   - The place's anomalies first, after its grand architecture (InstallationAnomalies: the anomaly budget, a room
+##     type's anomalous tier). Each room's things go in as written (InstallationPut); then what may stand there by its
+##     type's tiers (common, uncommon and rare, each at its chance); then it is furnished for its purpose (the rooms
+##     generator's furnishing), as fully as its type's density says, with dressing in its corners if that says so; a
+##     quiet room is dressed in its corners. Then its history (InstallationOverlays) and its names (InstallationNames);
+##     then, as the rooms generator does: something on the balconies, windows, pools, the storeys above and below
+##     (their rooms quiet too).
 ##   - The level is proved finishable (ProgrammeCheck); a seed whose is not, or that fits too few rooms, gives way to
 ##     the next.
 ##   - Its gate and its locked wing (the design's step 4, the mission graph on any geometry): the form decides where
@@ -35,7 +37,8 @@ const TRIES := 40
 const QUIET := 0.25              # of the rooms, about this many stand quiet
 const CELLS := 110.0             # map cells for each room wanted (the rooms generator's own: ten on 36 by 28)
 const CORE_DOOR := "door_vault"
-const TIERS := {"common": 0.6, "uncommon": 0.3, "rare": 0.1, "anomalous": 0.04}     # the chance of each thing of a tier
+const TIERS := {"common": 0.6, "uncommon": 0.3, "rare": 0.1}     # the chance of each thing of a tier (an anomalous one:
+                                                                # the place's anomaly budget, InstallationAnomalies)
 const DENSITY := {"sparse": [0.4, 0, 2], "normal": [1.0, 0, 2], "cluttered": [1.0, 4, 1], "crowded": [1.0, 8, 1],
 	"crammed": [1.0, 0, 2]}      # how much of its purpose's furniture goes in, how much dressing besides, and where:
 	# in a corner (wall on two sides) or anywhere against a wall (one)
@@ -243,6 +246,8 @@ static func _fill(ctx: GenContext, written: Dictionary, arch: Dictionary, contra
 	var wing_at := InstallationPlace._card_room(ctx, where, sides["wing"]) if not sides["wing"].is_empty() else -1
 	var stray := InstallationGate.stray_card(ctx, written.get("installation", {}).get("gate", {}))
 	InstallationFeatures.place(ctx, where, arch, spine)      # grand architecture first: the rooms' things keep clear of it
+	InstallationAnomalies.lay(ctx, where, arch, InstallationContents.new(arch, contra, arch.get("words", {}),
+		Dice.derive(ctx.seed_value, "installation anomaly said"), ctx.rng))
 	for i in ctx.areas.size():
 		var a: Dictionary = ctx.areas[i]
 		ctx.stage("installation room %d %s" % [i, a["rect"].position])     # each room its own numbers
@@ -264,7 +269,7 @@ static func _fill(ctx: GenContext, written: Dictionary, arch: Dictionary, contra
 
 
 ## A written room's things put in (false if it cannot hold them all), then what may stand there by its type's tiers
-## ("contents": each thing of "common", "uncommon", "rare" and "anomalous" there at its tier's chance, TIERS), then its
+## ("contents": each thing of "common", "uncommon" and "rare" there at its tier's chance, TIERS), then its
 ## furniture for its purpose, as much as its "density" says, and dressing in its corners if it says so (DENSITY).
 static func _furnished(ctx: GenContext, i: int, a: Dictionary, room: Dictionary, things: Array, role: Dictionary) -> bool:
 	for t in things:

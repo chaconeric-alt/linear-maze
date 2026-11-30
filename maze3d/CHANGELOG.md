@@ -4,6 +4,19 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-11-30
 
+- **Step 6 of the grandeur build order, third set: the anomaly budget** (Eric, 30 Nov: "Let's go on to step 6!"; the design: "at most one memorable anomaly in a place, rarely two"; SPEC 6.4, 9).
+  - **No more anomalies room by room.** A room type's `anomalous` tier was drawn in every room at 0.04 (`TIERS`). It is not drawn there now.
+  - **The budget** (`defs/overlays.json` `anomaly_rules`; `InstallationAnomalies`, `generators/installation/anomalies.gd`). A place has an anomaly six times in ten (`budget` `first`) and, with one, a second one time in eight (`second`), never more. It is drawn from a stream of its own, after the grand architecture and before the rooms' things.
+  - **Each one is a set piece**:
+    - in a written room whose type has an anomalous tier: not the way in or the core, not a room with a name look, and only one with room for it;
+    - one of that tier alone, on the free floor nearest the room's middle, with the floor all round it kept clear so it can be walked round (and never cuts the room in two);
+    - tagged `anomaly`, so a history passing over it leaves it be;
+    - the room lit half out, flickering, a pale violet (`look`);
+    - a memo about it against a wall ("Three staff report that it was facing the other way this morning. Staff are reminded that it does not face."), tagged `anomaly_memo`.
+  - **The schema** knows `anomaly_rules` (`budget`, `look`, `words`). The overlays, names and anomaly rules are now checked in one function of their own (`SchemaSettings._history`).
+  - **An Installation's test** has one new check over its 24 worlds (`History.anomalies`): two at most in a world; each of its room's type's anomalous tier, in a written room that may have it, with floor all round it, its room lit for it (unless a history came over it), its memo in the room. It counts a set piece in 14 of the 24 worlds, 15 in all, two in one. The tiers check is word for word as it was: anomalous in 15 of 222 written rooms, under its one in ten.
+  - **Baseline item81:** 32 runs, 4411 checks, none failing. Changed: An Installation, its one new check. Every other level is as it was, line for line (the button's level at seed 5 drew no anomaly).
+
 - **Step 6 of the grandeur build order, second set: names that change the look** (Eric, 30 Nov: "Let's go on to step 6!"; SPEC 6.3, 6.4, 9).
   - **Name looks** (`defs/overlays.json` `name_looks`, `name_rules`; `InstallationNames`, `generators/installation/names.gd`). A name look is a word ("Crimson", "Abandoned") and a history's look in small: lights, stripped or charred furniture, dressing. HaveNot's seven: crimson, abandoned (half its lights out and failing, stripped, debris and rubble), blue, golden, green, dark and white.
     - **A written room** (not the way in or the core) has one in eight as it is written, from a stream of the setting's own: "Red Collaboration Floor". The word is in its name before anything is said of it, so the announcements, memos and the gate's name all say it. Its programme room carries the look's id as `look`, and the placer lays it.

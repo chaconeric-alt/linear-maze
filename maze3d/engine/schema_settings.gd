@@ -31,6 +31,9 @@ const OVERLAY_LAYERS := ["second"]                               # defs "overlay
 const NAME_LOOK := ["word", "weight", "look", "strip", "char", "dressing"]    # defs "name_looks": a name that changes the look
 const NAME_LOOK_LOOK := ["lights"]
 const NAME_CHANCES := ["written", "quiet"]                        # defs "name_rules" "chance"
+const ANOMALY_RULES := ["budget", "look", "words"]                # defs "anomaly_rules": the anomaly budget
+const ANOMALY_BUDGET := ["first", "second"]
+const ANOMALY_WORDS := ["memo_title", "memo"]
 const CORE_LOCK := ["when", "flag", "need", "color", "interlock"]
 const INTERLOCK := ["chance", "keys", "need"]                  # a core shut on two keys turned in two wings, at times
 const OCCUPANTS := ["per_room", "empty", "actors"]
@@ -44,7 +47,7 @@ const ARCH_WING := ["name", "corridor", "rooms"]
 const ARCH_STEP := ["role", "chance", "door_to", "next_to"]
 const KEYS := SETTING + SETTING_CLUSTERS + SETTING_CLUSTER + SPINE_STEP + CLUSTER + CLUSTER_ROOM + ROOM_TYPE + ROOM_FIT + ROOM_CONTENTS + CORE_LOCK + INTERLOCK \
 	+ OCCUPANTS + GATE + WAY_ROUND + CONTRADICTION + ARCHETYPE + ARCH_WINGS + ARCH_WING + ARCH_STEP + FEATURE + FEATURE_NEEDS + OVERLAY + OVERLAY_LOOK + OVERLAY_DRESSING + OVERLAY_CONTENTS + OVERLAY_WORDS + OVERLAY_LAYERS \
-	+ NAME_LOOK + NAME_LOOK_LOOK + NAME_CHANCES
+	+ NAME_LOOK + NAME_LOOK_LOOK + NAME_CHANCES + ANOMALY_RULES + ANOMALY_BUDGET + ANOMALY_WORDS
 
 
 ## Problems with what writes an installation: unknown keys, and ids named that the defs do not have.
@@ -72,14 +75,7 @@ static func check(defs: Dictionary) -> Array:
 		pairs.append_array([[f, FEATURE, "feature '%s'" % id], [f.get("needs", {}), FEATURE_NEEDS, "feature '%s', its needs" % id]])
 		if not str(f.get("kind", "")) in FEATURE_KINDS:
 			out.append("feature '%s': no kind '%s' (%s)" % [id, f.get("kind", ""), ", ".join(FEATURE_KINDS)])
-	for id in defs.get("overlays", {}):
-		out += SchemaSettings._overlay(defs, id, pairs)
-	pairs.append([defs.get("overlay_rules", {}).get("layers", {}), OVERLAY_LAYERS, "overlay_rules, layers"])
-	for id in defs.get("name_looks", {}):
-		var nl: Dictionary = defs["name_looks"][id]
-		pairs.append_array([[nl, NAME_LOOK, "name look '%s'" % id], [nl.get("look", {}), NAME_LOOK_LOOK, "name look '%s', look" % id]])
-		out += SchemaSettings._dressing(nl, "name look '%s'" % id, pairs)
-	pairs.append([defs.get("name_rules", {}).get("chance", {}), NAME_CHANCES, "name_rules, chance"])
+	out += SchemaSettings._history(defs, pairs)
 	for id in defs.get("settings", {}):
 		out += SchemaSettings._setting(defs, id, pairs)
 		for oid in defs["settings"][id].get("overlays", {}):
@@ -167,6 +163,23 @@ static func _overlay(defs: Dictionary, id: String, pairs: Array) -> Array:
 	for e in o.get("contents", {}).get("actors", []):
 		if not defs.get("actors", {}).has(str(e[0])):
 			out.append("%s: no actor '%s'" % [at, e[0]])
+	return out
+
+
+## A place's later life (SPEC 6.4): the overlays and their rules, the name looks and theirs, the anomaly budget's rules.
+static func _history(defs: Dictionary, pairs: Array) -> Array:
+	var out: Array = []
+	for id in defs.get("overlays", {}):
+		out += SchemaSettings._overlay(defs, id, pairs)
+	pairs.append([defs.get("overlay_rules", {}).get("layers", {}), OVERLAY_LAYERS, "overlay_rules, layers"])
+	for id in defs.get("name_looks", {}):
+		var nl: Dictionary = defs["name_looks"][id]
+		pairs.append_array([[nl, NAME_LOOK, "name look '%s'" % id], [nl.get("look", {}), NAME_LOOK_LOOK, "name look '%s', look" % id]])
+		out += SchemaSettings._dressing(nl, "name look '%s'" % id, pairs)
+	pairs.append([defs.get("name_rules", {}).get("chance", {}), NAME_CHANCES, "name_rules, chance"])
+	var ar: Dictionary = defs.get("anomaly_rules", {})
+	pairs.append_array([[ar, ANOMALY_RULES, "anomaly_rules"], [ar.get("budget", {}), ANOMALY_BUDGET, "anomaly_rules, budget"],
+		[ar.get("look", {}), NAME_LOOK_LOOK, "anomaly_rules, look"], [ar.get("words", {}), ANOMALY_WORDS, "anomaly_rules, words"]])
 	return out
 
 

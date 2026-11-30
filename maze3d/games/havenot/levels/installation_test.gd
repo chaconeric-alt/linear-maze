@@ -35,7 +35,7 @@ func run() -> void:
 		"written from the world's seed (%d): %s (%s), built to %s and now %s; the same seed writes it the same, another another" % [
 		seed_value, level.data.get("name", "?"), _kind(info), info.get("mandate", "?"), info.get("now", "?")])
 	var tally := {"rooms": 0, "quiet": 0, "tall": 0, "three": 0, "decks": 0, "storeys": 0, "worlds": 0, "written": 0, "wings": 0, "keyed": 0, "zones": 0,
-		"common": 0, "uncommon": 0, "rare": 0, "anomalous": 0, "density": {}, "features": {}, "history": {}, "names": {}}
+		"common": 0, "uncommon": 0, "rare": 0, "anomalous": 0, "density": {}, "features": {}, "history": {}, "names": {}, "odd": {}}
 	for id in InstallationSettings.ids():
 		_worlds(id)
 		_on_rooms(id, tally)
@@ -65,6 +65,10 @@ func run() -> void:
 		ns.get("written", 0), ns.get("quiet", 0), ", ".join(LM.defs.get("name_looks", {}).keys().filter(func(id: String) -> bool: return ns.has(id)).map(
 		func(id: String) -> String: return "%s %d" % [id, ns[id]])), ns.get("for", 0),
 		"" if ns.get("bad", []).is_empty() else "; not: " + "; ".join(ns["bad"].slice(0, 3))])
+	var od: Dictionary = tally["odd"]
+	say(od.get("bad", []).is_empty() and od.get("worlds", 0) > 0 and od.get("worlds", 0) < tally["worlds"],
+		"  the anomaly budget: a set piece in %d of the %d worlds (%d in all), two in %d, never more; each of its room's anomalous tier, with floor all round it, its room lit for it and its memo there%s" % [
+		od.get("worlds", 0), tally["worlds"], od.get("pieces", 0), od.get("two", 0), "" if od.get("bad", []).is_empty() else "; not: " + "; ".join(od["bad"].slice(0, 3))])
 	say(fs.get("hex", 0) > 0 and fs.get("tri", 0) > 0,
 		"  rooms on the slant: %d six-sided and %d triangular, each cut as it should be, no doorway opening on to a slant" % [fs.get("hex", 0), fs.get("tri", 0)])
 	var per := {}
@@ -157,6 +161,9 @@ func _on_rooms(arch_id: String, tally: Dictionary) -> void:
 		var named := History.names(lv, arch, tally["names"])         # (said over all the worlds, in run())
 		if named != "":
 			tally["names"]["bad"] = tally["names"].get("bad", []) + ["%s seed %d: %s" % [arch_id, s, named]]
+		var odd := History.anomalies(lv, arch, tally["odd"])            # (so is this)
+		if odd != "":
+			tally["odd"]["bad"] = tally["odd"].get("bad", []) + ["%s seed %d: %s" % [arch_id, s, odd]]
 		for r in lv["rooms"]:
 			tally["rooms"] += 1
 			tally["quiet"] += 0 if r.has("role") else 1

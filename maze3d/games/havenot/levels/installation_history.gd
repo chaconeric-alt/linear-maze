@@ -110,6 +110,41 @@ static func names(lv: Dictionary, arch: Dictionary, seen: Dictionary) -> String:
 	return ""
 
 
+## What is wrong with the world's anomalies (InstallationAnomalies), or "": two at most; each one of its room's type's
+## anomalous tier, in a written room not the way in or the core, with floor all round it; its room lit as the rules
+## say unless a history came over it; its memo in the same room. Counts into `seen` ("worlds": with one or more,
+## "two": with two, "pieces").
+static func anomalies(lv: Dictionary, arch: Dictionary, seen: Dictionary) -> String:
+	var pieces: Array = lv["things"].filter(func(t: Dictionary) -> bool: return str(t.get("tag", "")) == InstallationAnomalies.TAG)
+	if pieces.size() > 2:
+		return "%d anomalies" % pieces.size()
+	var under := {}
+	for o in lv.get("installation", {}).get("overlays", []):
+		for i in o["rooms"]:
+			under[i] = true
+	var look: Dictionary = LM.defs.get("anomaly_rules", {}).get("look", {}).get("lights", {})
+	for t in pieces:
+		var i := room_of(lv, t)
+		var r: Dictionary = lv["rooms"][i] if i >= 0 else {}
+		var role: Dictionary = arch.get("roles", {}).get(str(r.get("role", "")), {})
+		var tier: Array = role.get("contents", {}).get("anomalous", []).map(func(e: Variant) -> String:
+			return str(e.get("prop", "")) if e is Dictionary else str(e))
+		if not tier.has(str(t.get("prop", ""))) or role.get("way_in", false) or role.get("core", false):
+			return "an anomaly (%s) in %s, which may not have it" % [t.get("prop", "?"), r.get("name", "no room")]
+		for dy in [-1, 0, 1]:
+			for dx in [-1, 0, 1]:
+				if str(lv["map"][int(t["at"][1]) + dy]).substr(int(t["at"][0]) + dx, 1) == "#":
+					return "the anomaly in %s against a wall" % r["name"]
+		if not under.has(i) and look.keys().any(func(k: String) -> bool: return r.get("lights", {}).get(k) != look[k]):
+			return "the anomaly's room %s lit %s" % [r["name"], r.get("lights", {})]
+		if not lv["things"].any(func(m: Dictionary) -> bool: return str(m.get("tag", "")) == InstallationAnomalies.MEMO and room_of(lv, m) == i):
+			return "no memo of the anomaly in %s" % r["name"]
+	seen["pieces"] = int(seen.get("pieces", 0)) + pieces.size()
+	seen["worlds"] = int(seen.get("worlds", 0)) + (1 if not pieces.is_empty() else 0)
+	seen["two"] = int(seen.get("two", 0)) + (1 if pieces.size() == 2 else 0)
+	return ""
+
+
 ## Is the name one a history's words for a room could make ("#room#" any name)?
 static func said_as(name: String, words: String) -> bool:
 	for part in words.split("#room#", false):

@@ -2,6 +2,20 @@
  "overlay_rules": {
   "layers": {"second": 0.3}
  },
+ "anomaly_rules": {
+  "budget": {"first": 0.6, "second": 0.125},
+  "look": {"lights": {"dead": 0.5, "flicker": 0.2, "tint": [0.75, 0.6, 1.0, 0.55]}},
+  "words": {
+   "memo_title": ["MEMO: Do Not Move It", "MEMO: Re: The Item", "INCIDENT LOG (CLOSED)", "MEMO: Facilities Query"],
+   "memo": [
+    "It was here before the building. Facilities has been asked to work around it. Facilities has asked to be moved.",
+    "Nobody is to move it. Nobody is to ask why it is here. Nobody is to stand in front of it after dark.",
+    "Inventory has no record of it. Inventory has been asked to make a record of it. The record keeps changing.",
+    "Three staff report that it was facing the other way this morning. Staff are reminded that it does not face.",
+    "It has been removed four times. Please stop removing it. It does not like the removals team."
+   ]
+  }
+ },
  "name_rules": {
   "chance": {"written": 0.12, "quiet": 0.25}
  },
