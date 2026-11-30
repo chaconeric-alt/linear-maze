@@ -244,7 +244,16 @@ func _add(batches: Dictionary, tile: String, xf: Transform3D, x: int, y: int, ro
 			spec = spec.duplicate()
 			spec["range"] = spec.get("range", 8.0) + 6.0 * (storeys - 1)
 			spec["energy"] = spec.get("energy", 1.0) * (1.0 + 0.9 * (storeys - 1))
-		lights.make(spec, xf, room, li.get("flicker", 0.0), li.get("shadows", meta.get("kind", "") == "ceiling"), li.get("energy", 1.0))
+		lights.make(spec, xf, room, li.get("flicker", 0.0), li.get("shadows", meta.get("kind", "") == "ceiling"), li.get("energy", 1.0),
+			LevelBuilder.tint_of(li.get("tint", [])))
+
+
+## A room's lights' tint ([r, g, b], or with how much as a fourth: 0.6 if not said) as a colour whose alpha is how much;
+## none (alpha 0) if not given.
+static func tint_of(t: Variant) -> Color:
+	if not t is Array or (t as Array).size() < 3:
+		return Color(0, 0, 0, 0)
+	return Color(float(t[0]), float(t[1]), float(t[2]), float(t[3]) if t.size() > 3 else 0.6)
 
 
 ## Many boxes, one draw: each transform is a unit cube's.

@@ -4,7 +4,10 @@ extends RefCounted
 ## people and its words; what stands in its rooms by their tiers; how faithfully a layout form is kept and whether it
 ## has its shape; and the mission graph: its gate held without both its ways (its own and the way round), passed by
 ## either alone, with a short way back from its release, and its locked wing shut without its card; the core's two
-## keys in two clusters; a danger zone a detour off the way. (Its grand architecture: installation_grand.gd.)
+## keys in two clusters; a danger zone a detour off the way. (Its grand architecture: installation_grand.gd; its history,
+## and the people its history brings: installation_history.gd.)
+
+const History := preload("res://games/havenot/levels/installation_history.gd")
 
 
 ## What share of the ways the form meant ("form_ways") join their two rooms directly in the level.
@@ -170,7 +173,7 @@ static func wrong_on_rooms(arch: Dictionary, w: Dictionary, lv: Dictionary) -> S
 		return "the core is shut wrong (power %s, %s)" % ["off" if off else "on", z]
 	var allowed: Array = arch.get("occupants", {}).get("actors", []).map(func(e: Array) -> String: return str(e[0]))
 	for t in lv.get("things", []):
-		if t.has("actor") and not allowed.has(str(t["actor"])) and not in_zone(lv, t):
+		if t.has("actor") and not allowed.has(str(t["actor"])) and not in_zone(lv, t) and not History.brought(lv, t):
 			return "a %s lives there" % t["actor"]
 	var hashes := hashed(lv)
 	return "words not written out: %s" % hashes[0] if not hashes.is_empty() else ""

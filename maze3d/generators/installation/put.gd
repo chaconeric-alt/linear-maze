@@ -51,7 +51,7 @@ static func put(ctx: GenContext, a: Dictionary, t: Dictionary) -> bool:
 
 ## A free cell: against a wall if `by_wall` and the room has one free there, else any; (-1, -1) if none.
 static func _spot(ctx: GenContext, a: Dictionary, by_wall: bool) -> Vector2i:
-	var near := InstallationPut._by_doors(ctx)
+	var near := InstallationPut.by_doors(ctx)
 	var free: Array = InstallationPut.floor_of(ctx, a).filter(func(c: Vector2i) -> bool: return not ctx.used.has(c) and not near.has(c))
 	if by_wall:
 		var walled: Array = free.filter(func(c: Vector2i) -> bool: return InstallationPut._wall(ctx, c) >= 0)
@@ -71,7 +71,7 @@ static func _wall(ctx: GenContext, c: Vector2i) -> int:
 
 
 ## The cells beside a doorway, and the cell just inside each: kept clear so every way in stays open.
-static func _by_doors(ctx: GenContext) -> Dictionary:
+static func by_doors(ctx: GenContext) -> Dictionary:
 	var near := {}
 	for dc in ctx.door_cells:
 		var q: Vector2i = dc[0]
@@ -124,7 +124,7 @@ static func _beat(ctx: GenContext, a: Dictionary) -> Array:
 static func dress(ctx: GenContext, a: Dictionary, props: Array, most := 3, walls := 2) -> void:
 	if props.is_empty() or most <= 0:
 		return
-	var near := InstallationPut._by_doors(ctx)
+	var near := InstallationPut.by_doors(ctx)
 	var n := 0
 	for c in InstallationPut.floor_of(ctx, a):
 		var solid := 0

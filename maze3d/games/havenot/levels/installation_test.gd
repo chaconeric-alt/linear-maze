@@ -17,6 +17,7 @@ const FORM_WORLDS := 4           # worlds for each layout form, kept to and let 
 const FAITHFUL := 0.8            # of the ways a form means, the share that must join just their two rooms when kept to
 const Rooms := preload("res://games/havenot/levels/installation_rooms.gd")      # what it asks of the rooms geometry
 const Grand := preload("res://games/havenot/levels/installation_grand.gd")      # and of its grand architecture
+const History := preload("res://games/havenot/levels/installation_history.gd")  # and of its history
 
 
 func replaces_standard() -> bool:
@@ -34,7 +35,7 @@ func run() -> void:
 		"written from the world's seed (%d): %s (%s), built to %s and now %s; the same seed writes it the same, another another" % [
 		seed_value, level.data.get("name", "?"), _kind(info), info.get("mandate", "?"), info.get("now", "?")])
 	var tally := {"rooms": 0, "quiet": 0, "tall": 0, "three": 0, "decks": 0, "storeys": 0, "worlds": 0, "written": 0, "wings": 0, "keyed": 0, "zones": 0,
-		"common": 0, "uncommon": 0, "rare": 0, "anomalous": 0, "density": {}, "features": {}}
+		"common": 0, "uncommon": 0, "rare": 0, "anomalous": 0, "density": {}, "features": {}, "history": {}}
 	for id in InstallationSettings.ids():
 		_worlds(id)
 		_on_rooms(id, tally)
@@ -51,6 +52,12 @@ func run() -> void:
 	say(fs.get("machine_block", 0) > 0 and fs.get("fountain", 0) > 0 and fs.get("colonnade", 0) > 0 and fs.get("glass_ceiling", 0) > 0,
 		"  and %d machines, %d fountains, %d colonnades (%d columns) and %d glass ceilings" % [fs.get("machine_block", 0), fs.get("fountain", 0),
 		fs.get("colonnade", 0), fs.get("columns", 0), fs.get("glass_ceiling", 0)])
+	var hs: Dictionary = tally["history"]
+	var kinds: Array = LM.defs.get("overlays", {}).keys().filter(func(id: String) -> bool: return hs.get(id, 0) > 0)
+	say(kinds.size() >= 5 and hs.get("two", 0) > 0 and hs.get("two", 0) * 2 < tally["worlds"],
+		"  their histories: %d kinds of the %d over those worlds (%s), over %d rooms; two in %d worlds, one in the rest" % [
+		kinds.size(), LM.defs.get("overlays", {}).size(), ", ".join(kinds.map(func(id: String) -> String: return "%s %d" % [id, hs[id]])),
+		hs.get("rooms", 0), hs.get("two", 0)])
 	say(fs.get("hex", 0) > 0 and fs.get("tri", 0) > 0,
 		"  rooms on the slant: %d six-sided and %d triangular, each cut as it should be, no doorway opening on to a slant" % [fs.get("hex", 0), fs.get("tri", 0)])
 	var per := {}
@@ -103,8 +110,9 @@ func _worlds(arch_id: String) -> void:
 ## WORLDS seeds of one setting laid on the rooms generator's geometry, as the title screen's button lays them
 ## (InstallationPlace, SPEC 6.4): each laid out and finishable; every cluster with the rooms it must have, and every
 ## spine room; within a cluster, no two rooms that would fit better swapped; its core shut the way its power says (and
-## not reached without that key); its people its own; every word written out; its grand architecture only where its
-## needs are met and its rooms on the slant cut as they should be (Grand.wrong, Grand.angles); and its gate, its locked wing, the
+## not reached without that key); its people its own (or brought by its history); every word written out; its grand
+## architecture only where its needs are met and its rooms on the slant cut as they should be (Grand.wrong,
+## Grand.angles); its history laid as it says (History.wrong); and its gate, its locked wing, the
 ## core's two keys and its danger zone, if it has them, as they must be (Rooms.gate, interlock, detour). Adds what it
 ## saw to `tally`.
 func _on_rooms(arch_id: String, tally: Dictionary) -> void:
@@ -136,12 +144,15 @@ func _on_rooms(arch_id: String, tally: Dictionary) -> void:
 		var slant := Grand.angles(lv, tally["features"])
 		if slant != "":
 			bad.append("seed %d: %s" % [s, slant])
+		var past := History.wrong(lv, w, arch, tally["history"])
+		if past != "":
+			bad.append("seed %d: %s" % [s, past])
 		for r in lv["rooms"]:
 			tally["rooms"] += 1
 			tally["quiet"] += 0 if r.has("role") else 1
 			tally["tall"] += 1 if int(r.get("height", 1)) >= 2 else 0
 			tally["three"] += 1 if int(r.get("height", 1)) >= 3 else 0
-	say(bad.is_empty(), "%s on the rooms generator's geometry: %d worlds, each laid out and finishable, every cluster with the rooms it must have, no two of a cluster's rooms that would fit better swapped, its core shut the way its power says, its people its own, its grand architecture where its needs are met%s" % [
+	say(bad.is_empty(), "%s on the rooms generator's geometry: %d worlds, each laid out and finishable, every cluster with the rooms it must have, no two of a cluster's rooms that would fit better swapped, its core shut the way its power says, its people its own or its history's, its grand architecture where its needs are met, its history laid as it says%s" % [
 		arch_id, WORLDS, "" if bad.is_empty() else "; not: " + "; ".join(bad.slice(0, 3))])
 	say(graph["bad"].is_empty() and graph["by"].size() == 2,
 		"  its ways through on that geometry: in every world a loop (%d at least), its gate held shut without its own way and the way round, passed by either alone (a card in %d, security shut down in %d); the way round, taken, makes the gate a short way back (%d steps saved at least); a locked wing shut without its card in %d%s" % [

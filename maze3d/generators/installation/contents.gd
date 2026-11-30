@@ -54,7 +54,7 @@ func things(role: Dictionary) -> Array:
 	var span: Array = occ.get("per_room", [0, 2])
 	var n := rng.randi_range(int(span[0]), int(span[1])) + (1 if role.get("core", false) else 0)
 	for i in n:
-		out += _occupant(InstallationContents.weighted(occ.get("actors", []), contra.get("bias", {}), rng))
+		out += occupant(InstallationContents.weighted(occ.get("actors", []), contra.get("bias", {}), rng))
 	return out.filter(func(t: Dictionary) -> bool: return not t.is_empty())
 
 
@@ -93,7 +93,7 @@ func _stowed(item: String) -> Dictionary:
 
 ## Whoever lives there (see the top of this file): a monster; a robot in its station; or a robot about the room, its
 ## station empty against the wall.
-func _occupant(who: String) -> Array:
+func occupant(who: String) -> Array:
 	var station := str(_params.get("stations", {}).get(who, ""))
 	if who == "" or station == "":
 		return [{"actor": who}] if who != "" else []

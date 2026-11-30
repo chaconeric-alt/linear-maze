@@ -4,6 +4,33 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-11-30
 
+- **Step 6 of the grandeur build order, first set: a place's history** (Eric, 30 Nov: "Let's go on to step 6!"; SPEC 2.5, 4, 6.2, 6.4, 7). One or two layers of a later life over an installation's purpose: flooded, burned, overgrown, a cult moved in, a scavenger camp, robots still renovating.
+  - **Overlays** (`defs/overlays.json`; `InstallationOverlays`, `generators/installation/overlays.gd`). Each says:
+    - where it goes: `reach` a wing (one cluster's rooms) or the `place` here and there (each room at its `share`), at most `most` rooms, never the way in or the core, and only a room with four cells of free floor;
+    - how it looks: its `lights` laid over each room's (out, flickering, low, tinted), and `water` (the room's free floor flooded once the rest is in, what stands there left dry);
+    - what it takes away: `strip` (a share of the furniture gone), `char` (a share left a charred husk), `burn_out` (screen walls and machines burnt out: soot where they hung, a husk where they stood). Never a panel, anything used, tagged or holding something, a station or a monster;
+    - what it brings: `dressing` (on the floor, against a wall, in the corners, or beside the room's grand architecture, a cult's offerings); `contents` (monsters, in place of the room's own if it `swap`s, and loot);
+    - what is said: a line in the intro, PUBLIC ADDRESS lines among the place's, and a memo in one of its rooms.
+  - **Choosing.** A setting's `overlays` gives each its weight: the lab leans to renovation, the medical centre to overgrown, flooded and cult, the plant to flooded. A place has one, and a second three times in ten (`overlay_rules` `layers` `second`), drawn as it is written from a stream of its setting's own. A programme's installation (not on the rooms geometry) has none.
+  - **Nothing forced on the systems yet.** A burned wing's lights are out and its screens and machines burnt out, but its doors and panels work, so every proof holds as it did.
+  - **Stand-ins:** Mourners are the cult's robed mutants; the scavengers have gone, leaving their camp to the roaches.
+  - **A room's lights can be tinted** (`tint`, `[r, g, b]` or with how much; `LevelLights.make`, `LevelBuilder.tint_of`): its lamps drawn towards that colour. A history's look uses it; any room entry may.
+  - **The Aftermath kit** (`kits/aftermath`, `tools/blender/kits_aftermath.py`; `fittings` uses it). Seventeen pieces: scorch, soot, rubble and a charred husk; vines, weeds and a sapling; a tent, a bedroll, a fire in a drum and junk; scaffolding, a barrier with a lamp and plastic sheeting; a cult's sigil, banner and offerings. The scorch's ash is dark and small, so the burn reads black.
+  - **Nooks off a cut corner.** A lift's nook could be let into the rock beside a corner cut from a room on the slant, opening a way on to it. Step 5's test never saw one; a flooded room moved a lift down into one. `GenContext.cut` now keeps nooks off them. The rooms generator's own levels (Mixed at seeds 5, 7, 11 and 22, every theme) are line for line as they were.
+  - **`InstallationPut.by_doors`** is public (the overlays count free floor with it); `InstallationContents.occupant` too.
+  - **Staff Only** has a new band, Aftermath (`tools/levels/staffonly_aftermath.py`): a room to each history, lit as that history lights its rooms (read from the game's overlays), with every piece of the kit between them, and the flooded room under water. It is laid out after the monsters, in the band that was spare, so nothing else moved.
+  - **An Installation's test** checks each world's history (`installation_history.gd`):
+    - one or two, not the same twice, each its setting's, over one room up to its `most`, never the way in or the core, no room under two;
+    - in each of its rooms: its lights, water if it floods, some of its dressing if it always brings some, none of what it burns out, one of whom it always brings;
+    - its memo in one of its rooms, its line in the intro;
+    - and the people check lets a history's monsters live in that history's rooms.
+    - That is in each setting's line, whose words grew ("its people its own or its history's, ..., its history laid as it says"). One new check counts them over the 24 worlds: all six kinds (flooded 6, burned 7, overgrown 5, cult 2, camp 7, renovation 6), over 106 rooms, two in 9 worlds.
+  - **Baseline item79:** 32 runs, 4409 checks, none failing. Changed:
+    - An Installation: each setting's line reworded (three checks), one new check.
+    - Staff Only: twelve more checks, for the six new rooms' doors (each opens, and can be stood in).
+    - The button's level at seed 5 (the medical centre) now has a cult in a wing. Its memo is read (one more check). Its fights: five more Mourner checks, one more Fouler; one fewer Custodian, two fewer Eggbot, one fewer Gladiator Roach.
+    - Every other level is as it was, line for line.
+
 - **Step 5 of the grandeur build order, third set: rooms on the slant** (Eric, 30 Nov: "Do the grand architecture"; SPEC 4, 6.2, 6.4, 7).
   - **Six-sided and triangular rooms** (`RoomAngles`, `generators/rooms/angles.gd`). The rooms generator's `shapes` param `angled` is the chance a plain or eight-sided room (five cells across or more, on a layout form, not the way in or the core) is tried on the slant. It is tried after the corridors and doors are in, so the joins between rooms are as they were.
     - **Six-sided**, if all four corners can be cut back towards a point at either end of the room's long axis.

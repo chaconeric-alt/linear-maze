@@ -33,6 +33,7 @@
   "loot",
   "fittings",
   "grand",
+  "aftermath",
   "home",
   "anomalous"
  ],
@@ -47,7 +48,8 @@
   "defs/purposes.json",
   "defs/danger.json",
   "defs/settings.json",
-  "defs/features.json"
+  "defs/features.json",
+  "defs/overlays.json"
  ],
  "levels": [
   "levels/home.json",

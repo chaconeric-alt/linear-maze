@@ -71,6 +71,8 @@ static func _try(written: Dictionary, arch: Dictionary, contra: Dictionary, s: i
 	var sides := InstallationGate.lay(ctx, prog, written.get("installation", {}).get("gate", {}))
 	if not sides["ok"] or not InstallationPlace._fill(ctx, written, arch, contra, where, sides):
 		return {}
+	var history := InstallationOverlays.lay(ctx, where, written.get("installation", {}).get("overlays", []),
+		InstallationContents.new(arch, contra, arch.get("words", {}), Dice.derive(s, "installation history said"), ctx.rng))
 	ctx.stage("balconies")
 	Contents.balconies(ctx)                  # something worth the climb
 	ctx.stage("hazards")
@@ -82,6 +84,7 @@ static func _try(written: Dictionary, arch: Dictionary, contra: Dictionary, s: i
 	ctx.needed = InstallationPlace._needed(ctx, where)
 	Danger.zone(ctx)                         # a tempting detour: a danger zone in a quiet dead end, now and then
 	var out := InstallationPlace._level(RoomsGen.assemble(ctx), written, where, ctx, sides)
+	out["installation"]["overlays"] = history            # each with the rooms it lies over
 	if not ProgrammeCheck.solve(out).get("ok", false):
 		return {}
 	return out if InstallationGate.holds(out, sides["wing"], InstallationPlace._wing_rooms(ctx)) else {}

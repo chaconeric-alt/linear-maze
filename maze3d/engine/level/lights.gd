@@ -15,10 +15,13 @@ func _init(lv: Node3D, data: LevelData) -> void:
 	ld = data
 
 
-## A light from a spec ({"at": [x, y, z] in xf's space, "color", "energy", "range", "pulse"}), counted as room's.
-func make(spec: Dictionary, xf: Transform3D, room: String, flicker := 0.0, shadows := false, scale := 1.0) -> OmniLight3D:
+## A light from a spec ({"at": [x, y, z] in xf's space, "color", "energy", "range", "pulse"}), counted as room's;
+## `tint` (its alpha how much) colours it as its room's lights say (a room under a history, a name that colours it).
+func make(spec: Dictionary, xf: Transform3D, room: String, flicker := 0.0, shadows := false, scale := 1.0, tint := Color(0, 0, 0, 0)) -> OmniLight3D:
 	var l := OmniLight3D.new()
 	l.light_color = LM.col(spec.get("color"), Color.WHITE)
+	if tint.a > 0.0:
+		l.light_color = l.light_color.lerp(Color(tint.r, tint.g, tint.b), tint.a)
 	l.light_energy = spec.get("energy", 1.0) * scale
 	l.omni_range = spec.get("range", 8.0)
 	l.omni_attenuation = 1.0

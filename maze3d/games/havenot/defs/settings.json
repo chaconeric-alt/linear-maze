@@ -219,6 +219,14 @@
    "look": "atrium",
    "shapes": {
     "angled": 0.6
+   },
+   "overlays": {
+    "renovation": 3,
+    "cult": 2,
+    "overgrown": 2,
+    "flooded": 1,
+    "burned": 1,
+    "camp": 1
    }
   },
   "medical": {
@@ -467,6 +475,14 @@
    ],
    "shapes": {
     "angled": 0.35
+   },
+   "overlays": {
+    "overgrown": 2,
+    "flooded": 2,
+    "cult": 2,
+    "camp": 1,
+    "burned": 1,
+    "renovation": 1
    }
   },
   "reclamation": {
@@ -735,6 +751,13 @@
    "look": "works",
    "shapes": {
     "angled": 0.25
+   },
+   "overlays": {
+    "flooded": 3,
+    "burned": 2,
+    "camp": 2,
+    "overgrown": 1,
+    "renovation": 1
    }
   }
  },

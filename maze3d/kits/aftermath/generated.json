@@ -1,0 +1,212 @@
+{
+ "models": {
+  "af_banner": {
+   "blocks": false,
+   "model": "models/af_banner.glb",
+   "mount": "wall",
+   "name": "Banner",
+   "solid": [
+    1.5,
+    3.6,
+    0.2
+   ],
+   "type": "prop"
+  },
+  "af_barrier": {
+   "light": {
+    "at": [
+     0.7,
+     1.1,
+     0
+    ],
+    "color": [
+     1.0,
+     0.6,
+     0.2
+    ],
+    "energy": 0.4,
+    "pulse": 0.8,
+    "range": 4.0
+   },
+   "model": "models/af_barrier.glb",
+   "name": "Barrier",
+   "solid": [
+    1.8,
+    1.0,
+    0.5
+   ],
+   "type": "prop"
+  },
+  "af_bedroll": {
+   "model": "models/af_bedroll.glb",
+   "name": "Bedroll",
+   "type": "prop"
+  },
+  "af_charred": {
+   "model": "models/af_charred.glb",
+   "name": "Charred Furniture",
+   "solid": [
+    1.5,
+    0.8,
+    0.7
+   ],
+   "type": "prop"
+  },
+  "af_fire_barrel": {
+   "light": {
+    "at": [
+     0,
+     1.3,
+     0
+    ],
+    "color": [
+     1.0,
+     0.62,
+     0.3
+    ],
+    "energy": 1.6,
+    "pulse": 0.35,
+    "range": 8.0
+   },
+   "model": "models/af_fire_barrel.glb",
+   "name": "Fire Barrel",
+   "solid": [
+    0.65,
+    1.0,
+    0.65
+   ],
+   "type": "prop"
+  },
+  "af_junk": {
+   "model": "models/af_junk.glb",
+   "name": "Salvage",
+   "solid": [
+    1.3,
+    0.95,
+    1.1
+   ],
+   "type": "prop"
+  },
+  "af_offering": {
+   "light": {
+    "at": [
+     0,
+     0.3,
+     0
+    ],
+    "color": [
+     1.0,
+     0.62,
+     0.3
+    ],
+    "energy": 0.35,
+    "pulse": 0.3,
+    "range": 3.5
+   },
+   "model": "models/af_offering.glb",
+   "name": "Offerings",
+   "type": "prop"
+  },
+  "af_rubble": {
+   "model": "models/af_rubble.glb",
+   "name": "Rubble",
+   "solid": [
+    1.3,
+    0.9,
+    1.1
+   ],
+   "type": "prop"
+  },
+  "af_sapling": {
+   "model": "models/af_sapling.glb",
+   "name": "Sapling",
+   "solid": [
+    0.6,
+    3.4,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "af_scaffold": {
+   "model": "models/af_scaffold.glb",
+   "name": "Scaffolding",
+   "solid": [
+    1.9,
+    3.6,
+    1.1
+   ],
+   "type": "prop"
+  },
+  "af_scorch": {
+   "model": "models/af_scorch.glb",
+   "name": "Scorch Mark",
+   "type": "prop"
+  },
+  "af_sheeting": {
+   "blocks": false,
+   "model": "models/af_sheeting.glb",
+   "mount": "wall",
+   "name": "Dust Sheeting",
+   "solid": [
+    3.8,
+    3.75,
+    0.2
+   ],
+   "type": "prop"
+  },
+  "af_sigil": {
+   "light": {
+    "at": [
+     0,
+     0.4,
+     0
+    ],
+    "color": [
+     1.0,
+     0.1,
+     0.05
+    ],
+    "energy": 0.5,
+    "pulse": 0.5,
+    "range": 4.5
+   },
+   "model": "models/af_sigil.glb",
+   "name": "Sigil",
+   "type": "prop"
+  },
+  "af_soot": {
+   "model": "models/af_soot.glb",
+   "mount": "wall",
+   "name": "Soot",
+   "type": "prop"
+  },
+  "af_tent": {
+   "model": "models/af_tent.glb",
+   "name": "Tent",
+   "solid": [
+    1.8,
+    1.35,
+    2.6
+   ],
+   "type": "prop"
+  },
+  "af_vines": {
+   "blocks": false,
+   "model": "models/af_vines.glb",
+   "mount": "wall",
+   "name": "Creepers",
+   "solid": [
+    3.8,
+    3.95,
+    0.25
+   ],
+   "type": "prop"
+  },
+  "af_weeds": {
+   "model": "models/af_weeds.glb",
+   "name": "Weeds",
+   "type": "prop"
+  }
+ },
+ "tiles": {}
+}

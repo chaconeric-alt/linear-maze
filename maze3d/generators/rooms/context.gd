@@ -72,6 +72,7 @@ var ramps: Array = []
 var windows: Array = []
 var taken: Dictionary = {}        # cells that furniture must leave alone
 var is_diag: Dictionary = {}
+var cut: Dictionary = {}          # cells cut away from a room on the slant (RoomAngles): rock, and none let in beside them
 var upstairs: Array = []          # [cell, level, unit]: places on a balcony where something could stand
 # contents
 var things: Array = []
@@ -242,13 +243,16 @@ func plain(c: Vector2i) -> bool:
 
 ## Where a lift (or a station) can stand: a nook of its own. A cell of rock with rock on three sides, opening on to the
 ## plain floor of a room the player can get to (one storey high for a lift, see nook_tall). It is let into the wall
-## there, never out in the room. Returns the floor cell in front of it, or (-1, -1).
+## there, never out in the room, nor beside a corner cut from a room on the slant. Returns the floor cell in front of it,
+## or (-1, -1).
 func nook_front(c: Vector2i) -> Vector2i:
 	if g[c.y][c.x] != "#" or is_win.has(c) or lift_at.has(c) or up[c.y][c.x] != "#":
 		return Vector2i(-1, -1)
 	var front := Vector2i(-1, -1)
 	for d in DIRS:
 		var n: Vector2i = c + d
+		if cut.has(n):                            # a way let in beside a cut corner would open on to it
+			return Vector2i(-1, -1)
 		if g[n.y][n.x] == "#" and not lift_at.has(n):
 			continue
 		if front.x >= 0 or not plain(n) or room_of[n.y][n.x] < 1 or (h0[n.y][n.x] != 1 and not nook_tall) or not seen.has(n):

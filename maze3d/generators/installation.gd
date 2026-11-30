@@ -12,8 +12,9 @@ extends RefCounted
 ## panel (it needs power) and the core's terminal; and its gate, with a way round it (InstallationWriter). From its
 ## contradiction (defs "contradictions", one of those the setting lists): what it was for and what it does now, which
 ## monsters it favours, and its words. The words (InstallationWords) give its name, the intro, the memos, the
-## announcements heard on entering some rooms, and the core's directive. Every choice comes from streams of this seed of
-## their own (Dice.derive).
+## announcements heard on entering some rooms, and the core's directive. Laid on the rooms generator's geometry, it
+## has a history or two over its purpose (InstallationOverlays: flooded, burned, a cult ...), whose words are among its
+## own. Every choice comes from streams of this seed of their own (Dice.derive).
 class_name InstallationGen
 
 const FIXED := ["place", "firm", "staff", "core", "name"]      # words chosen once for the whole installation, in order
@@ -40,6 +41,9 @@ static func write(level: Dictionary, seed_value: int, on_rooms := false) -> Dict
 	var w := InstallationWriter.new(arch, contra, words, said, Dice.derive(seed_value, "installation rooms"))
 	w.on_rooms = on_rooms
 	var prog := w.programme(systems)
+	var drawn := Dice.derive(seed_value, "installation history %s" % arch.get("id", ""))      # (one setting's, not another's)
+	var history: Array = InstallationOverlays.words(InstallationOverlays.choose(arch, drawn), words,
+		Dice.derive(seed_value, "installation history words")) if on_rooms else []      # a programme's has none
 	var out: Dictionary = level.duplicate(true)
 	out.erase("archetype")
 	out.erase("setting")
@@ -47,6 +51,8 @@ static func write(level: Dictionary, seed_value: int, on_rooms := false) -> Dict
 	out["kit"] = arch.get("kit", out.get("kit", ""))
 	out["style"] = arch.get("style", out.get("style", "corridor"))
 	out["intro"] = "%s. %s" % [name, InstallationWords.line("slogan", words, said)]
+	for ow in history:
+		out["intro"] += (" " + str(ow["intro"])) if str(ow["intro"]) != "" else ""
 	out["systems"] = systems
 	out["programme"] = prog
 	out["triggers"] = out.get("triggers", []) + w.announcements(PA_ROOMS)
@@ -54,6 +60,8 @@ static func write(level: Dictionary, seed_value: int, on_rooms := false) -> Dict
 		{"text": "Leave the way you came in."}]
 	out["installation"] = {"archetype": arch_id, "contradiction": contra_id, "core_lock": w.core_lock,
 		"mandate": words["mandate"][0], "now": words["now"][0], "gate": w.gate}
+	if not history.is_empty():
+		out["installation"]["overlays"] = history
 	return out
 
 

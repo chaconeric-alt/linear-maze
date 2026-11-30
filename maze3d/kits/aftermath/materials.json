@@ -1,0 +1,275 @@
+{
+ "af_ash": {
+  "color": [
+   0.13,
+   0.125,
+   0.12
+  ],
+  "metal": 0.0,
+  "rough": 1.0
+ },
+ "af_blanket": {
+  "color": [
+   0.2,
+   0.25,
+   0.4
+  ],
+  "metal": 0.0,
+  "rough": 1.0
+ },
+ "af_bone": {
+  "color": [
+   0.82,
+   0.78,
+   0.66
+  ],
+  "metal": 0.0,
+  "rough": 0.8
+ },
+ "af_canvas": {
+  "color": [
+   0.42,
+   0.4,
+   0.27
+  ],
+  "grime": 0.8,
+  "metal": 0.0,
+  "rough": 0.95,
+  "shader": "worn"
+ },
+ "af_char": {
+  "color": [
+   0.035,
+   0.03,
+   0.028
+  ],
+  "metal": 0.0,
+  "rough": 0.95
+ },
+ "af_cloth": {
+  "color": [
+   0.42,
+   0.04,
+   0.05
+  ],
+  "grime": 0.5,
+  "metal": 0.0,
+  "rough": 0.9,
+  "shader": "worn"
+ },
+ "af_concrete": {
+  "color": [
+   0.5,
+   0.49,
+   0.46
+  ],
+  "grime": 0.8,
+  "metal": 0.0,
+  "rough": 0.9,
+  "shader": "worn"
+ },
+ "af_drum": {
+  "color": [
+   0.16,
+   0.24,
+   0.36
+  ],
+  "grime": 0.9,
+  "metal": 0.6,
+  "rough": 0.6,
+  "shader": "worn"
+ },
+ "af_ember": {
+  "color": [
+   1.0,
+   0.35,
+   0.08
+  ],
+  "emit": [
+   1.0,
+   0.3,
+   0.05
+  ],
+  "energy": 2.2,
+  "flicker": 0.25,
+  "pulse": 0.3,
+  "shader": "glow"
+ },
+ "af_flame": {
+  "color": [
+   1.0,
+   0.6,
+   0.15
+  ],
+  "emit": [
+   1.0,
+   0.5,
+   0.1
+  ],
+  "energy": 4.0,
+  "flicker": 0.6,
+  "pulse": 0.4,
+  "shader": "glow"
+ },
+ "af_fungus": {
+  "color": [
+   0.85,
+   0.8,
+   0.62
+  ],
+  "emit": [
+   0.55,
+   0.75,
+   0.35
+  ],
+  "energy": 0.5,
+  "pulse": 0.1,
+  "shader": "glow"
+ },
+ "af_galv": {
+  "color": [
+   0.62,
+   0.64,
+   0.66
+  ],
+  "grime": 0.5,
+  "metal": 0.8,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "af_leaf": {
+  "color": [
+   0.16,
+   0.36,
+   0.12
+  ],
+  "metal": 0.0,
+  "rough": 0.7
+ },
+ "af_leaf_dk": {
+  "color": [
+   0.08,
+   0.2,
+   0.07
+  ],
+  "metal": 0.0,
+  "rough": 0.8
+ },
+ "af_orange": {
+  "color": [
+   0.95,
+   0.38,
+   0.05
+  ],
+  "metal": 0.1,
+  "rough": 0.6
+ },
+ "af_rebar": {
+  "color": [
+   0.35,
+   0.17,
+   0.08
+  ],
+  "grime": 0.7,
+  "metal": 0.6,
+  "rough": 0.8,
+  "shader": "worn"
+ },
+ "af_sheet": {
+  "alpha": 0.35,
+  "color": [
+   0.85,
+   0.88,
+   0.9
+  ],
+  "shader": "glass"
+ },
+ "af_sigil": {
+  "color": [
+   0.7,
+   0.04,
+   0.03
+  ],
+  "emit": [
+   0.9,
+   0.05,
+   0.02
+  ],
+  "energy": 1.6,
+  "pulse": 0.35,
+  "shader": "glow"
+ },
+ "af_stem": {
+  "color": [
+   0.27,
+   0.19,
+   0.1
+  ],
+  "metal": 0.0,
+  "rough": 0.9
+ },
+ "af_wax": {
+  "color": [
+   0.9,
+   0.86,
+   0.72
+  ],
+  "metal": 0.0,
+  "rough": 0.6
+ },
+ "af_white": {
+  "color": [
+   0.9,
+   0.9,
+   0.88
+  ],
+  "metal": 0.1,
+  "rough": 0.6
+ },
+ "af_wood": {
+  "color": [
+   0.45,
+   0.32,
+   0.18
+  ],
+  "grime": 0.6,
+  "metal": 0.0,
+  "rough": 0.85,
+  "shader": "worn"
+ },
+ "gr_cable": {
+  "color": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "metal": 0.0,
+  "rough": 0.6
+ },
+ "gr_gilt": {
+  "color": [
+   0.82,
+   0.62,
+   0.26
+  ],
+  "grime": 0.35,
+  "metal": 0.95,
+  "rough": 0.28,
+  "shader": "worn"
+ },
+ "gr_glow_amber": {
+  "color": [
+   1.0,
+   0.7,
+   0.3
+  ],
+  "emit": [
+   1.0,
+   0.65,
+   0.25
+  ],
+  "energy": 2.4,
+  "pulse": 0.05,
+  "shader": "glow"
+ }
+}

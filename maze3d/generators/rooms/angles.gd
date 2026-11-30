@@ -123,6 +123,7 @@ static func _apply(ctx: GenContext, r: Rect2i, cuts: Array) -> void:
 			if e[1]:
 				ctx.g[c.y][c.x] = "#"
 				ctx.room_of[c.y][c.x] = -1
+				ctx.cut[c] = true
 			else:
 				ctx.diags.append({"at": [c.x, c.y], "corner": cut[0][0]})
 				ctx.taken[c] = true
