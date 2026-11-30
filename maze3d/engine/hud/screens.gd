@@ -9,6 +9,7 @@ var style: HudStyle
 var overlay: ColorRect
 var box: VBoxContainer
 var fit: HudFit             # centres the box in the window, and scrolls it when it is taller or wider than the window
+var threat := 0             # the threat level chosen for generated places (Threat; 0: the highest the world has opened)
 
 
 func _init(h: Hud, s: HudStyle) -> void:
@@ -108,8 +109,10 @@ func _easy_button(ez: Dictionary) -> Button:
 ## offers itself, under its own heading (the written installations: any, and each archetype). Three across, so a dozen
 ## still fit.
 func _generator_grid(gid: String) -> void:
-	var offer := GeneratedPlaces.of(gid, "RANDOM INSTALLATIONS", "Mixed")
+	var offer := GeneratedPlaces.of(gid, "RANDOM INSTALLATIONS", "Mixed", threat if threat <= Threat.opened() else 0)
 	box.add_child(style.label(offer["title"], 14, Color(0.7, 0.75, 0.75)))
+	if offer.get("threat", false) and Threat.opened() > 1:
+		box.add_child(_threat_row())
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 8)
@@ -122,6 +125,21 @@ func _generator_grid(gid: String) -> void:
 		grid.add_child(bt)
 	for p in offer["places"]:
 		add.call("▸ %s" % p[0], p[1])
+
+
+## A button for each threat level the world has opened (Threat), the one chosen marked; choosing one shows the title
+## again with the places at that level.
+func _threat_row() -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	var now := threat if threat > 0 and threat <= Threat.opened() else Threat.opened()
+	for n in range(1, Threat.opened() + 1):
+		var bt := style.button(("● " if n == now else "") + str(LM.game.get("threat", {}).get("label", "threat %d")) % n, func():
+			threat = n
+			title())
+		bt.add_theme_font_size_override("font_size", 15)
+		row.add_child(bt)
+	return row
 
 
 func pause() -> void:

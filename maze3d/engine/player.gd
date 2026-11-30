@@ -165,7 +165,7 @@ func shake(s: float) -> void:
 func hurt(amount: float, info: Dictionary = {}) -> void:
 	if dead or movement.dashing() and DamageTypes.canon(str(info.get("type", ""))) != "explosive":       # a dash outruns all but a blast
 		return
-	amount *= Game.take_scale() * (1.0 - natural_armor)
+	amount *= Game.take_scale() * Threat.here("damage") * (1.0 - natural_armor)
 	if armor > 0.0:
 		var soak: float = min(armor, amount * 0.6)
 		armor -= soak

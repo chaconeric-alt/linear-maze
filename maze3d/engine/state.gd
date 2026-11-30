@@ -161,6 +161,11 @@ func set_flag(name: String) -> bool:
 	return true
 
 
+## The world: its day, its flags, the bunker ("home"), the highest threat level opened ("threat", Threat).
+func world() -> Dictionary:
+	return data["world"]
+
+
 ## The world's day. It moves on by one when a character comes home alive (Main), and by a `pass_time` effect; a level
 ## catches up on the days since it was left as it is visited again (Restock).
 func day() -> int:

@@ -165,12 +165,36 @@ func _vault_and_lift() -> void:
 		say(false, "there is a vault door")
 	var dest := hm.destinations()
 	say(dest["built"].size() >= 3 and dest["wild"].size() >= 3, "the lift has somewhere to go (%d on record, %d unsurveyed)" % [dest["built"].size(), dest["wild"].size()])
+	_lift_threat(hm)
 	Debug.carry_anything = false                     # the game's own limits, for the armoury
 	var cfg := _outfit()
 	say(cfg["weapons"] == ["handgun", "scattergun"] and cfg["armor"] == 50.0 and cfg["ammo"]["shells"] > 0,
 		"leaving by the lift takes what was brought home, as far as two hands hold it: %s, armour %d, %s" % [cfg["weapons"], cfg["armor"], cfg["ammo"]])
 	await _loadout()
 	Debug.carry_anything = true
+
+
+## The lift's unsurveyed places at a threat level (Threat): the highest the world has opened, or one chosen below it;
+## a level not opened is not offered. The world's level is put back afterwards.
+func _lift_threat(hm: Home) -> void:
+	var was: Variant = State.world().get("threat")
+	State.world()["threat"] = 3
+	var lv_of := func() -> Array:
+		return hm.destinations()["wild"].filter(func(p: Array) -> bool: return str(p[1]).begins_with("gen:installation")).map(
+			func(p: Array) -> String: return str(p[1]).get_slice(":", 3))
+	var at_top: Array = lv_of.call()
+	hm.lift.threat = 2
+	var at_two: Array = lv_of.call()
+	hm.lift.threat = 5
+	var at_five: Array = lv_of.call()
+	hm.lift.threat = 0
+	if was == null:
+		State.world().erase("threat")
+	else:
+		State.world()["threat"] = was
+	say(not at_top.is_empty() and at_top.all(func(x: String) -> bool: return x == "3") and at_two.all(func(x: String) -> bool: return x == "2")
+		and at_five.all(func(x: String) -> bool: return x == "3"),
+		"  its written installations at the highest threat level opened (3), or at one chosen below it (2); one not opened (5) is not offered (%d places)" % at_top.size())
 
 
 ## The rack is the loadout: choose within two hands; a sling bought from the outfitter makes three; come home with that

@@ -81,7 +81,7 @@ func setup(lv: Level, def: Dictionary, entry: Dictionary) -> void:
 	d = def
 	e = entry
 	tag = e.get("tag", "")
-	hp = d.get("hp", 30.0) * e.get("hp_mul", 1.0)
+	hp = d.get("hp", 30.0) * e.get("hp_mul", 1.0) * Threat.scale(lv.data, "hp")      # (tougher at a higher threat level)
 	max_hp = hp
 	fixed = d.get("behavior", "chaser") == "turret"
 	_body()

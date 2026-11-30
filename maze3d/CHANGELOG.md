@@ -4,6 +4,23 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-11-30
 
+- **Step 7 of the grandeur build order, first set: threat levels** (Eric, 30 Nov: "the intention is for the character to find better armor and weapons and become able to fight more powerful monsters"; harder places are earned; SPEC 5.26, 6, 6.4, 9).
+  - **A place has a threat level** (`Threat`, `engine/threat.gd`; level key `threat`: `{"level", "cleared"}`; a place without one is level 1). The game's `threat` says what each level does: monsters' health times 1, 1.35, 1.8, 2.4, 3.1 (`ActorCore.setup`), and what the player takes times 1, 1.15, 1.35, 1.6, 1.9 (`Player.hurt`, before armour).
+  - **Harder places are earned.** A world starts with level 1 open (`State.world()` `threat`). Coming out alive from a place at the highest level open with its core reached opens the next, up to 5, and says so (`Threat.beaten`, from `Main` as an expedition ends alive). A death puts it back with the rest of the world.
+  - **Choosing.** The written installations' menu says it has levels, so its places are `gen:installation:<setting>:<level>` (`gen:installation::<level>` for any setting; `Main` hands the level to the generator).
+    - With more than one level open, the title screen has a button for each above them, the one chosen marked.
+    - The bunker's lift has a line, first among its unsurveyed places, to choose the next. The lift is now `HomeLift` (`engine/home/lift.gd`), moved out of `home.gd`, which hands over to it (`Home.destinations` is still there).
+    - A place's name says its level ("Regional Medical Centre, Threat 2").
+  - **Stronger monsters higher up.** A setting's `occupants` `actors` may be `[actor, weight, from]`, only at level `from` and above. In the written rooms, the quiet ones and the rooms generator's own people (`InstallationPlace.params`).
+    - The lab: Auditors from 2, Heavy Security Drones from 3, Bailiffs from 4, Foreclosure Units at 5.
+    - The medical centre: Sporecaps from 2, Shroud Stalkers and Bloodflies from 3, Rattlebacks at 5.
+    - The reclamation plant: Heavy Security Drones from 2, Foreclosure Units from 3, Rattlebacks from 4, Bailiffs at 5.
+  - **Fixed on the way:** the first objective read "reach the The Wellbeing Engine" when the core's name starts with "The".
+  - **Tests.**
+    - An Installation (`installation_threat.gd`): three new checks. Opening levels, both ways. Two worlds of each setting at threat 4, every monster one its setting allows there, the stronger kinds among them. A roach made at threat 3 has 43 health (24 at 1). The existing people check now also holds the 24 worlds at threat 1 to the people allowed at 1; its words are as they were.
+    - The bunker: one new check, the lift's written installations at the highest level open, at one chosen below it, never at one not open.
+  - **Baseline item82:** 32 runs, 4415 checks, none failing. Changed: An Installation (three new checks), the bunker (one). Every other level is as it was, line for line (the button's level at seed 5 has no threat level, so it is level 1).
+
 - **Step 6 of the grandeur build order, third set: the anomaly budget** (Eric, 30 Nov: "Let's go on to step 6!"; the design: "at most one memorable anomaly in a place, rarely two"; SPEC 6.4, 9).
   - **No more anomalies room by room.** A room type's `anomalous` tier was drawn in every room at 0.04 (`TIERS`). It is not drawn there now.
   - **The budget** (`defs/overlays.json` `anomaly_rules`; `InstallationAnomalies`, `generators/installation/anomalies.gd`). A place has an anomaly six times in ten (`budget` `first`) and, with one, a second one time in eight (`second`), never more. It is drawn from a stream of its own, after the grand architecture and before the rooms' things.

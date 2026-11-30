@@ -124,8 +124,9 @@ static func params(written: Dictionary, arch: Dictionary, contra: Dictionary, ba
 				styles.append(x)
 	p["styles"] = styles if not styles.is_empty() else p.get("styles", [])
 	var bias: Dictionary = contra.get("bias", {})
-	p["actors"] = arch.get("occupants", {}).get("actors", []).map(func(e: Array) -> Array:
-		return [str(e[0]), float(e[1]) * float(bias.get(e[0], 1.0))])
+	var lv := Threat.of(written)                   # (its people at its threat level: Threat)
+	p["actors"] = arch.get("occupants", {}).get("actors", []).filter(func(e: Array) -> bool: return e.size() < 3 or int(e[2]) <= lv) \
+		.map(func(e: Array) -> Array: return [str(e[0]), float(e[1]) * float(bias.get(e[0], 1.0))])
 	p["gallery_actors"] = p["actors"]
 	var loot: Array = []
 	for e in arch.get("loot", []):
@@ -234,6 +235,7 @@ static func _fill(ctx: GenContext, written: Dictionary, arch: Dictionary, contra
 	var prog: Dictionary = written.get("programme", {})
 	var spine: Array = prog.get("rooms", [])
 	var quiet := InstallationContents.new(arch, contra, arch.get("words", {}), Dice.derive(ctx.seed_value, "installation quiet words"), ctx.rng)
+	quiet.threat = Threat.of(written)
 	ctx.used[ctx.start] = true
 	ctx.things.append({"at": [ctx.start.x, ctx.start.y], "start": true, "face": "n"})
 	var lock: Dictionary = {}
@@ -365,13 +367,13 @@ static func _quiet(ctx: GenContext, a: Dictionary, block: Dictionary, quiet: Ins
 
 
 ## The level as the rooms generator assembled it, with the written level's own keys over it: its id, name, look,
-## words, systems, triggers, objectives and what was chosen; now also "geometry": "rooms"; "fits": each written room's
+## words, systems, triggers, objectives, threat level and what was chosen; now also "geometry": "rooms"; "fits": each written room's
 ## id -> what the fit saw of the room it got ([cells of floor, storeys]); and the layout form ("form", "follow", and
 ## "form_ways": the ways the form meant, before any was let go, as pairs of indices into the level's rooms): for the
 ## test; "gate": what the level says of its gate (InstallationGate.lay), {} for none; "wing": the locked wing and its
 ## card's colour ({"wing", "color"}), if its doors are laid (`sides`).
 static func _level(out: Dictionary, written: Dictionary, where: Array, ctx: GenContext, sides: Dictionary) -> Dictionary:
-	for k in ["id", "name", "kit", "style", "intro", "systems", "objectives"]:
+	for k in ["id", "name", "kit", "style", "intro", "systems", "objectives", "threat"]:
 		if written.has(k):
 			out[k] = written[k]
 	out["triggers"] = written.get("triggers", []) + out.get("triggers", [])

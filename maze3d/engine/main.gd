@@ -201,7 +201,7 @@ func _load(target: String, _attract: bool, back: Dictionary = {}) -> bool:
 func _level_data(id: String, back: Dictionary) -> Dictionary:
 	if not id.begins_with("gen:"):                   # a written programme is laid out now (ProgrammeGen), from the world's seed
 		return ProgrammeGen.entered(LM.levels.get(id, {}).duplicate(true), int(_args.get("seed", -1)), str(_args.get("dump", "")))
-	var bits := id.substr(4).split(":")            # gen:<generator>[:<theme>]
+	var bits := id.substr(4).split(":")            # gen:<generator>[:<theme>[:<threat level>]]
 	var g: Object = LM.generators.get(bits[0])
 	if g == null:
 		return {}
@@ -209,6 +209,7 @@ func _level_data(id: String, back: Dictionary) -> Dictionary:
 	if bits.size() > 1:
 		params.merge(LM.game.get("generator_themes", {}).get(bits[1], {}), true)
 		params["theme"] = bits[1]                    # (a generator with themes of its own reads which: InstallationGen)
+	if bits.size() > 2: params["threat"] = int(bits[2])     # (Threat; a generator that has levels reads it)
 	_seed = int(back.get("seed", _args.get("seed", randi())))      # (randi is drawn either way, as it always was)
 	var data: Dictionary = g.generate(_seed, params)
 	if _args.has("dump"):                            # --dump=file.json: keep the level that was generated
@@ -320,6 +321,7 @@ func _on_ended(info: Dictionary) -> void:
 	_in_run = false
 	State.run().erase("where")
 	if not dead:
+		Threat.beaten(level.data)                    # beaten at the highest threat level opened: the next opens
 		_settle()
 		State.pass_days(1)                           # home alive: a day goes by, and the places left behind catch up (Restock)
 		if player:

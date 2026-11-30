@@ -1730,6 +1730,15 @@
   "deal": 3,
   "take": 3
  },
+ "threat": {
+  "levels": 5,
+  "start": 1,
+  "hp": [1.0, 1.35, 1.8, 2.4, 3.1],
+  "damage": [1.0, 1.15, 1.35, 1.6, 1.9],
+  "label": "Threat %d",
+  "change": "Threat level %d: choose another",
+  "opened": "Threat level %d is open to you now: harder places, and better finds in them."
+ },
  "hacking": {
   "base": 0.1,
   "per_level": 0.05

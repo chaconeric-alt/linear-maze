@@ -6,7 +6,7 @@ extends Node3D
 ## Profile (engine/profile.gd): banked credits, the weapons and armour brought home, salvage, trophies, the
 ## furnishings bought and where they were put, and whether the robot has been repaired. Putting furnishings down is
 ## HomeDecorating (engine/home/decorating.gd), a child of this node; making a new scavenger at the ledger is
-## HomeCreation (engine/home/creation.gd).
+## HomeCreation (engine/home/creation.gd); the lift is HomeLift (engine/home/lift.gd).
 ##
 ## What this bunker offers and says comes from the game's defs (games/<game>/defs/home.json, "home": {<level id>: {...}}):
 ##   "robot"      the actor that lies broken in the cradle until it is repaired
@@ -24,6 +24,7 @@ var robot: Node3D = null                 # the repaired robot (an Actor, off dut
 var decor: HomeDecorating
 var armoury: HomeArmoury                 # the rack as the loadout, and the outfitter (engine/home/armoury.gd)
 var creation: HomeCreation               # making a new scavenger (engine/home/creation.gd)
+var lift: HomeLift                       # where the lift goes, and at what threat level (engine/home/lift.gd)
 var _shown: Array = []                   # what is on the rack, the stand and in the trophy case
 var decorating: bool:
 	get:
@@ -41,6 +42,7 @@ func setup(lv: Level) -> void:
 	decor.setup(self)
 	armoury = HomeArmoury.new(self)
 	creation = HomeCreation.new(self)
+	lift = HomeLift.new(self)
 	show_off()
 	_robot()
 	Game.changed.emit()
@@ -240,7 +242,7 @@ func use_prop(_prop: Node, what: String) -> void:
 		"diagnostic", "cradle":
 			_cradle()
 		"lift":
-			_lift()
+			lift.open()
 
 
 ## The video radio: what is always on, and one of the rest.
@@ -350,48 +352,6 @@ func repair() -> bool:
 	return true
 
 
-## Where the lift goes: "built", the game's menu (an installation once, by its name), and "wild", every generator and
-## theme. Each is [label, what to start].
+## Where the lift goes (HomeLift, engine/home/lift.gd): "built" and "wild", each [label, what to start].
 func destinations() -> Dictionary:
-	var built: Array = []
-	for id in LM.game.get("menu", []):
-		if Installations.has(id):
-			built.append([Installations.name_of(id), id])
-		elif id != level.data.get("id", "home") and LM.levels.has(id):
-			built.append([LM.levels[id].get("name", id), id])
-	var wild: Array = []
-	for gid in LM.generators:                        # each generator's places, as the title screen offers them
-		wild += GeneratedPlaces.of(gid, "", word("lift_unnamed"))["places"]
-	return {"built": built, "wild": wild}
-
-
-func _lift() -> void:
-	var d := destinations()
-	var sub := func(title: String, list: Array) -> void:
-		var opts: Array = []
-		for it in list:
-			opts.append({"label": it[0], "do": go.bind(it[1])})
-		opts.append({"label": word("lift_back"), "do": _lift})
-		panel(word("lift_kicker"), title, word("lift_waiting"), opts)
-	say_panel("lift", word("lift_text"), [
-		{"label": word("lift_built"), "do": sub.bind(word("lift_built_title"), d["built"])},
-		{"label": word("lift_wild"), "do": sub.bind(word("lift_wild_title"), d["wild"])}])
-
-
-## Go there: a level, or an installation by its way in (asked which, when it has more than one).
-func go(id: String) -> void:
-	if Installations.has(id):
-		var ways := Installations.entrances(id)
-		if ways.size() <= 1:
-			go(Installations.start_of(id))
-			return
-		var opts: Array = []
-		for i in ways.size():
-			opts.append({"label": str(ways[i].get("name", "")), "do": go.bind(Installations.start_of(id, i))})
-		opts.append({"label": word("lift_back"), "do": _lift})
-		panel(word("lift_kicker"), Installations.name_of(id), word("lift_which_way"), opts)
-		return
-	Profile.sortie = true
-	if Game.hud.in_panel():
-		Game.hud.close_panel()
-	Game.hud.start_requested.emit(id)
+	return lift.destinations()

@@ -171,7 +171,8 @@ static func wrong_on_rooms(arch: Dictionary, w: Dictionary, lv: Dictionary) -> S
 		keys = [str(z["flag"].get("all", [""])[0])]
 	if off != (z.has("flag") and not keyed) or (keyed and off) or not ProgrammeCheck.solve(lv, {"withhold": keys})["missed"].has(core):
 		return "the core is shut wrong (power %s, %s)" % ["off" if off else "on", z]
-	var allowed: Array = arch.get("occupants", {}).get("actors", []).map(func(e: Array) -> String: return str(e[0]))
+	var allowed: Array = arch.get("occupants", {}).get("actors", []).filter(func(e: Array) -> bool:     # (at its threat level)
+		return e.size() < 3 or int(e[2]) <= Threat.of(lv)).map(func(e: Array) -> String: return str(e[0]))
 	for t in lv.get("things", []):
 		if t.has("actor") and not allowed.has(str(t["actor"])) and not in_zone(lv, t) and not History.brought(lv, t):
 			return "a %s lives there" % t["actor"]

@@ -18,6 +18,7 @@ const FAITHFUL := 0.8            # of the ways a form means, the share that must
 const Rooms := preload("res://games/havenot/levels/installation_rooms.gd")      # what it asks of the rooms geometry
 const Grand := preload("res://games/havenot/levels/installation_grand.gd")      # and of its grand architecture
 const History := preload("res://games/havenot/levels/installation_history.gd")  # and of its history
+const Threats := preload("res://games/havenot/levels/installation_threat.gd")   # and of threat levels
 
 
 func replaces_standard() -> bool:
@@ -52,6 +53,28 @@ func run() -> void:
 	say(fs.get("machine_block", 0) > 0 and fs.get("fountain", 0) > 0 and fs.get("colonnade", 0) > 0 and fs.get("glass_ceiling", 0) > 0,
 		"  and %d machines, %d fountains, %d colonnades (%d columns) and %d glass ceilings" % [fs.get("machine_block", 0), fs.get("fountain", 0),
 		fs.get("colonnade", 0), fs.get("columns", 0), fs.get("glass_ceiling", 0)])
+	_later_life(tally)
+	say(fs.get("hex", 0) > 0 and fs.get("tri", 0) > 0,
+		"  rooms on the slant: %d six-sided and %d triangular, each cut as it should be, no doorway opening on to a slant" % [fs.get("hex", 0), fs.get("tri", 0)])
+	var per := {}
+	for den in tally["density"]:
+		per[den] = float(tally["density"][den][0]) / maxf(1.0, tally["density"][den][1])
+	say(tally["common"] > tally["uncommon"] and tally["uncommon"] > tally["anomalous"] and tally["anomalous"] * 10 <= tally["written"]
+		and per.get("sparse", 0.0) < per.get("normal", 0.0) and per.get("normal", 0.0) < per.get("cluttered", 0.0)
+		and per.get("cluttered", 0.0) < per.get("crowded", 0.0),
+		"  what stands in the %d written rooms by their tiers: something common in %d, uncommon in %d, rare in %d, anomalous in %d; props to a cell of floor: %s" % [
+		tally["written"], tally["common"], tally["uncommon"], tally["rare"], tally["anomalous"],
+		", ".join(["sparse", "normal", "cluttered", "crowded"].map(func(d: String) -> String: return "%s %.2f" % [d, per.get(d, 0.0)]))])
+	_forms()
+	_threat()
+	await _played(info)
+	for p in PARTS:
+		await runner.part(p).run()
+
+
+## What step 6 laid over those worlds (installation_history.gd): their histories, their names that change the look,
+## their anomaly budget.
+func _later_life(tally: Dictionary) -> void:
 	var hs: Dictionary = tally["history"]
 	var kinds: Array = LM.defs.get("overlays", {}).keys().filter(func(id: String) -> bool: return hs.get(id, 0) > 0)
 	say(kinds.size() >= 5 and hs.get("two", 0) > 0 and hs.get("two", 0) * 2 < tally["worlds"],
@@ -69,21 +92,19 @@ func run() -> void:
 	say(od.get("bad", []).is_empty() and od.get("worlds", 0) > 0 and od.get("worlds", 0) < tally["worlds"],
 		"  the anomaly budget: a set piece in %d of the %d worlds (%d in all), two in %d, never more; each of its room's anomalous tier, with floor all round it, its room lit for it and its memo there%s" % [
 		od.get("worlds", 0), tally["worlds"], od.get("pieces", 0), od.get("two", 0), "" if od.get("bad", []).is_empty() else "; not: " + "; ".join(od["bad"].slice(0, 3))])
-	say(fs.get("hex", 0) > 0 and fs.get("tri", 0) > 0,
-		"  rooms on the slant: %d six-sided and %d triangular, each cut as it should be, no doorway opening on to a slant" % [fs.get("hex", 0), fs.get("tri", 0)])
-	var per := {}
-	for den in tally["density"]:
-		per[den] = float(tally["density"][den][0]) / maxf(1.0, tally["density"][den][1])
-	say(tally["common"] > tally["uncommon"] and tally["uncommon"] > tally["anomalous"] and tally["anomalous"] * 10 <= tally["written"]
-		and per.get("sparse", 0.0) < per.get("normal", 0.0) and per.get("normal", 0.0) < per.get("cluttered", 0.0)
-		and per.get("cluttered", 0.0) < per.get("crowded", 0.0),
-		"  what stands in the %d written rooms by their tiers: something common in %d, uncommon in %d, rare in %d, anomalous in %d; props to a cell of floor: %s" % [
-		tally["written"], tally["common"], tally["uncommon"], tally["rare"], tally["anomalous"],
-		", ".join(["sparse", "normal", "cluttered", "crowded"].map(func(d: String) -> String: return "%s %.2f" % [d, per.get(d, 0.0)]))])
-	_forms()
-	await _played(info)
-	for p in PARTS:
-		await runner.part(p).run()
+
+
+## Threat levels (installation_threat.gd): opening them; at level 4, each setting's people its own at that level, the
+## stronger kinds among them; a monster made at level 3 as tough as level 3 says.
+func _threat() -> void:
+	var open: Array = Threats.opening("threat_test_beaten")
+	say(open[0], "threat levels: none is level 1, level 3 tougher by the game's numbers; beaten at the highest opened, a place opens the next (%s), and not without its flag, below the highest or at the last" % open[1])
+	var seen := {}
+	var why := Threats.people(4, 2, seen)
+	say(why == "" and seen.size() >= 3, "  written at threat 4 (two worlds of each setting): every monster one its setting allows at 4, the stronger kinds among them (%s)%s" % [
+		", ".join(seen.keys().map(func(k: String) -> String: return "%s %d" % [k, seen[k]])), "" if why == "" else "; not: " + why])
+	var made: Array = Threats.made(level, level.cell_of(pl.global_position) + Vector2i(0, 0), "roach")
+	say(made[0], "  " + made[1])
 
 
 ## WORLDS seeds of one setting, written and laid out.

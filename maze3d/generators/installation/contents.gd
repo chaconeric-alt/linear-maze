@@ -9,6 +9,8 @@ extends RefCounted
 ##   "stationed" says (shut over it as often as "hibernating" says); one that is out walks a beat round its room, and
 ##   its empty station stands there. So every robot has a station somewhere.
 ## - Panels, containers and stations stand against a wall ("at": "wall", ProgrammeFill), not out on the floor.
+## - Who lives there is one of the setting's "occupants" "actors" ([id, weight] or [id, weight, from]: only at threat
+##   level `from` and above, Threat).
 class_name InstallationContents
 
 const IN_CONTAINERS := 0.8
@@ -19,6 +21,7 @@ var words: Dictionary
 var said: RandomNumberGenerator   # the words' stream
 var rng: RandomNumberGenerator    # the rooms' stream
 var _params: Dictionary           # the game's generator_params (containers, loot kinds, stations)
+var threat := 1                   # the place's threat level (Threat): the occupants it may have
 
 
 func _init(a: Dictionary, c: Dictionary, w: Dictionary, s: RandomNumberGenerator, r: RandomNumberGenerator) -> void:
@@ -53,8 +56,9 @@ func things(role: Dictionary) -> Array:
 		return out.filter(func(t: Dictionary) -> bool: return not t.is_empty())
 	var span: Array = occ.get("per_room", [0, 2])
 	var n := rng.randi_range(int(span[0]), int(span[1])) + (1 if role.get("core", false) else 0)
+	var who: Array = occ.get("actors", []).filter(func(e: Array) -> bool: return e.size() < 3 or int(e[2]) <= threat)
 	for i in n:
-		out += occupant(InstallationContents.weighted(occ.get("actors", []), contra.get("bias", {}), rng))
+		out += occupant(InstallationContents.weighted(who, contra.get("bias", {}), rng))
 	return out.filter(func(t: Dictionary) -> bool: return not t.is_empty())
 
 

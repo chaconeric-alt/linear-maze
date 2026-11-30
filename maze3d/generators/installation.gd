@@ -40,6 +40,7 @@ static func write(level: Dictionary, seed_value: int, on_rooms := false) -> Dict
 	var systems := InstallationGen._systems(arch, Dice.derive(seed_value, "installation systems"))
 	var w := InstallationWriter.new(arch, contra, words, said, Dice.derive(seed_value, "installation rooms"))
 	w.on_rooms = on_rooms
+	w.contents.threat = Threat.of(level)          # (its people by the place's threat level)
 	w.names = Dice.derive(seed_value, "installation names %s" % arch.get("id", "")) if on_rooms else null
 	var prog := w.programme(systems)
 	var drawn := Dice.derive(seed_value, "installation history %s" % arch.get("id", ""))      # (one setting's, not another's)
@@ -57,7 +58,8 @@ static func write(level: Dictionary, seed_value: int, on_rooms := false) -> Dict
 	out["systems"] = systems
 	out["programme"] = prog
 	out["triggers"] = out.get("triggers", []) + w.announcements(PA_ROOMS)
-	out["objectives"] = [{"text": "Find out what %s is doing: reach the %s." % [name, w.core_name], "done": "core_reached"},
+	var core: String = w.core_name if w.core_name.begins_with("The ") else "the " + w.core_name
+	out["objectives"] = [{"text": "Find out what %s is doing: reach %s." % [name, core], "done": "core_reached"},
 		{"text": "Leave the way you came in."}]
 	out["installation"] = {"archetype": arch_id, "contradiction": contra_id, "core_lock": w.core_lock,
 		"mandate": words["mandate"][0], "now": words["now"][0], "gate": w.gate}
@@ -78,19 +80,21 @@ func generate(seed_value: int, params: Dictionary) -> Dictionary:
 	var theme := str(params.get("theme", ""))
 	var level := {"id": "written-%d" % seed_value, "setting": [theme] if ids.has(theme) else ids, "style": "corridor",
 		"legend": {}, "things": [], "objectives": [], "triggers": []}
+	if params.has("threat"):                       # a place at a threat level (Threat): beaten once its core is reached
+		level["threat"] = {"level": clampi(int(params["threat"]), 1, Threat.levels()), "cleared": "core_reached"}
 	return InstallationPlace.make(InstallationGen.write(level, seed_value, true), seed_value, params)
 
 
 ## What the title screen and the bunker's lift offer of it (GeneratedPlaces): a heading, the place that leaves the
-## setting to the seed, and one per setting, by its name. The heading and that place's name are the game's words
-## (game.json "words": "written_title", "written_any").
+## setting to the seed, and one per setting, by its name, all at a threat level (GeneratedPlaces). The heading and
+## that place's name are the game's words (game.json "words": "written_title", "written_any").
 func menu() -> Dictionary:
 	var words: Dictionary = LM.game.get("words", {})
 	var themes: Array = []
 	for id in InstallationSettings.ids():
 		themes.append([InstallationSettings.name_of(id), id])
 	return {"title": str(words.get("written_title", "WRITTEN INSTALLATIONS")), "any": str(words.get("written_any", "Any")),
-		"themes": themes}
+		"themes": themes, "threat": true}           # (its places are made at a threat level: Threat)
 
 
 ## The setting's words with its contradiction's, and the few chosen once for the whole place (its name, its core's,
