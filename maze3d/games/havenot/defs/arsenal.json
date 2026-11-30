@@ -11,11 +11,12 @@
   "rockets": {
    "name": "rockets",
    "max": 6
-  }
+  },
+  "bullets": {"name": "bullets", "max": 120}
  },
  "weapons": {
   "handgun": {
-   "name": "Frontier Handgun", "noise": 32,
+   "name": "Frontier Handgun", "tier": 1, "noise": 32,
    "model": "weapon_handgun",
    "ammo": null,
    "damage": 15,
@@ -37,7 +38,7 @@
    ]
   },
   "scattergun": {
-   "name": "Pump Scattergun", "noise": 48,
+   "name": "Pump Scattergun", "tier": 1, "noise": 48,
    "model": "weapon_scattergun",
    "ammo": "shells",
    "pickup_ammo": 12,
@@ -62,7 +63,7 @@
    ]
   },
   "plasma": {
-   "name": "Plasma Musket", "noise": 26,
+   "name": "Plasma Musket", "tier": 2, "noise": 26,
    "model": "weapon_plasma",
    "ammo": "cells",
    "per_shot": 2,
@@ -86,7 +87,7 @@
    ]
   },
   "arc": {
-   "name": "Arc Carbine", "noise": 20,
+   "name": "Arc Carbine", "tier": 2, "noise": 20,
    "model": "weapon_arc",
    "kit": "anomalous",
    "ammo": "cells",
@@ -111,7 +112,7 @@
    ]
   },
   "launcher": {
-   "name": "Rocket Launcher", "noise": 70,
+   "name": "Rocket Launcher", "tier": 3, "noise": 70,
    "model": "weapon_launcher",
    "ammo": "rockets",
    "per_shot": 1,
@@ -133,7 +134,15 @@
     -0.29,
     -0.8
    ]
-  }
+  },
+  "sharkha": {"name": "Sharkha 15-Gauge", "tier": 2, "noise": 50, "model": "weapon_sharkha", "kit": "arms", "ammo": "shells", "pickup_ammo": 12, "damage": 9, "pellets": 10, "rate": 1.35, "spread": 3.6, "recoil": 1.6, "kick": 0.2, "range": 42, "falloff": 0.55, "sound": "shotgun", "color": [1.0, 0.62, 0.3], "hold": [0.24, -0.22, -0.4]},
+  "varja": {"name": "Varja Class-S Energy Pistol", "tier": 2, "noise": 22, "model": "weapon_varja", "kit": "arms", "ammo": "cells", "per_shot": 1, "pickup_ammo": 24, "damage": 21, "rate": 5.0, "spread": 0.6, "recoil": 0.35, "kick": 0.04, "range": 70, "sound": "zap", "kind": "energy", "color": [1.0, 0.25, 0.2], "hold": [0.24, -0.2, -0.46]},
+  "gauss": {"name": "BlackCat Gauss Rifle", "tier": 3, "noise": 36, "model": "weapon_gauss", "kit": "arms", "ammo": "bullets", "per_shot": 1, "pickup_ammo": 40, "damage": 17, "rate": 8.5, "auto": true, "spread": 1.1, "recoil": 0.3, "kick": 0.035, "range": 80, "sound": "shot", "color": [0.45, 0.9, 1.0], "hold": [0.24, -0.22, -0.42]},
+  "raptor": {"name": ".41 Desert Raptor", "tier": 3, "noise": 40, "model": "weapon_raptor", "kit": "arms", "ammo": "bullets", "per_shot": 1, "pickup_ammo": 18, "damage": 56, "rate": 2.4, "spread": 0.4, "recoil": 1.2, "kick": 0.12, "range": 90, "sound": "shot", "color": [1.0, 0.85, 0.5], "hold": [0.24, -0.2, -0.46]},
+  "rail": {"name": "Aftermath Rail Pistol", "tier": 4, "noise": 30, "model": "weapon_rail", "kit": "arms", "ammo": "cells", "per_shot": 3, "pickup_ammo": 24, "damage": 115, "rate": 1.6, "spread": 0.1, "recoil": 1.4, "kick": 0.14, "range": 120, "sound": "plasma", "kind": "energy", "color": [0.5, 0.95, 1.0], "hold": [0.24, -0.2, -0.44]},
+  "polonium": {"name": "Polonium Laser Carbine", "tier": 4, "noise": 18, "model": "weapon_polonium", "kit": "arms", "ammo": "cells", "per_shot": 1, "pickup_ammo": 30, "damage": 21, "rate": 9.0, "auto": true, "spread": 1.0, "recoil": 0.2, "kick": 0.025, "range": 60, "sound": "zap", "kind": "beam", "color": [0.4, 1.0, 0.45], "hold": [0.24, -0.22, -0.42]},
+  "pulse": {"name": "Pulse Cannon", "tier": 5, "noise": 44, "model": "weapon_pulse", "kit": "arms", "ammo": "cells", "per_shot": 2, "pickup_ammo": 24, "damage": 70, "rate": 2.2, "spread": 0.5, "recoil": 1.3, "kick": 0.14, "projectile": "pulse", "sound": "plasma", "kind": "energy", "color": [0.7, 0.4, 1.0], "hold": [0.26, -0.25, -0.44]},
+  "handcannon": {"name": "Wasteland Hand-Cannon", "tier": 5, "noise": 64, "model": "weapon_handcannon", "kit": "arms", "ammo": "cells", "per_shot": 4, "pickup_ammo": 20, "damage": 260, "rate": 0.95, "spread": 0.2, "recoil": 3.0, "kick": 0.4, "range": 70, "sound": "shotgun", "color": [1.0, 0.7, 0.3], "hold": [0.24, -0.21, -0.44]}
  },
  "projectiles": {
   "plasma": {
@@ -343,6 +352,7 @@
     "kind": "acid",
     "max": 10
    }
-  }
+  },
+  "pulse": {"speed": 40, "radius": 0.13, "color": [0.7, 0.4, 1.0], "light": 2.6, "kind": "energy", "blast": {"kind": "energy", "radius": 2.8, "damage": 55, "knock": 4.0}}
  }
 }

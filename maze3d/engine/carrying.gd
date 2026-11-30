@@ -83,6 +83,15 @@ static func wearable(gear: Array) -> Array:
 	return out
 
 
+## The armour worn ("wear": "body", its "armor": {"points", "soak"}), as the first such gear worn says; {} for none.
+static func armour(gear: Array) -> Dictionary:
+	for g in Carrying.wearable(gear):
+		var a: Variant = LM.defs.get("items", {}).get(g, {}).get("armor")
+		if a is Dictionary:
+			return a
+	return {}
+
+
 static func _sum(gear: Array, key: String) -> int:
 	var n := 0
 	for g in Carrying.wearable(gear):

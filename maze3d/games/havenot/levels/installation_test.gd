@@ -101,8 +101,14 @@ func _threat() -> void:
 	say(open[0], "threat levels: none is level 1, level 3 tougher by the game's numbers; beaten at the highest opened, a place opens the next (%s), and not without its flag, below the highest or at the last" % open[1])
 	var seen := {}
 	var why := Threats.people(4, 2, seen)
-	say(why == "" and seen.size() >= 3, "  written at threat 4 (two worlds of each setting): every monster one its setting allows at 4, the stronger kinds among them (%s)%s" % [
-		", ".join(seen.keys().map(func(k: String) -> String: return "%s %d" % [k, seen[k]])), "" if why == "" else "; not: " + why])
+	var tiers: Array = seen.keys().filter(func(k: String) -> bool: return k.begins_with("tier "))
+	say(why == "" and seen.size() - tiers.size() >= 3, "  written at threat 4 (two worlds of each setting): every monster one its setting allows at 4, the stronger kinds among them (%s)%s" % [
+		", ".join(seen.keys().filter(func(k: String) -> bool: return not tiers.has(k)).map(func(k: String) -> String: return "%s %d" % [k, seen[k]])),
+		"" if why == "" else "; not: " + why])
+	say(why == "" and seen.get("tier 4", 0) > 0, "  and in each, its find: a weapon and a suit of armour of its level, or now and then the next (%s)" % [
+		", ".join(tiers.map(func(k: String) -> String: return "%s: %d" % [k, seen[k]]))])
+	var suit: Array = Threats.armour(pl, "smart_mesh")
+	say(suit[0], "  " + suit[1])
 	var made: Array = Threats.made(level, level.cell_of(pl.global_position) + Vector2i(0, 0), "roach")
 	say(made[0], "  " + made[1])
 

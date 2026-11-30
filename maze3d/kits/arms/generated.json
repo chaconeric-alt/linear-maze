@@ -1,0 +1,97 @@
+{
+ "models": {
+  "item_armor_assault": {
+   "model": "models/item_armor_assault.glb",
+   "type": "item"
+  },
+  "item_armor_battledress": {
+   "model": "models/item_armor_battledress.glb",
+   "type": "item"
+  },
+  "item_armor_jacket": {
+   "model": "models/item_armor_jacket.glb",
+   "type": "item"
+  },
+  "item_armor_mesh": {
+   "model": "models/item_armor_mesh.glb",
+   "type": "item"
+  },
+  "item_armor_smartmesh": {
+   "model": "models/item_armor_smartmesh.glb",
+   "type": "item"
+  },
+  "weapon_gauss": {
+   "model": "models/weapon_gauss.glb",
+   "muzzle": [
+    0,
+    0.05,
+    0.72
+   ],
+   "type": "weapon"
+  },
+  "weapon_handcannon": {
+   "model": "models/weapon_handcannon.glb",
+   "muzzle": [
+    0,
+    0.06,
+    0.56
+   ],
+   "type": "weapon"
+  },
+  "weapon_polonium": {
+   "model": "models/weapon_polonium.glb",
+   "muzzle": [
+    0,
+    0.04,
+    0.7
+   ],
+   "type": "weapon"
+  },
+  "weapon_pulse": {
+   "model": "models/weapon_pulse.glb",
+   "muzzle": [
+    0,
+    0.05,
+    0.76
+   ],
+   "type": "weapon"
+  },
+  "weapon_rail": {
+   "model": "models/weapon_rail.glb",
+   "muzzle": [
+    0,
+    0.04,
+    0.5
+   ],
+   "type": "weapon"
+  },
+  "weapon_raptor": {
+   "model": "models/weapon_raptor.glb",
+   "muzzle": [
+    0,
+    0.035,
+    0.37
+   ],
+   "type": "weapon"
+  },
+  "weapon_sharkha": {
+   "model": "models/weapon_sharkha.glb",
+   "muzzle": [
+    0,
+    0.055,
+    0.82
+   ],
+   "type": "weapon"
+  },
+  "weapon_varja": {
+   "model": "models/weapon_varja.glb",
+   "muzzle": [
+    0,
+    0.035,
+    0.37
+   ],
+   "type": "weapon"
+  }
+ },
+ "tiles": {}
+}

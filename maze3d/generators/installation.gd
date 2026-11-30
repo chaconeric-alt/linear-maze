@@ -43,6 +43,8 @@ static func write(level: Dictionary, seed_value: int, on_rooms := false) -> Dict
 	w.contents.threat = Threat.of(level)          # (its people by the place's threat level)
 	w.names = Dice.derive(seed_value, "installation names %s" % arch.get("id", "")) if on_rooms else null
 	var prog := w.programme(systems)
+	if level.has("threat"):                        # a place at a threat level holds gear of its level (Threat)
+		InstallationGen._finds(prog, w.contents, Threat.of(level), Dice.derive(seed_value, "installation finds %s" % arch.get("id", "")))
 	var drawn := Dice.derive(seed_value, "installation history %s" % arch.get("id", ""))      # (one setting's, not another's)
 	var history: Array = InstallationOverlays.words(InstallationOverlays.choose(arch, drawn), words,
 		Dice.derive(seed_value, "installation history words")) if on_rooms else []      # a programme's has none
@@ -66,6 +68,31 @@ static func write(level: Dictionary, seed_value: int, on_rooms := false) -> Dict
 	if not history.is_empty():
 		out["installation"]["overlays"] = history
 	return out
+
+
+## The place's find (the game's "threat" "finds"): a weapon and a suit of armour of its threat level ("tier"; now and
+## then, at "up", the next), in one container ("box") against a wall of one of its rooms that is always written (not
+## the way in): the seed's pick, from a stream of its own.
+static func _finds(prog: Dictionary, contents: InstallationContents, n: int, rng: RandomNumberGenerator) -> void:
+	var rules: Dictionary = LM.game.get("threat", {}).get("finds", {})
+	var rooms: Array = prog.get("rooms", []).slice(1)
+	for wg in prog.get("wings", []):
+		rooms += wg.get("rooms", []).filter(func(r: Dictionary) -> bool: return not r.has("chance"))
+	if rules.is_empty() or rooms.is_empty():
+		return
+	var got: Array = []
+	for kind in ["weapon", "armor"]:
+		var t := n + (1 if rng.randf() < float(rules.get("up", 0.0)) and n < Threat.levels() else 0)
+		var ids: Array = LM.defs.get("items", {}).keys().filter(func(id: String) -> bool:
+			var d: Dictionary = LM.defs["items"][id]
+			return int(d.get("tier", 0)) == t and (d.get("kind") == "weapon" if kind == "weapon" else d.get("armor") is Dictionary))
+		ids.sort()
+		if not ids.is_empty():
+			got.append(ids[rng.randi() % ids.size()])
+	var room: Dictionary = rooms[rng.randi() % rooms.size()]
+	var box := contents.container("box")
+	room["things"] = room.get("things", []) + ([{"prop": box, "holds": got, "blocks": false, "at": "wall", "find": true}] if box != "" \
+		else got.map(func(id: String) -> Dictionary: return {"item": id, "rest": true, "find": true}))
 
 
 # ------------------------------------------------------------------ as a generator (game.json "generators")

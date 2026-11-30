@@ -141,6 +141,8 @@ func _on_body(b: Node) -> void:
 		"gear":
 			if goes == "worn":
 				pl.gear.append(str(d.get("item", "")))
+				if d.get("armor") is Dictionary:          # armour put on: its points with it, a fresh suit
+					pl.armor = minf(pl.max_armor, pl.armor + float(d["armor"].get("points", 0.0)))
 				Game.say(_words("worn", "%s: worn.") % name, "key")
 			else:
 				_stow()

@@ -10,13 +10,16 @@ extends CharacterBody3D
 class_name Player
 
 const EYE := 1.62
+const BASE_ARMOR := 100.0         # the most armour without armour worn: a vest's points (items of kind "armor")
 var level: Level
 var rng := Dice.stream("player")  # the player's own random numbers (Dice): a gun's spread
 var cfg: Dictionary = {}
 var hp := 100.0
 var max_hp := 100.0
 var armor := 0.0
-var max_armor := 100.0
+var max_armor: float:                # the vest's 100, and what armour worn adds (Carrying.armour, SPEC.md 5.17)
+	get:
+		return BASE_ARMOR + float(Carrying.armour(gear).get("points", 0.0))
 var gear: Array = []             # item ids worn (a backpack, a sling): more hands and a bigger pack (Carrying)
 var speed_mul := 1.0             # the character's Speed (CharacterSheet): PlayerMovement runs this much faster
 var natural_armor := 0.0         # a fraction off every hit, before armour (a mutation's chitin)
@@ -166,8 +169,8 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 	if dead or movement.dashing() and DamageTypes.canon(str(info.get("type", ""))) != "explosive":       # a dash outruns all but a blast
 		return
 	amount *= Game.take_scale() * Threat.here("damage") * (1.0 - natural_armor)
-	if armor > 0.0:
-		var soak: float = min(armor, amount * 0.6)
+	if armor > 0.0:                               # armour soaks its share of the hit (worn armour's "soak", else 0.6)
+		var soak: float = min(armor, amount * float(Carrying.armour(gear).get("soak", 0.6)))
 		armor -= soak
 		amount -= soak
 	hp -= amount

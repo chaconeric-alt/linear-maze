@@ -7,7 +7,7 @@ extends RefCounted
 class_name Schema
 
 const WEAPON := ["name", "model", "kit", "hold", "scale", "ammo", "per_shot", "pickup_ammo", "damage", "pellets", "spread", "noise",
-	"rate", "auto", "range", "falloff", "projectile", "recoil", "kick", "sound", "color", "kind"]
+	"rate", "auto", "range", "falloff", "projectile", "recoil", "kick", "sound", "color", "kind", "tier"]
 const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale", "robot", "hp", "armor", "takes", "mass", "gib", "speed", "accel", "turn", "radius",
 	"height", "center", "eye", "fly", "mount", "still", "sight", "hearing", "wake_sight", "behavior", "keep", "attacks",
 	"flee_below", "flee_text", "barks", "bark_color", "drops", "explode", "sounds", "blood", "clips", "walk_rate",
@@ -15,7 +15,8 @@ const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale",
 	"own_materials", "model_yaw", "model_y", "jelly", "touch", "equalizer", "dance", "trail", "talk", "faction",
 	"sides", "split", "fears_light", "makes", "cloak", "drain", "stolen_item", "seals_doors"]
 const ITEM := ["name", "kind", "value", "amount", "ammo", "color", "weapon", "model", "kit", "scale", "glow", "sound",
-	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots"]
+	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier"]
+const ITEM_ARMOR := ["points", "soak"]                            # worn armour (gear): SPEC.md 5.17
 const INSTALLATION := ["name", "text", "levels", "entrances"]
 const ENTRANCE := ["name", "level", "arrive"]
 const STAT := ["name", "text", "gives"]                          # the character (SPEC.md 5.22)
@@ -39,7 +40,7 @@ const PROG_LINK := ["id", "from", "to", "name", "corridor", "door"]
 const PROG_RELEASE := ["side", "thing"]
 # Every thing takes these; then the keys of its kind. A thing's kind is the first of these keys it has (as Spawner
 # decides what to make), except that a "trap": "pit" is a pit.
-const THING := ["at", "tag", "offset", "face", "level", "restock", "needs"]
+const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "find"]     # (find: a place's gear of its threat level, for the test)
 const LEVEL_SYSTEM := ["start", "rooms", "do"]                   # a level's systems (SPEC.md 5.25)
 const SYSTEM := ["name", "states"]                               # the game's systems
 const LEVEL_THREAT := ["level", "cleared"]                        # a level's threat level (SPEC.md 5.26)
@@ -86,6 +87,10 @@ static func check_defs(defs: Dictionary) -> Array:
 				for k in (pc if pc is Dictionary else []):    # a piece written out as a dictionary
 					if not k in PIECE:
 						out.append("purpose '%s', a piece in %s: %s" % [id, list_key, unknown(k, PIECE)])
+	for id in defs.get("items", {}):
+		for k in (defs["items"][id]["armor"] if defs["items"][id].get("armor") is Dictionary else {}):
+			if not k in ITEM_ARMOR:
+				out.append("item '%s', its armour: %s" % [id, unknown(k, ITEM_ARMOR)])
 	for kind in ["stats", "skills", "mutations"]:
 		for id in defs.get(kind, {}):
 			for k in defs[kind][id].get("gives", {}):
@@ -184,7 +189,7 @@ static func undocumented(spec_text: String) -> Array:
 			said[w.get_string()] = true
 	var all: Array = WEAPON + ACTOR + ITEM + INSTALLATION + ENTRANCE + THING + PIT + COLLAPSE + STAT + SKILL + ORIGIN + MUTATION + GIVES \
 		+ PROGRAMME + PROG_SPINE + PROG_ROOM + PROG_WING + PROG_LOCK + PURPOSE + PIECE + PROG_LIFTS + DANGER + LEVEL_SYSTEM + SYSTEM + SYSTEM_STATE \
-		+ PROG_LINK + PROG_RELEASE + LEVEL_THREAT + SchemaSettings.KEYS
+		+ PROG_LINK + PROG_RELEASE + LEVEL_THREAT + ITEM_ARMOR + SchemaSettings.KEYS
 	for kind in THING_KINDS:
 		all += THING_KINDS[kind]
 	var out: Array = []

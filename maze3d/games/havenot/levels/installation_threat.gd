@@ -6,7 +6,9 @@ extends RefCounted
 ##     not beaten (the flag not set), below the highest, or at the last level, it opens nothing;
 ##   - written at a level, a place has only the people its setting allows at that level, and the stronger kinds come
 ##     in higher up (`people`);
-##   - a monster made in a place at level 3 has its kind's health times level 3's (`made`).
+##   - a monster made in a place at level 3 has its kind's health times level 3's (`made`);
+##   - written at a level, a place holds its find: a weapon and a suit of armour of its level or the next (`find`);
+##   - armour worn adds its points to the most armour the player has, and soaks its share of a hit (`armour`).
 
 const Rooms := preload("res://games/havenot/levels/installation_rooms.gd")      # (who else may live there)
 const History := preload("res://games/havenot/levels/installation_history.gd")
@@ -53,6 +55,9 @@ static func people(n: int, worlds: int, seen: Dictionary) -> String:
 			var lv := InstallationPlace.make(w, s, LM.game.get("generator_params", {}))
 			if Threat.of(lv) != n:
 				return "%s seed %d: at threat %d, not %d" % [id, s, Threat.of(lv), n]
+			var why := find(lv, n, seen)
+			if why != "":
+				return "%s seed %d: %s" % [id, s, why]
 			for t in lv.get("things", []):
 				if not t.has("actor") or Rooms.in_zone(lv, t) or History.brought(lv, t):
 					continue                              # (a danger zone's monsters are its own; a history's, its)
@@ -61,6 +66,46 @@ static func people(n: int, worlds: int, seen: Dictionary) -> String:
 				if not low.has(str(t["actor"])):
 					seen[str(t["actor"])] = int(seen.get(str(t["actor"]), 0)) + 1
 	return ""
+
+
+## The place's find (see the top of this file), or why not; counts the tiers found into `seen` ("tier <t>").
+static func find(lv: Dictionary, n: int, seen: Dictionary) -> String:
+	var got: Array = []
+	for t in lv.get("things", []):
+		if t.get("find", false):
+			got += t.get("holds", []) + ([t["item"]] if t.has("item") else [])
+	var items: Dictionary = LM.defs.get("items", {})
+	var weapons := got.filter(func(id: String) -> bool: return items.get(id, {}).get("kind") == "weapon")
+	var suits := got.filter(func(id: String) -> bool: return items.get(id, {}).get("armor") is Dictionary)
+	if weapons.size() != 1 or suits.size() != 1:
+		return "its find is %s" % [got]
+	for id in got:
+		var t := int(items[id].get("tier", 0))
+		if t != n and t != n + 1:
+			return "its find's %s is tier %d at threat %d" % [id, t, n]
+		seen["tier %d" % t] = int(seen.get("tier %d" % t, 0)) + 1
+	return ""
+
+
+## Armour worn (`suit`, an item with "armor"): the most armour the player can have is a vest's and its points; a hit
+## of 100 takes its share from the armour, the rest from health. The player is put back as they were. [ok, words].
+static func armour(pl: Player, suit: String) -> Array:
+	var was := [pl.gear.duplicate(), pl.armor, pl.hp]
+	var a: Dictionary = LM.defs["items"][suit]["armor"]
+	var bare := pl.max_armor
+	pl.gear.append(suit)
+	var most := pl.max_armor
+	pl.armor = most
+	pl.hp = pl.max_hp
+	pl.hurt(100.0, {"type": "physical"})
+	var took := [most - pl.armor, pl.max_hp - pl.hp]
+	pl.gear = was[0]
+	pl.armor = was[1]
+	pl.hp = was[2]
+	var ok := is_equal_approx(most, bare + float(a["points"])) and absf(took[0] - 100.0 * float(a["soak"])) < 0.01 \
+		and absf(took[1] - 100.0 * (1.0 - float(a["soak"]))) < 0.01
+	return [ok, "%s worn: the most armour %d (%d without it); a hit of 100 takes %.0f from the armour and %.0f from health" % [
+		LM.defs["items"][suit].get("name", suit), most, bare, took[0], took[1]]]
 
 
 ## A monster made where the place is at level 3: its health its kind's times the game's for level 3, the level's data

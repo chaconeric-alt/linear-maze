@@ -52,7 +52,7 @@ func bank(credits: int, weapons: Array, armor: float, haul: Dictionary, gear: Ar
 	r["runs"] = int(r.get("runs", 0)) + 1
 	for w in weapons:
 		_keep("weapons", w)
-	d["armor"] = maxi(int(d["armor"]), int(armor))
+	d["armor"] = maxi(int(d["armor"]), int(minf(armor, Player.BASE_ARMOR)))      # the vest's part (a suit worn is gear)
 	for id in haul:
 		var item := LM.get_def("items", id)
 		match item.get("kind", "treasure"):
@@ -143,7 +143,7 @@ func outfit(cfg: Dictionary) -> void:
 		ws = kit.slice(0, Carrying.slots(gear))
 	cfg["weapons"] = ws
 	cfg["gear"] = gear
-	cfg["armor"] = maxf(float(cfg.get("armor", 0.0)), float(d["armor"]))
+	cfg["armor"] = maxf(float(cfg.get("armor", 0.0)), float(d["armor"])) + float(Carrying.armour(gear).get("points", 0.0))      # (armour worn goes out whole)
 	var am: Dictionary = cfg.get("ammo", {}).duplicate()
 	for w in ws:
 		var kind: Variant = LM.get_def("weapons", w).get("ammo")

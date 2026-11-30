@@ -3062,143 +3062,241 @@
    ]
   },
   {
-   "item": "backpack",
+   "item": "assault_shell",
    "at": [
     5,
+    31
+   ]
+  },
+  {
+   "item": "backpack",
+   "at": [
+    6,
     31
    ]
   },
   {
    "item": "badge",
    "at": [
-    6,
+    7,
+    31
+   ]
+  },
+  {
+   "item": "battle_dress",
+   "at": [
+    8,
+    31
+   ]
+  },
+  {
+   "item": "bullets",
+   "at": [
+    9,
     31
    ]
   },
   {
    "item": "cells",
    "at": [
-    7,
+    10,
     31
    ]
   },
   {
    "item": "chips",
    "at": [
-    8,
+    11,
     31
    ]
   },
   {
    "item": "circuit",
    "at": [
-    9,
+    12,
     31
    ]
   },
   {
    "item": "cookies",
    "at": [
-    10,
+    13,
     31
    ]
   },
   {
    "item": "crystal",
    "at": [
-    11,
+    14,
     31
    ]
   },
   {
    "item": "fuel_cell",
    "at": [
-    12,
+    15,
     31
    ]
   },
   {
    "item": "fuel_cell_big",
    "at": [
-    13,
-    31
+    2,
+    32
    ]
   },
   {
-   "item": "hauler",
-   "at": [
-    14,
-    31
-   ]
-  },
-  {
-   "item": "health",
-   "at": [
-    15,
-    31
-   ]
-  },
-  {
-   "item": "launcher",
+   "item": "gauss",
    "at": [
     3,
     32
    ]
   },
   {
-   "item": "lucky_chip",
+   "item": "handcannon",
    "at": [
     4,
     32
    ]
   },
   {
-   "item": "order",
+   "item": "hard_jacket",
    "at": [
     5,
     32
    ]
   },
   {
-   "item": "plasma",
+   "item": "hauler",
    "at": [
     6,
     32
    ]
   },
   {
-   "item": "rockets",
+   "item": "health",
    "at": [
     7,
     32
    ]
   },
   {
-   "item": "scattergun",
-   "at": [
-    8,
-    32
-   ]
-  },
-  {
-   "item": "shells",
+   "item": "launcher",
    "at": [
     9,
     32
    ]
   },
   {
-   "item": "sling",
+   "item": "lucky_chip",
    "at": [
     10,
     32
    ]
   },
   {
-   "item": "statuette",
+   "item": "mesh_armor",
    "at": [
     11,
     32
+   ]
+  },
+  {
+   "item": "order",
+   "at": [
+    12,
+    32
+   ]
+  },
+  {
+   "item": "plasma",
+   "at": [
+    13,
+    32
+   ]
+  },
+  {
+   "item": "polonium",
+   "at": [
+    14,
+    32
+   ]
+  },
+  {
+   "item": "pulse",
+   "at": [
+    15,
+    32
+   ]
+  },
+  {
+   "item": "rail",
+   "at": [
+    2,
+    33
+   ]
+  },
+  {
+   "item": "raptor",
+   "at": [
+    3,
+    33
+   ]
+  },
+  {
+   "item": "rockets",
+   "at": [
+    4,
+    33
+   ]
+  },
+  {
+   "item": "scattergun",
+   "at": [
+    5,
+    33
+   ]
+  },
+  {
+   "item": "sharkha",
+   "at": [
+    6,
+    33
+   ]
+  },
+  {
+   "item": "shells",
+   "at": [
+    7,
+    33
+   ]
+  },
+  {
+   "item": "sling",
+   "at": [
+    8,
+    33
+   ]
+  },
+  {
+   "item": "smart_mesh",
+   "at": [
+    9,
+    33
+   ]
+  },
+  {
+   "item": "statuette",
+   "at": [
+    10,
+    33
+   ]
+  },
+  {
+   "item": "varja",
+   "at": [
+    11,
+    33
    ]
   },
   {

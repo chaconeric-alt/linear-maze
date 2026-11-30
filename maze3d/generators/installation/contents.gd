@@ -86,13 +86,18 @@ static func weighted(list: Array, bias: Dictionary, r: RandomNumberGenerator) ->
 ## A thing of the loot (see the top of this file): in a container of its kind, or lying on the floor.
 func _stowed(item: String) -> Dictionary:
 	var kind := str(_params.get("loot_kinds", {}).get(item, "box"))
-	var model := str(arch.get("containers", {}).get(kind, _params.get("containers", {}).get(kind, "")))
+	var model := container(kind)
 	if item == "" or model == "" or rng.randf() >= IN_CONTAINERS:
 		return {"item": item, "rest": true} if item != "" else {}
 	var holds: Array = []
 	for k in {"trophy": 1, "box": rng.randi_range(1, 2), "shelf": rng.randi_range(2, 3)}.get(kind, 1):
 		holds.append(item)
 	return {"prop": model, "holds": holds, "blocks": false, "at": "wall"}
+
+
+## The place's container of that kind ("box", "shelf", "trophy"): the setting's look for it, else the game's; "".
+func container(kind: String) -> String:
+	return str(arch.get("containers", {}).get(kind, _params.get("containers", {}).get(kind, "")))
 
 
 ## Whoever lives there (see the top of this file): a monster; a robot in its station; or a robot about the room, its

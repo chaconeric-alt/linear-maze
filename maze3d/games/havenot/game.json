@@ -34,6 +34,7 @@
   "fittings",
   "grand",
   "aftermath",
+  "arms",
   "home",
   "anomalous"
  ],
@@ -1737,7 +1738,8 @@
   "damage": [1.0, 1.15, 1.35, 1.6, 1.9],
   "label": "Threat %d",
   "change": "Threat level %d: choose another",
-  "opened": "Threat level %d is open to you now: harder places, and better finds in them."
+  "opened": "Threat level %d is open to you now: harder places, and better finds in them.",
+  "finds": {"up": 0.25}
  },
  "hacking": {
   "base": 0.1,
