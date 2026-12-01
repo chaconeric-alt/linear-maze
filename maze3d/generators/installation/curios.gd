@@ -7,17 +7,16 @@ extends RefCounted
 ##   - A place has the budget's number of "curios" and of "decor" (each a range), each drawn by weight, none twice unless
 ##     it says "again", none below its "threat" level. Each goes in a room it fits ("rooms": a written room's purpose,
 ##     "quiet" for a quiet one, "*" any), not the way in or the core; one curio to a room (decor goes where it fits).
-##   - Its things go in together, each where its "at" says (`_spot`); if one has no place, none go in, and the next
-##     room it fits is tried.
+##   - Its things go in together, each where its "at" says (CurioSpots); if one has no place, or a word the place cannot
+##     fill, none go in, and the next room it fits is tried.
 ##   - Its words are the place's (its name, its firm) with the rules' over them, and "@" words the place fills (`fills`):
 ##     its people, its gear, its containers, trouble tickets about what is where.
 ##   - Every thing it puts is marked "curio" (its id): a history passing over the room leaves it be, and the test finds it.
 class_name InstallationCurios
 
 const MARK := "curio"
-const DIRS := GenContext.DIRS
-const NAMES := GenContext.NAMES
 const HINTS := 4                  # trouble tickets written for a place ("@hint1" .. "@hint4")
+static var UNFILLED := RegEx.create_from_string("@[a-z]")
 
 
 ## The place's curios put in (`where`: InstallationPlace's areas, with their written rooms; `written`: the written level,
@@ -76,7 +75,7 @@ static func _fits(spec: Dictionary, purpose: String) -> bool:
 	return rooms.has("*") or rooms.has(purpose)
 
 
-## A curio's things in the room, each where it says (`_spot`), or none of them (false).
+## A curio's things in the room, each where it says (CurioSpots), or none of them (false).
 static func _put(ctx: GenContext, a: Dictionary, id: String, things: Array, fill: Dictionary) -> bool:
 	var had := ctx.things.size()
 	var marks := {"used": ctx.used.duplicate(), "taken": ctx.taken.duplicate(), "no_win": ctx.no_win.duplicate()}
@@ -90,127 +89,30 @@ static func _put(ctx: GenContext, a: Dictionary, id: String, things: Array, fill
 		t.erase("chance")
 		if t.get("prop") is Array:
 			t["prop"] = t["prop"][ctx.rng.randi() % t["prop"].size()]
-		if not InstallationCurios._spot(ctx, a, t, first, last, ring):
+		var put: Array = [] if UNFILLED.search(JSON.stringify(t)) != null else CurioSpots.place(ctx, a, t, first, last, ring)
+		if put.is_empty():                           # no place for it here (or a word the place could not fill)
 			ctx.things.resize(had)
 			ctx.used = marks["used"]
 			ctx.taken = marks["taken"]
 			ctx.no_win = marks["no_win"]
 			return false
-		t[MARK] = id
-		ctx.things.append(t)
+		for e in put:
+			e[MARK] = id
+			ctx.things.append(e)
 		if first.is_empty():
-			first = t
-		last = t
+			first = put[0]
+		last = put[-1]
 	for c in ring:
 		if not ctx.used.has(c):
 			ctx.taken[c] = true
 	return true
 
 
-## Where one thing of a curio goes, by its "at" (false if the room has no place for it):
-##   "wall": on free floor against a wall, with free floor in front of it, turned to the room (as InstallationPut turns);
-##   "hang": on such a cell, hung on its wall; "middle": the free floor nearest the middle with free floor all round it
-##   (InstallationAnomalies.middle; what of that floor the curio's other things do not take is kept clear); "along": the next cell along the same wall as the first thing;
-##   "beside": a cell beside the first, facing it, "lean" metres nearer; "same": the cell of the thing before it,
-##   facing as that does, "back" metres nearer its wall (a poster's slogan, the clerk at a window); "elsewhere": free
-##   floor in another room, neither the way in nor the core.
-static func _spot(ctx: GenContext, a: Dictionary, t: Dictionary, first: Dictionary, last: Dictionary, ring: Array) -> bool:
-	var how := str(t.get("at", "wall"))
-	var fat := Vector2i(int(first["at"][0]), int(first["at"][1])) if first.has("at") else Vector2i(-1, -1)
-	var at := Vector2i(-1, -1)
-	match how:
-		"middle":
-			at = InstallationAnomalies.middle(ctx, a)
-			if at.x >= 0:
-				for d in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(-1, 1), Vector2i(0, 1), Vector2i(1, 1)]:
-					ring.append(at + d)
-		"same":
-			at = Vector2i(int(last["at"][0]), int(last["at"][1]))
-			var d := NAMES.find(str(last.get("face", "s")))
-			t["face"] = last.get("face", "s")
-			var back := float(t.get("back", 0.0))
-			t["offset"] = [-DIRS[d].x * back, 0, -DIRS[d].y * back]
-		"beside":
-			at = InstallationCurios._near(ctx, a, fat, -1)
-			if at.x >= 0:
-				var to: Vector2i = fat - at
-				t["face"] = NAMES[DIRS.find(to)]
-				t["offset"] = [to.x * float(t.get("lean", 0.0)), 0, to.y * float(t.get("lean", 0.0))]
-		"along":
-			at = InstallationCurios._near(ctx, a, fat, InstallationPut.wall_side(ctx, fat) if fat.x >= 0 else -1)
-		"elsewhere":
-			at = InstallationCurios._elsewhere(ctx, a)
-		_:
-			at = InstallationCurios._walled(ctx, a)
-	for k in ["at", "back", "lean"]:
-		t.erase(k)
-	if at.x < 0:
-		return false
-	t["at"] = [at.x, at.y]
-	if how != "same":
-		ctx.used[at] = true
-	var wall := InstallationPut.wall_side(ctx, fat) if how == "along" else InstallationPut.wall_side(ctx, at)
-	if how in ["wall", "hang", "along"] and wall >= 0:
-		InstallationCurios._back_to(ctx, at, wall, t)
-	return true
-
-
-## A thing against the wall on side `d` of its cell: facing the room, no window behind it; one that stands is pushed
-## back against it by its depth (as InstallationPut stands a room's things), one that hangs hangs on it (and a sign is
-## lettered on it).
-static func _back_to(ctx: GenContext, at: Vector2i, d: int, t: Dictionary) -> void:
-	ctx.no_win[at + DIRS[d]] = true
-	t["face"] = NAMES[(d + 2) % 4]
-	var meta: Dictionary = LM.model_meta(ctx.kit_name, str(t.get("prop", ""))) if t.has("prop") else {}
-	if meta.is_empty() or meta.get("mount", "") == "wall":
-		return
-	var push := maxf(0.0, 2.0 - float(meta.get("solid", [1.0, 1.0, 1.0])[2]) / 2.0 - 0.12)     # half a cell, less half its depth
-	t["offset"] = [DIRS[d].x * push, 0, DIRS[d].y * push]
-
-
-## A free cell of the room's floor against a wall, with free floor in front of it, not beside a doorway; or (-1, -1).
-static func _walled(ctx: GenContext, a: Dictionary) -> Vector2i:
-	var free := InstallationCurios._free(ctx, a)
-	var ok: Array = free.keys().filter(func(c: Vector2i) -> bool:
-		var d := InstallationPut.wall_side(ctx, c)
-		return d >= 0 and free.has(c - DIRS[d]))
-	return ok[ctx.rng.randi() % ok.size()] if not ok.is_empty() else Vector2i(-1, -1)
-
-
-## A free cell beside `of`; with `wall` (a direction), one with a wall on that side too. (-1, -1) if none.
-static func _near(ctx: GenContext, a: Dictionary, of: Vector2i, wall: int) -> Vector2i:
-	if of.x < 0:
-		return of
-	var free := InstallationCurios._free(ctx, a)
-	var ok: Array = DIRS.map(func(d: Vector2i) -> Vector2i: return of + d).filter(func(c: Vector2i) -> bool:
-		return free.has(c) and (wall < 0 or ctx.g[c.y + DIRS[wall].y][c.x + DIRS[wall].x] == "#"))
-	return ok[ctx.rng.randi() % ok.size()] if not ok.is_empty() else Vector2i(-1, -1)
-
-
-## A free cell in another room, neither the way in nor the core; (-1, -1) if none.
-static func _elsewhere(ctx: GenContext, a: Dictionary) -> Vector2i:
-	var others: Array = ctx.areas.filter(func(o: Dictionary) -> bool: return o != a and o["unit"] != 0 and o["unit"] != ctx.last)
-	while not others.is_empty():
-		var free: Array = InstallationCurios._free(ctx, others.pop_at(ctx.rng.randi() % others.size())).keys()
-		if not free.is_empty():
-			return free[ctx.rng.randi() % free.size()]
-	return Vector2i(-1, -1)
-
-
-## The room's free floor (nothing on it, not beside a doorway), as a set.
-static func _free(ctx: GenContext, a: Dictionary) -> Dictionary:
-	var near := InstallationPut.by_doors(ctx)
-	var out := {}
-	for c in InstallationPut.floor_of(ctx, a):
-		if not ctx.used.has(c) and not near.has(c):
-			out[c] = true
-	return out
-
-
 ## What the "@" words of a place are (see the top of this file): "@name"; "@monster1".."@monster3" its people at its
 ## threat level, "@monster1_name".. what they are called; "@armour" a suit of the next level up (the last at the
 ## last), "@armour_name", "@armour_cost" (the rules' "prices" "armour" a level); "@shelf", "@box" its containers;
-## "@neon" one of the rules' colours; "@hint1".. trouble tickets (CurioHints).
+## "@neon" one of the rules' colours; "@hint1".. trouble tickets (CurioHints); "@guard" one of its people that waits in a
+## station, "@guard_station" that station (none if it has none: a curio that wants one goes nowhere).
 static func fills(ctx: GenContext, where: Array, written: Dictionary, arch: Dictionary, contra: Dictionary, rules: Dictionary,
 		contents: InstallationContents) -> Dictionary:
 	var f := {"@name": str(written.get("name", "")), "@shelf": contents.container("shelf"), "@box": contents.container("box")}
@@ -234,11 +136,16 @@ static func fills(ctx: GenContext, where: Array, written: Dictionary, arch: Dict
 		f["@armour"] = suits[0]
 		f["@armour_name"] = str(items[suits[0]].get("name", suits[0]))
 		f["@armour_cost"] = tier * int(rules.get("prices", {}).get("armour", 100))
+	var guards: Array = who.filter(func(e: Array) -> bool: return ctx.stations.has(str(e[0])))     # (drawn last: below)
 	var colors: Array = rules.get("neon", {}).get("colors", [[1.0, 0.35, 0.7]])
 	f["@neon"] = colors[ctx.rng.randi() % colors.size()]
 	var hints := CurioHints.write(ctx, where, rules.get("hints", {}), contents.words, contents.said, HINTS)
 	for k in hints.size():
 		f["@hint%d" % (k + 1)] = hints[k]
+	if not guards.is_empty():
+		var g := InstallationContents.weighted(guards, {}, ctx.rng)
+		f["@guard"] = g
+		f["@guard_station"] = ctx.stations[g]
 	return f
 
 

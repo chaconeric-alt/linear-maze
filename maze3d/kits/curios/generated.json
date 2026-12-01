@@ -72,6 +72,16 @@
    ],
    "type": "prop"
   },
+  "cu_cage": {
+   "model": "models/cu_cage.glb",
+   "name": "Broken Containment Cell",
+   "solid": [
+    1.9,
+    2.7,
+    1.9
+   ],
+   "type": "prop"
+  },
   "cu_camera_arm": {
    "blocks": false,
    "model": "models/cu_camera_arm.glb",
@@ -637,6 +647,32 @@
    ],
    "type": "prop"
   },
+  "cu_smile": {
+   "blocks": false,
+   "light": {
+    "at": [
+     0,
+     2.0,
+     0.6
+    ],
+    "color": [
+     0.8,
+     1.0,
+     0.3
+    ],
+    "energy": 0.35,
+    "range": 3.0
+   },
+   "model": "models/cu_smile.glb",
+   "mount": "wall",
+   "name": "Smile-Or-Else",
+   "solid": [
+    1.6,
+    1.6,
+    0.4
+   ],
+   "type": "prop"
+  },
   "cu_soylent": {
    "light": {
     "at": [
@@ -658,6 +694,32 @@
     1.6,
     2.3,
     1.1
+   ],
+   "type": "prop"
+  },
+  "cu_speaker": {
+   "blocks": false,
+   "light": {
+    "at": [
+     0,
+     2.4,
+     0.4
+    ],
+    "color": [
+     1.0,
+     0.7,
+     0.3
+    ],
+    "energy": 0.2,
+    "range": 2.5
+   },
+   "model": "models/cu_speaker.glb",
+   "mount": "wall",
+   "name": "Bulkhead Speaker",
+   "solid": [
+    0.8,
+    1.0,
+    0.2
    ],
    "type": "prop"
   },
@@ -783,6 +845,10 @@
   },
   "item_null_sphere": {
    "model": "models/item_null_sphere.glb",
+   "type": "item"
+  },
+  "item_pump_part": {
+   "model": "models/item_pump_part.glb",
    "type": "item"
   },
   "item_ration": {

@@ -59,7 +59,7 @@ static func people(n: int, worlds: int, seen: Dictionary) -> String:
 			if why != "":
 				return "%s seed %d: %s" % [id, s, why]
 			for t in lv.get("things", []):
-				if not t.has("actor") or Rooms.in_zone(lv, t) or History.brought(lv, t):
+				if not t.has("actor") or Rooms.in_zone(lv, t) or History.brought(lv, t) or t.has("curio"):     # (a curio's own)
 					continue                              # (a danger zone's monsters are its own; a history's, its)
 				if not ok.has(str(t["actor"])):
 					return "%s seed %d: a %s at threat %d" % [id, s, t["actor"], n]

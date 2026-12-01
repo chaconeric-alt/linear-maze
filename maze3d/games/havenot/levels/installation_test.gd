@@ -71,7 +71,7 @@ func run() -> void:
 	_forms()
 	_threat()
 	await _played(info)
-	for played in [Curios.medicare, Curios.dial]:                 # (each taken away again before the parts)
+	for played in [Curios.medicare, Curios.dial, Curios.pedestal]:     # (each taken away again before the parts)
 		var c: Array = await played.call(self, level, pl)
 		say(c[0], "played: " + c[1])
 	for p in PARTS:

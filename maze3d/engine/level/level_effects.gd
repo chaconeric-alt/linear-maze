@@ -114,7 +114,9 @@ func drop(ef: Dictionary, ctx: Dictionary) -> void:
 			bc = level.cell_of(base)
 			if not level.open_s(bc.x, bc.y, st):
 				base = pl.global_position
-		base.y = level.floor_y(pl.global_position) + 0.2
+		# on the floor under the spot, not at the user's feet: one who used it from a balcony over it would
+		# have left the goods hanging in the air over the room below
+		base.y = minf(level.floor_y(Vector3(base.x, pl.global_position.y, base.z)), level.floor_y(pl.global_position)) + 0.2
 	var items: Array = ef.get("items", [])
 	for i in items.size():
 		var pk := Pickup.new()

@@ -35,8 +35,8 @@ const ANOMALY_RULES := ["budget", "look", "words"]                # defs "anomal
 const ANOMALY_BUDGET := ["first", "second"]
 const ANOMALY_WORDS := ["memo_title", "memo"]
 const CURIO := ["name", "weight", "rooms", "decor", "again", "threat", "things"]     # defs "curios": the very Have-Not things
-const CURIO_THING := ["at", "chance", "back", "lean"]            # where one of its things goes (with a level thing's keys)
-const CURIO_AT := ["wall", "hang", "middle", "along", "beside", "same", "elsewhere"]
+const CURIO_THING := ["at", "chance", "back", "lean", "size"]    # where one of its things goes (with a level thing's keys)
+const CURIO_AT := ["wall", "hang", "middle", "along", "beside", "same", "next", "elsewhere", "away", "grid", "trapped"]
 const CURIO_RULES := ["budget", "neon", "hints", "words", "prices"]   # defs "curio_rules"
 const CURIO_BUDGET := ["curios", "decor"]
 const CURIO_HINTS := ["monster", "card", "none"]
@@ -218,7 +218,7 @@ static func _curios(defs: Dictionary, pairs: Array) -> Array:
 		var things: Array = c.get("things", [])
 		for i in things.size():
 			var at := str(things[i].get("at", "wall"))
-			if not at in CURIO_AT or (i == 0 and at in ["along", "beside", "same"]):
+			if not at in CURIO_AT or (i == 0 and at in ["along", "beside", "same", "next"]):
 				out.append("curio '%s', thing %d: at '%s' (%s; the first not by another)" % [id, i, at, ", ".join(CURIO_AT)])
 	return out
 

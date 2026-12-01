@@ -152,6 +152,41 @@
     {"item": "recipe", "at": "elsewhere", "rest": true}]},
   "reward": {"name": "Reward monitor", "weight": 2, "rooms": ["gatehouse", "mess_hall", "office", "quiet"], "things": [
     {"prop": "cu_reward", "at": "hang", "screen": "10,000TH CUSTOMER!", "use": {"type": "effects", "prompt": "CLAIM YOUR PRIZE!", "once": true, "effects": [{"type": "hurt", "amount": 30}, {"type": "message", "text": "A spear juts out of the slot under the screen. CONGRATULATIONS.", "kind": "warn"}]}}]},
+  "dance_floor": {"name": "Danger dance floor", "weight": 2, "rooms": ["mess_hall", "gym", "drill_hall", "quiet"], "things": [
+    {"trap": "shock", "at": "grid", "size": 3, "period": 1.8, "damage": 14, "needs": {"power": "on"}, "off": "dance_floor_off"},
+    {"prop": "terminal_wall", "at": "hang", "screen": "DANCE!", "use": {"type": "terminal", "prompt": "Use the dance floor's controls", "kicker": "DISCO-TEK", "title": "FLOOR CONTROL", "text": "The floor lights in a wave, square by square. A sign: DANCE OR DIE (MANAGEMENT ACCEPTS NO LIABILITY).", "options": [
+      {"label": "Stop the floor", "once": true, "effects": [{"type": "flag", "name": "dance_floor_off"}], "result": "The music winds down like a sad robot. The squares go dark."},
+      {"label": "Request a song", "results": ["\"Request noted. Request denied.\"", "The floor plays the only song it knows, louder."]},
+      {"label": "Walk away", "close": true}]}},
+    {"sign": "DANCE", "at": "hang", "plain": true, "y": 2.9, "size": 170, "out": 0.04, "color": "@neon"}]},
+  "pedestal": {"name": "Treasure pedestal", "weight": 2, "rooms": ["archive", "corner_office", "specimen_hall", "quartermaster", "quiet"], "things": [
+    {"prop": "cu_pedestal", "at": "middle", "holds": [{"item": "ink", "effects": [{"type": "system", "system": "security", "to": "alert"}, {"type": "alarm", "radius": 40}, {"type": "message", "text": "The pedestal's lamps go red. Somewhere, shutters go up.", "kind": "warn"}]}]},
+    {"trap": "laser", "at": "beside", "needs": {"security": ["alert"]}, "damage": 18, "cycle": [1.2, 1.0]},
+    {"trap": "laser", "at": "beside", "needs": {"security": ["alert"]}, "damage": 18, "cycle": [1.2, 1.0]},
+    {"station": "@guard_station", "actor": "@guard", "shut": true, "wake": 0.3, "at": "wall"},
+    {"station": "@guard_station", "actor": "@guard", "shut": true, "wake": 0.3, "at": "wall"}]},
+  "pumps": {"name": "The three pumps", "weight": 2, "rooms": ["generator_room", "motor_pool", "decon", "quartermaster", "quiet"], "things": [
+    {"prop": "cu_pump", "at": "wall", "screen": "PUMP 1: PART MISSING", "use": {"type": "terminal", "prompt": "Look at the pump", "kicker": "PUMP 1", "title": "IMPELLER NOT FOUND", "text": "Pump 1 will not start. Its impeller is gone; the socket is ringed in red. A label: SPARES HELD BY PUMP 2.", "options": [
+      {"label": "Fit the impeller", "carrying": "pump_part", "missing": "You have nothing that fits.", "once": true, "effects": [{"type": "credits", "amount": 120}, {"type": "flag", "name": "pump_fixed"}, {"type": "message", "text": "Pump 1 shudders and starts. A bonus for maintenance is paid, out of habit.", "kind": "info"}], "result": "It fits. The pump starts. Water goes somewhere, for the first time in years."},
+      {"label": "Walk away", "close": true}]}},
+    {"prop": "cu_pump", "at": "away", "screen": "PUMP 2: NEGOTIATING", "use": {"type": "terminal", "prompt": "Talk to Pump 2's computer", "kicker": "PUMP 2", "title": "I HAVE WHAT YOU WANT", "text": "\"You want my spare impeller. I want something too. Pump 3 has been taking my pressure for eleven years. Make it stop.\"", "options": [
+      {"label": "\"Give me the part.\"", "unless": "pump3_broken", "result": "\"Pump 3 first. Then we'll talk.\""},
+      {"label": "\"Pump 3 is done for.\"", "when": "pump3_broken", "once": true, "effects": [{"type": "drop", "items": ["pump_part"]}], "result": "\"I heard. Beautiful. Take it.\" A hatch drops an impeller."},
+      {"label": "Walk away", "close": true}]}},
+    {"prop": "cu_pump", "at": "away", "screen": "PUMP 3: NOMINAL", "use": {"type": "terminal", "prompt": "Look at Pump 3", "kicker": "PUMP 3", "title": "ALL NOMINAL", "text": "Pump 3 hums happily. Its access panel is held on by one screw.", "options": [
+      {"label": "Sabotage it", "once": true, "effects": [{"type": "flag", "name": "pump3_broken"}, {"type": "explode", "radius": 2.0, "damage": 12}, {"type": "message", "text": "Pump 3 coughs, bangs, and stops.", "kind": "warn"}], "result": "Something important comes out in your hand. Pump 3 will not be pumping.", "close": true},
+      {"label": "Walk away", "close": true}]}}]},
+  "lab_story": {"name": "The three chambers", "weight": 2, "rooms": ["lab", "specimen_hall", "neurology"], "things": [
+    {"prop": "terminal_wall", "at": "hang", "use": {"type": "read", "prompt": "Read the log", "kicker": "CHAMBER ONE", "title": "Day 1", "text": "The specimen is everything the Warlord asked for. Fast, strong, it learns. Dr. Vey says it is the perfect organism. Its structural perfection is matched only by its hostility. We are very proud."}},
+    {"prop": "terminal_wall", "at": "away", "use": {"type": "read", "prompt": "Read the log", "kicker": "CHAMBER TWO", "title": "Day 40", "text": "It has learned to open the feeding hatch. It has learned to close it again, with Dr. Vey's arm in it. Requisitioned: one (1) arm, one (1) thicker hatch."}},
+    {"prop": "terminal_wall", "at": "away", "use": {"type": "read", "prompt": "Read the log", "kicker": "CHAMBER THREE", "title": "Day 41", "text": "It is gone. It took the van. It left a note, in what we hope was ink: GONE TO THE MOUNTAIN COMMUNE. DO NOT FOLLOW. We are not going to follow."}},
+    {"prop": "cu_cage", "at": "next"}]},
+  "bulkheads": {"name": "Arguing bulkheads", "weight": 2, "rooms": ["generator_room", "motor_pool", "gatehouse", "quartermaster", "quiet"], "things": [
+    {"prop": "cu_speaker", "at": "hang", "use": {"type": "read", "prompt": "Listen to the speaker", "kicker": "BULKHEAD A", "title": "I TELL THE TRUTH", "text": "\"I am the one that tells the truth. That one lies. Ask it anything. Go on. It will lie. That is how you will know.\""}},
+    {"prop": "cu_speaker", "at": "along", "use": {"type": "read", "prompt": "Listen to the speaker", "kicker": "BULKHEAD B", "title": "NO, I TELL THE TRUTH", "text": "\"It told you I lie. If I lied, I would say I tell the truth. I DO say I tell the truth. So... hold on. Give me a minute.\""}}]},
+  "smile": {"name": "Smile-Or-Else", "weight": 2, "rooms": ["*"], "things": [
+    {"prop": "cu_smile", "at": "hang"},
+    {"trap": "vent", "at": "same", "period": 4.0, "on": 0.8, "damage": 6, "color": [0.8, 1.0, 0.25]}]},
   "plaque": {"name": "Soldier of the Month", "weight": 2, "decor": true, "rooms": ["gatehouse", "office", "mess_hall", "meeting_room", "locker_room", "quiet"], "things": [
     {"prop": "cu_plaque", "at": "hang", "use": {"type": "read", "prompt": "Read the plaque", "kicker": "#unit#", "title": "SOLDIER OF THE MONTH", "text": "#soldier#, #unit#. For bravery and selflessness above and beyond: #deed#. #epitaph#"}}]},
   "obelisk": {"name": "Historical marker", "weight": 1, "decor": true, "rooms": ["gatehouse", "meeting_room", "corner_office", "quiet"], "things": [
@@ -168,6 +203,8 @@
     {"prop": ["cu_machine_block", "cu_stalagmite"], "at": "wall"},
     {"prop": "cu_stalactite", "at": "middle"}]},
   "null_spheres": {"name": "Null-Spheres", "weight": 2, "decor": true, "rooms": ["office", "corner_office", "archive", "meeting_room", "quiet"], "things": [
-    {"prop": "@shelf", "at": "wall", "holds": ["null_sphere", "div0", "null_sphere"], "blocks": false}]}
+    {"prop": "@shelf", "at": "wall", "holds": ["null_sphere", "div0", "null_sphere"], "blocks": false}]},
+  "trap_sign": {"name": "Trap sign", "weight": 3, "decor": true, "again": true, "rooms": ["*"], "things": [
+    {"sign": "TRAP", "at": "trapped", "plain": true, "y": 3.45, "size": 110, "out": 2.3, "color": [1.0, 0.15, 0.1]}]}
  }
 }

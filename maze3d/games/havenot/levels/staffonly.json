@@ -3335,93 +3335,100 @@
    ]
   },
   {
-   "item": "rail",
+   "item": "pump_part",
    "at": [
     10,
     33
    ]
   },
   {
-   "item": "raptor",
+   "item": "rail",
    "at": [
     11,
     33
    ]
   },
   {
-   "item": "ration",
+   "item": "raptor",
    "at": [
     12,
     33
    ]
   },
   {
-   "item": "recipe",
+   "item": "ration",
    "at": [
     13,
     33
    ]
   },
   {
-   "item": "rockets",
+   "item": "recipe",
    "at": [
     14,
     33
    ]
   },
   {
-   "item": "sandwich",
+   "item": "rockets",
    "at": [
     15,
     33
    ]
   },
   {
-   "item": "scattergun",
+   "item": "sandwich",
    "at": [
     2,
     34
    ]
   },
   {
-   "item": "sharkha",
+   "item": "scattergun",
    "at": [
     3,
     34
    ]
   },
   {
-   "item": "shells",
+   "item": "sharkha",
    "at": [
     4,
     34
    ]
   },
   {
-   "item": "sling",
+   "item": "shells",
    "at": [
     5,
     34
    ]
   },
   {
-   "item": "smart_mesh",
+   "item": "sling",
    "at": [
     6,
     34
    ]
   },
   {
-   "item": "statuette",
+   "item": "smart_mesh",
    "at": [
     7,
     34
    ]
   },
   {
-   "item": "varja",
+   "item": "statuette",
    "at": [
     8,
+    34
+   ]
+  },
+  {
+   "item": "varja",
+   "at": [
+    9,
     34
    ]
   },
@@ -8393,9 +8400,17 @@
    "blocks": true
   },
   {
-   "prop": "cu_soylent",
+   "prop": "cu_smile",
    "at": [
     26,
+    109
+   ],
+   "face": "s"
+  },
+  {
+   "prop": "cu_soylent",
+   "at": [
+    27,
     109
    ],
    "face": "s",
@@ -8407,9 +8422,17 @@
    "blocks": false
   },
   {
+   "prop": "cu_speaker",
+   "at": [
+    28,
+    109
+   ],
+   "face": "s"
+  },
+  {
    "prop": "cu_stalagmite",
    "at": [
-    27,
+    29,
     109
    ],
    "face": "s",
@@ -8423,7 +8446,7 @@
   {
    "prop": "cu_theory",
    "at": [
-    28,
+    30,
     109
    ],
    "face": "s",
@@ -8437,7 +8460,7 @@
   {
    "prop": "cu_ticket_board",
    "at": [
-    29,
+    31,
     109
    ],
    "face": "s"
@@ -8445,14 +8468,14 @@
   {
    "prop": "cu_vend_nosleep",
    "at": [
-    30,
+    32,
     109
    ],
    "face": "s",
    "offset": [
     0.0,
     0,
-    -1.48
+    -1.4
    ],
    "blocks": false
   },
@@ -8511,6 +8534,14 @@
     111
    ],
    "blocks": false
+  },
+  {
+   "prop": "cu_cage",
+   "at": [
+    31,
+    111
+   ],
+   "blocks": true
   },
   {
    "sign": "CURIOS\nthe very Have-Not things",

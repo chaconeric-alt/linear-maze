@@ -47,7 +47,7 @@ static func tally(lv: Dictionary, arch: Dictionary, seen: Dictionary) -> void:
 
 
 ## Why one placed curio is wrong ("" if it is not): a room it does not fit, the way in or the core, none of its things
-## in its room, a word left unwritten in them.
+## in its room (or its doorway: a trap sign), a word left unwritten in them.
 static func _wrong(lv: Dictionary, id: String, spec: Dictionary, room: Dictionary, role: Dictionary) -> String:
 	var fits: Array = spec.get("rooms", [])
 	var what := "quiet" if room.get("quiet", false) else str(room.get("purpose", ""))
@@ -56,8 +56,8 @@ static func _wrong(lv: Dictionary, id: String, spec: Dictionary, room: Dictionar
 	if role.get("way_in", false) or role.get("core", false):
 		return "%s in the way in or the core" % id
 	var its: Array = lv["things"].filter(func(t: Dictionary) -> bool: return str(t.get("curio", "")) == id)
-	if not its.any(func(t: Dictionary) -> bool: return History.holds(room, t)):
-		return "%s: none of its things in %s" % [id, room.get("name", "?")]
+	if not its.any(func(t: Dictionary) -> bool: return History.holds(room, t) or _at_door(room, t)):
+		return "%s: none of its things in %s or its doorway" % [id, room.get("name", "?")]
 	for t in its:
 		var said := JSON.stringify(t)
 		for m in [RegEx.create_from_string("#[a-z_]+#"), RegEx.create_from_string("@[a-z]+")]:
@@ -104,6 +104,39 @@ static func dial(t: SelfTestPart, level: Level, pl: Player) -> Array:
 	_gone(level, d)
 	return [turned and now.size() == was + 1 and near, "a Dial-A-Monster made at the start, its dial turned to the Gladiator Roach: %d roach%s before, %d after, %s" % [
 		was, "" if was == 1 else "es", now.size(), "vended where it stands" if near else "not by the machine"]]
+
+
+## A thing in the ring of cells round the room's rect: in a doorway of it.
+static func _at_door(room: Dictionary, t: Dictionary) -> bool:
+	var r: Array = room.get("rect", [0, 0, 0, 0])
+	var c: Array = t.get("at", [-9, -9])
+	return Rect2i(int(r[0]) - 1, int(r[1]) - 1, int(r[2]) + 2, int(r[3]) + 2).has_point(Vector2i(int(c[0]), int(c[1]))) and not History.holds(room, t)
+
+
+## Played: a treasure pedestal made at the start, its ink cartridge taken (the player in reach of it, or stood by it):
+## its worth paid, and the level's security gone to alert (its lasers and its sleeping guards come on with it); then
+## back to how it was for the rest of the test. [ok, what was seen]
+static func pedestal(t: SelfTestPart, level: Level, pl: Player) -> Array:
+	var e: Dictionary = LM.defs["curios"]["pedestal"]["things"][0].duplicate(true)
+	e.erase("at")
+	var was := str(level.systems.state.get("security", ""))
+	var had := Game.credits
+	var p := level.spawn_thing(e, level.start_cell)
+	await t.frames(40)                               # (a thing just made cannot be taken at once)
+	var ink: Array = p.get_tree().get_nodes_in_group("pickups").filter(func(n: Node) -> bool:
+		return n is Pickup and str(n.entry().get("item", "")) == "ink")
+	if not ink.is_empty():                           # stood where it is, as the pickups part takes what is on furniture
+		var at: Vector3 = (ink[0] as Node3D).global_position
+		pl.global_position = Vector3(at.x, level.floor_y(at) + 0.05, at.z)
+		await t.frames(8)
+	var now := str(level.systems.state.get("security", ""))
+	var worth := int(LM.defs["items"]["ink"].get("value", 0))
+	var paid := Game.credits - had
+	if was != "" and was != now:
+		level.systems.set_state("security", was)
+	_gone(level, p)
+	return [paid >= worth and now == "alert" and was != "alert",
+		"a treasure pedestal made at the start, its ink cartridge taken: %d credits paid (it is worth %d), security %s to %s" % [paid, worth, was, now]]
 
 
 ## A thing made for a check taken away again, so nothing after it finds it (its panel closed).

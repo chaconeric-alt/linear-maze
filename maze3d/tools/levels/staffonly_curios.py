@@ -5,7 +5,7 @@ was spare, so nothing already on the floor moves. staffonly.py calls lay() with 
 door, prop, sign, corridor, wing_x, band_y, g0, RW, KITS, META)."""
 
 # what stands in the open, walked round (as the curios put them: "middle")
-MIDDLE = ['cu_recliner', 'cu_assessor', 'cu_hologram', 'cu_poker_table', 'cu_obelisk', 'cu_stalactite', 'cu_pedestal']
+MIDDLE = ['cu_recliner', 'cu_assessor', 'cu_hologram', 'cu_poker_table', 'cu_obelisk', 'cu_stalactite', 'cu_pedestal', 'cu_cage']
 
 
 def lay(so, b, side):
