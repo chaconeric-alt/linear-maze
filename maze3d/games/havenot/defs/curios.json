@@ -45,7 +45,8 @@
     {"prop": "cu_autobar", "at": "wall", "use": {"type": "terminal", "prompt": "Talk to the bartender", "kicker": "MIX-MASTER 8000", "title": "THE OFFICERS' BAR", "text": "The arm swings round and looks you up and down. \"Rank?\"", "options": [
       {"label": "\"A drink, please.\"", "results": ["\"These are for OFFICERS.\"", "\"You are not an officer. I can tell. It is the posture.\"", "\"I don't serve your kind. Your kind is 'thirsty'.\""]},
       {"label": "\"I'm an officer.\"", "risk": 0.6, "once": true, "effects": [{"type": "drop", "items": ["officers_tonic"]}], "result": "\"...Of course, sir. My apologies, sir.\" A can rattles down the bar.", "fail": [{"type": "hurt", "amount": 10}], "fail_result": "\"LIAR.\" The arm throws a glass at your head."},
-      {"label": "Walk away", "close": true}]}}]},
+      {"label": "Walk away", "close": true}]}},
+    {"actor": "gunslinger", "at": "beside", "lean": 1.5, "chance": 0.5, "still": true, "off_duty": true, "lounge": "none", "provoke": true}]},
   "medicare": {"name": "Medicare station", "weight": 3, "rooms": ["ward", "pharmacy", "operating_theatre", "gatehouse", "locker_room", "quiet"], "things": [
     {"prop": "cu_medicare", "at": "wall", "use": {"type": "terminal", "prompt": "Use the Medicare station", "kicker": "MEDICARE", "title": "YOUR HEALTH IS OUR BUSINESS", "text": "Please insert your insurance card. Uninsured patients may pay the co-pay. Patients may not bleed on the machine.", "options": [
       {"label": "Insert an insurance card", "carrying": "insurance", "missing": "PLEASE INSERT YOUR INSURANCE CARD.", "once": true, "effects": [{"type": "heal", "amount": 100}], "result": "COVERED. The needle finds you. You feel insured."},
@@ -205,6 +206,15 @@
   "null_spheres": {"name": "Null-Spheres", "weight": 2, "decor": true, "rooms": ["office", "corner_office", "archive", "meeting_room", "quiet"], "things": [
     {"prop": "@shelf", "at": "wall", "holds": ["null_sphere", "div0", "null_sphere"], "blocks": false}]},
   "trap_sign": {"name": "Trap sign", "weight": 3, "decor": true, "again": true, "rooms": ["*"], "things": [
-    {"sign": "TRAP", "at": "trapped", "plain": true, "y": 3.45, "size": 110, "out": 2.3, "color": [1.0, 0.15, 0.1]}]}
+    {"sign": "TRAP", "at": "trapped", "plain": true, "y": 3.45, "size": 110, "out": 2.3, "color": [1.0, 0.15, 0.1]}]},
+  "smile_loose": {"name": "A Smile-Or-Else off its wall", "weight": 1, "rooms": ["*"], "things": [
+    {"sign": "SMILE!", "at": "hang", "plain": true, "y": 2.4, "size": 150, "out": 0.04, "color": [1.0, 0.9, 0.2]},
+    {"actor": "smile", "at": "middle", "still": true, "off_duty": true, "lounge": "none", "provoke": true}]},
+  "happy_fun": {"name": "Happy-Fun-Machine", "weight": 2, "rooms": ["mess_hall", "meeting_room", "quiet", "gym", "corner_office", "lift_lobby", "office"], "things": [
+    {"actor": "happy_fun", "at": "middle", "off_duty": true, "lounge": "none", "provoke": true},
+    {"sign": "HAPPY! FUN!", "at": "hang", "plain": true, "y": 2.6, "size": 130, "out": 0.04, "color": [1.0, 0.5, 0.85]}]},
+  "scrubber": {"name": "The scrubber", "weight": 2, "rooms": ["*"], "things": [
+    {"actor": "scrubber", "at": "middle", "off_duty": true, "lounge": "none"},
+    {"sign": "CAUTION: WET FLOOR", "at": "hang", "plain": true, "y": 1.5, "size": 80, "out": 0.04, "color": [1.0, 0.85, 0.2]}]}
  }
 }

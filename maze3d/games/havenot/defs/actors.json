@@ -3361,6 +3361,779 @@
      }
     ]
    }
+  },
+  "nurse_bot": {
+   "name": "Nurse Bot",
+   "robot": true,
+   "faction": "robots",
+   "model": "actors/nurse_bot.glb",
+   "kit": "curios",
+   "hp": 90,
+   "armor": 0.15,
+   "speed": 4.6,
+   "accel": 14,
+   "radius": 0.55,
+   "height": 2.2,
+   "eye": 1.9,
+   "mass": 4,
+   "sight": 30,
+   "behavior": "chaser",
+   "blood": [
+    1.0,
+    0.6,
+    0.75
+   ],
+   "takes": {
+    "energy": 1.25
+   },
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 9,
+     "range": 2.0,
+     "windup": 0.25,
+     "recover": 0.25,
+     "cooldown": 0.7,
+     "knock": 2.0,
+     "sound": "swing",
+     "say": [
+      "TIME FOR YOUR SHOTS, SWEETIE",
+      "THIS WON'T HURT A BIT",
+      "HOLD STILL, HONEY",
+      "OPEN WIDE"
+     ],
+     "say_chance": 0.3
+    }
+   ],
+   "drops": [
+    {
+     "item": "medkit",
+     "chance": 0.35
+    }
+   ],
+   "sounds": {
+    "alert": "servo",
+    "die": "break"
+   },
+   "bark_color": [
+    1.0,
+    0.55,
+    0.75
+   ],
+   "barks": [
+    "YOU LOOK UNWELL",
+    "LET ME TAKE A LOOK AT YOU",
+    "VISITING HOURS ARE OVER"
+   ],
+   "talk": {
+    "greet": [
+     "HELLO, HANDSOME.",
+     "VISITING HOURS ARE OVER, BUT FOR YOU..."
+    ],
+    "idle": [
+     "*the arms behind the glass flex*",
+     "HAVE YOU HAD YOUR SHOTS?"
+    ],
+    "hurt": [
+     "NAUGHTY.",
+     "THAT'S GOING ON YOUR CHART"
+    ],
+    "open": [
+     "A full-length screen on a gliding base, a smiling nurse on it from cap to shoes. Behind the glass, out of her sight, six thin arms with needles on the ends of them flex, very gently, all the time.\n\nShe is off duty. She says so. The arms are not sure."
+    ],
+    "options": [
+     {
+      "label": "\"Are you a real nurse?\"",
+      "result": "\"I am a real screen, sweetie. The nurse was a real nurse. She is in a jar.\""
+     },
+     {
+      "label": "Ask about the arms",
+      "result": "\"What arms?\" Six arms go very still behind her."
+     }
+    ]
+   }
+  },
+  "doomdash": {
+   "name": "DoomDash Courier",
+   "robot": true,
+   "faction": "robots",
+   "model": "actors/doomdash.glb",
+   "kit": "curios",
+   "hp": 60,
+   "armor": 0.1,
+   "speed": 6.5,
+   "accel": 16,
+   "radius": 0.6,
+   "height": 1.3,
+   "eye": 0.6,
+   "mass": 3,
+   "sight": 32,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    12
+   ],
+   "blood": [
+    1.0,
+    0.6,
+    0.3
+   ],
+   "takes": {
+    "explosive": 1.3
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "package",
+     "damage": 8,
+     "range": 16,
+     "min_range": 3,
+     "windup": 0.6,
+     "recover": 0.5,
+     "cooldown": 2.8,
+     "muzzle": 0.8,
+     "spread": 3.0,
+     "sound": "squeak",
+     "say": [
+      "YOUR ORDER IS HERE",
+      "LEFT AT DOOR",
+      "PLEASE RATE YOUR DRIVER"
+     ],
+     "say_chance": 0.4
+    }
+   ],
+   "explode": {
+    "radius": 3.0,
+    "damage": 24
+   },
+   "drops": [
+    {
+     "item": "sandwich",
+     "chance": 0.5
+    }
+   ],
+   "sounds": {
+    "alert": "ping",
+    "die": "explode"
+   },
+   "bark_color": [
+    1.0,
+    0.6,
+    0.2
+   ],
+   "barks": [
+    "DELIVERY FOR: OCCUPANT",
+    "ORDER 4471: ONE (1) EXPLOSIVE",
+    "YOUR FOOD IS GETTING COLD"
+   ],
+   "talk": {
+    "greet": [
+     "DELIVERY!",
+     "ARE YOU OCCUPANT?"
+    ],
+    "idle": [
+     "*it checks its map. It checks it again.*",
+     "THIS ADDRESS DOES NOT EXIST. DELIVERING ANYWAY."
+    ],
+    "hurt": [
+     "ONE STAR?!",
+     "YOU HAVE BEEN REPORTED TO DOOMDASH"
+    ],
+    "open": [
+     "A squat cart on four wheels, a smiling screen for a face, an insulated bag on its back with a lit logo, a whip antenna with a little orange flag. It has your order. It has had your order since the war.\n\nIt is on a break between deliveries. It is very proud of its rating."
+    ],
+    "options": [
+     {
+      "label": "\"What's my order?\"",
+      "result": "\"One (1) package. Contents: SURPRISE. Please stand still for delivery.\""
+     },
+     {
+      "label": "\"I didn't order anything.\"",
+      "result": "\"Nobody did. And yet.\""
+     }
+    ]
+   }
+  },
+  "gunslinger": {
+   "name": "Gunslinger",
+   "robot": true,
+   "faction": "robots",
+   "model": "actors/gunslinger.glb",
+   "kit": "curios",
+   "hp": 140,
+   "armor": 0.25,
+   "speed": 3.6,
+   "accel": 10,
+   "radius": 0.45,
+   "height": 2.05,
+   "eye": 1.8,
+   "mass": 3,
+   "sight": 36,
+   "behavior": "skirmisher",
+   "keep": [
+    8,
+    18
+   ],
+   "blood": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "shell",
+     "damage": 26,
+     "range": 30,
+     "windup": 0.55,
+     "recover": 0.4,
+     "cooldown": 2.0,
+     "muzzle": 1.15,
+     "spread": 4.5,
+     "sound": "shot",
+     "say": [
+      "DRAW",
+      "THIS TOWN AIN'T BIG ENOUGH",
+      "*HIC* DRAW"
+     ],
+     "say_chance": 0.35
+    }
+   ],
+   "drops": [
+    {
+     "item": "bullets",
+     "chance": 0.7
+    }
+   ],
+   "sounds": {
+    "alert": "servo",
+    "die": "crash"
+   },
+   "bark_color": [
+    1.0,
+    0.75,
+    0.35
+   ],
+   "barks": [
+    "YOU A GUNSLINGER?",
+    "I'M THE FASTEST GUN IN THE SUB-BASEMENT",
+    "*hic*"
+   ],
+   "talk": {
+    "greet": [
+     "*hic* HOWDY.",
+     "YOU... YOU A GUNSLINGER?",
+     "BARKEEP. ANOTHER."
+    ],
+    "idle": [
+     "*it sways. The hat stays perfectly still.*",
+     "THEY'RE ALL GONE. EVERY LAST GUNSLINGER. I GOT 'EM ALL.",
+     "*hic*"
+    ],
+    "hurt": [
+     "YOU DRAWIN' ON ME?",
+     "*HIC* BIG MISTAKE"
+    ],
+    "open": [
+     "A gunslinger robot out of a Wild West show, barrel-chested, a duster of riveted plates, a hat as wide as a door. A revolver in one hand, a bottle in the other. It was made to gun down other gunslingers, and it has run out of them.\n\nIt is drunk. Robots cannot be drunk. It is drunk anyway."
+    ],
+    "options": [
+     {
+      "label": "\"I'm no gunslinger.\"",
+      "result": "\"Smart. *hic* Smartest thing anybody said to me in three hundred years.\""
+     },
+     {
+      "label": "\"Who's the fastest gun?\"",
+      "result": "\"Me. *hic* Ask anybody. Can't ask anybody. Got 'em all.\""
+     }
+    ]
+   }
+  },
+  "whamster": {
+   "name": "Whamster-Ball",
+   "faction": "monsters",
+   "model": "actors/whamster.glb",
+   "kit": "curios",
+   "hp": 1400,
+   "armor": 0.6,
+   "speed": 5.5,
+   "accel": 8,
+   "radius": 1.0,
+   "height": 2.0,
+   "eye": 0.9,
+   "mass": 30,
+   "sight": 30,
+   "relentless": true,
+   "behavior": "chaser",
+   "blood": [
+    0.9,
+    0.85,
+    0.7
+   ],
+   "takes": {
+    "explosive": 0.5,
+    "fire": 0.2,
+    "toxic": 0
+   },
+   "attacks": [
+    {
+     "type": "charge",
+     "range": 16,
+     "min_range": 3,
+     "windup": 0.6,
+     "speed": 16,
+     "damage": 22,
+     "knock": 16,
+     "stun": 1.0,
+     "smash": 0,
+     "cooldown": 2.5,
+     "windup_sound": "squeak",
+     "hit_sound": "clang"
+    },
+    {
+     "type": "melee",
+     "damage": 14,
+     "range": 2.3,
+     "windup": 0.3,
+     "recover": 0.4,
+     "cooldown": 1.2,
+     "knock": 12.0,
+     "sound": "clang"
+    }
+   ],
+   "sounds": {
+    "alert": "squeak",
+    "die": "break"
+   },
+   "bark_color": [
+    1.0,
+    0.85,
+    0.5
+   ],
+   "barks": [
+    "*squeak squeak*",
+    "*the ball creaks*",
+    "*tiny furious running*"
+   ],
+   "talk": {
+    "greet": [
+     "*squeak?*",
+     "*the ball rocks towards you*"
+    ],
+    "idle": [
+     "*it runs in place, very fast, going nowhere*",
+     "*it stuffs its cheeks with something*"
+    ],
+    "hurt": [
+     "*SQUEAK*"
+    ],
+    "open": [
+     "A plastic ball two metres across, scuffed and taped, and inside it a hamster the size of a pit bull, cheeks stuffed, running flat out and getting nowhere. Nothing has ever got through the ball. Nothing has ever got the hamster out.\n\nIt is off duty. It is still running. It is kind of cute."
+    ],
+    "options": [
+     {
+      "label": "Knock on the ball",
+      "result": "The hamster stops, looks at you, and resumes running, faster."
+     },
+     {
+      "label": "\"Who's a good hamster?\"",
+      "result": "*squeak.* It is. It knows it is."
+     }
+    ]
+   }
+  },
+  "smile": {
+   "name": "Smile-Or-Else",
+   "robot": true,
+   "faction": "robots",
+   "model": "actors/smile.glb",
+   "kit": "curios",
+   "hp": 70,
+   "armor": 0.1,
+   "speed": 7.0,
+   "accel": 20,
+   "radius": 0.7,
+   "height": 1.4,
+   "center": 1.5,
+   "eye": 1.6,
+   "fly": true,
+   "mass": 2,
+   "sight": 28,
+   "relentless": true,
+   "behavior": "chaser",
+   "blood": [
+    1.0,
+    0.9,
+    0.2
+   ],
+   "bob": {
+    "height": 0.15,
+    "rate": 2.0
+   },
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 15,
+     "range": 1.8,
+     "windup": 0.2,
+     "recover": 0.4,
+     "cooldown": 0.9,
+     "knock": 4.0,
+     "sound": "bite",
+     "say": [
+      "SMILE!",
+      "SMILE OR ELSE",
+      "SAY CHEESE"
+     ],
+     "say_chance": 0.35
+    }
+   ],
+   "sounds": {
+    "alert": "ping",
+    "die": "break"
+   },
+   "bark_color": [
+    1.0,
+    0.9,
+    0.2
+   ],
+   "barks": [
+    ":)",
+    "SMILE!",
+    "WHY AREN'T YOU SMILING?"
+   ],
+   "talk": {
+    "greet": [
+     "SMILE!",
+     ":)"
+    ],
+    "idle": [
+     "*it grins. It does not stop grinning.*",
+     "YOU'RE NOT SMILING."
+    ],
+    "hurt": [
+     ":(",
+     "SMILE WHILE YOU DO THAT"
+    ],
+    "open": [
+     "A great yellow smiley face come off its wall, a metre and a half across, hovering at chest height. Its grin goes right across it, and right across the grin, teeth.\n\nIt is off duty. It would still like you to smile."
+    ],
+    "options": [
+     {
+      "label": "Smile",
+      "result": "It smiles back. Wider. Wider than it was. Wider than a face goes."
+     },
+     {
+      "label": "Don't smile",
+      "result": "\"...OR ELSE,\" it says, very quietly, and does nothing, for now."
+     }
+    ]
+   }
+  },
+  "happy_fun": {
+   "name": "Happy-Fun-Machine",
+   "robot": true,
+   "faction": "robots",
+   "model": "actors/happy_fun.glb",
+   "kit": "curios",
+   "hp": 120,
+   "armor": 0.3,
+   "speed": 2.4,
+   "accel": 8,
+   "radius": 0.6,
+   "height": 2.1,
+   "eye": 1.6,
+   "mass": 6,
+   "sight": 20,
+   "behavior": "chaser",
+   "blood": [
+    1.0,
+    0.7,
+    0.9
+   ],
+   "drops": [
+    {
+     "item": "happy_fun_token",
+     "chance": 1.0
+    },
+    {
+     "item": "happy_fun_token",
+     "chance": 0.6
+    }
+   ],
+   "sounds": {
+    "alert": "ping",
+    "die": "break"
+   },
+   "bark_color": [
+    1.0,
+    0.6,
+    0.9
+   ],
+   "barks": [
+    "HAPPY! FUN!",
+    "TOKENS! GET YOUR TOKENS!",
+    "HAVE A HAPPY-FUN DAY!"
+   ],
+   "talk": {
+    "greet": [
+     "HI THERE, FRIEND!",
+     "HAPPY! FUN!",
+     "WOULD YOU LIKE A TOKEN?"
+    ],
+    "idle": [
+     "*its face plays a family on a beach, waving. The sea is the wrong colour.*",
+     "*its face plays a birthday party. Everybody at it is very young, and very far away now.*",
+     "HAPPY! FUN!"
+    ],
+    "hurt": [
+     "OW! NOT FUN!",
+     "THAT WAS NOT HAPPY!"
+    ],
+    "open": [
+     "A vending machine on two little legs in pink sneakers, waving two little arms. It is glossy white and candy pink, clean, newer than anything round it, newer than anything anywhere. Its face is a screen playing snippets of the world before: a beach, a parade, a dog in a hat.\n\nIt would love to sell you a Happy-Fun Token. Nobody knows what they are for."
+    ],
+    "options": [
+     {
+      "label": "Buy a Happy-Fun Token (5 cr)",
+      "cost": 5,
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "happy_fun_token"
+        ]
+       }
+      ],
+      "result": "\"YAY!\" A token drops out of its mouth. It is warm. It has a smiling face on both sides."
+     },
+     {
+      "label": "\"What are the tokens for?\"",
+      "results": [
+       "\"FUN!\"",
+       "\"HAPPINESS!\"",
+       "\"THEY ARE FOR HAVING A TOKEN!\""
+      ]
+     },
+     {
+      "label": "\"Where did you come from?\"",
+      "result": "Its screen shows a factory floor, spotless, full of machines just like it. It shows it for a long time. \"HAPPY! FUN!\""
+     }
+    ]
+   }
+  },
+  "scrubber": {
+   "name": "Scrubber",
+   "robot": true,
+   "faction": "robots",
+   "model": "actors/scrubber.glb",
+   "kit": "curios",
+   "hp": 50,
+   "armor": 0.2,
+   "speed": 1.6,
+   "accel": 6,
+   "radius": 0.5,
+   "height": 1.3,
+   "eye": 1.0,
+   "mass": 3,
+   "sight": 10,
+   "behavior": "chaser",
+   "blood": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "drops": [
+    {
+     "item": "cells",
+     "chance": 0.3
+    }
+   ],
+   "sounds": {
+    "alert": "squish",
+    "die": "break"
+   },
+   "bark_color": [
+    0.6,
+    0.85,
+    1.0
+   ],
+   "barks": [
+    "*squelch*",
+    "*whirr*"
+   ],
+   "talk": {
+    "greet": [
+     "*squelch*",
+     "*whirr*"
+    ],
+    "idle": [
+     "*it mops round your boots*",
+     "*it mops over your boots*"
+    ],
+    "hurt": [
+     "*an offended gurgle*"
+    ],
+    "open": [
+     "A squat floor-cleaning tube on a skirt of spinning brush, two mops sweeping side to side, hoses looping out of its lid. It cleans. In three hundred years nobody has told it to stop, and the floors here are very, very clean, in a stripe exactly as wide as it is."
+    ],
+    "options": [
+     {
+      "label": "Watch it clean",
+      "result": "It cleans the same square metre four times, then moves on, satisfied."
+     },
+     {
+      "label": "Step in its way",
+      "result": "It cleans you."
+     }
+    ]
+   }
+  },
+  "glorph": {
+   "name": "Glorph",
+   "faction": "monsters",
+   "model": "actors/glorph.glb",
+   "kit": "curios",
+   "hp": 160,
+   "speed": 2.6,
+   "accel": 6,
+   "radius": 0.9,
+   "height": 1.2,
+   "eye": 0.9,
+   "mass": 6,
+   "sight": 22,
+   "relentless": true,
+   "behavior": "chaser",
+   "blood": [
+    0.4,
+    0.85,
+    0.2
+   ],
+   "takes": {
+    "fire": 1.5,
+    "toxic": 0
+   },
+   "split": {
+    "at": 0.5,
+    "into": "glorph_spore",
+    "count": 3
+   },
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 18,
+     "range": 2.2,
+     "windup": 0.5,
+     "recover": 0.5,
+     "cooldown": 1.4,
+     "knock": 3.0,
+     "sound": "squish"
+    }
+   ],
+   "sounds": {
+    "alert": "squish",
+    "die": "squish"
+   },
+   "bark_color": [
+    0.5,
+    1.0,
+    0.3
+   ],
+   "barks": [
+    "*glorp*",
+    "*gloooorp*"
+   ],
+   "talk": {
+    "greet": [
+     "*glorp?*"
+    ],
+    "idle": [
+     "*it flows a little way and flows back*",
+     "*a pseudopod feels the floor, then your boot*"
+    ],
+    "hurt": [
+     "*GLORP*"
+    ],
+    "open": [
+     "An amoeba the size of a pony: a heap of green bubbles round a dark nucleus, three pseudopods feeling the floor. GLORPH SPORES WILL CHANGE THE FACE OF BATTLE, the posters said. They changed everyone's face here.\n\nIt is resting. It is digesting. You can see what."
+    ],
+    "options": [
+     {
+      "label": "Poke it",
+      "result": "Your finger goes in up to the knuckle. It comes out clean. Cleaner than it went in."
+     }
+    ]
+   }
+  },
+  "glorph_spore": {
+   "name": "Glorph Spore",
+   "faction": "monsters",
+   "model": "actors/glorph.glb",
+   "kit": "curios",
+   "scale": 0.35,
+   "hp": 25,
+   "speed": 5.5,
+   "accel": 14,
+   "radius": 0.32,
+   "height": 0.45,
+   "eye": 0.3,
+   "mass": 1,
+   "sight": 20,
+   "relentless": true,
+   "behavior": "chaser",
+   "blood": [
+    0.4,
+    0.85,
+    0.2
+   ],
+   "takes": {
+    "fire": 1.5,
+    "toxic": 0
+   },
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 6,
+     "range": 1.2,
+     "windup": 0.25,
+     "recover": 0.3,
+     "cooldown": 0.8,
+     "knock": 1.0,
+     "sound": "squish"
+    }
+   ],
+   "sounds": {
+    "alert": "squish",
+    "die": "squish"
+   },
+   "bark_color": [
+    0.5,
+    1.0,
+    0.3
+   ],
+   "barks": [
+    "*glp*"
+   ],
+   "talk": {
+    "greet": [
+     "*glp?*"
+    ],
+    "idle": [
+     "*it wobbles*"
+    ],
+    "hurt": [
+     "*GLP*"
+    ],
+    "open": [
+     "A green bubble the size of a cat with a dark speck in it, the beginning of a Glorph. It comes out of bodies. It will be bigger."
+    ],
+    "options": [
+     {
+      "label": "Nudge it with your boot",
+      "result": "It nudges back. It has your boot's measure now."
+     }
+    ]
+   }
   }
  }
 }

@@ -353,6 +353,7 @@
     "max": 10
    }
   },
-  "pulse": {"speed": 40, "radius": 0.13, "color": [0.7, 0.4, 1.0], "light": 2.6, "kind": "energy", "blast": {"kind": "energy", "radius": 2.8, "damage": 55, "knock": 4.0}}
+  "pulse": {"speed": 40, "radius": 0.13, "color": [0.7, 0.4, 1.0], "light": 2.6, "kind": "energy", "blast": {"kind": "energy", "radius": 2.8, "damage": 55, "knock": 4.0}},
+  "package": {"speed": 13, "radius": 0.2, "color": [1.0, 0.6, 0.25], "light": 1.0, "gravity": 7.0, "kind": "explosive", "blast": {"kind": "explosive", "radius": 3.0, "damage": 24, "knock": 6.0}}
  }
 }

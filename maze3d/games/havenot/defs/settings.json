@@ -123,6 +123,21 @@
       "foreclosure",
       1,
       5
+     ],
+     [
+      "smile",
+      1,
+      2
+     ],
+     [
+      "doomdash",
+      1,
+      2
+     ],
+     [
+      "whamster",
+      1,
+      3
      ]
     ]
    },
@@ -246,7 +261,8 @@
     "overgrown": 2,
     "flooded": 1,
     "burned": 1,
-    "camp": 1
+    "camp": 1,
+    "glorphed": 2
    }
   },
   "medical": {
@@ -406,6 +422,16 @@
       "rattleback",
       1,
       5
+     ],
+     [
+      "nurse_bot",
+      2,
+      2
+     ],
+     [
+      "smile",
+      1,
+      2
      ]
     ]
    },
@@ -522,7 +548,8 @@
     "cult": 2,
     "camp": 1,
     "burned": 1,
-    "renovation": 1
+    "renovation": 1,
+    "glorphed": 1
    }
   },
   "reclamation": {
@@ -704,6 +731,16 @@
       "bailiff",
       1,
       5
+     ],
+     [
+      "doomdash",
+      1,
+      2
+     ],
+     [
+      "gunslinger",
+      1,
+      2
      ]
     ]
    },
@@ -817,7 +854,8 @@
     "burned": 2,
     "camp": 2,
     "overgrown": 1,
-    "renovation": 1
+    "renovation": 1,
+    "glorphed": 1
    }
   }
  },

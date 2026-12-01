@@ -174,7 +174,7 @@ func leave(info: Dictionary) -> void:
 			p.global_position = Vector3(pos.x + a.rng.randf_range(-0.4, 0.4), a.level.floor_y(pos) + 1.0, pos.z + a.rng.randf_range(-0.4, 0.4))      # on whatever floor it died on
 			p.setup(a.level, dr, a.level.kit_id)
 			a.level.spawner.keep(p)
-	Game.run_effects(a.e.get("on_death"))
+	Game.run_effects(a.e.get("on_death"), {"at": a.global_position})    # where it fell: a spawn or cloud "here" is there
 	a.level.actor_died(a)
 	var by: Variant = info.get("by")
 	var killer := ""

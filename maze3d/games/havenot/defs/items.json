@@ -50,6 +50,7 @@
   "recipe": {"bulk": 1, "name": "Fabricator Order", "kind": "treasure", "value": 5, "model": "item_recipe", "kit": "curios", "glow": [0.3, 0.9, 1.0], "scale": 1.6},
   "insurance": {"bulk": 1, "name": "Medicare Premium Card", "kind": "treasure", "value": 5, "model": "item_insurance", "kit": "curios", "glow": [1.0, 0.3, 0.3], "scale": 1.6},
   "nda": {"bulk": 1, "trophy": true, "name": "Non-Disclosure Agreement", "kind": "treasure", "value": 0, "model": "item_nda", "kit": "curios", "glow": [1.0, 0.8, 0.3], "scale": 1.6},
-  "pump_part": {"bulk": 2, "name": "Pump Impeller", "kind": "treasure", "value": 15, "model": "item_pump_part", "kit": "curios", "glow": [0.9, 0.6, 0.3], "scale": 1.5}
+  "pump_part": {"bulk": 2, "name": "Pump Impeller", "kind": "treasure", "value": 15, "model": "item_pump_part", "kit": "curios", "glow": [0.9, 0.6, 0.3], "scale": 1.5},
+  "happy_fun_token": {"bulk": 1, "name": "Happy-Fun Token", "kind": "treasure", "value": 3, "model": "item_chips", "glow": [1.0, 0.45, 0.85]}
  }
 }

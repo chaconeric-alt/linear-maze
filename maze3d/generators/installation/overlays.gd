@@ -12,7 +12,8 @@ extends RefCounted
 ##     once the rest is in, the level's "fluid" its look), its furniture stripped ("strip": the share taken away) or charred ("char"), its
 ##     grand architecture burnt out ("burn_out": features of those ids), its dressing ("dressing": a prop, how many,
 ##     where: "floor", "wall", "corner" or "shrine", beside the room's grand architecture), who lives there ("contents":
-##     the room's own sent away if "swap", the overlay's "actors" in, "loot" left about). Its memo in its first room.
+##     the room's own sent away if "swap", the overlay's "actors" in, each given the keys in "with", "loot" left
+##     about). Its memo in its first room.
 ## What the level needs is never touched: panels, cards, anything tagged, containers with loot, the way in, the core;
 ## nor are the place's curios (InstallationCurios).
 class_name InstallationOverlays
@@ -115,6 +116,8 @@ static func _room(ctx: GenContext, a: Dictionary, ov: Dictionary, contents: Inst
 	var span: Array = c.get("count", [0, 0])
 	for k in ctx.rng.randi_range(int(span[0]), int(span[1])) if c.has("actors") else 0:
 		for t in contents.occupant(InstallationContents.weighted(c["actors"], {}, ctx.rng)):
+			if t.has("actor") and not t.has("station"):
+				t.merge(c.get("with", {}).duplicate(true), true)       # what the history did to them (a glorphed death)
 			InstallationPut.put(ctx, a, t)
 	InstallationOverlays.dress(ctx, a, ov)
 	var loot: Array = c.get("loot", [0, 0])

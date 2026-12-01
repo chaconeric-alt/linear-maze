@@ -13,7 +13,9 @@ const SPARE := 0.2                # metres beyond where it burns that danger() s
 var level: Level
 var e: Dictionary
 var kind := ""
-var enabled := true
+var enabled := true              # running now: not switched off, and with the power it needs
+var _off := false                 # switched off (its flag, a "disable" effect, the level's memory): power won't undo it
+var _powered := true              # the level's power, or whatever it needs (LevelSystems: set_working)
 var cell_pos: Vector2i
 var storey := 0
 var t := 0.0                      # seconds it has run, from its "phase": what its cycle is timed by
@@ -71,9 +73,10 @@ static func make_kind(k: String, t: Trap) -> TrapKind:
 	return TrapKind.new(t)
 
 
-## Switched off (by a flag or an effect): the level's memory keeps it off (LevelMemory).
+## Switched off (by a flag or an effect): the level's memory keeps it off (LevelMemory). Not running for want of
+## power is not remembered: the level's systems are, and say so again when it is entered.
 func remember() -> Dictionary:
-	return {} if enabled else {"off": true}
+	return {"off": true} if _off else {}
 
 
 func recall(r: Dictionary) -> void:
@@ -86,9 +89,21 @@ func shows() -> bool:
 	return job == null or job.there()
 
 
+## Switched on or off by the story (its flag, an "enable" or "disable" effect, the level's memory, a tripwire tripped).
 func set_enabled(on: bool) -> void:
-	enabled = on
-	if not on:
+	_off = not on
+	_run()
+
+
+## The power it needs come or gone (LevelSystems): it runs again only if nothing has switched it off.
+func set_working(on: bool) -> void:
+	_powered = on
+	_run()
+
+
+func _run() -> void:
+	enabled = _powered and not _off
+	if not enabled:
 		light.light_energy = 0.0
 		job.off()
 

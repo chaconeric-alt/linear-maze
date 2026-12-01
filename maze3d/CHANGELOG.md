@@ -4,6 +4,28 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-11-30
 
+- **Step 7 of the grandeur build order, fifth set: the Have-Not monsters** (7c; Eric's list; SPEC 3.3, 4.5, 6.4, 7, 9).
+  - **Nine new monsters** (`defs/actors.json`), each with words for when it is off duty:
+    - The Nurse Bot: a screen of a smiling nurse on a gliding base, six arms with needles behind it. A chaser that stabs ("TIME FOR YOUR SHOTS, SWEETIE"); now and then it drops a medkit.
+    - The DoomDash Courier: a delivery cart with a smiling screen and an insulated bag. It keeps its distance and lobs a package (`package`, a new projectile: it arcs, and bursts like a grenade), and blows up when it dies.
+    - The Gunslinger: a drunk Wild West robot, a revolver in one hand and a bottle in the other. Slow, at range, one heavy shot.
+    - The Whamster-Ball: a hamster the size of a pit bull in a plastic ball two metres across. 1400 health, most of every hit taken by the ball; relentless; it charges and rams. (Truly unbreakable would need more of the engine: step 8.)
+    - Smile-Or-Else: the smiley face off its wall, flying, relentless, with a bite.
+    - The Happy-Fun-Machine: a vending machine on two little legs. No attack; it sells Happy-Fun Tokens (a new item, `happy_fun_token`, treasure) and drops them when it dies.
+    - The scrubber: a floor cleaner. No attack.
+    - The Glorph and the Glorph Spore: an amoeba that comes apart into three spores at half its health.
+  - **Their models** (`tools/blender/actors_havenot.py`, rigged with `actors2.Build`, their materials on the `curios` kit; `kits_curios3.py` has the new materials: the nurse's and the machine's screens, fur, slime, leather).
+  - **Where they turn up.**
+    - The settings' people, from a threat level (section 5.26): the lab gets Smile-Or-Elses and DoomDash Couriers from 2 and Whamster-Balls from 3; the medical centre Nurse Bots and Smile-Or-Elses from 2; the reclamation plant DoomDash Couriers and Gunslingers from 2. Threat 1 is as it was.
+    - A new history, `glorphed` (a wing, three rooms at most; sickly green light; Glorph Spore posters; a Glorph, roaches or a Custodian, each letting out two Glorph Spores where it dies). The lab has it at 2, the other settings at 1.
+    - Curios, off duty: half the time a drunk Gunslinger at the Mix-Master 8000; a Smile-Or-Else off its wall; the Happy-Fun-Machine (a token for 5 credits); the scrubber. Shot, all but the scrubber fight.
+  - **A history's people can carry keys** (`contents` `with`, laid on every monster it brings but a robot in its station; `SchemaSettings` checks them against what an actor's entry takes). The glorphed history gives `on_death` a spawn.
+  - **An engine change: `on_death` runs where the body fell** (`ActorRemains.leave`: `{"at": its position}`). A `spawn` that is `here`, a `cloud` or an `explode` among its effects now happens there; before, `here` found no place and a cloud or blast went off at the player. No level's `on_death` used one (the Anomalous Structure's set flags and say things), so nothing that was there changes.
+  - **A fix: a trap disarmed stays disarmed when its power comes back** (`Trap`: its own switch, by its `off` flag, a `disable` effect or the level's memory, kept apart from the power it `needs`, now told by `set_working`). The danger dance floor stopped at its controls started again when the place's power came on, and so when the level was entered again (the systems tell their things after the memory). Found by the generated installation at seed 5, which now has a dance floor (below). Its memory keeps only the disarming: before, a trap without power remembered itself off.
+  - **Staff Only** has the nine on the spine, after the rest, so no other monster moved; its Aftermath band a seventh room, glorphed (the rooms are a cell narrower; the flooded room floods all its floor but where something stands).
+  - **Tests.** An Installation: played, a dance floor plate made at the start runs with the power on, is stopped by its controls, stays off through the power going off and on, and remembers it; a Custodian made as the glorphed history brings it and killed lets out two Glorph Spores where it fell; a Happy-Fun-Machine made off duty sells a token for 5 credits, the token by it. Staff Only: each new monster talks when asked, and each with an attack shows it on a target. **Changed:** the generated installation at seed 5 is another place (the catalogue of curios and the histories it draws from are bigger, so its draws fall otherwise): it has no Game Theory console, fabricator, Sleep Bar or historical marker now, so their four terminal checks are gone, and it has a dance floor, the Employee Assessor, a vent trap, a lift, pits and more monsters, with their checks.
+  - **Baseline item89:** 32 runs, 4467 checks, none failing (Staff Only 345 to 363, An Installation 129 to 132, the generated installation 147 to 158, as above); every other level's checks as they were.
+
 - **Step 7 of the grandeur build order, fourth set: the very Have-Not set pieces** (Eric's list, the rest of what the engine can do now; SPEC 2.5, 6.4, 7, 9).
   - **Seven more curios.**
     - The danger dance floor: three by three shock plates firing in a wave, on the place's power, with controls that stop it and a neon DANCE.

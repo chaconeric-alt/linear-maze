@@ -200,6 +200,33 @@
      "The robots have been asked to stop. The robots have been asked to stop. The robots have been asked to stop."
     ]
    }
+  },
+  "glorphed": {
+   "name": "Glorphed",
+   "room_name": ["Glorphed #room#", "#room# (Contained)"],
+   "reach": "wing",
+   "most": 3,
+   "look": {"lights": {"dead": 0.4, "energy": 0.8, "tint": [0.55, 1.0, 0.35]}},
+   "strip": 0.3,
+   "dressing": [
+    {"prop": "cu_poster_glorph", "count": [1, 2], "at": "wall"},
+    {"prop": "af_rubble", "count": [0, 1], "at": "floor"}
+   ],
+   "contents": {"actors": [["glorph", 1], ["roach", 2], ["custodian", 1]], "count": [1, 2], "swap": true,
+    "with": {"on_death": [{"type": "spawn", "actor": "glorph_spore", "count": 2, "here": true}]}},
+   "words": {
+    "intro": ["Everyone in one part of it got glorphed."],
+    "pa": [
+     "Glorph Spores: the new face of battle.",
+     "Glorph Spores will change the face of battle, for the greater glory of the Warlord.",
+     "#staff# are reminded that Glorph Spores are a weapon system and not a pet."
+    ],
+    "memo_title": ["MEMO: Glorph Spores", "MEMO: Containment"],
+    "memo": [
+     "The spores were for the enemy. Nobody told the spores.",
+     "If a colleague begins to bubble, do not hug them. Do not let them hug you."
+    ]
+   }
   }
  }
 }

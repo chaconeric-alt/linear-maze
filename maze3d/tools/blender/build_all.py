@@ -99,7 +99,7 @@ def main():
     mz.define_materials(palette.MATERIALS)
     mz.define_materials(agency.MATERIALS)
     import kits_works_bunker_crypt, kits_executive_megaplex_hospital_basilica, kits_robots_loot, kits_drowned_dust, kits_home, kits_anomalous, actors2
-    import actors_collections, actors_overgrowth, kits_fittings2, kits_grand2, kits_aftermath, kits_arms, kits_curios3
+    import actors_collections, actors_overgrowth, kits_fittings2, kits_grand2, kits_aftermath, kits_arms, kits_curios3, actors_havenot
     later = dict(kits_works_bunker_crypt.KITS)
     later.update(kits_executive_megaplex_hospital_basilica.KITS)
     later.update(kits_robots_loot.KITS)
@@ -130,6 +130,7 @@ def main():
     actors.ACTORS.update(kits_anomalous.ACTORS3)
     actors.ACTORS.update(actors_collections.ACTORS_COLLECTIONS)
     actors.ACTORS.update(actors_overgrowth.ACTORS_OVERGROWTH)
+    actors.ACTORS.update(actors_havenot.ACTORS_HAVENOT)
     os.makedirs(os.path.join(ROOT, 'actors'), exist_ok=True)
     for name, fn in actors.ACTORS.items():
         if only and name not in only:

@@ -139,6 +139,76 @@ static func pedestal(t: SelfTestPart, level: Level, pl: Player) -> Array:
 		"a treasure pedestal made at the start, its ink cartridge taken: %d credits paid (it is worth %d), security %s to %s" % [paid, worth, was, now]]
 
 
+## Played: a plate of the danger dance floor made at the start (on the power, off by its controls' flag): it runs with
+## the power on; the controls' flag stops it; the power off and on again does not start it, and the level's memory
+## keeps it off. Then the power as it was. [ok, what was seen]
+static func dance_floor(t: SelfTestPart, level: Level, pl: Player) -> Array:
+	var e: Dictionary = LM.defs["curios"]["dance_floor"]["things"][0].duplicate(true)
+	for k in ["at", "size"]:
+		e.erase(k)
+	var was := str(level.systems.state.get("power", ""))
+	var hp: float = pl.hp
+	var plate := level.spawn_thing(e, level.start_cell) as Trap
+	level.systems.set_state("power", "on")
+	await t.frames(2)
+	var ran: bool = plate.enabled
+	Game.set_flag(str(e["off"]))
+	var stopped: bool = not plate.enabled
+	level.systems.set_state("power", "off")
+	level.systems.set_state("power", "on")
+	await t.frames(2)
+	var after: bool = plate.enabled
+	var kept: Dictionary = plate.remember()
+	level.systems.set_state("power", was)
+	pl.hp = hp
+	_gone(level, plate)
+	return [ran and stopped and not after and kept == {"off": true}, "a dance floor plate made at the start: %s with the power on, %s by its controls, %s once the power is off and on again (it remembers %s)" % [
+		"runs" if ran else "does not run", "stopped" if stopped else "not stopped", "still off" if not after else "on again", JSON.stringify(kept)]]
+
+
+## Played: a Custodian made at the start as a glorphed history brings it (its contents' "with" laid on it) and killed:
+## the Glorph Spores its death lets out, where it fell; then they are killed too. [ok, what was seen]
+static func glorphed(t: SelfTestPart, level: Level, _pl: Player) -> Array:
+	var e: Dictionary = {"actor": "custodian", "alert": false}
+	e.merge(LM.defs["overlays"]["glorphed"]["contents"].get("with", {}).duplicate(true))
+	var c := level.spawn_thing(e, level.start_cell) as Actor
+	await t.frames(5)
+	var fell: Vector3 = c.global_position
+	var spores := func() -> Array: return level.actors.filter(func(a: Actor) -> bool: return is_instance_valid(a) and not a.dead and str(a.d.get("id", "")) == "glorph_spore")
+	var before: Array = spores.call()
+	c.hurt(c.max_hp * 10.0 + 10000.0, {"type": "physical"})
+	await t.frames(5)
+	var now: Array = spores.call()
+	var new: Array = now.filter(func(a: Actor) -> bool: return not before.has(a))
+	var near: bool = new.all(func(a: Actor) -> bool: return a.global_position.distance_to(fell) < 3.0)
+	for a in now:
+		a.hurt(a.max_hp * 10.0 + 10000.0, {"type": "physical"})      # (gone at once: the test plays on without them)
+	return [new.size() == 2 and near, "a glorphed Custodian made at the start and killed: %d Glorph Spore%s before, %d after, %s" % [
+		before.size(), "" if before.size() == 1 else "s", now.size(), "where it fell" if near else "not where it fell"]]
+
+
+## Played: a Happy-Fun-Machine made at the start, off duty, a token bought from it: 5 credits paid, the token by it;
+## then the token taken. [ok, what was seen]
+static func happy_fun(t: SelfTestPart, level: Level, pl: Player) -> Array:
+	var m := level.spawn_thing({"actor": "happy_fun", "off_duty": true, "still": true, "lounge": "none"}, level.start_cell)
+	await t.frames(5)
+	var tokens := func() -> Array: return m.get_tree().get_nodes_in_group("pickups").filter(func(n: Node) -> bool:
+		return n is Pickup and str(n.entry().get("item", "")) == "happy_fun_token")
+	var was: int = tokens.call().size()
+	Game.credits = 5
+	var bought: bool = await t.pick(m, "Buy a Happy-Fun Token")
+	await t.frames(3)
+	var now: Array = tokens.call()
+	var near: bool = now.any(func(n: Node) -> bool: return (n as Node3D).global_position.distance_to(m.global_position) < 4.0)
+	var left := Game.credits
+	for n in now:                                    # taken, as the pickups part would (a treasure made is counted)
+		pl.global_position = Vector3((n as Node3D).global_position.x, level.floor_y((n as Node3D).global_position) + 0.05, (n as Node3D).global_position.z)
+		await t.frames(8)
+	_gone(level, m)
+	return [bought and left == 0 and now.size() == was + 1 and near, "a Happy-Fun-Machine made at the start, a token bought: credits 5 to %d, %d token%s before, %d after, %s" % [
+		left, was, "" if was == 1 else "s", now.size(), "by the machine" if near else "not by it"]]
+
+
 ## A thing made for a check taken away again, so nothing after it finds it (its panel closed).
 static func _gone(level: Level, n: Node) -> void:
 	if Game.hud.in_panel():

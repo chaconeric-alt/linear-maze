@@ -457,7 +457,7 @@ if vault_free:
 hx, hy = wing_x(order.index('hightech') % 2), band_y(order.index('hightech') // 2)
 actor('sphinx', hx, hy + 7, face='e', still=True)           # at the dead end of the hightech hall, looking down it
 target(hx + 4, hy + 7, 'w')
-settled = sorted(a for a in actors if a not in DANGER)
+settled = sorted((a for a in actors if a not in DANGER), key=lambda a: (actors[a].get('kit') == 'curios', a))  # the books' (7c) last: none else moved
 # The danger monsters' spots: the spine's rows south of the others' spots, walled both sides (no hall crosses there),
 # every other row, two to a row; one whose target stands beside it has a row to itself.
 quiet = [y for y in range(BAND + 6 + 5 * 9 + 3, Hh - 1) if g0[y][SX] != '#' and g0[y][SX - 1] == '#' and g0[y][SX + 2] == '#']

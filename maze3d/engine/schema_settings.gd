@@ -23,7 +23,7 @@ const FEATURE_KINDS := ["wall", "floor", "row", "ceiling"]
 const OVERLAY := ["name", "room_name", "reach", "share", "most", "look", "strip", "char", "burn_out", "dressing", "contents", "words"]
 const OVERLAY_LOOK := ["lights", "water", "fluid"]               # defs "overlays": a layer of history over a place
 const OVERLAY_DRESSING := ["prop", "count", "at"]
-const OVERLAY_CONTENTS := ["actors", "count", "swap", "loot"]
+const OVERLAY_CONTENTS := ["actors", "count", "swap", "loot", "with"]   # with: keys given to everyone it brings
 const OVERLAY_WORDS := ["intro", "pa", "memo_title", "memo"]
 const OVERLAY_REACHES := ["wing", "place"]
 const OVERLAY_PLACES := ["floor", "wall", "corner", "shrine"]
@@ -172,6 +172,9 @@ static func _overlay(defs: Dictionary, id: String, pairs: Array) -> Array:
 	for e in o.get("contents", {}).get("actors", []):
 		if not defs.get("actors", {}).has(str(e[0])):
 			out.append("%s: no actor '%s'" % [at, e[0]])
+	for k in o.get("contents", {}).get("with", {}):
+		if not k in Schema.THING + Schema.THING_KINDS["actor"]:
+			out.append("%s, contents, with: '%s' is not a key an actor's entry takes" % [at, k])
 	return out
 
 

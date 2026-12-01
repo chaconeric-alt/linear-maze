@@ -106,6 +106,15 @@
   "metal": 0.9,
   "rough": 0.35
  },
+ "cu_fur": {
+  "color": [
+   0.86,
+   0.6,
+   0.34
+  ],
+  "metal": 0.0,
+  "rough": 1.0
+ },
  "cu_gas": {
   "alpha": 0.3,
   "color": [
@@ -149,6 +158,33 @@
   "metal": 0.0,
   "rough": 0.5
  },
+ "cu_happy": {
+  "advert": [
+   1.0,
+   0.9,
+   0.2
+  ],
+  "color": [
+   0.02,
+   0.02,
+   0.03
+  ],
+  "emit": [
+   0.3,
+   0.9,
+   1.0
+  ],
+  "energy": 1.5,
+  "offset": [
+   -0.36,
+   1.29
+  ],
+  "panel": [
+   0.72,
+   0.52
+  ],
+  "shader": "feed"
+ },
  "cu_holo": {
   "alpha": 0.3,
   "color": [
@@ -176,6 +212,17 @@
   "metal": 0.0,
   "rough": 0.7
  },
+ "cu_leather": {
+  "color": [
+   0.35,
+   0.2,
+   0.1
+  ],
+  "grime": 0.4,
+  "metal": 0.0,
+  "rough": 0.8,
+  "shader": "worn"
+ },
  "cu_navy": {
   "color": [
    0.1,
@@ -198,6 +245,33 @@
   ],
   "energy": 4.0,
   "shader": "glow"
+ },
+ "cu_nurse": {
+  "advert": [
+   1.0,
+   0.85,
+   0.9
+  ],
+  "color": [
+   0.02,
+   0.01,
+   0.02
+  ],
+  "emit": [
+   1.0,
+   0.45,
+   0.62
+  ],
+  "energy": 1.3,
+  "offset": [
+   -0.33,
+   0.49
+  ],
+  "panel": [
+   0.66,
+   1.52
+  ],
+  "shader": "feed"
  },
  "cu_olive": {
   "color": [
@@ -257,6 +331,16 @@
   "rough": 0.5,
   "shader": "worn"
  },
+ "cu_slime": {
+  "color": [
+   0.35,
+   0.78,
+   0.22
+  ],
+  "metal": 0.0,
+  "rough": 0.2,
+  "shader": "flesh"
+ },
  "cu_stone": {
   "color": [
    0.42,
@@ -298,6 +382,30 @@
   ],
   "metal": 0.1,
   "rough": 0.4
+ },
+ "eye_red": {
+  "color": [
+   1.0,
+   0.1,
+   0.05
+  ],
+  "emit": [
+   1.0,
+   0.1,
+   0.04
+  ],
+  "energy": 6.0,
+  "shader": "glow"
+ },
+ "flesh_pale": {
+  "color": [
+   0.72,
+   0.62,
+   0.52
+  ],
+  "metal": 0.0,
+  "rough": 0.35,
+  "shader": "flesh"
  },
  "glass": {
   "alpha": 0.22,
@@ -352,6 +460,20 @@
   "energy": 4.0,
   "shader": "glow"
  },
+ "glow_pink": {
+  "color": [
+   1.0,
+   0.2,
+   0.6
+  ],
+  "emit": [
+   1.0,
+   0.22,
+   0.62
+  ],
+  "energy": 4.0,
+  "shader": "glow"
+ },
  "glow_red": {
   "color": [
    1.0,
@@ -378,6 +500,20 @@
    1.0
   ],
   "energy": 4.0,
+  "shader": "glow"
+ },
+ "glow_white": {
+  "color": [
+   1.0,
+   0.97,
+   0.9
+  ],
+  "emit": [
+   1.0,
+   0.96,
+   0.88
+  ],
+  "energy": 2.2,
   "shader": "glow"
  },
  "gold": {

@@ -7,7 +7,8 @@ grandeur design's step 6), one room to each history off a hall of its own, every
   - overgrown: vines up the wall, weeds through the floor, a sapling;
   - cult: a sigil painted on the floor, banners on the wall, offerings;
   - camp: a tent against the wall, bedrolls, a fire in a drum, a heap of junk;
-  - renovation: scaffolding, a barrier, plastic sheeting over the wall, crates.
+  - renovation: scaffolding, a barrier, plastic sheeting over the wall, crates;
+  - glorphed: Glorph Spore posters on the wall, rubble (its Glorphs are with the other monsters, step 7).
 
 Each room is lit as the history lights the rooms it lies over (its "look" "lights", read from the game's overlays, so
 the two never differ). Laid out after the monsters, in the band that was spare, so nothing already on the floor
@@ -20,10 +21,10 @@ import os
 OVERLAYS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'games', 'havenot', 'defs', 'overlays.json')
 
 # each history's room: what stands where, as (model, dx, dy, the wall it is against or None); dx, dy from the room's
-# north-west cell (rows 0 to 4). Water: the cells under it, as (dx, dy).
+# north-west cell (rows 0 to 4; columns 0 to 3, the last two rooms 0 to 2: they are three wide). Water: the cells under it, as
+# (dx, dy), or "all": the room's first four rows but where something stands.
 ROOMS = [
-    ('flooded', [('debris', 1, 1, None), ('barrel', 0, 4, 'w')],
-     [(dx, dy) for dy in range(0, 4) for dx in range(0, 5) if (dx, dy) != (1, 1)]),
+    ('flooded', [('debris', 1, 1, None), ('barrel', 0, 4, 'w')], 'all'),
     ('burned', [('af_scorch', 1, 2, None), ('af_soot', 2, 0, 'n'), ('af_rubble', 0, 0, None), ('af_charred', 3, 2, None),
                 ('dead_scavenger', 1, 3, None)], []),
     ('overgrown', [('af_vines', 1, 0, 'n'), ('af_vines', 3, 0, 'n'), ('af_weeds', 1, 2, None), ('af_weeds', 3, 3, None),
@@ -32,7 +33,8 @@ ROOMS = [
               ('af_offering', 0, 2, None)], []),
     ('camp', [('af_tent', 0, 1, 'w'), ('af_bedroll', 2, 1, None), ('af_bedroll', 2, 3, None), ('af_fire_barrel', 1, 2, None),
               ('af_junk', 3, 0, None)], []),
-    ('renovation', [('af_scaffold', 1, 0, 'n'), ('af_barrier', 2, 3, None), ('af_sheeting', 3, 2, 'e'), ('crate', 0, 4, None)], []),
+    ('renovation', [('af_scaffold', 1, 0, 'n'), ('af_barrier', 2, 3, None), ('af_sheeting', 2, 2, 'e'), ('crate', 0, 4, None)], []),
+    ('glorphed', [('cu_poster_glorph', 0, 0, 'n'), ('cu_poster_glorph', 2, 0, 'n'), ('af_rubble', 1, 2, None)], []),
 ]
 
 
@@ -45,6 +47,8 @@ def lay(so, b, side):
         ov = overlays[oid]
         so.carve(so.g0, x, y0 + 1, w, 5)
         so.room("Aftermath · %s" % ov['name'], x, y0 + 1, w, 5, 'lab', height=1, lights=ov.get('look', {}).get('lights', {}))
+        if water == 'all':
+            water = [(dx, dy) for dy in range(0, 4) for dx in range(0, w) if not any(t[1:3] == (dx, dy) for t in things)]
         for dx, dy in water:
             so.g0[y0 + 1 + dy][x + dx] = '~'
         for model, dx, dy, wall in things:

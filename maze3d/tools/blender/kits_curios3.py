@@ -7,12 +7,24 @@ A wall piece is built like a wall tile: its face on y = 0 looking at -Y, from th
 floor piece faces -Y with its back at +Y. An item stands on its own middle. Fixed numbers: a rebuild makes the same."""
 import math
 from mz import Mesh
+import palette
 import kits_curios2 as C2
 
 MATS = dict(C2.MATS)
 MATS.update({
     'cu_rivet':  dict(color=(0.42, 0.43, 0.42), metal=0.8, rough=0.5, shader='worn', grime=0.7),
     'cu_gore':   dict(color=(0.35, 0.03, 0.04), metal=0.0, rough=0.4),
+})
+# what the very Have-Not monsters are made of (tools/blender/actors_havenot.py; their defs say "kit": "curios")
+MATS.update({k: palette.MATERIALS[k] for k in ('eye_red', 'glow_pink', 'glow_white', 'flesh_pale')})
+MATS.update({
+    'cu_leather': dict(color=(0.35, 0.2, 0.1), metal=0.0, rough=0.8, shader='worn', grime=0.4),
+    'cu_fur':     dict(color=(0.86, 0.6, 0.34), metal=0.0, rough=1.0),
+    'cu_slime':   dict(color=(0.35, 0.78, 0.22), metal=0.0, rough=0.2, shader='flesh'),
+    'cu_nurse':   dict(color=(0.02, 0.01, 0.02), emit=(1.0, 0.45, 0.62), advert=(1.0, 0.85, 0.9), shader='feed',
+                       panel=(0.66, 1.52), offset=(-0.33, 0.49), energy=1.3),
+    'cu_happy':   dict(color=(0.02, 0.02, 0.03), emit=(0.3, 0.9, 1.0), advert=(1.0, 0.9, 0.2), shader='feed',
+                       panel=(0.72, 0.52), offset=(-0.36, 1.29), energy=1.5),
 })
 P, LAMP, W, ITEM = C2.P, C2.LAMP, C2.W, C2.ITEM
 
