@@ -20,6 +20,7 @@ const UNDER := LevelData.UNDER
 
 var ld: LevelData
 var builder: LevelBuilder
+var wear: LevelWear                # what a place's later life left on its surfaces: the level's "wear" and its marks
 var spawner: Spawner
 var triggers: Triggers
 var lights: LevelLights
@@ -123,7 +124,9 @@ func build(level_data: Dictionary, memory: Dictionary = {}) -> void:
 	nav = nav_graph.astar
 	spawner = Spawner.new(self, ld)
 	restocked = LevelMemory.prepare(self, memory)
+	wear = LevelWear.new(self, ld)
 	spawner.build_things()
+	wear.apply()                                   # (before the water: it is not worn)
 	builder.build_fluid()
 	builder.build_environment()
 	var ldb := LightingDebug.new()

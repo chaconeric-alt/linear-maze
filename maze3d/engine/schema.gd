@@ -45,6 +45,7 @@ const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "fin
 const LEVEL_SYSTEM := ["start", "rooms", "do"]                   # a level's systems (SPEC.md 5.25)
 const SYSTEM := ["name", "states"]                               # the game's systems
 const LEVEL_THREAT := ["level", "cleared"]                        # a level's threat level (SPEC.md 5.26)
+const LEVEL_WEAR := ["rect", "level", "burn", "water", "growth", "decay", "line", "spill"]     # a worn part of a level (4.14)
 const SYSTEM_STATE := ["name", "say", "kind", "sound", "lights", "clouds", "refuse"]
 const THING_KINDS := {
 	"start": ["start"],
@@ -55,13 +56,14 @@ const THING_KINDS := {
 	"actor": ["actor", "still", "alert", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
 		"roam", "greet", "faction", "patrol"],
 	"prop": ["prop", "use", "hp", "loot", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
-		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature"],
+		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip"],
 	"item": ["item", "y", "rest"],                     # and any item def key, to override it for this one
 	"rebuild": ["rebuild", "as"],
 	"trap": ["trap", "off", "phase", "ignore", "cycle", "heights", "damage", "axis", "period", "on", "color", "hear", "quiet",
 		"trip", "effects", "delay", "volleys", "interval", "cooldown", "height", "radius", "blast", "cloud", "time"],
 	"sign": ["sign", "size", "color", "y", "out", "width", "plain"],
 	"light": ["light", "y", "flicker", "shadows"],
+	"mark": ["mark", "size", "wall", "strength"],       # a place's later life marked on its surfaces (LevelWear)
 }
 const PIT := ["trap", "delay", "damage"]
 const COLLAPSE := ["trap", "warn", "damage"]
@@ -117,6 +119,10 @@ static func check_level(lv: Dictionary) -> Array:
 	for k in (lv["threat"] if lv.get("threat") is Dictionary else {}):
 		if not k in LEVEL_THREAT:
 			out.append("level '%s', its threat: %s" % [lv.get("id", "?"), unknown(k, LEVEL_THREAT)])
+	for a in lv.get("wear", []):
+		for k in a:
+			if not k in LEVEL_WEAR:
+				out.append("level '%s', its wear: %s" % [lv.get("id", "?"), unknown(k, LEVEL_WEAR)])
 	for e in entries:
 		if not e is Dictionary:
 			continue
@@ -190,7 +196,7 @@ static func undocumented(spec_text: String) -> Array:
 			said[w.get_string()] = true
 	var all: Array = WEAPON + ACTOR + ITEM + INSTALLATION + ENTRANCE + THING + PIT + COLLAPSE + STAT + SKILL + ORIGIN + MUTATION + GIVES \
 		+ PROGRAMME + PROG_SPINE + PROG_ROOM + PROG_WING + PROG_LOCK + PURPOSE + PIECE + PROG_LIFTS + DANGER + LEVEL_SYSTEM + SYSTEM + SYSTEM_STATE \
-		+ PROG_LINK + PROG_RELEASE + LEVEL_THREAT + ITEM_ARMOR + SchemaSettings.KEYS
+		+ PROG_LINK + PROG_RELEASE + LEVEL_THREAT + LEVEL_WEAR + ITEM_ARMOR + SchemaSettings.KEYS
 	for kind in THING_KINDS:
 		all += THING_KINDS[kind]
 	var out: Array = []

@@ -42,6 +42,11 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	_glow(Door.OPEN_COLOR)
 	inst = LM.spawn_model(kit, e["prop"], {"lock": _lockmat})
 	add_child(inst)
+	if e.has("tip"):                                 # knocked over: turned about its x and z, then let down to the floor
+		inst.rotation = Vector3(deg_to_rad(float(e["tip"][0])), 0.0, deg_to_rad(float(e["tip"][1]) if e["tip"].size() > 1 else 0.0))
+		var acc: Array = [null]
+		Pickup.bounds(inst, Transform3D.IDENTITY, acc)
+		inst.position.y -= (acc[0] as AABB).position.y if acc[0] != null else 0.0
 	_add_solids()
 	if meta.has("walk") or e.has("walk"):      # a scanner arch: something happens when you walk through
 		_setup_arch()

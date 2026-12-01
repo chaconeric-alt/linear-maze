@@ -45,3 +45,34 @@ func run() -> void:
 		if not things.contains("\"%s\"" % id):
 			missing.append("item " + id)
 	say(missing.is_empty(), "the test floor has everything in it (%s)" % ("missing: " + ", ".join(PackedStringArray(missing)) if not missing.is_empty() else "%d styles, %d kinds of furniture, %d of door, %d of monster" % [styles.size(), have.size(), doors.size(), who.size()]))
+	_wear()
+
+
+## The wear (SPEC 4.14): every kind of mark made, the wear layer over what stands in each worn part, and every
+## knocked-over piece lying on the floor, not in it or over it.
+func _wear() -> void:
+	var kinds := {}
+	for m in level.wear.marks:
+		kinds[int(m[1].x)] = true
+	var worn: Array = level.data.get("wear", [])
+	var covered := 0
+	var stack: Array = [level]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is GeometryInstance3D and (n as GeometryInstance3D).material_overlay is ShaderMaterial \
+				and ((n as GeometryInstance3D).material_overlay as ShaderMaterial).shader == LevelWear.SHADER:
+			covered += 1
+		stack.append_array(n.get_children())
+	var off: Array = []
+	var tipped := 0
+	for n in level.get_children():
+		if n is Prop and n.e.has("tip"):
+			tipped += 1
+			var acc: Array = [null]
+			Pickup.bounds(n.inst, n.global_transform, acc)
+			var low: float = (acc[0] as AABB).position.y - level.floor_y(n.global_position)
+			if absf(low) > 0.05:
+				off.append("%s %.2f m" % [n.e["prop"], low])
+	say(kinds.size() == LevelWear.MARKS.size() and not worn.is_empty() and covered > 0 and off.is_empty() and tipped > 0,
+		"its wear: %d of the %d kinds of mark, %d worn parts, the wear layer over %d meshes; %d pieces knocked over, %s" % [
+		kinds.size(), LevelWear.MARKS.size(), worn.size(), covered, tipped, "each on the floor" if off.is_empty() else "not on the floor: " + ", ".join(off)])

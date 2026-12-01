@@ -2,6 +2,18 @@
 
 What changed and when, newest first. The reference for how things are now is `SPEC.md`; how to work on the code is `CLAUDE.md`.
 
+## 2026-12-01
+
+- **A prototype: a place's later life drawn on its surfaces** (Eric, 1 Dec: a soot plume stood in the middle of a room, and "I'm not sure I like the way damage and corrosion is being applied"; SPEC 4.5, 4.14). On Staff Only's Aftermath rooms only; the generator's histories still dress rooms with pieces.
+  - **The wear layer** (`engine/level/level_wear.gd`, `LevelWear`; `engine/shaders/wear.gdshader`). A level's `wear` names parts of it burned, flooded, overgrown or decayed (0 to 1 each, an old water `line`, a `spill` out through its doors); they are drawn into a damage map four texels to a cell, with each cell's floor, ceiling and water line and how far it is from a wall. One overlay material reads it, put over every model and tile that stands where there is any wear (`material_overlay`; monsters, pickups and the water left out), so the wear runs on across the floor, the walls, the ceiling and the furniture alike. Burned: smoke film, the upper walls and the ceiling black with a ragged streaky edge and a brown halo under it, ash in drifts and specks, furniture charred on every side. Flooded: brown silt below the line, darker to the floor, drips, algae, the line a dark band with a pale crust, mould above it. Overgrown: moss on what faces up, thickest near the walls, a ragged fringe up the foot of the walls, damp, lichen. Decayed: paint flaking in clusters, rust runs, grime at the foot, rings on the ceiling.
+  - **Marks** (a new thing, `mark`): `scorch`, `soot` (up a `wall`), `leak`, `sigil`, projected on whatever is there: a sigil is painted across the floor and the table standing on it.
+  - **Knocked over** (prop key `tip`: degrees about its x and z, let down to the floor).
+  - **Staff Only**: the flooded, burned, overgrown and cult rooms on the hospital's ward walls, lit enough to judge, with ordinary furniture (desks, cabinets, shelves, a sofa, a table), two chairs knocked over, and wear and marks in place of the black pieces; those pieces (`af_scorch`, `af_soot`, `af_charred`, `af_sigil`) moved to the camp and the cult's corner, since the generator still uses them.
+  - **Why marks and not Godot's decals:** decals do not draw in the Compatibility renderer the screenshots and some machines use; marks in the same layer draw everywhere and need no textures.
+  - **Tests.** Staff Only's covers-all part: every kind of mark made, the wear layer over what stands in each worn part, every knocked-over piece on the floor.
+  - **Not yet:** the generator's histories writing wear and marks; storeys other than the main floor; the cost measured on a real machine (a second pass over every mesh in a worn part, with a heavy fragment shader: slow in the software renderer).
+  - **Baseline item90:** 32 runs, 4472 checks, none failing; only Staff Only's changed (363 to 368: the wear check, and the terminals of the new furniture).
+
 ## 2026-11-30
 
 - **Step 7 of the grandeur build order, fifth set: the Have-Not monsters** (7c; Eric's list; SPEC 3.3, 4.5, 6.4, 7, 9).

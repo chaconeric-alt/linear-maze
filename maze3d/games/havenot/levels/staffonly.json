@@ -177,10 +177,10 @@
   "#....................................................................#",
   "#....................................................................#",
   "##################################..##################################",
-  "###...........###.#########..#####..#~~~~#....#....#....#....#...#...#",
-  "##.............##..#######....####..#~.~~#....#....#....#....#...#...#",
-  "#...............#...#####......###..#~~~~#....#....#....#....#...#...#",
-  "##.............##....###........##..#~~~~#....#....#....#....#...#...#",
+  "###...........###.#########..#####..#~~~.#....#....#....#....#...#...#",
+  "##.............##..#######....####..#..~~#....#....#....#....#...#...#",
+  "#...............#...#####......###..#~~.~#....#....#....#....#...#...#",
+  "##.............##....###........##..#~.~~#....#....#....#....#...#...#",
   "###...........###.....#..........#..#....#....#....#....#....#...#...#",
   "########J##########K########L#####..###M####N####O####P####Q###R###S##",
   "#....................................................................#",
@@ -1232,12 +1232,12 @@
     4,
     5
    ],
-   "style": "lab",
+   "style": "hs_ward",
    "height": 1,
    "lights": {
-    "dead": 0.75,
+    "dead": 0.3,
     "flicker": 0.4,
-    "energy": 0.7,
+    "energy": 0.8,
     "tint": [
      0.45,
      0.8,
@@ -1253,10 +1253,12 @@
     4,
     5
    ],
-   "style": "lab",
+   "style": "hs_ward",
    "height": 1,
    "lights": {
-    "dead": 1.0
+    "dead": 0.4,
+    "flicker": 0.3,
+    "energy": 0.85
    }
   },
   {
@@ -1267,7 +1269,7 @@
     4,
     5
    ],
-   "style": "lab",
+   "style": "hs_ward",
    "height": 1,
    "lights": {
     "dead": 0.3,
@@ -1287,7 +1289,7 @@
     4,
     5
    ],
-   "style": "lab",
+   "style": "hs_ward",
    "height": 1,
    "lights": {
     "dead": 0.5,
@@ -7962,10 +7964,83 @@
    ]
   },
   {
-   "prop": "debris",
+   "prop": "ag_desk",
    "at": [
     38,
     101
+   ],
+   "blocks": true,
+   "use": {
+    "type": "terminal",
+    "prompt": "Ring for service",
+    "kicker": "Anomalous Structure · Brand Experience",
+    "title": "Welcome, valued demographic!",
+    "text": "The showroom is closed for staff training. You may still WANT things.",
+    "options": [
+     {
+      "label": "What is on offer?",
+      "result": "Everything you can see. Nothing you can afford. That is the brand."
+     },
+     {
+      "label": "Ask for a sample",
+      "result": "A sample has been dispensed to your account.",
+      "effects": [
+       {
+        "type": "credits",
+        "amount": 5
+       }
+      ],
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "chair_plain",
+   "at": [
+    39,
+    102
+   ],
+   "blocks": false,
+   "solid": false,
+   "tip": [
+    0,
+    88
+   ]
+  },
+  {
+   "prop": "lt_shelf_ag",
+   "at": [
+    40,
+    100
+   ],
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.58
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "hs_cabinet",
+   "at": [
+    37,
+    101
+   ],
+   "face": "e",
+   "offset": [
+    -1.6,
+    0,
+    0.0
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "debris",
+   "at": [
+    38,
+    103
    ],
    "blocks": false
   },
@@ -7984,6 +8059,15 @@
    "blocks": false
   },
   {
+   "mark": "leak",
+   "at": [
+    39,
+    100
+   ],
+   "wall": "n",
+   "size": 1.6
+  },
+  {
    "sign": "FLOODED",
    "face": "n",
    "color": [
@@ -7999,44 +8083,148 @@
    ]
   },
   {
-   "prop": "af_scorch",
+   "prop": "ag_desk",
+   "at": [
+    43,
+    101
+   ],
+   "blocks": true,
+   "use": {
+    "type": "terminal",
+    "prompt": "Ring for service",
+    "kicker": "Anomalous Structure · Brand Experience",
+    "title": "Welcome, valued demographic!",
+    "text": "The showroom is closed for staff training. You may still WANT things.",
+    "options": [
+     {
+      "label": "What is on offer?",
+      "result": "Everything you can see. Nothing you can afford. That is the brand."
+     },
+     {
+      "label": "Ask for a sample",
+      "result": "A sample has been dispensed to your account.",
+      "effects": [
+       {
+        "type": "credits",
+        "amount": 5
+       }
+      ],
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "ex_chair",
+   "at": [
+    44,
+    102
+   ],
+   "blocks": false,
+   "solid": false,
+   "tip": [
+    0,
+    85
+   ]
+  },
+  {
+   "prop": "chair_plain",
    "at": [
     43,
     102
    ],
+   "blocks": false,
+   "solid": false,
+   "tip": [
+    95,
+    0
+   ]
+  },
+  {
+   "prop": "hs_cabinet",
+   "at": [
+    42,
+    102
+   ],
+   "face": "e",
+   "offset": [
+    -1.6,
+    0,
+    0.0
+   ],
    "blocks": false
   },
   {
-   "prop": "af_soot",
+   "prop": "lt_shelf_ag",
    "at": [
-    44,
+    45,
     100
    ],
-   "face": "s"
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.58
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    43,
+    100
+   ],
+   "face": "s",
+   "use": {
+    "type": "read",
+    "prompt": "Read the notice",
+    "kicker": "Staff notices",
+    "title": "STAFF ONLY",
+    "text": "Breaks are fifteen minutes.\n\nEverything on this floor is off duty. Talk to it (E). Ask it to show you what it does: what can walk goes to the gun range, east off the spine; what cannot has a target where it stands.\n\nThe blue card is in a locker in the Locker Room. The red card is in the Vault, behind the blue door. The way out is behind the red one, north-east."
+   },
+   "screen": "STAFF\nONLY"
   },
   {
    "prop": "af_rubble",
    "at": [
-    42,
-    100
+    45,
+    104
    ],
    "blocks": false
   },
   {
-   "prop": "af_charred",
+   "prop": "dead_scavenger",
    "at": [
-    45,
-    102
+    44,
+    103
    ],
    "blocks": true
   },
   {
-   "prop": "dead_scavenger",
+   "mark": "scorch",
+   "at": [
+    44,
+    102
+   ],
+   "size": 3.2
+  },
+  {
+   "mark": "soot",
    "at": [
     43,
+    100
+   ],
+   "wall": "n",
+   "size": 2.4
+  },
+  {
+   "mark": "soot",
+   "at": [
+    42,
     103
    ],
-   "blocks": true
+   "wall": "w",
+   "size": 1.8
   },
   {
    "sign": "BURNED",
@@ -8054,33 +8242,88 @@
    ]
   },
   {
-   "prop": "af_vines",
+   "prop": "ag_desk",
    "at": [
     48,
-    100
+    101
    ],
-   "face": "s"
+   "blocks": true,
+   "use": {
+    "type": "terminal",
+    "prompt": "Ring for service",
+    "kicker": "Anomalous Structure · Brand Experience",
+    "title": "Welcome, valued demographic!",
+    "text": "The showroom is closed for staff training. You may still WANT things.",
+    "options": [
+     {
+      "label": "What is on offer?",
+      "result": "Everything you can see. Nothing you can afford. That is the brand."
+     },
+     {
+      "label": "Ask for a sample",
+      "result": "A sample has been dispensed to your account.",
+      "effects": [
+       {
+        "type": "credits",
+        "amount": 5
+       }
+      ],
+      "once": true
+     }
+    ]
+   }
   },
   {
-   "prop": "af_vines",
+   "prop": "ag_sofa",
    "at": [
     50,
-    100
+    102
    ],
-   "face": "s"
+   "face": "w",
+   "blocks": true
   },
   {
-   "prop": "af_weeds",
+   "prop": "ag_planter",
    "at": [
-    48,
-    102
+    47,
+    100
    ],
    "blocks": false
   },
   {
-   "prop": "af_weeds",
+   "prop": "lt_shelf_ag",
+   "at": [
+    47,
+    102
+   ],
+   "face": "e",
+   "offset": [
+    -1.58,
+    0,
+    0.0
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "af_vines",
+   "at": [
+    48,
+    100
+   ],
+   "face": "s"
+  },
+  {
+   "prop": "af_vines",
    "at": [
     50,
+    100
+   ],
+   "face": "s"
+  },
+  {
+   "prop": "af_weeds",
+   "at": [
+    49,
     103
    ],
    "blocks": false
@@ -8092,6 +8335,15 @@
     102
    ],
    "blocks": false
+  },
+  {
+   "mark": "leak",
+   "at": [
+    49,
+    100
+   ],
+   "wall": "n",
+   "size": 2.0
   },
   {
    "sign": "OVERGROWN",
@@ -8109,7 +8361,7 @@
    ]
   },
   {
-   "prop": "af_sigil",
+   "prop": "hm_table",
    "at": [
     54,
     102
@@ -8143,10 +8395,39 @@
   {
    "prop": "af_offering",
    "at": [
-    52,
-    102
+    53,
+    103
    ],
    "blocks": false
+  },
+  {
+   "prop": "af_sigil",
+   "at": [
+    52,
+    104
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "chair_plain",
+   "at": [
+    55,
+    103
+   ],
+   "blocks": false,
+   "solid": false,
+   "tip": [
+    0,
+    90
+   ]
+  },
+  {
+   "mark": "sigil",
+   "at": [
+    54,
+    102
+   ],
+   "size": 3.4
   },
   {
    "sign": "A CULT MOVED IN",
@@ -8203,6 +8484,30 @@
     100
    ],
    "blocks": false
+  },
+  {
+   "prop": "af_scorch",
+   "at": [
+    60,
+    103
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "af_charred",
+   "at": [
+    60,
+    104
+   ],
+   "blocks": true
+  },
+  {
+   "prop": "af_soot",
+   "at": [
+    58,
+    100
+   ],
+   "face": "s"
   },
   {
    "sign": "A SCAVENGER CAMP",
@@ -8763,6 +9068,52 @@
     15,
     113
    ]
+  }
+ ],
+ "wear": [
+  {
+   "rect": [
+    37,
+    100,
+    4,
+    5
+   ],
+   "spill": 1,
+   "water": 1.0,
+   "line": 1.25,
+   "decay": 0.45
+  },
+  {
+   "rect": [
+    42,
+    100,
+    4,
+    5
+   ],
+   "spill": 1,
+   "burn": 1.0,
+   "decay": 0.5
+  },
+  {
+   "rect": [
+    47,
+    100,
+    4,
+    5
+   ],
+   "spill": 1,
+   "growth": 1.0,
+   "decay": 0.6
+  },
+  {
+   "rect": [
+    52,
+    100,
+    4,
+    5
+   ],
+   "spill": 1,
+   "decay": 0.7
   }
  ],
  "objectives": [

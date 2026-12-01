@@ -39,6 +39,9 @@ func _init(lv: Level, data: LevelData) -> void:
 	register_kind("trap", _has("trap"), _trap)
 	register_kind("sign", _has("sign"), _sign)
 	register_kind("light", _has("light"), _light)
+	register_kind("mark", _has("mark"), func(e: Dictionary, p: Vector2i, s: int, _pos: Vector3) -> Node3D:
+		level.wear.add_mark(e, p, s)
+		return null)
 
 
 ## Add a kind of thing. Kinds are tried in the order they were registered. (A factory is best a method: a lambda

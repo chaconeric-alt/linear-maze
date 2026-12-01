@@ -529,8 +529,7 @@ import types, staffonly_grand, staffonly_aftermath, staffonly_curios
 if 'grand' in KITS:
     staffonly_grand.lay(types.SimpleNamespace(**globals()), *later['GRAND'])
     staffonly_grand.lay_angles(types.SimpleNamespace(**globals()), *later['ANGLES'])
-if 'aftermath' in KITS:
-    staffonly_aftermath.lay(types.SimpleNamespace(**globals()), *later['AFTERMATH'])
+WEAR = staffonly_aftermath.lay(types.SimpleNamespace(**globals()), *later['AFTERMATH']) if 'aftermath' in KITS else []
 if 'curios' in KITS:
     staffonly_curios.lay(types.SimpleNamespace(**globals()), *later['CURIOS'])
 
@@ -558,7 +557,7 @@ L = {"id": "staffonly", "name": "Staff Only (the test floor: every room, every t
      "legend": legend, "map": rows(g0), "fluid": {"level": 0.7, "color": [0.12, 0.55, 0.35, 0.6], "glow": 0.35},
      "rooms": rooms, "decks": decks, "ramps": ramps, "diags": diags, "windows": windows, "walls": walls,
      "floors": [{"level": 1, "map": rows(g1), "rooms": rooms1}, {"level": -1, "map": rows(gb), "rooms": roomsb}],
-     "things": T,
+     "things": T, "wear": WEAR,
      "objectives": [{"text": "Blue card: locker 1, in the Locker Room (west of here)", "done": "key_blue"},
                     {"text": "Red card: the cache in the Vault, behind the blue door (high-tech wing)", "done": "key_red"},
                     {"text": "Clock out: behind the red door (Way Out, north-east)"}],
