@@ -90,7 +90,7 @@ void flooded(inout vec4 acc, inout float rough, float wv, vec3 p, vec3 n, float 
 	lay(acc, rough, vec3(0.07, 0.15, 0.04), 0.7, algae * wv * 0.8);
 	lay(acc, rough, vec3(0.16, 0.12, 0.07), 0.6, (1.0 - smoothstep(0.0, 0.35, -edge)) * below * wall * wv * 0.6);
 	lay(acc, rough, vec3(0.08, 0.055, 0.03), 0.7, (1.0 - smoothstep(0.05, 0.09, abs(edge))) * wv * 0.95);
-	lay(acc, rough, vec3(0.62, 0.58, 0.48), 0.95, (smoothstep(0.085, 0.095, edge) - smoothstep(0.11, 0.16, edge)) * wv * 0.6 * wall);
+	lay(acc, rough, vec3(0.46, 0.43, 0.36), 0.95, (smoothstep(0.085, 0.095, edge) - smoothstep(0.11, 0.16, edge)) * wv * 0.3 * wall);
 	float mould = smoothstep(0.6, 0.72, fbm(warp(p * 3.0) + vec3(11.0)) + 0.3 * (1.0 - smoothstep(0.0, 0.7, edge)) - 0.12) * step(0.12, edge);
 	lay(acc, rough, vec3(0.06, 0.075, 0.045), 0.95, mould * (0.55 + 0.45 * noise(p * 22.0)) * wv * 0.7);
 }
