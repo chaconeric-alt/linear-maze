@@ -139,4 +139,6 @@ static func assemble(ctx: GenContext) -> Dictionary:
 		out["zones"] = ctx.zones
 	if ctx.flooded:
 		out["fluid"] = p.get("fluid", {"level": 0.7, "color": [0.12, 0.55, 0.35, 0.6], "glow": 0.35})
+	if not ctx.wear.is_empty():
+		out["wear"] = ctx.wear
 	return out

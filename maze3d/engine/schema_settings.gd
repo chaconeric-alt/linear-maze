@@ -20,15 +20,19 @@ const DENSITIES := ["sparse", "normal", "cluttered", "crowded", "crammed"]
 const FEATURE := ["name", "kind", "needs", "power", "models"]   # defs "features": grand architecture a room may carry
 const FEATURE_NEEDS := ["storeys"]
 const FEATURE_KINDS := ["wall", "floor", "row", "ceiling"]
-const OVERLAY := ["name", "room_name", "reach", "share", "most", "look", "strip", "char", "burn_out", "dressing", "contents", "words"]
+const OVERLAY := ["name", "room_name", "reach", "share", "most", "look", "strip", "tip", "char", "burn_out", "wear", "marks", "dressing",
+	"contents", "words"]                                         # (char: the old name of tip)
 const OVERLAY_LOOK := ["lights", "water", "fluid"]               # defs "overlays": a layer of history over a place
 const OVERLAY_DRESSING := ["prop", "count", "at"]
+const OVERLAY_WEAR := ["burn", "water", "growth", "decay", "line", "spill"]       # what it leaves on the surfaces (SPEC 4.14)
+const OVERLAY_MARK := ["mark", "count", "size", "at", "strength"]
+const OVERLAY_MARK_AT := ["wall", "floor", "middle"]
 const OVERLAY_CONTENTS := ["actors", "count", "swap", "loot", "with"]   # with: keys given to everyone it brings
 const OVERLAY_WORDS := ["intro", "pa", "memo_title", "memo"]
 const OVERLAY_REACHES := ["wing", "place"]
 const OVERLAY_PLACES := ["floor", "wall", "corner", "shrine"]
 const OVERLAY_LAYERS := ["second"]                               # defs "overlay_rules" "layers"
-const NAME_LOOK := ["word", "weight", "look", "strip", "char", "dressing"]    # defs "name_looks": a name that changes the look
+const NAME_LOOK := ["word", "weight", "look", "strip", "tip", "char", "wear", "marks", "dressing"]    # defs "name_looks": a name that changes the look
 const NAME_LOOK_LOOK := ["lights"]
 const NAME_CHANCES := ["written", "quiet"]                        # defs "name_rules" "chance"
 const ANOMALY_RULES := ["budget", "look", "words"]                # defs "anomaly_rules": the anomaly budget
@@ -53,7 +57,7 @@ const ARCH_WINGS := ["count", "always", "list"]
 const ARCH_WING := ["name", "corridor", "rooms"]
 const ARCH_STEP := ["role", "chance", "door_to", "next_to"]
 const KEYS := SETTING + SETTING_CLUSTERS + SETTING_CLUSTER + SPINE_STEP + CLUSTER + CLUSTER_ROOM + ROOM_TYPE + ROOM_FIT + ROOM_CONTENTS + CORE_LOCK + INTERLOCK \
-	+ OCCUPANTS + GATE + WAY_ROUND + CONTRADICTION + ARCHETYPE + ARCH_WINGS + ARCH_WING + ARCH_STEP + FEATURE + FEATURE_NEEDS + OVERLAY + OVERLAY_LOOK + OVERLAY_DRESSING + OVERLAY_CONTENTS + OVERLAY_WORDS + OVERLAY_LAYERS \
+	+ OCCUPANTS + GATE + WAY_ROUND + CONTRADICTION + ARCHETYPE + ARCH_WINGS + ARCH_WING + ARCH_STEP + FEATURE + FEATURE_NEEDS + OVERLAY + OVERLAY_LOOK + OVERLAY_DRESSING + OVERLAY_WEAR + OVERLAY_MARK + OVERLAY_CONTENTS + OVERLAY_WORDS + OVERLAY_LAYERS \
 	+ NAME_LOOK + NAME_LOOK_LOOK + NAME_CHANCES + ANOMALY_RULES + ANOMALY_BUDGET + ANOMALY_WORDS + CURIO + CURIO_THING + CURIO_RULES + CURIO_BUDGET \
 	+ CURIO_HINTS + CURIO_PRICES
 
@@ -195,13 +199,20 @@ static func _history(defs: Dictionary, pairs: Array) -> Array:
 	return out
 
 
-## The keys of a look's dressing (an overlay's, a name look's) and that each goes somewhere there is.
+## The keys of a look's dressing (an overlay's, a name look's) and that each goes somewhere there is; of its wear,
+## and that each of its marks is one the engine makes, somewhere there is.
 static func _dressing(o: Dictionary, at: String, pairs: Array) -> Array:
 	var out: Array = []
 	for d in o.get("dressing", []):
 		pairs.append([d, OVERLAY_DRESSING, at + ", dressing"])
 		if not str(d.get("at", "floor")) in OVERLAY_PLACES:
 			out.append("%s: dressing at '%s' (%s)" % [at, d["at"], ", ".join(OVERLAY_PLACES)])
+	pairs.append([o.get("wear", {}), OVERLAY_WEAR, at + ", wear"])
+	for m in o.get("marks", []):
+		pairs.append([m, OVERLAY_MARK, at + ", marks"])
+		if not LevelWear.MARKS.has(str(m.get("mark", ""))) or not str(m.get("at", "floor")) in OVERLAY_MARK_AT:
+			out.append("%s: mark '%s' at '%s' (marks %s; at %s)" % [at, m.get("mark", ""), m.get("at", "floor"),
+				", ".join(LevelWear.MARKS.keys()), ", ".join(OVERLAY_MARK_AT)])
 	return out
 
 

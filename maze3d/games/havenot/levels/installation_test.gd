@@ -87,6 +87,10 @@ func _later_life(tally: Dictionary) -> void:
 		"  their histories: %d kinds of the %d over those worlds (%s), over %d rooms; two in %d worlds, one in the rest" % [
 		kinds.size(), LM.defs.get("overlays", {}).size(), ", ".join(kinds.map(func(id: String) -> String: return "%s %d" % [id, hs[id]])),
 		hs.get("rooms", 0), hs.get("two", 0)])
+	var mk: Dictionary = hs.get("marks", {})
+	say(hs.get("worn", 0) > 0 and mk.size() >= 3 and hs.get("tipped", 0) > 0,
+		"  what they left on the surfaces: wear over %d rooms; marks (%s), each its history's own, a wall mark on a wall; %d pieces knocked over; every wall piece of theirs on a wall" % [
+		hs.get("worn", 0), ", ".join(mk.keys().map(func(k: String) -> String: return "%s %d" % [k, mk[k]])), hs.get("tipped", 0)])
 	var ns: Dictionary = tally["names"]
 	say(ns.get("bad", []).is_empty() and ns.get("written", 0) > 0 and ns.get("quiet", 0) > 0 and ns.get("crimson", 0) > 0
 		and ns.get("abandoned", 0) > 0 and ns.get("for", 0) > 0,

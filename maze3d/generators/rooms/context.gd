@@ -86,6 +86,7 @@ var bays := {}                    # units where robots are kept
 var trapped := {}
 var busy := {}                    # cells holding something that should stay dry
 var flooded := false
+var wear: Array = []              # the level's "wear": what a place's histories left on its surfaces (SPEC 4.14)
 # other floors
 var storeys: Array = []
 var h0: Array = []                # how many storeys of air stand on each cell of the main floor

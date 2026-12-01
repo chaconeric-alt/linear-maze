@@ -8401,14 +8401,6 @@
    "blocks": false
   },
   {
-   "prop": "af_sigil",
-   "at": [
-    52,
-    104
-   ],
-   "blocks": false
-  },
-  {
    "prop": "chair_plain",
    "at": [
     55,
@@ -8486,28 +8478,13 @@
    "blocks": false
   },
   {
-   "prop": "af_scorch",
-   "at": [
-    60,
-    103
-   ],
-   "blocks": false
-  },
-  {
-   "prop": "af_charred",
-   "at": [
-    60,
-    104
-   ],
-   "blocks": true
-  },
-  {
-   "prop": "af_soot",
+   "mark": "scorch",
    "at": [
     58,
-    100
+    102
    ],
-   "face": "s"
+   "size": 1.7,
+   "strength": 0.7
   },
   {
    "sign": "A SCAVENGER CAMP",
@@ -9078,10 +9055,10 @@
     4,
     5
    ],
-   "spill": 1,
    "water": 1.0,
+   "decay": 0.5,
    "line": 1.25,
-   "decay": 0.45
+   "spill": 1
   },
   {
    "rect": [
@@ -9090,9 +9067,9 @@
     4,
     5
    ],
-   "spill": 1,
    "burn": 1.0,
-   "decay": 0.5
+   "decay": 0.4,
+   "spill": 1
   },
   {
    "rect": [
@@ -9101,9 +9078,9 @@
     4,
     5
    ],
-   "spill": 1,
    "growth": 1.0,
-   "decay": 0.6
+   "decay": 0.5,
+   "spill": 1
   },
   {
    "rect": [
@@ -9112,8 +9089,38 @@
     4,
     5
    ],
-   "spill": 1,
-   "decay": 0.7
+   "decay": 0.6,
+   "spill": 1
+  },
+  {
+   "rect": [
+    57,
+    100,
+    4,
+    5
+   ],
+   "decay": 0.5,
+   "spill": 1
+  },
+  {
+   "rect": [
+    62,
+    100,
+    3,
+    5
+   ],
+   "decay": 0.35
+  },
+  {
+   "rect": [
+    66,
+    100,
+    3,
+    5
+   ],
+   "growth": 0.4,
+   "decay": 0.45,
+   "spill": 1
   }
  ],
  "objectives": [

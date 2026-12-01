@@ -45,7 +45,7 @@ const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "fin
 const LEVEL_SYSTEM := ["start", "rooms", "do"]                   # a level's systems (SPEC.md 5.25)
 const SYSTEM := ["name", "states"]                               # the game's systems
 const LEVEL_THREAT := ["level", "cleared"]                        # a level's threat level (SPEC.md 5.26)
-const LEVEL_WEAR := ["rect", "level", "burn", "water", "growth", "decay", "line", "spill"]     # a worn part of a level (4.14)
+const LEVEL_WEAR := ["rect", "cells", "level", "burn", "water", "growth", "decay", "line", "spill"]     # a worn part of a level (4.14)
 const SYSTEM_STATE := ["name", "say", "kind", "sound", "lights", "clouds", "refuse"]
 const THING_KINDS := {
 	"start": ["start"],
@@ -56,7 +56,7 @@ const THING_KINDS := {
 	"actor": ["actor", "still", "alert", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
 		"roam", "greet", "faction", "patrol"],
 	"prop": ["prop", "use", "hp", "loot", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
-		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip"],
+		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip", "broken"],
 	"item": ["item", "y", "rest"],                     # and any item def key, to override it for this one
 	"rebuild": ["rebuild", "as"],
 	"trap": ["trap", "off", "phase", "ignore", "cycle", "heights", "damage", "axis", "period", "on", "color", "hear", "quiet",

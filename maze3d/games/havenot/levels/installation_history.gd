@@ -4,8 +4,10 @@ extends RefCounted
 ## world has one overlay or two, not the same twice, each one its setting may have; each lies over one room at least and
 ## its "most" at most, never the way in or the core, and no room lies under two. In each of its rooms: its lights laid
 ## over the room's; if it floods, water on the room's floor and the level's water there; if it always brings some
-## dressing, some of it; none of the grand architecture it burns out still standing; if it always brings someone,
-## one of them. Its memo stands in one of its rooms, and its line is in the intro.
+## dressing, some of it, and each of its wall pieces against a wall; its wear over the room, as it says; its marks only
+## its own, each on a wall there is if it is on one; none of the grand architecture it burns out still hanging, and a
+## floor piece only broken; if it always brings someone, one of them. Its memo stands in one of its rooms, and its line
+## is in the intro.
 
 
 ## What is wrong with the world's history, or "". Counts what it saw into `seen` (overlay id -> worlds; "rooms", "two":
@@ -35,7 +37,7 @@ static func wrong(lv: Dictionary, w: Dictionary, arch: Dictionary, seen: Diction
 			if under.has(i) or str(room.get("name", "")) == core or (not start.is_empty() and holds(room, start[0])):
 				return "the %s history over %s (the core is %s; under %s already)" % [o["id"], room.get("name", ""), core, under.get(i, "nothing")]
 			under[i] = o["id"]
-			var why := in_room(lv, room, ov)
+			var why := in_room(lv, room, ov, seen)
 			if why != "":
 				return "%s, under the %s history: %s" % [room.get("name", ""), o["id"], why]
 		var said: Dictionary = written[k]
@@ -49,8 +51,9 @@ static func wrong(lv: Dictionary, w: Dictionary, arch: Dictionary, seen: Diction
 	return ""
 
 
-## What is wrong with one room under an overlay (see the top of this file), or "".
-static func in_room(lv: Dictionary, room: Dictionary, ov: Dictionary) -> String:
+## What is wrong with one room under an overlay (see the top of this file), or "". Counts its wear, marks and
+## knocked-over pieces into `seen` ("worn", "marks": kind -> how many, "tipped").
+static func in_room(lv: Dictionary, room: Dictionary, ov: Dictionary, seen: Dictionary) -> String:
 	var look: Dictionary = ov.get("look", {})
 	var lights: Dictionary = room.get("lights", {})
 	for k in look.get("lights", {}):
@@ -66,8 +69,11 @@ static func in_room(lv: Dictionary, room: Dictionary, ov: Dictionary) -> String:
 			return "none of its dressing"
 	var burnt: Array = ov.get("burn_out", [])
 	for t in here:
-		if burnt.has(str(t.get("feature", ""))):
-			return "its %s still standing" % t["feature"]
+		if burnt.has(str(t.get("feature", ""))) and not t.get("broken", false):
+			return "its %s still standing, not broken" % t["feature"]
+	var why := worn(lv, room, ov, here, seen)
+	if why != "":
+		return why
 	var c: Dictionary = ov.get("contents", {})
 	if int(c.get("count", [0, 0])[0]) >= 1:
 		var who: Array = c.get("actors", []).map(func(e: Array) -> String: return str(e[0]))
@@ -102,7 +108,7 @@ static func names(lv: Dictionary, arch: Dictionary, seen: Dictionary) -> String:
 			or role.get("way_in", false) or role.get("core", false) or (not quiet and role.is_empty()):
 			return "%s with the look %s" % [nm, r["look"]]
 		if not under.has(i):
-			var why := in_room(lv, r, nl)
+			var why := in_room(lv, r, nl, {})
 			if why != "":
 				return "%s, its look %s: %s" % [nm, r["look"], why]
 		seen["quiet" if quiet else "written"] = int(seen.get("quiet" if quiet else "written", 0)) + 1
@@ -159,6 +165,42 @@ static func memo_in(lv: Dictionary, title: String, at: Array) -> bool:
 		if t.get("use") is Dictionary and str(t["use"].get("title", "")) == title and at.has(room_of(lv, t)):
 			return true
 	return false
+
+
+## What is wrong with what the history left on the room's surfaces (SPEC 4.14), or "": its wear over the room with
+## its amounts; only its own marks, a wall mark where there is a wall; its wall pieces against a wall.
+static func worn(lv: Dictionary, room: Dictionary, ov: Dictionary, here: Array, seen: Dictionary) -> String:
+	var w: Dictionary = ov.get("wear", {})
+	if not w.is_empty():
+		var mine: Array = lv.get("wear", []).filter(func(e: Dictionary) -> bool:
+			return e.get("cells", []).any(func(c: Array) -> bool: return holds(room, {"at": c})))
+		if not mine.any(func(e: Dictionary) -> bool: return w.keys().all(func(k: String) -> bool: return k == "line" or e.get(k) == w[k])):
+			return "its wear %s, not %s" % [mine.map(func(e: Dictionary) -> Dictionary: return {"burn": e.get("burn"), "water": e.get("water"),
+				"growth": e.get("growth"), "decay": e.get("decay")}), w]
+		seen["worn"] = int(seen.get("worn", 0)) + 1
+	var kinds: Array = ov.get("marks", []).map(func(m: Dictionary) -> String: return str(m["mark"]))
+	var marks: Dictionary = seen.get("marks", {})
+	for t in here.filter(func(t: Dictionary) -> bool: return t.has("mark")):
+		if not kinds.has(str(t["mark"])):
+			return "a %s mark, not one of its own" % t["mark"]
+		if t.has("wall") and not on_rock(lv, t["at"], str(t["wall"])):
+			return "a %s mark on the %s wall of %s, where there is none" % [t["mark"], t["wall"], t["at"]]
+		marks[t["mark"]] = int(marks.get(t["mark"], 0)) + 1
+	seen["marks"] = marks
+	var dressing: Array = ov.get("dressing", []).map(func(d: Dictionary) -> String: return str(d["prop"]))
+	for t in here.filter(func(t: Dictionary) -> bool: return dressing.has(str(t.get("prop", "")))):
+		if LM.model_meta(str(lv.get("kit", "")), str(t["prop"])).get("mount", "") == "wall" \
+				and not on_rock(lv, t["at"], {"s": "n", "n": "s", "e": "w", "w": "e"}.get(str(t.get("face", "s")), "n")):
+			return "its %s at %s away from a wall" % [t["prop"], t["at"]]
+	seen["tipped"] = int(seen.get("tipped", 0)) + here.filter(func(t: Dictionary) -> bool: return t.has("tip")).size()
+	return ""
+
+
+## Is there rock on that side ("n", "e", "s", "w") of the cell at `at` in the level's map?
+static func on_rock(lv: Dictionary, at: Array, side: String) -> bool:
+	var d: Vector2i = [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)][["n", "e", "s", "w"].find(side)]
+	var q := Vector2i(int(at[0]), int(at[1])) + d
+	return q.y >= 0 and q.y < lv["map"].size() and str(lv["map"][q.y]).substr(q.x, 1) == "#"
 
 
 ## Is thing t an occupant one of the world's histories brought, standing in one of that history's rooms?

@@ -2,22 +2,19 @@
 "one or two layers of history over the lot: flooded, burned, a cult moved in, robots still renovating, a scavenger
 camp, overgrown"). Every other kit borrows it through the Fittings kit.
 
-  - burned: scorch on the floor and soot up a wall, rubble, a charred husk of furniture;
+  - burned: rubble (its soot, scorch and char are drawn on the surfaces: the wear, SPEC 4.14, since 1 Dec);
   - overgrown: creepers down a wall, weeds and fungus, a sapling broken up through the floor;
   - a scavenger camp: a tent, a bedroll, a fire in a drum, a heap of salvage;
   - robots renovating: scaffolding, a barrier with cones, dust sheeting over a wall;
-  - a cult: a sigil painted on the floor, a banner, offerings with candles.
+  - a cult: a banner, offerings with candles (its sigil is a mark in the wear).
 
 A floor piece stands on the floor (z = 0) centred on its cell and faces -Y. A wall piece hangs by its back (+Y, at
-y = 0). A mark on the floor or a wall (scorch, soot, a sigil) is a few millimetres thick and has no "solid": it is
-walked over and shot through. Its shapes come from fixed numbers, so a rebuild makes the same model."""
+y = 0). Its shapes come from fixed numbers, so a rebuild makes the same model."""
 import math
 from mz import Mesh
 import kits_grand as G
 
 MATS = {
-    'af_char':     dict(color=(0.035, 0.03, 0.028), metal=0.0, rough=0.95),
-    'af_ash':      dict(color=(0.13, 0.125, 0.12), metal=0.0, rough=1.0),
     'af_ember':    dict(color=(1.0, 0.35, 0.08), emit=(1.0, 0.3, 0.05), energy=2.2, shader='glow', pulse=0.3, flicker=0.25),
     'af_concrete': dict(color=(0.5, 0.49, 0.46), metal=0.0, rough=0.9, shader='worn', grime=0.8),
     'af_rebar':    dict(color=(0.35, 0.17, 0.08), metal=0.6, rough=0.8, shader='worn', grime=0.7),
@@ -34,7 +31,6 @@ MATS = {
     'af_orange':   dict(color=(0.95, 0.38, 0.05), metal=0.1, rough=0.6),
     'af_white':    dict(color=(0.9, 0.9, 0.88), metal=0.1, rough=0.6),
     'af_sheet':    dict(color=(0.85, 0.88, 0.9), alpha=0.35, shader='glass'),
-    'af_sigil':    dict(color=(0.7, 0.04, 0.03), emit=(0.9, 0.05, 0.02), energy=1.6, shader='glow', pulse=0.35),
     'af_cloth':    dict(color=(0.42, 0.04, 0.05), metal=0.0, rough=0.9, shader='worn', grime=0.5),
     'af_wax':      dict(color=(0.9, 0.86, 0.72), metal=0.0, rough=0.6),
     'af_bone':     dict(color=(0.82, 0.78, 0.66), metal=0.0, rough=0.8),
@@ -53,28 +49,6 @@ def MARK(m, name, **meta):
     return dict(objects=[m.to_object()], meta=dict(type='prop', name=name, **meta))
 
 
-# ---------------------------------------------------------------- burned
-def scorch():
-    """Scorch on the floor: a ragged black burn with ash in it and a few embers still glowing."""
-    m = Mesh('af_scorch')
-    m.prism(blob(1.3, 28, 0.7), 0.008, at=(0, 0, 0.006), mat='af_char')
-    for k, (x, y, r) in enumerate(((0.4, 0.2, 0.2), (-0.5, -0.3, 0.16), (0.1, -0.6, 0.13), (-0.2, 0.55, 0.17))):
-        m.prism(blob(r, 14, k + 1.5, 0.3), 0.006, at=(x, y, 0.014), mat='af_ash')
-    for k in range(5):
-        a = k * 1.3
-        m.ball(0.04, at=(0.7 * math.cos(a), 0.6 * math.sin(a), 0.03), mat='af_ember', seg=6, scale=(1, 1, 0.5))
-    return MARK(m, 'Scorch Mark')
-
-
-def soot():
-    """Soot up a wall where a fire burned against it: black at the foot, thinning upward in tongues."""
-    m = Mesh('af_soot')
-    pts = [(-1.4, 0.0), (1.4, 0.0), (1.2, 0.8), (0.9, 1.6), (1.0, 2.4), (0.5, 3.3), (0.2, 2.6), (-0.1, 3.6),
-           (-0.4, 2.7), (-0.8, 3.1), (-0.9, 2.1), (-1.3, 1.2)]
-    m.prism(pts, 0.006, at=(0, -0.008, 0), rot=(90, 0, 0), mat='af_char')
-    return MARK(m, 'Soot', mount='wall')
-
-
 def rubble():
     """Rubble: slabs of a fallen ceiling broken over each other, rebar out of them, chunks round the foot."""
     m = Mesh('af_rubble')
@@ -88,19 +62,6 @@ def rubble():
         a = k * 0.71
         m.box((0.18, 0.15, 0.12), at=(0.85 * math.cos(a), 0.7 * math.sin(a), 0.06), rot=(k * 23, k * 11, k * 41), mat='af_concrete')
     return G.P(m, 'Rubble', (1.3, 0.9, 1.1))
-
-
-def charred():
-    """The charred husk of a desk or a bench: its frame, its top warped and broken, ash heaped under it."""
-    m = Mesh('af_charred')
-    for x in (-0.7, 0.7):
-        for y in (-0.3, 0.3):
-            m.box((0.06, 0.06, 0.72), at=(x, y, 0.36), rot=(4 * x, -5 * y, 0), mat='af_char')
-    m.box((0.85, 0.7, 0.04), at=(-0.35, 0, 0.76), rot=(0, 6, 0), mat='af_char')
-    m.box((0.6, 0.7, 0.04), at=(0.45, 0, 0.62), rot=(0, -24, 0), mat='af_char')
-    m.box((1.4, 0.04, 0.3), at=(0, 0.33, 0.45), rot=(0, 0, 2), mat='af_char')
-    m.prism(blob(0.6, 16, 2.0), 0.05, at=(0.1, 0, 0), mat='af_ash')
-    return G.P(m, 'Charred Furniture', (1.5, 0.8, 0.7))
 
 
 # ---------------------------------------------------------------- overgrown
@@ -269,24 +230,6 @@ def sheeting():
 
 
 # ---------------------------------------------------------------- a cult
-def sigil():
-    """A sigil painted on the floor: two rings, a triangle and an eye in the middle, glowing a little."""
-    m = Mesh('af_sigil')
-    for r in (1.25, 1.05):
-        m.ring(r, 0.035, at=(0, 0, 0.008), mat='af_sigil', seg=40, tseg=4, rot=(0, 0, 0))
-    for k in range(3):
-        a0, a1 = math.pi / 2 + k * 2 * math.pi / 3, math.pi / 2 + (k + 1) * 2 * math.pi / 3
-        x0, y0, x1, y1 = 1.0 * math.cos(a0), 1.0 * math.sin(a0), 1.0 * math.cos(a1), 1.0 * math.sin(a1)
-        m.box((math.hypot(x1 - x0, y1 - y0), 0.06, 0.006), at=((x0 + x1) / 2, (y0 + y1) / 2, 0.01),
-              rot=(0, 0, math.degrees(math.atan2(y1 - y0, x1 - x0))), mat='af_sigil')
-    m.prism([(-0.35, 0), (0, 0.18), (0.35, 0), (0, -0.18)], 0.006, at=(0, 0, 0.01), mat='af_sigil')
-    m.prism(blob(0.08, 10, 0.3, 0.05), 0.008, at=(0, 0, 0.012), mat='af_char')
-    for k in range(6):
-        a = k * math.pi / 3 + 0.3
-        m.box((0.14, 0.03, 0.006), at=(1.15 * math.cos(a), 1.15 * math.sin(a), 0.01), rot=(0, 0, math.degrees(a)), mat='af_sigil')
-    return MARK(m, 'Sigil', light=dict(G.LAMP((0, 0, 0.4), 0.5, 4.5, (1.0, 0.1, 0.05)), pulse=0.5))
-
-
 def banner():
     """A banner hung on a wall from a pole: red cloth to the floor's height, a gilt sign on it."""
     m = Mesh('af_banner')
@@ -316,10 +259,10 @@ def offering():
     return MARK(m, 'Offerings', light=dict(G.LAMP((0, 0, 0.3), 0.35, 3.5, WARM), pulse=0.3))
 
 
-PROPS = {'af_scorch': scorch, 'af_soot': soot, 'af_rubble': rubble, 'af_charred': charred,
+PROPS = {'af_rubble': rubble,
          'af_vines': vines, 'af_weeds': weeds, 'af_sapling': sapling,
          'af_tent': tent, 'af_bedroll': bedroll, 'af_fire_barrel': fire_barrel, 'af_junk': junk,
          'af_scaffold': scaffold, 'af_barrier': barrier, 'af_sheeting': sheeting,
-         'af_sigil': sigil, 'af_banner': banner, 'af_offering': offering}
+         'af_banner': banner, 'af_offering': offering}
 KITS = {'aftermath': dict(mats=dict(MATS, gr_gilt=G.GR_MATS['gr_gilt'], gr_cable=G.GR_MATS['gr_cable'],
                                     gr_glow_amber=G.GR_MATS['gr_glow_amber']), tiles={}, meta={}, props=PROPS)}

@@ -9,9 +9,11 @@ extends RefCounted
 ##   - Laid (`lay`, once the rooms are furnished): over a wing ("reach" "wing": one cluster's rooms, never the way in
 ##     or the core, nor another overlay's) or here and there ("place": each room at its "share"), at most "most" rooms.
 ##     In each of them: its lights ("look" "lights", laid over the room's), the water ("water": its free floor flooded
-##     once the rest is in, the level's "fluid" its look), its furniture stripped ("strip": the share taken away) or charred ("char"), its
-##     grand architecture burnt out ("burn_out": features of those ids), its dressing ("dressing": a prop, how many,
-##     where: "floor", "wall", "corner" or "shrine", beside the room's grand architecture), who lives there ("contents":
+##     once the rest is in, the level's "fluid" its look), what it left on every surface ("wear": the level's "wear"
+##     over the room's cells, SPEC 4.14; "marks": a scorch, soot or a leak on a wall, a sigil in the middle), its
+##     furniture stripped ("strip": the share taken away) or knocked over ("tip"), its grand architecture burnt out
+##     ("burn_out": features of those ids), its dressing ("dressing": a prop, how many, where: "floor", "wall" (never
+##     away from one), "corner" or "shrine", beside the room's grand architecture), who lives there ("contents":
 ##     the room's own sent away if "swap", the overlay's "actors" in, each given the keys in "with", "loot" left
 ##     about). Its memo in its first room.
 ## What the level needs is never touched: panels, cards, anything tagged, containers with loot, the way in, the core;
@@ -126,8 +128,8 @@ static func _room(ctx: GenContext, a: Dictionary, ov: Dictionary, contents: Inst
 
 
 ## A room under a look, an overlay's or a name's (InstallationNames): its "look" "lights" laid over the room's, its
-## furniture stripped and charred and its grand architecture burnt out as it says (_clear), then, if `dressed`, its
-## dressing.
+## furniture stripped and knocked over and its grand architecture burnt out as it says (_clear), its wear and marks
+## (InstallationWear), then, if `dressed`, its dressing.
 static func over(ctx: GenContext, a: Dictionary, ov: Dictionary, dressed := true) -> void:
 	var e: Dictionary = ctx.rooms[a["room"]]
 	var lights: Dictionary = e.get("lights", {}).duplicate()
@@ -135,6 +137,7 @@ static func over(ctx: GenContext, a: Dictionary, ov: Dictionary, dressed := true
 	if not lights.is_empty():
 		e["lights"] = lights
 	InstallationOverlays._clear(ctx, a, ov)
+	InstallationWear.lay(ctx, a, ov)
 	if dressed:
 		InstallationOverlays.dress(ctx, a, ov)
 
@@ -147,12 +150,13 @@ static func dress(ctx: GenContext, a: Dictionary, ov: Dictionary) -> void:
 			InstallationOverlays._dress(ctx, a, str(d["prop"]), str(d.get("at", "floor")))
 
 
-## Its furniture stripped ("strip": taken away) or charred ("char": a charred husk where it stood), its grand
-## architecture burnt out ("burn_out": soot where a wall piece hung, a husk where a floor piece stood); only what the
-## level does not need (see the top of this file).
+## Its furniture stripped ("strip": taken away) or knocked over ("tip", once "char": a piece small enough lying on
+## its side), its grand architecture burnt out ("burn_out": a wall piece taken down and soot left where it hung, a
+## floor piece left standing, broken: dark and still); only what the level does not need (see the top of this file).
 static func _clear(ctx: GenContext, a: Dictionary, ov: Dictionary) -> void:
 	var keep: Array = []
 	var burn: Array = ov.get("burn_out", [])
+	var tip := float(ov.get("tip", ov.get("char", 0.0)))
 	for t in ctx.things:
 		if not InstallationOverlays._in(ctx, a, t) or not t.has("prop") or t.has("tag") or t.has("holds") or t.has("use") \
 			or t.has("actor") or t.has("station") or t.has("curio"):
@@ -162,14 +166,14 @@ static func _clear(ctx: GenContext, a: Dictionary, ov: Dictionary) -> void:
 			if not burn.has(t["feature"]):
 				keep.append(t)
 			elif LM.model_meta(ctx.kit_name, str(t["prop"])).get("mount", "") == "wall":
-				keep.append({"prop": "af_soot", "at": t["at"], "face": t.get("face", "s"), "offset": t.get("offset", [0, 0, 0])})
+				InstallationWear.soot_where(ctx, t)
 			else:
-				keep.append({"prop": "af_charred", "at": t["at"], "face": "s", "blocks": false})
+				keep.append(t.merged({"broken": true}))
 			continue
 		var x := ctx.rng.randf()
-		if x < float(ov.get("char", 0.0)):
-			keep.append({"prop": "af_charred", "at": t["at"], "face": t.get("face", "s"), "blocks": false})
-		elif x >= float(ov.get("char", 0.0)) + float(ov.get("strip", 0.0)):
+		if x < tip:
+			keep.append(InstallationWear.knocked(ctx, t))
+		elif x >= tip + float(ov.get("strip", 0.0)):
 			keep.append(t)
 		else:                                     # taken away: its cell free again for the overlay's own
 			ctx.used.erase(Vector2i(int(t["at"][0]), int(t["at"][1])))
@@ -193,7 +197,9 @@ static func _dress(ctx: GenContext, a: Dictionary, prop: String, at: String) -> 
 				ctx.things.append({"prop": prop, "at": [by.x, by.y], "face": "s", "blocks": false})
 		_:
 			var mount: bool = LM.model_meta(ctx.kit_name, prop).get("mount", "") == "wall"
-			if InstallationPut.put(ctx, a, {"prop": prop, "at": "wall" if at == "wall" else "", "blocks": false}) and mount:
+			if mount and not InstallationWear.wall_free(ctx, a):      # a piece that hangs on a wall goes nowhere else
+				return
+			if InstallationPut.put(ctx, a, {"prop": prop, "at": "wall" if at == "wall" or mount else "", "blocks": false}) and mount:
 				InstallationOverlays._hang(ctx, ctx.things[-1])
 
 

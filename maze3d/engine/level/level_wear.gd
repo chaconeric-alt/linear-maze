@@ -70,20 +70,24 @@ func apply() -> void:
 	_cover(level)
 
 
-## How worn each open cell is: the area's own cells in full, then out through open cells and doors (never through a
-## wall) for "spill" cells, fading as it goes.
+## How worn each open cell is: the area's own cells in full (its "cells", or every open cell of its "rect"), then out
+## through open cells and doors (never through a wall) for "spill" cells, fading as it goes.
 func _area(a: Dictionary) -> void:
-	var r: Array = a["rect"]
 	var s := int(a.get("level", 0))
 	var col := Color(float(a.get("burn", 0.0)), float(a.get("water", 0.0)), float(a.get("growth", 0.0)), float(a.get("decay", 0.0)))
 	var spill := int(a.get("spill", 1))
 	var dist: Dictionary = {}
 	var todo: Array = []
-	for y in range(int(r[1]), int(r[1]) + int(r[3])):
-		for x in range(int(r[0]), int(r[0]) + int(r[2])):
-			if _open(Vector2i(x, y), s):
-				dist[Vector2i(x, y)] = 0
-				todo.append(Vector2i(x, y))
+	var own: Array = a.get("cells", []).map(func(c: Array) -> Vector2i: return Vector2i(int(c[0]), int(c[1])))
+	if a.has("rect"):
+		var r: Array = a["rect"]
+		for y in range(int(r[1]), int(r[1]) + int(r[3])):
+			for x in range(int(r[0]), int(r[0]) + int(r[2])):
+				own.append(Vector2i(x, y))
+	for c in own:
+		if _open(c, s) and not dist.has(c):
+			dist[c] = 0
+			todo.append(c)
 	while not todo.is_empty():
 		var q: Vector2i = todo.pop_front()
 		if dist[q] >= spill:

@@ -42,11 +42,8 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	_glow(Door.OPEN_COLOR)
 	inst = LM.spawn_model(kit, e["prop"], {"lock": _lockmat})
 	add_child(inst)
-	if e.has("tip"):                                 # knocked over: turned about its x and z, then let down to the floor
-		inst.rotation = Vector3(deg_to_rad(float(e["tip"][0])), 0.0, deg_to_rad(float(e["tip"][1]) if e["tip"].size() > 1 else 0.0))
-		var acc: Array = [null]
-		Pickup.bounds(inst, Transform3D.IDENTITY, acc)
-		inst.position.y -= (acc[0] as AABB).position.y if acc[0] != null else 0.0
+	if e.has("tip"):
+		_tip(e["tip"])
 	_add_solids()
 	if meta.has("walk") or e.has("walk"):      # a scanner arch: something happens when you walk through
 		_setup_arch()
@@ -60,6 +57,8 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 		l.set_meta("prop", true)
 	if meta.has("dark") or meta.get("hum") is Dictionary:      # it runs on the level's power (grand architecture)
 		power = PropPower.new(self, inst, meta, l)
+		if e.get("broken", false):
+			power.set_on(false)
 	for name in meta.get("spin", {}):
 		var n := LM.find_node(inst, name)
 		if n:
@@ -264,9 +263,17 @@ func show_up(on: bool) -> void:
 	LM.sound("door_heavy", global_position)
 
 
+## Knocked over: the model turned about its x and z (degrees), then let down so its lowest point is on the floor.
+func _tip(t: Array) -> void:
+	inst.rotation = Vector3(deg_to_rad(float(t[0])), 0.0, deg_to_rad(float(t[1]) if t.size() > 1 else 0.0))
+	var acc: Array = [null]
+	Pickup.bounds(inst, Transform3D.IDENTITY, acc)
+	inst.position.y -= (acc[0] as AABB).position.y if acc[0] != null else 0.0
+
+
 func set_enabled(on: bool) -> void:
 	if power != null:
-		power.set_on(on)
+		power.set_on(on and not e.get("broken", false))       # burnt out: dark and still whatever the power does
 	if not on and not _walk.is_empty():
 		_walk_left = 0
 		_glow(Color(0.25, 0.25, 0.28), 1.0)

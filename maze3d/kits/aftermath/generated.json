@@ -42,16 +42,6 @@
    "name": "Bedroll",
    "type": "prop"
   },
-  "af_charred": {
-   "model": "models/af_charred.glb",
-   "name": "Charred Furniture",
-   "solid": [
-    1.5,
-    0.8,
-    0.7
-   ],
-   "type": "prop"
-  },
   "af_fire_barrel": {
    "light": {
     "at": [
@@ -137,11 +127,6 @@
    ],
    "type": "prop"
   },
-  "af_scorch": {
-   "model": "models/af_scorch.glb",
-   "name": "Scorch Mark",
-   "type": "prop"
-  },
   "af_sheeting": {
    "blocks": false,
    "model": "models/af_sheeting.glb",
@@ -152,32 +137,6 @@
     3.75,
     0.2
    ],
-   "type": "prop"
-  },
-  "af_sigil": {
-   "light": {
-    "at": [
-     0,
-     0.4,
-     0
-    ],
-    "color": [
-     1.0,
-     0.1,
-     0.05
-    ],
-    "energy": 0.5,
-    "pulse": 0.5,
-    "range": 4.5
-   },
-   "model": "models/af_sigil.glb",
-   "name": "Sigil",
-   "type": "prop"
-  },
-  "af_soot": {
-   "model": "models/af_soot.glb",
-   "mount": "wall",
-   "name": "Soot",
    "type": "prop"
   },
   "af_tent": {
