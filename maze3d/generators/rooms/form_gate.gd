@@ -99,7 +99,8 @@ static func far_buildings(g: Dictionary, plan: Array, firsts: Array) -> void:
 
 ## The ring with a gate: the steps before it at the bottom, by the way in; from there one way round the ring the gate
 ## and what lies past it, the other way the near clusters, meeting at the top, where the way round joins the two ends.
-## The core in the middle, joined from the far end.
+## The way round leaves from the last room of a near cluster that is not locked, so a locked wing that falls last is a
+## dead end at the top, and the way round goes past it. The core in the middle, joined from the far end.
 static func ring(g: Dictionary, plan: Array) -> void:
 	var entry := RoomForms.add(g, Vector2(0.5, 0.97), -1)
 	var gi_gate := -1
@@ -122,11 +123,13 @@ static func ring(g: Dictionary, plan: Array) -> void:
 	var hub := RoomForms.add(g, RoomFormGate._on_ring(0, n), first)
 	RoomForms.join(g, entry, hub)
 	var prev := hub
+	var near_end := hub
 	for i in each_b.size():                       # round one way: the near clusters
 		var nd := RoomForms.add(g, RoomFormGate._on_ring(n - 1 - i, n), each_b[i])
 		RoomForms.join(g, prev, nd)
 		prev = nd
-	var near_end := prev
+		near_end = nd if each_b[i] < 0 or not plan[each_b[i]].get("locked", false) else near_end
+	near_end = prev if near_end == hub else near_end      # (every one locked: the way round is dropped, as before)
 	prev = hub
 	for i in each_f.size():                       # and the other: the gate and past it
 		var nd := RoomForms.add(g, RoomFormGate._on_ring(1 + i, n), each_f[i])

@@ -90,7 +90,7 @@ static func _try(written: Dictionary, arch: Dictionary, contra: Dictionary, s: i
 	out["installation"].merge({"overlays": history, "curios": curios}, true)      # each with the rooms it lies over
 	if not ProgrammeCheck.solve(out).get("ok", false):
 		return {}
-	return out if InstallationGate.holds(out, sides["wing"], InstallationPlace._wing_rooms(ctx)) else {}
+	return out if InstallationGate.holds(out, sides["wing"], InstallationPlace._wing_rooms(ctx)) and InstallationGate.detour(out) else {}
 
 
 ## The rooms generator's params for an installation laid out for `plan` (its groups of rooms, _plan): the game's, with

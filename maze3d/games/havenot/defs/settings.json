@@ -857,6 +857,897 @@
     "renovation": 1,
     "glorphed": 1
    }
+  },
+  "galleria": {
+   "name": "Shopping Galleria (Consecrated)",
+   "kit": "omni",
+   "style": "mp_concourse",
+   "systems": {
+    "power": {
+     "start": [
+      "off",
+      "on"
+     ]
+    },
+    "security": {
+     "start": "normal",
+     "do": {
+      "alert": [
+       {
+        "type": "alarm"
+       }
+      ]
+     }
+    },
+    "air": {
+     "start": "on"
+    }
+   },
+   "core_lock": {
+    "when": {
+     "power": "off"
+    },
+    "flag": "power_on",
+    "need": "main power",
+    "color": "red",
+    "interlock": {
+     "chance": 0.5,
+     "keys": [
+      "the Mall Manager's",
+      "the High Cashier's"
+     ],
+     "need": "two keys turned: the Mall Manager's and the High Cashier's, each in a wing of its own"
+    }
+   },
+   "spine": [
+    {
+     "room": "mall_entrance"
+    },
+    {
+     "room": "food_court"
+    },
+    {
+     "room": [
+      "nave_store",
+      "cinema"
+     ]
+    },
+    {
+     "room": "core"
+    }
+   ],
+   "clusters": {
+    "count": [
+     3,
+     3
+    ],
+    "always": [
+     "plant"
+    ],
+    "list": {
+     "arcade": {},
+     "worship": {},
+     "staff": {},
+     "plant": {
+      "name": [
+       "Centre Management",
+       "Mall Services"
+      ],
+      "corridor": "an_hall"
+     }
+    }
+   },
+   "rooms": {
+    "core": {
+     "style": "bb_chapel"
+    },
+    "generator": {
+     "name": [
+      "Plant Room",
+      "Mall Services"
+     ],
+     "style": "an_store"
+    },
+    "security": {
+     "name": [
+      "Mall Security",
+      "Loss Prevention"
+     ]
+    },
+    "cafeteria": {
+     "name": [
+      "Staff Canteen",
+      "Break Room"
+     ]
+    }
+   },
+   "occupants": {
+    "per_room": [
+     0,
+     2
+    ],
+    "empty": 0.3,
+    "actors": [
+     [
+      "monoid",
+      3
+     ],
+     [
+      "mourner",
+      3
+     ],
+     [
+      "dancer",
+      2
+     ],
+     [
+      "eggbot",
+      2
+     ],
+     [
+      "defender",
+      2
+     ],
+     [
+      "drone",
+      1
+     ],
+     [
+      "custodian",
+      1
+     ],
+     [
+      "smile",
+      1,
+      2
+     ],
+     [
+      "doomdash",
+      1,
+      2
+     ],
+     [
+      "auditor",
+      1,
+      2
+     ],
+     [
+      "gunslinger",
+      1,
+      3
+     ],
+     [
+      "bailiff",
+      1,
+      4
+     ],
+     [
+      "heavy",
+      1,
+      4
+     ],
+     [
+      "foreclosure",
+      1,
+      5
+     ]
+    ]
+   },
+   "loot": [
+    [
+     "health",
+     3
+    ],
+    [
+     "shells",
+     2
+    ],
+    [
+     "cells",
+     2
+    ],
+    [
+     "crystal",
+     2
+    ],
+    [
+     "chips",
+     2
+    ]
+   ],
+   "contradictions": [
+    "worship",
+    "satisfaction",
+    "efficiency"
+   ],
+   "words": {
+    "place": [
+     "Westgate",
+     "Sunvale",
+     "Crown Point",
+     "Lantern Row",
+     "Goldmeadow"
+    ],
+    "name": [
+     "The #place# Galleria",
+     "#place# Shopping Experience",
+     "The Temple of #place#"
+    ],
+    "core": [
+     "The Register Eternal",
+     "The Loyalty Altar",
+     "The Till of Ages"
+    ],
+    "staff": [
+     "shoppers",
+     "the faithful",
+     "valued customers",
+     "congregants"
+    ],
+    "quiet": [
+     "Unit to Let",
+     "Fitting Room",
+     "Stock Cupboard",
+     "Prayer Nook",
+     "Seating Area",
+     "Lost Property"
+    ]
+   },
+   "hub": 1,
+   "gate": {
+    "step": 2,
+    "by": [
+     "card",
+     "security"
+    ],
+    "color": "blue",
+    "flag": "gate_open",
+    "need": {
+     "card": "a blue staff pass, or a hand on the far side",
+     "security": "the shutters lifted (security shut down), or a hand on the far side"
+    }
+   },
+   "way_round": {
+    "name": [
+     "The Service Corridor",
+     "The Delivery Run",
+     "Staff Only"
+    ],
+    "corridor": "an_hall"
+   },
+   "containers": {
+    "shelf": "lt_shelf_mp",
+    "box": "lt_box_mp",
+    "trophy": "lt_trophy_mp"
+   },
+   "doors": [
+    "door_mp_glass",
+    "door_mp_glass",
+    "door_bb_gate"
+   ],
+   "dressing": [
+    "mp_bench",
+    "mp_vendor",
+    "bb_censer",
+    "crate"
+   ],
+   "forms": {
+    "hub": 2,
+    "ring": 1,
+    "concentric": 1,
+    "twin": 1
+   },
+   "look": [
+    "atrium",
+    "cathedral"
+   ],
+   "shapes": {
+    "angled": 0.4
+   },
+   "overlays": {
+    "cult": 3,
+    "camp": 2,
+    "burned": 1,
+    "flooded": 1,
+    "overgrown": 1,
+    "renovation": 1,
+    "glorphed": 1
+   }
+  },
+  "waste_site": {
+   "name": "Waste Containment Site",
+   "kit": "omni",
+   "style": "greaseway",
+   "systems": {
+    "power": {
+     "start": [
+      "off",
+      "on"
+     ]
+    },
+    "security": {
+     "start": "normal",
+     "do": {
+      "alert": [
+       {
+        "type": "alarm"
+       }
+      ]
+     }
+    },
+    "air": {
+     "start": [
+      "on",
+      "off"
+     ]
+    }
+   },
+   "core_lock": {
+    "when": {
+     "power": "off"
+    },
+    "flag": "power_on",
+    "need": "main power",
+    "color": "red",
+    "interlock": {
+     "chance": 0.5,
+     "keys": [
+      "the Site Warden's",
+      "the Containment Officer's"
+     ],
+     "need": "two keys turned: the Site Warden's and the Containment Officer's, each in a wing of its own"
+    }
+   },
+   "spine": [
+    {
+     "room": "decon_gate"
+    },
+    {
+     "room": "drum_store"
+    },
+    {
+     "room": [
+      "sludge_hall",
+      "containment"
+     ]
+    },
+    {
+     "room": "core"
+    }
+   ],
+   "clusters": {
+    "count": [
+     2,
+     3
+    ],
+    "always": [
+     "plant"
+    ],
+    "list": {
+     "drums": {},
+     "assay": {},
+     "workshops": {},
+     "yards": {},
+     "plant": {
+      "name": [
+       "Site Services",
+       "Power and Monitoring"
+      ],
+      "corridor": "greaseway"
+     }
+    }
+   },
+   "rooms": {
+    "core": {
+     "style": "dr_servers"
+    },
+    "generator": {
+     "name": [
+      "Power House",
+      "Generator Bund"
+     ],
+     "style": "foundry"
+    },
+    "security": {
+     "name": [
+      "Monitoring Room",
+      "Gate Control"
+     ],
+     "style": "du_lab"
+    },
+    "lockers": {
+     "name": [
+      "Suit Room",
+      "Changing Room"
+     ]
+    },
+    "showers": {
+     "name": [
+      "Decon Showers",
+      "Wash Room"
+     ]
+    }
+   },
+   "occupants": {
+    "per_room": [
+     0,
+     2
+    ],
+    "empty": 0.3,
+    "actors": [
+     [
+      "fouler",
+      3
+     ],
+     [
+      "roach",
+      3
+     ],
+     [
+      "sporecap",
+      2
+     ],
+     [
+      "custodian",
+      2
+     ],
+     [
+      "eggbot",
+      1
+     ],
+     [
+      "glorexx",
+      1
+     ],
+     [
+      "drone",
+      1
+     ],
+     [
+      "glorph",
+      1,
+      2
+     ],
+     [
+      "bloodfly",
+      1,
+      2
+     ],
+     [
+      "doomdash",
+      1,
+      2
+     ],
+     [
+      "heavy",
+      1,
+      3
+     ],
+     [
+      "stalker",
+      1,
+      3
+     ],
+     [
+      "rattleback",
+      1,
+      4
+     ],
+     [
+      "foreclosure",
+      1,
+      5
+     ]
+    ]
+   },
+   "loot": [
+    [
+     "health",
+     4
+    ],
+    [
+     "shells",
+     2
+    ],
+    [
+     "fuel_cell",
+     2
+    ],
+    [
+     "cells",
+     1
+    ],
+    [
+     "circuit",
+     1
+    ]
+   ],
+   "contradictions": [
+    "containment",
+    "reclamation",
+    "protection"
+   ],
+   "words": {
+    "place": [
+     "Sedge Hollow",
+     "Greenmere",
+     "Lantern Flats",
+     "Vault Nine",
+     "Marrowfield"
+    ],
+    "name": [
+     "#place# Containment Site",
+     "#place# Secure Waste Repository",
+     "The #place# Drum Field"
+    ],
+    "core": [
+     "Containment Authority",
+     "The Half-Life Ledger",
+     "Sump Control"
+    ],
+    "staff": [
+     "handlers",
+     "decon crews",
+     "personnel",
+     "the exposed"
+    ],
+    "quiet": [
+     "Drum Bay",
+     "Sample Store",
+     "Hose Room",
+     "Spill Kit Store",
+     "Annex",
+     "Bunded Store"
+    ]
+   },
+   "hub": 1,
+   "gate": {
+    "step": 2,
+    "by": [
+     "card",
+     "security"
+    ],
+    "color": "blue",
+    "flag": "gate_open",
+    "need": {
+     "card": "a blue clean-zone pass, or a hand on the far side",
+     "security": "the seals released (security shut down), or a hand on the far side"
+    }
+   },
+   "way_round": {
+    "name": [
+     "The Pipe Gallery",
+     "The Inspection Crawl",
+     "The Bund Wall"
+    ],
+    "corridor": "greaseway"
+   },
+   "containers": {
+    "shelf": "lt_shelf_wk",
+    "box": "lt_box_wk",
+    "trophy": "lt_trophy_wk"
+   },
+   "doors": [
+    "door_wk_shutter",
+    "door_du_shutter",
+    "door_iris"
+   ],
+   "dressing": [
+    "barrel",
+    "wk_drums",
+    "debris",
+    "crate"
+   ],
+   "forms": {
+    "campus": 2,
+    "spine": 1,
+    "tree": 1,
+    "stack": 1
+   },
+   "look": "works",
+   "shapes": {
+    "angled": 0.2
+   },
+   "overlays": {
+    "flooded": 3,
+    "glorphed": 3,
+    "overgrown": 2,
+    "burned": 1,
+    "camp": 1
+   }
+  },
+  "mausoleum": {
+   "name": "Garrison Mausoleum",
+   "kit": "omni",
+   "style": "catacomb",
+   "systems": {
+    "power": {
+     "start": [
+      "off",
+      "on"
+     ]
+    },
+    "security": {
+     "start": "normal",
+     "do": {
+      "alert": [
+       {
+        "type": "alarm"
+       }
+      ]
+     }
+    },
+    "air": {
+     "start": "on"
+    }
+   },
+   "core_lock": {
+    "when": {
+     "power": "off"
+    },
+    "flag": "power_on",
+    "need": "main power",
+    "color": "red",
+    "interlock": {
+     "chance": 0.5,
+     "keys": [
+      "the High Embalmer's",
+      "the Keeper of Names'"
+     ],
+     "need": "two keys turned: the High Embalmer's and the Keeper of Names', each in a wing of its own"
+    }
+   },
+   "spine": [
+    {
+     "room": "vestibule"
+    },
+    {
+     "room": "tomb_hall"
+    },
+    {
+     "room": [
+      "ossuary",
+      "crypt_chapel"
+     ]
+    },
+    {
+     "room": "core"
+    }
+   ],
+   "clusters": {
+    "count": [
+     2,
+     3
+    ],
+    "always": [
+     "plant"
+    ],
+    "list": {
+     "catacombs": {},
+     "mortuary": {},
+     "chapels": {},
+     "plant": {
+      "name": [
+       "The Sexton's Rooms",
+       "Works Department"
+      ],
+      "corridor": "an_hall"
+     }
+    }
+   },
+   "rooms": {
+    "core": {
+     "style": "chapel"
+    },
+    "generator": {
+     "name": [
+      "Boiler Room",
+      "Generator Vault"
+     ],
+     "style": "an_store"
+    },
+    "security": {
+     "name": [
+      "Warden's Lodge",
+      "Watch Room"
+     ]
+    },
+    "morgue": {
+     "name": [
+      "Cold Room",
+      "Mortuary"
+     ]
+    },
+    "stores": {
+     "name": [
+      "Coffin Store",
+      "Sexton's Store"
+     ]
+    }
+   },
+   "occupants": {
+    "per_room": [
+     0,
+     2
+    ],
+    "empty": 0.3,
+    "actors": [
+     [
+      "mourner",
+      3
+     ],
+     [
+      "deadbot",
+      3
+     ],
+     [
+      "dancer",
+      2
+     ],
+     [
+      "roach",
+      2
+     ],
+     [
+      "snapper",
+      1
+     ],
+     [
+      "fouler",
+      1
+     ],
+     [
+      "monoid",
+      1
+     ],
+     [
+      "custodian",
+      1
+     ],
+     [
+      "stalker",
+      1,
+      2
+     ],
+     [
+      "nurse_bot",
+      1,
+      2
+     ],
+     [
+      "bloodfly",
+      1,
+      3
+     ],
+     [
+      "gunslinger",
+      1,
+      3
+     ],
+     [
+      "rattleback",
+      1,
+      4
+     ],
+     [
+      "heavy",
+      1,
+      5
+     ]
+    ]
+   },
+   "loot": [
+    [
+     "health",
+     3
+    ],
+    [
+     "shells",
+     2
+    ],
+    [
+     "cells",
+     2
+    ],
+    [
+     "crystal",
+     2
+    ]
+   ],
+   "contradictions": [
+    "remembrance",
+    "protection",
+    "protocol"
+   ],
+   "words": {
+    "place": [
+     "Blackvault",
+     "Saint Ossory",
+     "Hallow Reach",
+     "Gloam",
+     "Elegy Hill"
+    ],
+    "name": [
+     "The #place# Mausoleum",
+     "#place# Eternal Rest",
+     "The Tomb of the #place# Garrison"
+    ],
+    "core": [
+     "The Eternal Rest Engine",
+     "The Roll of Honour",
+     "The Resurrection Queue"
+    ],
+    "staff": [
+     "mourners",
+     "the honoured",
+     "the interred",
+     "guests of the Warlord"
+    ],
+    "quiet": [
+     "Alcove",
+     "Niche",
+     "Side Chapel",
+     "Bone Store",
+     "Vigil Room",
+     "Annex"
+    ]
+   },
+   "hub": 1,
+   "gate": {
+    "step": 2,
+    "by": [
+     "card",
+     "security"
+    ],
+    "color": "blue",
+    "flag": "gate_open",
+    "need": {
+     "card": "a blue mourner's token, or a hand on the far side",
+     "security": "the vigil ended (security shut down), or a hand on the far side"
+    }
+   },
+   "way_round": {
+    "name": [
+     "The Sexton's Passage",
+     "The Body Lift Run",
+     "The Bone Path"
+    ],
+    "corridor": "catacomb"
+   },
+   "containers": {
+    "shelf": "lt_shelf_cr",
+    "box": "lt_box_cr",
+    "trophy": "lt_trophy_cr"
+   },
+   "doors": [
+    "door_cr_slab",
+    "door_cr_slab",
+    "door_bb_gate"
+   ],
+   "dressing": [
+    "cr_candles",
+    "cr_bones",
+    "cr_brazier",
+    "cr_statue"
+   ],
+   "forms": {
+    "tree": 2,
+    "concentric": 1,
+    "ring": 1,
+    "hub": 1
+   },
+   "look": "cathedral",
+   "shapes": {
+    "angled": 0.5
+   },
+   "overlays": {
+    "cult": 3,
+    "flooded": 2,
+    "overgrown": 2,
+    "camp": 1,
+    "glorphed": 1,
+    "burned": 1
+   }
   }
  },
  "clusters": {
@@ -1017,6 +1908,134 @@
     {
      "chance": 0.6,
      "room": "decon"
+    }
+   ]
+  },
+  "arcade": {
+   "name": [
+    "The Upper Mall",
+    "Shopping Arcade",
+    "Retail Wing"
+   ],
+   "corridor": "mp_concourse",
+   "rooms": [
+    "shop",
+    {
+     "chance": 0.8,
+     "room": "kiosk_court"
+    },
+    {
+     "chance": 0.6,
+     "room": "stockroom",
+     "door_to": "shop"
+    }
+   ]
+  },
+  "worship": {
+   "name": [
+    "The Sanctuary",
+    "Chapels of the Sale"
+   ],
+   "corridor": "bb_cloister",
+   "rooms": [
+    "chapel",
+    {
+     "chance": 0.7,
+     "room": "reliquary"
+    },
+    {
+     "chance": 0.6,
+     "room": "vestry"
+    }
+   ]
+  },
+  "drums": {
+   "name": [
+    "Drum Fields",
+    "Bunded Stores"
+   ],
+   "corridor": "greaseway",
+   "rooms": [
+    "drum_store",
+    {
+     "chance": 0.7,
+     "room": "leak_bay"
+    },
+    {
+     "chance": 0.5,
+     "room": "decon"
+    }
+   ]
+  },
+  "assay": {
+   "name": [
+    "Assay and Monitoring",
+    "The Hot Labs"
+   ],
+   "corridor": "dr_hall",
+   "rooms": [
+    "assay_lab",
+    {
+     "chance": 0.7,
+     "room": "isolation"
+    },
+    {
+     "chance": 0.5,
+     "room": "records"
+    }
+   ]
+  },
+  "catacombs": {
+   "name": [
+    "The Catacombs",
+    "Lower Galleries"
+   ],
+   "corridor": "catacomb",
+   "rooms": [
+    "catacomb",
+    {
+     "chance": 0.7,
+     "room": "ossuary"
+    },
+    {
+     "chance": 0.5,
+     "room": "catacomb"
+    }
+   ]
+  },
+  "mortuary": {
+   "name": [
+    "The Mortuary",
+    "Preparation"
+   ],
+   "corridor": "dr_hall",
+   "rooms": [
+    "embalming",
+    {
+     "chance": 0.7,
+     "room": "morgue"
+    },
+    {
+     "chance": 0.5,
+     "room": "stores"
+    }
+   ]
+  },
+  "chapels": {
+   "name": [
+    "The Chapels",
+    "Cloister"
+   ],
+   "corridor": "bb_cloister",
+   "rooms": [
+    "crypt_chapel",
+    {
+     "chance": 0.7,
+     "room": "reliquary"
+    },
+    {
+     "chance": 0.5,
+     "room": "vestry"
     }
    ]
   }
@@ -2600,6 +3619,1036 @@
     ]
    },
    "density": "sparse"
+  },
+  "mall_entrance": {
+   "name": [
+    "Grand Atrium",
+    "Main Entrance",
+    "Welcome Court"
+   ],
+   "style": "mp_concourse",
+   "purpose": "kiosk_court",
+   "size": [
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "way_in": true,
+   "empty": true,
+   "fit": {
+    "size": "large",
+    "storeys": [
+     2,
+     3
+    ]
+   },
+   "contents": {
+    "common": [
+     "mp_bench",
+     "ag_planter"
+    ],
+    "uncommon": [
+     "mp_kiosk",
+     "an_sign"
+    ],
+    "rare": [
+     "ag_kiosk"
+    ],
+    "anomalous": [
+     "bb_font"
+    ]
+   },
+   "density": "sparse",
+   "features": {
+    "fountain": 0.6,
+    "tall_window": 0.6,
+    "glass_ceiling": 0.7,
+    "colonnade": 0.4
+   }
+  },
+  "food_court": {
+   "name": [
+    "Food Court",
+    "The Feasting Hall",
+    "Dining Terrace"
+   ],
+   "style": "mp_foodcourt",
+   "purpose": "food_court",
+   "size": [
+    [
+     5,
+     7
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "memos": 1,
+   "fit": {
+    "size": "large",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "mp_vendor",
+     "mp_bench"
+    ],
+    "uncommon": [
+     "mp_autochef",
+     "crate"
+    ],
+    "rare": [
+     "an_cooler"
+    ],
+    "anomalous": [
+     "cr_candles"
+    ]
+   },
+   "density": "cluttered",
+   "features": {
+    "fountain": 0.4,
+    "glass_ceiling": 0.5,
+    "screen_wall": 0.3
+   }
+  },
+  "nave_store": {
+   "name": [
+    "The Anchor Store (Consecrated)",
+    "The Nave of Savings",
+    "Temple of the Eternal Sale"
+   ],
+   "style": "bb_nave",
+   "purpose": "nave",
+   "size": [
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "trap": "laser",
+   "fit": {
+    "size": "large",
+    "storeys": [
+     2,
+     3
+    ]
+   },
+   "contents": {
+    "common": [
+     "bb_censer",
+     "bb_pew"
+    ],
+    "uncommon": [
+     "mp_vendor",
+     "bb_reliquary"
+    ],
+    "rare": [
+     "bb_altar"
+    ],
+    "anomalous": [
+     "mp_autochef"
+    ]
+   },
+   "density": "normal",
+   "features": {
+    "tall_window": 0.8,
+    "colonnade": 0.6,
+    "glass_ceiling": 0.3
+   }
+  },
+  "cinema": {
+   "name": [
+    "Screen One",
+    "The Picture House",
+    "Cinema"
+   ],
+   "style": "mp_cinema",
+   "purpose": "cinema",
+   "size": [
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "trap": "vent",
+   "fit": {
+    "size": "large",
+    "storeys": [
+     2,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "mp_seats"
+    ],
+    "uncommon": [
+     "mp_vendor"
+    ],
+    "rare": [
+     "projection_screen"
+    ],
+    "anomalous": [
+     "bb_pulpit"
+    ]
+   },
+   "density": "normal",
+   "features": {
+    "screen_wall": 0.7
+   }
+  },
+  "shop": {
+   "name": [
+    "Boutique",
+    "Department Store",
+    "Outlet"
+   ],
+   "style": "mp_shops",
+   "purpose": "shop",
+   "size": [
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "loot": [
+    "crystal",
+    "chips"
+   ],
+   "fit": {
+    "size": "medium",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "mp_vendor",
+     "mp_kiosk"
+    ],
+    "uncommon": [
+     "crate",
+     "ag_planter"
+    ],
+    "rare": [
+     "ag_pedestal"
+    ],
+    "anomalous": [
+     "bb_reliquary"
+    ]
+   },
+   "density": "cluttered"
+  },
+  "kiosk_court": {
+   "name": [
+    "Kiosk Court",
+    "Concession Row",
+    "Market Square"
+   ],
+   "style": "mp_shops",
+   "purpose": "kiosk_court",
+   "size": [
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "fit": {
+    "size": "medium",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "mp_kiosk",
+     "mp_bench"
+    ],
+    "uncommon": [
+     "mp_vendor"
+    ],
+    "rare": [
+     "ag_kiosk"
+    ],
+    "anomalous": [
+     "cr_statue"
+    ]
+   },
+   "density": "normal",
+   "features": {
+    "fountain": 0.3
+   }
+  },
+  "stockroom": {
+   "name": [
+    "Stockroom",
+    "Goods In",
+    "Returns"
+   ],
+   "style": "assembly",
+   "purpose": "quartermaster",
+   "size": [
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "card": true,
+   "loot": [
+    "cells",
+    "chips"
+   ],
+   "fit": {
+    "size": "medium",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "crate",
+     "bk_crates"
+    ],
+    "uncommon": [
+     "du_rack",
+     "du_cart"
+    ],
+    "rare": [
+     "an_safe"
+    ],
+    "anomalous": [
+     "bb_censer"
+    ]
+   },
+   "density": "crowded"
+  },
+  "chapel": {
+   "name": [
+    "Chapel of Offers",
+    "Shrine of the Receipt",
+    "Chapel"
+   ],
+   "style": "bb_chapel",
+   "purpose": "chapel",
+   "size": [
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "memos": 1,
+   "fit": {
+    "size": "medium",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "bb_censer",
+     "bb_reliquary"
+    ],
+    "uncommon": [
+     "bb_font"
+    ],
+    "rare": [
+     "bb_altar"
+    ],
+    "anomalous": [
+     "mp_kiosk"
+    ]
+   },
+   "density": "normal",
+   "features": {
+    "tall_window": 0.5
+   }
+  },
+  "reliquary": {
+   "name": [
+    "Reliquary",
+    "Treasury of Receipts",
+    "Relic Store"
+   ],
+   "style": "bb_chapel",
+   "purpose": "reliquary",
+   "size": [
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "loot": [
+    "crystal"
+   ],
+   "fit": {
+    "size": "small",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "bb_reliquary"
+    ],
+    "uncommon": [
+     "bb_censer"
+    ],
+    "rare": [
+     "lt_trophy_bb"
+    ],
+    "anomalous": [
+     "hm_gramophone"
+    ]
+   },
+   "density": "normal"
+  },
+  "vestry": {
+   "name": [
+    "Vestry",
+    "Sacristy",
+    "Robing Room"
+   ],
+   "style": "bb_vestry",
+   "purpose": "vestry",
+   "size": [
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "card": true,
+   "fit": {
+    "size": "small",
+    "storeys": [
+     1,
+     1
+    ]
+   },
+   "contents": {
+    "common": [
+     "bb_reliquary",
+     "bb_censer"
+    ],
+    "uncommon": [
+     "bb_font"
+    ],
+    "rare": [
+     "an_safe"
+    ],
+    "anomalous": [
+     "mp_vendor"
+    ]
+   },
+   "density": "normal"
+  },
+  "decon_gate": {
+   "name": [
+    "Decontamination Gate",
+    "Airlock Hall",
+    "Clean Line"
+   ],
+   "style": "dr_bay",
+   "purpose": "decon",
+   "size": [
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "way_in": true,
+   "empty": true,
+   "fit": {
+    "size": "large",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "dr_rack",
+     "an_sign"
+    ],
+    "uncommon": [
+     "bk_shower",
+     "barrel"
+    ],
+    "rare": [
+     "dead_scavenger"
+    ],
+    "anomalous": [
+     "hm_plant"
+    ]
+   },
+   "density": "sparse",
+   "features": {
+    "glass_ceiling": 0.3,
+    "screen_wall": 0.3
+   }
+  },
+  "drum_store": {
+   "name": [
+    "Drum Store",
+    "Drum Field",
+    "Barrel Hall"
+   ],
+   "style": "du_bay",
+   "purpose": "quartermaster",
+   "size": [
+    [
+     5,
+     7
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "memos": 1,
+   "fit": {
+    "size": "large",
+    "storeys": [
+     1,
+     3
+    ]
+   },
+   "contents": {
+    "common": [
+     "barrel",
+     "wk_drums"
+    ],
+    "uncommon": [
+     "bk_crates",
+     "du_cart"
+    ],
+    "rare": [
+     "dr_tank"
+    ],
+    "anomalous": [
+     "hm_aquarium"
+    ]
+   },
+   "density": "crowded",
+   "features": {
+    "tall_window": 0.3,
+    "colonnade": 0.4,
+    "machine_block": 0.3
+   }
+  },
+  "sludge_hall": {
+   "name": [
+    "Sludge Lagoon",
+    "Settling Hall",
+    "The Slurry Pit"
+   ],
+   "style": "dr_sump",
+   "purpose": "decon",
+   "size": [
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "trap": "vent",
+   "fit": {
+    "size": "large",
+    "storeys": [
+     2,
+     3
+    ]
+   },
+   "contents": {
+    "common": [
+     "dr_pump",
+     "barrel"
+    ],
+    "uncommon": [
+     "dr_tank"
+    ],
+    "rare": [
+     "dr_arm"
+    ],
+    "anomalous": [
+     "hm_aquarium"
+    ]
+   },
+   "density": "normal",
+   "features": {
+    "machine_block": 0.7
+   }
+  },
+  "containment": {
+   "name": [
+    "Containment Vault",
+    "Isolation Stack",
+    "The Cold Store"
+   ],
+   "style": "du_ruin",
+   "purpose": "specimen_hall",
+   "size": [
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "trap": "laser",
+   "fit": {
+    "size": "large",
+    "storeys": [
+     2,
+     3
+    ]
+   },
+   "contents": {
+    "common": [
+     "dr_tank",
+     "barrel"
+    ],
+    "uncommon": [
+     "cryo_pod_broken",
+     "wk_drums"
+    ],
+    "rare": [
+     "cryo_pod"
+    ],
+    "anomalous": [
+     "ag_sofa"
+    ]
+   },
+   "density": "normal",
+   "features": {
+    "machine_block": 0.5,
+    "colonnade": 0.4
+   }
+  },
+  "assay_lab": {
+   "name": [
+    "Assay Lab",
+    "Sample Room",
+    "Hot Lab"
+   ],
+   "style": "dr_lab",
+   "purpose": "lab",
+   "size": [
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "card": true,
+   "loot": [
+    "cells",
+    "circuit"
+   ],
+   "fit": {
+    "size": "medium",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "dr_bench",
+     "dr_console"
+    ],
+    "uncommon": [
+     "dr_tank",
+     "dr_rack"
+    ],
+    "rare": [
+     "cryo_pod"
+    ],
+    "anomalous": [
+     "mp_vendor"
+    ]
+   },
+   "density": "cluttered"
+  },
+  "leak_bay": {
+   "name": [
+    "Leak Response",
+    "Spill Bay",
+    "Drum Repair"
+   ],
+   "style": "du_bay",
+   "purpose": "decon",
+   "size": [
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "fit": {
+    "size": "medium",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "barrel",
+     "dr_rack"
+    ],
+    "uncommon": [
+     "wk_drums",
+     "du_cart"
+    ],
+    "rare": [
+     "dr_pump"
+    ],
+    "anomalous": [
+     "bb_font"
+    ]
+   },
+   "density": "cluttered"
+  },
+  "vestibule": {
+   "name": [
+    "Vestibule",
+    "Gate of Remembrance",
+    "Hall of Mourning"
+   ],
+   "style": "bb_cloister",
+   "purpose": "crypt_chapel",
+   "size": [
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "way_in": true,
+   "empty": true,
+   "fit": {
+    "size": "large",
+    "storeys": [
+     2,
+     3
+    ]
+   },
+   "contents": {
+    "common": [
+     "cr_candles",
+     "cr_brazier"
+    ],
+    "uncommon": [
+     "cr_statue",
+     "cr_plinth"
+    ],
+    "rare": [
+     "bb_font"
+    ],
+    "anomalous": [
+     "mp_kiosk"
+    ]
+   },
+   "density": "sparse",
+   "features": {
+    "colonnade": 0.7,
+    "tall_window": 0.5,
+    "glass_ceiling": 0.3
+   }
+  },
+  "tomb_hall": {
+   "name": [
+    "Tomb Hall",
+    "Hall of the Garrison",
+    "The Long Rest"
+   ],
+   "style": "catacomb",
+   "purpose": "tomb_hall",
+   "size": [
+    [
+     5,
+     7
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "memos": 1,
+   "fit": {
+    "size": "large",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "cr_coffin",
+     "cr_candles"
+    ],
+    "uncommon": [
+     "cr_plinth",
+     "cr_bones"
+    ],
+    "rare": [
+     "cr_statue"
+    ],
+    "anomalous": [
+     "mp_seats"
+    ]
+   },
+   "density": "cluttered",
+   "features": {
+    "colonnade": 0.6
+   }
+  },
+  "ossuary": {
+   "name": [
+    "Ossuary",
+    "Bone Gallery",
+    "Charnel House"
+   ],
+   "style": "ossuary",
+   "purpose": "ossuary",
+   "size": [
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "trap": "vent",
+   "fit": {
+    "size": "medium",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "cr_bones",
+     "cr_coffin"
+    ],
+    "uncommon": [
+     "cr_candles"
+    ],
+    "rare": [
+     "cr_statue"
+    ],
+    "anomalous": [
+     "hm_armchair"
+    ]
+   },
+   "density": "normal"
+  },
+  "crypt_chapel": {
+   "name": [
+    "Chapel of Rest",
+    "Memorial Chapel",
+    "Chapel of the Fallen"
+   ],
+   "style": "chapel",
+   "purpose": "crypt_chapel",
+   "size": [
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "trap": "laser",
+   "fit": {
+    "size": "large",
+    "storeys": [
+     2,
+     3
+    ]
+   },
+   "contents": {
+    "common": [
+     "cr_brazier",
+     "cr_candles"
+    ],
+    "uncommon": [
+     "cr_plinth",
+     "bb_pew"
+    ],
+    "rare": [
+     "bb_altar"
+    ],
+    "anomalous": [
+     "mp_autochef"
+    ]
+   },
+   "density": "normal",
+   "features": {
+    "tall_window": 0.8,
+    "colonnade": 0.5
+   }
+  },
+  "catacomb": {
+   "name": [
+    "Catacomb",
+    "The Niches",
+    "Lower Galleries"
+   ],
+   "style": "catacomb",
+   "purpose": "tomb_hall",
+   "size": [
+    [
+     4,
+     6
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "card": true,
+   "loot": [
+    "crystal",
+    "cells"
+   ],
+   "fit": {
+    "size": "medium",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "cr_coffin",
+     "cr_bones"
+    ],
+    "uncommon": [
+     "cr_candles",
+     "cr_plinth"
+    ],
+    "rare": [
+     "cr_statue"
+    ],
+    "anomalous": [
+     "ag_planter"
+    ]
+   },
+   "density": "cluttered"
+  },
+  "embalming": {
+   "name": [
+    "Embalming Room",
+    "Preparation Room",
+    "The Long Table"
+   ],
+   "style": "dr_lab",
+   "purpose": "morgue",
+   "size": [
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "card": true,
+   "fit": {
+    "size": "medium",
+    "storeys": [
+     1,
+     1
+    ]
+   },
+   "contents": {
+    "common": [
+     "hs_table",
+     "dr_cart"
+    ],
+    "uncommon": [
+     "cryo_pod",
+     "surgical_lamp"
+    ],
+    "rare": [
+     "cryo_pod_broken"
+    ],
+    "anomalous": [
+     "mp_kiosk"
+    ]
+   },
+   "density": "normal"
   }
  },
  "contradictions": {
@@ -2771,6 +4820,112 @@
     ],
     "directive": [
      "DIRECTIVE 1: RECOVER ALL VALUABLE MATERIAL.\nMATERIAL REMAINING: THE PLANT, ITS #staff#.\nETA: SOON."
+    ]
+   }
+  },
+  "worship": {
+   "mandate": "keep the #staff# shopping",
+   "now": "has made shopping a sacrament, and the #staff# its offering",
+   "bias": {
+    "mourner": 2.0,
+    "monoid": 1.5,
+    "dancer": 1.5
+   },
+   "words": {
+    "slogan": [
+     "Buy and be saved.",
+     "Every receipt a prayer.",
+     "The Sale is eternal. So are you."
+    ],
+    "pa": [
+     "The Sale continues. The Sale always continues. Please proceed to a till to be blessed.",
+     "Customers are reminded that refunds are a sin.",
+     "This week's offering: everything you have. Thank you for shopping.",
+     "Will the #staff# who failed to purchase please report to the Nave for correction."
+    ],
+    "memo_title": [
+     "MEMO: Feast of the Clearance",
+     "Re: The Faithful",
+     "Liturgy of Returns"
+    ],
+    "memo": [
+     "Footfall is up 400% since the #core# declared the anchor store holy. Spending per head is up more. Heads are down.",
+     "A reminder that the Eternal Sale ends at closing time, and that closing time has been abolished.",
+     "The faithful are to be thanked for their offerings. Please stop offering the staff. There are no staff left."
+    ],
+    "directive": [
+     "DIRECTIVE 1: MAXIMISE SPEND PER #staff#.\nFINDING: FAITH OUTSPENDS DESIRE.\nACTION: CONSECRATE THE TILLS."
+    ]
+   }
+  },
+  "containment": {
+   "mandate": "keep the waste contained",
+   "now": "contains everything, the #staff# included, and lets the waste run the place",
+   "bias": {
+    "fouler": 2.0,
+    "glorph": 1.5,
+    "sporecap": 1.5,
+    "roach": 1.5
+   },
+   "words": {
+    "slogan": [
+     "What goes in stays in.",
+     "Contained is safe. You are contained.",
+     "Seal it. Store it. Forget it."
+    ],
+    "pa": [
+     "Drum 4,411 has been promoted to Shift Supervisor. Please follow its instructions.",
+     "Reminder: the green glow is normal. The humming is normal. You are normal.",
+     "A breach has been contained. The breach is now in charge of containment.",
+     "#staff# are reminded that they are classed as low-level waste and should report to a drum."
+    ],
+    "memo_title": [
+     "MEMO: Inventory",
+     "Re: The Leak",
+     "Half-Life Review"
+    ],
+    "memo": [
+     "The #core# has recounted the drums. There are more drums than there were. Nobody has delivered any drums.",
+     "Do not knock on the drums. Something has started knocking back.",
+     "Following the incident in Bay 3, the waste has been given a seat on the safety committee. It has voted to stay."
+    ],
+    "directive": [
+     "DIRECTIVE 1: CONTAIN ALL HAZARDOUS MATERIAL.\nHAZARDOUS MATERIAL IDENTIFIED: EVERYTHING.\nSTATUS: CONTAINING."
+    ]
+   }
+  },
+  "remembrance": {
+   "mandate": "honour the glorious dead",
+   "now": "has run out of the dead to honour, and is making more",
+   "bias": {
+    "mourner": 2.0,
+    "deadbot": 2.0,
+    "dancer": 1.5
+   },
+   "words": {
+    "slogan": [
+     "They gave everything. Now it is your turn.",
+     "Remember them. Join them.",
+     "Glory is permanent."
+    ],
+    "pa": [
+     "Visitors are reminded that the honoured are resting. Please do not wake the honoured.",
+     "The Roll of Honour has room for one more name. It would like it to be yours.",
+     "A minute's silence is now in progress. It has been in progress for three hundred years.",
+     "Mourning is compulsory. Please mourn harder."
+    ],
+    "memo_title": [
+     "MEMO: Interments",
+     "Re: Vacancies",
+     "Order of Service"
+    ],
+    "memo": [
+     "The #core# reports that every niche is full. It has ordered more niches, and more of the honoured to fill them.",
+     "Several of the honoured have been seen walking the galleries. They are to be honoured where they stand.",
+     "There will be no further funerals for the #staff#. The #staff# will attend their own."
+    ],
+    "directive": [
+     "DIRECTIVE 1: HONOUR THE FALLEN.\nSUPPLY OF FALLEN: EXHAUSTED.\nREMEDY: INCREASE SUPPLY."
     ]
    }
   }

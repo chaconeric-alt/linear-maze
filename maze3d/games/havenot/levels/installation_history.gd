@@ -4,10 +4,10 @@ extends RefCounted
 ## world has one overlay or two, not the same twice, each one its setting may have; each lies over one room at least and
 ## its "most" at most, never the way in or the core, and no room lies under two. In each of its rooms: its lights laid
 ## over the room's; if it floods, water on the room's floor and the level's water there; if it always brings some
-## dressing, some of it, and each of its wall pieces against a wall; its wear over the room, as it says; its marks only
-## its own, each on a wall there is if it is on one; none of the grand architecture it burns out still hanging, and a
-## floor piece only broken; if it always brings someone, one of them. Its memo stands in one of its rooms, and its line
-## is in the intro.
+## dressing that stands on the floor, some of it, and each of its wall pieces against a wall; its wear over the room, as
+## it says; its marks only its own, each on a wall there is if it is on one; none of the grand architecture it burns
+## out still hanging, and a floor piece only broken; if it always brings someone, one of them. Its memo stands in one of
+## its rooms, and its line is in the intro.
 
 
 ## What is wrong with the world's history, or "". Counts what it saw into `seen` (overlay id -> worlds; "rooms", "two":
@@ -62,8 +62,9 @@ static func in_room(lv: Dictionary, room: Dictionary, ov: Dictionary, seen: Dict
 	var here: Array = lv["things"].filter(func(t: Dictionary) -> bool: return holds(room, t))
 	if look.get("water", false) and (lv.get("fluid", {}).is_empty() or wet(lv, room) == 0):
 		return "no water"
-	var dressing: Array = ov.get("dressing", [])
-	if dressing.any(func(d: Dictionary) -> bool: return int(d.get("count", [1, 1])[0]) >= 1):
+	var dressing: Array = ov.get("dressing", [])      # (a piece hung on a wall goes nowhere in a room with no wall free)
+	if dressing.any(func(d: Dictionary) -> bool: return int(d.get("count", [1, 1])[0]) >= 1 \
+			and LM.model_meta(str(lv.get("kit", "")), str(d["prop"])).get("mount", "") != "wall"):
 		var props: Array = dressing.map(func(d: Dictionary) -> String: return str(d["prop"]))
 		if not here.any(func(t: Dictionary) -> bool: return props.has(str(t.get("prop", "")))):
 			return "none of its dressing"

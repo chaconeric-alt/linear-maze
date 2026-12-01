@@ -77,7 +77,22 @@ static func lay(ctx: GenContext, prog: Dictionary, written_gate: Dictionary) -> 
 	if ctx.region.has(GenContext.WING) and not wl.is_empty():
 		ctx.legend[GenContext.WING_DOOR] = {"door": door, "lock": str(wl.get("color", "yellow"))}
 		out["wing"] = wl
+	if not gl.is_empty() and ctx.form != "" and out["gate"].is_empty():
+		return {"ok": false}                       # on a form the written gate must be laid (no room for its way round: try again)
 	return out
+
+
+## Can the laid level be finished without its danger zone, if it has one (the zone a detour, never the way)? Its
+## quiet room was chosen as a dead end on the bare map; with the level's locks and keys it may still be the way.
+static func detour(out: Dictionary) -> bool:
+	if out.get("zones", []).is_empty():
+		return true
+	var zr: Array = out["zones"][0].get("rects", [])
+	var inside := func(r: Dictionary) -> bool:
+		return r.get("rect", []).size() == 4 and zr.any(func(z: Array) -> bool: return Rect2i(int(z[0]), int(z[1]), int(z[2]), int(z[3])).intersects(
+			Rect2i(int(r["rect"][0]), int(r["rect"][1]), int(r["rect"][2]), int(r["rect"][3]))))
+	var mine: Array = out.get("rooms", []).filter(inside).map(func(r: Dictionary) -> String: return str(r.get("name", "")))
+	return ProgrammeCheck.solve(out, {"withhold": ["zone_open"]})["missed"].all(func(nm: String) -> bool: return mine.has(nm))
 
 
 ## The colour of the gate's card, where the geometry has no gate for it to open (the scatter): "" otherwise.

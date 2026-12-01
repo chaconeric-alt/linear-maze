@@ -34,6 +34,17 @@
   "theatre": {"name": "Conditioning Theatre", "floor": [{"piece": "mp_seats", "count": [4, 8], "side_by_side": true}], "rows": true, "wall": [{"piece": "projection_screen", "count": 1}, "an_poster_a", "an_poster_b", "hs_screen"], "fill": 0.3},
   "interview_room": {"name": "Interview Room", "centre": [{"piece": "ex_table", "around": "ex_chair", "chairs": 2, "count": 1}], "wall": [{"piece": "restraint_chair", "count": 1}, "hs_monitor"], "fill": 0.3},
   "archive": {"name": "Archive", "floor": [{"piece": "hm_bookcase", "count": [6, 12], "side_by_side": true, "per_cell": 2}, {"piece": "an_filing", "count": [2, 4], "side_by_side": true, "per_cell": 2}], "rows": true, "wall": [{"piece": "lt_shelf_ex", "count": [2, 4], "side_by_side": true, "per_cell": 2}, "an_filing", "du_reel", ["hm_desk", "ex_chair"]], "fill": 0.9},
-  "lift_lobby": {"name": "Lift Lobby", "wall": ["hm_plant", "ag_planter", "mp_bench", "an_sign"], "fill": 0.3}
+  "lift_lobby": {"name": "Lift Lobby", "wall": ["hm_plant", "ag_planter", "mp_bench", "an_sign"], "fill": 0.3},
+  "shop": {"name": "Shop", "wall": ["mp_vendor", "mp_kiosk"], "centre": ["mp_kiosk"], "corner": ["mp_vendor", "crate"], "fill": 0.4},
+  "kiosk_court": {"name": "Kiosk Court", "wall": ["mp_bench", "mp_vendor"], "floor": ["mp_kiosk"], "corner": ["mp_vendor"], "fill": 0.25, "floor_fill": 0.8},
+  "food_court": {"name": "Food Court", "wall": [{"piece": "mp_autochef", "count": 2, "side_by_side": true}, "mp_vendor"], "floor": [{"piece": "mp_table", "around": "chair_plain", "chairs": 2, "count": [6, 10]}], "corner": ["mp_vendor"], "fill": 0.5, "floor_fill": 1.4},
+  "cinema": {"name": "Cinema", "floor": [{"piece": "mp_seats", "count": [6, 12], "side_by_side": true}], "corner": ["mp_vendor"], "rows": true, "floor_fill": 1.6},
+  "nave": {"name": "Nave", "wall": ["bb_censer"], "floor": [{"piece": "bb_pew", "count": [6, 12], "side_by_side": true}], "corner": ["bb_censer", "bb_font"], "fill": 0.15, "rows": true, "floor_fill": 1.6},
+  "chapel": {"name": "Chapel of Offers", "wall": ["bb_reliquary", "bb_censer"], "centre": ["bb_altar"], "corner": ["bb_censer"], "fill": 0.3},
+  "reliquary": {"name": "Reliquary", "wall": ["bb_censer"], "floor": ["bb_reliquary"], "corner": ["bb_reliquary"], "fill": 0.2, "floor_fill": 0.8},
+  "vestry": {"name": "Vestry", "wall": ["bb_reliquary", "bb_censer", "bb_font"], "corner": ["bb_reliquary"], "fill": 0.4},
+  "crypt_chapel": {"name": "Chapel", "wall": ["cr_brazier", "cr_plinth"], "centre": ["cr_statue"], "corner": ["cr_candles", "cr_brazier"], "fill": 0.3},
+  "ossuary": {"name": "Ossuary", "wall": [{"piece": "cr_coffin", "count": [4, 8], "side_by_side": true}], "corner": ["cr_bones", "cr_candles"], "fill": 0.55},
+  "tomb_hall": {"name": "Tomb Hall", "wall": ["cr_plinth"], "floor": [{"piece": "cr_coffin", "count": [4, 8], "side_by_side": true}], "corner": ["cr_bones", "cr_candles"], "fill": 0.2, "rows": true, "floor_fill": 0.9}
  }
 }
