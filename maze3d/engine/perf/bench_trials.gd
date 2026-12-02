@@ -23,7 +23,16 @@ const ALL := [
 ]
 
 
+## A level's first run in the diagnose run is played and not counted: the first time a level is drawn costs more than
+## the next (the graphics card's pipelines for its materials are still being made), which made every change look better
+## than the level as it is, measured first. Eric's third diagnose run showed it: in the Depot, half a dozen changes that
+## change nothing there came out alike, 18% better than "as it is".
+const PRIME := "prime"
+
+
 static func words(id: String) -> String:
+	if id == PRIME:
+		return "Warming the level up (not counted)"
 	for t in ALL:
 		if t[0] == id:
 			return t[1]

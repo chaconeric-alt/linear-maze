@@ -68,7 +68,9 @@ func _process(dt: float) -> void:
 func update(at: Vector3) -> void:
 	var s: Dictionary = TIERS[tier]
 	for l in lights:
-		if is_instance_valid(l):
+		# only when it changes: Godot takes any setting of a light's shadow, even to what it was, as a new light, and
+		# draws its shadow again (setting all of them five times a second, as this did at first, cost a hitch each time)
+		if is_instance_valid(l) and (l as Light3D).shadow_enabled == _out.has(l):
 			(l as Light3D).shadow_enabled = not _out.has(l)
 	for a in level.actors:
 		if not is_instance_valid(a):

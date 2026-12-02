@@ -58,6 +58,7 @@ static func begin(m: Node, mode := "title", diag := false) -> Bench:
 			b.runs.append([e, ""])
 		elif bench.get("diagnose", {}).get("levels", []).has(e["level"]):
 			b.scenes.append(e)
+			b.runs.append([e, BenchTrials.PRIME])
 			for t in BenchTrials.ALL:
 				b.runs.append([e, t[0]])
 	if diag:
@@ -165,7 +166,8 @@ func _end_scene() -> void:
 		if is_instance_valid(a) and not a.dead and a.aware.hunting():
 			_stats.hunting += 1
 	BenchTrials.restore(get_viewport(), window_before)
-	done.append(_stats)
+	if _stats.trial != BenchTrials.PRIME:
+		done.append(_stats)
 
 
 func _finish() -> void:

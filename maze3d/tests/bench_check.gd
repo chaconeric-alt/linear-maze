@@ -11,7 +11,8 @@ extends RefCounted
 
 func run(b: Bench) -> void:
 	var fails := 0
-	fails += _say(b.done.size() == b.runs.size(), "every run was built and measured (%d of %d)" % [b.done.size(), b.runs.size()])
+	var counted: int = b.runs.filter(func(r): return r[1] != BenchTrials.PRIME).size()
+	fails += _say(b.done.size() == counted, "every run was built and measured (%d of %d)" % [b.done.size(), counted])
 	var frames := 0
 	for st in b.done:
 		var s: BenchStats = st
