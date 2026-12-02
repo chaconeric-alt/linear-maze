@@ -17,6 +17,8 @@ func _init(h: Home) -> void:
 func destinations() -> Dictionary:
 	var built: Array = []
 	for id in LM.game.get("menu", []):
+		if not _open_to(id):
+			continue
 		if Installations.has(id):
 			built.append([Installations.name_of(id), id])
 		elif id != home.level.data.get("id", "home") and LM.levels.has(id):
@@ -25,6 +27,12 @@ func destinations() -> Dictionary:
 	for gid in LM.generators:                        # each generator's places, as the title screen offers them
 		wild += GeneratedPlaces.of(gid, "", home.word("lift_unnamed"), chosen())["places"]
 	return {"built": built, "wild": wild}
+
+
+## A built place above the threat level the world has opened stays off the lift until it is (its first level's "threat").
+func _open_to(id: String) -> bool:
+	var lid: String = Installations.split(Installations.start_of(id))[0] if Installations.has(id) else id
+	return Threat.of(LM.levels.get(lid, {})) <= Threat.opened()
 
 
 ## The threat level the lift's generated places are at: the one chosen, else the highest opened.

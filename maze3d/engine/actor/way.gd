@@ -7,6 +7,9 @@ extends RefCounted
 ## nearest with a clear shot within its range and stays there firing; one hurt lately that cannot shoot back goes to the
 ## nearest out of its target's sight; any other goes to the place nearest its target (under the balcony, at the foot of
 ## the lift) and waits there, facing it.
+## One whose level entry has "keep_to" (a tag of cells: the Artilect Asylum's guardian on its transfer lanes) never
+## leaves those cells: hunting somebody off them, it goes to the cell of them nearest its target and waits there, and
+## does not charge at them (ActorAttacks asks off_lanes).
 class_name ActorWay
 
 const RETHINK := 1.5               # seconds between looks for somewhere to go
@@ -46,6 +49,9 @@ func want(dt: float, pl: Node3D, flat: Vector3, dist: float) -> Vector3:
 			if d.has("flee_text"):
 				Game.say(d["flee_text"], "warn")
 		return -flat.normalized() if see else Vector3.ZERO
+	var hold: Variant = _lane_spot(pl)
+	if hold != null:
+		return _to_spot(dt, hold)
 	if d.get("behavior", "chaser") == "skirmisher" and clear and not _cut_off:     # its distance, while it has a shot
 		var keep: Array = d.get("keep", [6.0, 12.0])
 		_strafe_t -= dt
@@ -74,6 +80,38 @@ func want(dt: float, pl: Node3D, flat: Vector3, dist: float) -> Vector3:
 	if mv.path.size() > 1:
 		return _along(mv.path)
 	return _no_route(dt, pl, flat)
+
+
+## Is `pl` off the cells it keeps to (and so not to be charged at)? False for one that keeps to none.
+func off_lanes(pl: Node3D) -> bool:
+	return _lane_spot(pl) != null
+
+
+## Where on its lanes it waits for `pl`, who is off them: the centre of the lane cell nearest them. Null when it keeps
+## to no lanes, or they are on them.
+func _lane_spot(pl: Node3D) -> Variant:
+	var cells: Array = a.level.tags.get(str(a.e.get("keep_to", "")), [])
+	var pc := a.level.cell_of(pl.global_position)
+	if cells.is_empty() or cells.has(pc):
+		return null
+	var best: Vector2i = cells[0]
+	for c in cells:
+		if Vector2(c - pc).length_squared() < Vector2(best - pc).length_squared():
+			best = c
+	return a.level.center(best, a.global_position.y)
+
+
+## Along the way to `spot`, and still once there.
+func _to_spot(dt: float, spot: Vector3) -> Vector3:
+	var flat := Vector3(spot.x - a.global_position.x, 0, spot.z - a.global_position.z)
+	if flat.length() < THERE:
+		return Vector3.ZERO
+	var mv: ActorLocomotion = a.move
+	mv.path_t -= dt
+	if mv.path_t <= 0.0:
+		mv.path_t = 0.45
+		mv.path = a.level.path(a.global_position, spot)
+	return _along(mv.path) if mv.path.size() > 1 else flat.normalized()
 
 
 ## The height a flyer holds going through the air to `pl`, on a floor above the one under it, in sight and near:

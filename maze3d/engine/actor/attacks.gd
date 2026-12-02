@@ -146,6 +146,8 @@ func _choose(pl: Node3D, to: Vector3, dist: float) -> void:
 			continue
 		if (not see or not a.senses.shot) and kind != "melee":
 			continue
+		if ActorMoves.KINDS.has(kind) and a.move and a.move.way.off_lanes(pl):
+			continue                                 # one that keeps to its lanes charges nobody off them
 		if rig and rig.active() and kind != "melee" and rig.off(pl) > deg_to_rad(d["aim"].get("aligned", 6.0)):
 			continue                                 # the gun has not come round to them yet
 		if kind == "pounce":

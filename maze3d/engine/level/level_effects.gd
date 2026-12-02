@@ -29,6 +29,7 @@ func register(reg: EffectRegistry) -> void:
 	reg.register("make_safe", make_safe)
 	reg.register("cloud", cloud)
 	reg.register("system", system)
+	reg.register("park", park)
 
 
 func _tagged(ef: Dictionary) -> Array:
@@ -89,6 +90,16 @@ func temper(ef: Dictionary, _ctx: Dictionary) -> void:
 				a.anger()
 			else:
 				a.stand_down()
+
+
+## "park": the actors with that tag go to the first cell of "at" (a tag) and stand down there for good.
+func park(ef: Dictionary, _ctx: Dictionary) -> void:
+	var cells: Array = level.tags.get(str(ef.get("at", "")), [])
+	if cells.is_empty():
+		return
+	for a in _tagged(ef):
+		if a is Actor and is_instance_valid(a):
+			a.park(level.center(cells[0], (a as Actor).global_position.y))
 
 
 ## Props placed with "hidden": true, and props that should go.

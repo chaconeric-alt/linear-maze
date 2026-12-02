@@ -39,6 +39,7 @@ func _init(lv: Level, data: LevelData) -> void:
 	register_kind("trap", _has("trap"), _trap)
 	register_kind("sign", _has("sign"), _sign)
 	register_kind("light", _has("light"), _light)
+	register_kind("belt", _has("belt"), _belt)
 	register_kind("mark", _has("mark"), func(e: Dictionary, p: Vector2i, s: int, _pos: Vector3) -> Node3D:
 		level.wear.add_mark(e, p, s)
 		return null)
@@ -379,3 +380,11 @@ func _sign(e: Dictionary, p: Vector2i, _s: int, _pos: Vector3) -> Node3D:
 func _light(e: Dictionary, p: Vector2i, _s: int, pos: Vector3) -> Node3D:
 	var xf := Transform3D(Basis(), pos + Vector3(0, e.get("y", 3.0), 0))
 	return level.make_light(e["light"], xf, ld.room_at(p), e.get("flicker", 0.0), e.get("shadows", false))
+
+
+func _belt(e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Node3D:
+	var b := Belt.new()
+	level.add_child(b)
+	b.position = pos
+	b.setup(level, e, p, s, ld.kit_id)
+	return b

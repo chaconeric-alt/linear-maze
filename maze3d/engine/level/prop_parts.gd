@@ -92,7 +92,8 @@ static func _around(sp: Spawner, e: Dictionary, pr: Prop, meta: Dictionary) -> v
 		_part(sp, e["around"], e["at"], pos, atan2(to.x, to.z), "/around.%d" % k)
 
 
-## A container: what it holds sits in its places, to be taken.
+## A container: what it holds sits in its places, to be taken. "find:weapon" and "find:armor" are the place's find
+## (Threat.find_item): a weapon or a suit of its threat level, the same in a world every visit.
 static func _holds(sp: Spawner, e: Dictionary, pr: Prop, meta: Dictionary) -> void:
 	var slots: Array = meta.get("slots", [])
 	var hi := 0
@@ -102,6 +103,12 @@ static func _holds(sp: Spawner, e: Dictionary, pr: Prop, meta: Dictionary) -> vo
 		if sp.part_gone("/holds.%d" % hi):              # taken on an earlier visit
 			hi += 1
 			continue
+		if held is String and str(held).begins_with("find:"):         # a built place's find, the world's pick
+			held = Threat.find_item(str(held).substr(5), Threat.of(sp.ld.data), Dice.derive(State.world_seed(),
+				"find %s %d" % [sp.ld.data.get("id", ""), hi]))
+			if held == "":
+				hi += 1
+				continue
 		var ie: Dictionary = (held if held is Dictionary else {"item": held}).duplicate()
 		ie["rest"] = true
 		var pk := Pickup.new()

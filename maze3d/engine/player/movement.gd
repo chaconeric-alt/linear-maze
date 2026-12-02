@@ -35,6 +35,8 @@ func step(dt: float, inp: Vector2, free: bool, held: bool) -> void:
 	speed *= lerpf(1.0, cfg.get("zoom_speed", 0.22), pl.zoom)
 	if pl.level and pl.level.fluid_at(pl.global_position):      # wading
 		speed *= 0.62
+	if pl.afflictions != null:                                   # held in restraint foam (a "slow" affliction)
+		speed *= pl.afflictions.speed_factor()
 	_dash_cool -= dt
 	if free and pl.controls.dash_pressed() and _dash_cool <= 0.0:
 		_dash_dir = dir if dir != Vector3.ZERO else -pl.global_transform.basis.z
@@ -56,7 +58,10 @@ func step(dt: float, inp: Vector2, free: bool, held: bool) -> void:
 		pl.velocity.y -= GRAVITY * dt
 	if held:
 		pl.velocity = Vector3.ZERO
+	var carry := pl.level.belt_push(pl.global_position) if pl.level and pl.is_on_floor() and not held else Vector3.ZERO
+	pl.velocity += carry                                         # a conveyor belt carries them along (Belt)
 	pl.move_and_slide()
+	pl.velocity -= carry
 	_footsteps(dt)
 
 

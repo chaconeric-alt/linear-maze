@@ -2,40 +2,47 @@ extends TrapKind
 ## The crusher: a steel block the size of the cell hung under the ceiling. Every "period" (4 s) it shudders and sheds
 ## dust for a second (the warning), drops in 0.15 s, stays down 0.4 s and winds back up over a second. Everything in
 ## the cell when it lands, at any height (a flyer under it too), takes "damage" (60, physical: crushed).
+## "model": a kit model drops in place of the plain block (the Asylum's Core Extractor claw), its origin at its foot;
+## "warn": seconds of warning (1).
 class_name TrapCrusher
 
-const WARN := 1.0
 const FALL := 0.15
 const DOWN := 0.4
 const RISE := 1.0
 const GAP := 0.3                  # how far in from the cell's edge it reaches
 
-var _block: MeshInstance3D
+var _block: Node3D                # what drops: the plain block, or the level's model; its origin at the bottom
 var _dust: CPUParticles3D
 var _top := 3.0                   # the block's bottom when it is up
 var _struck := false
 var _warned := false
 
 
-func build(_kit_id: String) -> void:
+func build(kit_id: String) -> void:
 	var lv := trap.level
 	_top = lv.H - 0.9
-	_block = MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(lv.C - GAP * 2, 0.7, lv.C - GAP * 2)
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.22, 0.22, 0.24)
-	m.metallic = 0.8
-	m.roughness = 0.45
-	bm.material = m
-	_block.mesh = bm
+	_block = Node3D.new()
 	trap.add_child(_block)
+	if e.has("model"):
+		_block.add_child(LM.spawn_model(kit_id, str(e["model"])))
+	else:
+		var box := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(lv.C - GAP * 2, 0.7, lv.C - GAP * 2)
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(0.22, 0.22, 0.24)
+		m.metallic = 0.8
+		m.roughness = 0.45
+		bm.material = m
+		box.mesh = bm
+		box.position.y = 0.35
+		_block.add_child(box)
 	var edge := MeshInstance3D.new()             # a band of warning light round its foot, so it reads from below
 	var em := BoxMesh.new()
 	em.size = Vector3(lv.C - GAP * 2 + 0.04, 0.08, lv.C - GAP * 2 + 0.04)
 	em.material = Fx.glow_mat(Color(1.0, 0.45, 0.05), 2.5)
 	edge.mesh = em
-	edge.position.y = -0.31
+	edge.position.y = 0.04
 	_block.add_child(edge)
 	_dust = CPUParticles3D.new()
 	_dust.amount = 30
@@ -58,12 +65,16 @@ func build(_kit_id: String) -> void:
 func off() -> void:
 	on = false
 	_dust.emitting = false
-	_block.position = Vector3(0, _top + 0.35, 0)          # switched off, it is left wound up
+	_block.position = Vector3(0, _top, 0)                 # switched off, it is left wound up
 
 
 ## Where in its cycle it is: from 0 it winds up, waits, warns, falls and lands at period - DOWN.
 func _phase() -> float:
 	return fmod(trap.t, _period())
+
+
+func _warn() -> float:
+	return float(e.get("warn", 1.0))
 
 
 ## A cycle has room for the warning, the drop and the wind back up: never under 3 s.
@@ -82,16 +93,16 @@ func _pose() -> void:
 	elif ph >= period - DOWN - FALL:
 		y = lerpf(_top, 0.36, (ph - (period - DOWN - FALL)) / FALL)
 	var shake := 0.0
-	if ph >= period - DOWN - FALL - WARN and ph < period - DOWN - FALL:
+	if ph >= period - DOWN - FALL - _warn() and ph < period - DOWN - FALL:
 		shake = 0.03 * sin(trap.t * 70.0)
-	_block.position = Vector3(shake, y + 0.35, 0)
+	_block.position = Vector3(shake, y, 0)
 
 
 func tick(_dt: float, pl: Node3D, who: Array) -> void:
 	var period := _period()
 	var ph := _phase()
 	_pose()
-	var warning := ph >= period - DOWN - FALL - WARN and ph < period - DOWN - FALL
+	var warning := ph >= period - DOWN - FALL - _warn() and ph < period - DOWN - FALL
 	_dust.emitting = warning
 	trap.light.light_energy = 1.5 if warning else 0.2
 	on = ph >= period - DOWN - FALL
@@ -106,7 +117,7 @@ func tick(_dt: float, pl: Node3D, who: Array) -> void:
 		for v in who:
 			if trap.here(v.global_position - trap.global_position, -GAP):
 				v.hurt(e.get("damage", 60.0), {"type": "crush", "from": trap.global_position})
-	elif ph < period - DOWN - FALL - WARN:
+	elif ph < period - DOWN - FALL - _warn():
 		_struck = false
 		_warned = false
 

@@ -17,6 +17,19 @@ static func of(data: Dictionary) -> int:
 	return maxi(1, int(t.get("level", 1))) if t is Dictionary else 1
 
 
+## A place's find (the game's "threat" "finds"): a "weapon" or an "armor" (a suit) of threat level `n`, or of the next
+## at the finds' "up" chance; "" when the game has none of that tier. Draws once (the chance) and, with any to pick
+## from, once more. The installation generator's find, and a built level's container that holds "find:weapon".
+static func find_item(kind: String, n: int, rng: RandomNumberGenerator) -> String:
+	var up := float(LM.game.get("threat", {}).get("finds", {}).get("up", 0.0))
+	var t := n + (1 if rng.randf() < up and n < levels() else 0)
+	var ids: Array = LM.defs.get("items", {}).keys().filter(func(id: String) -> bool:
+		var d: Dictionary = LM.defs["items"][id]
+		return int(d.get("tier", 0)) == t and (d.get("kind") == "weapon" if kind == "weapon" else d.get("armor") is Dictionary))
+	ids.sort()
+	return "" if ids.is_empty() else str(ids[rng.randi() % ids.size()])
+
+
 ## What the place's level does to `kind` ("hp", "damage"): the game's "threat" list at that level (its last past the
 ## end); 1 without one.
 static func scale(data: Dictionary, kind: String) -> float:

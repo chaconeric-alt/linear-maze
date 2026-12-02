@@ -1,7 +1,8 @@
 extends Node3D
 ## Door - any kit model of type "door". The model's moving parts and how they move are in the
 ## kit (kit.json / generated.json: parts -> move, rot_axis, rot_deg, scale, delay), so a new kind of
-## door is a new model plus a few numbers. Opens for whoever comes near unless locked or sealed.
+## door is a new model plus a few numbers. Opens for whoever comes near unless locked or sealed; "personnel": true,
+## for the player only (the Artilect Asylum's chamber doors, which its guardian cannot pass).
 class_name Door
 
 const LOCK_COLORS := {"red": Color(1.0, 0.12, 0.08), "blue": Color(0.15, 0.4, 1.0), "yellow": Color(1.0, 0.8, 0.1),
@@ -15,6 +16,7 @@ var lock := ""           # a key colour, or "" for none
 var flag: Variant = null # story flag(s) that unlock it
 var need := ""
 var sealed := false
+var personnel := false          # opens for the player only
 var jammed := false
 var held := false
 var t := 0.0
@@ -45,6 +47,7 @@ func setup(lv: Level, p: Vector2i, entry: Dictionary, kit_id: String) -> void:
 	flag = entry.get("flag")
 	need = entry.get("need", "")
 	sealed = entry.get("sealed", false)
+	personnel = entry.get("personnel", false)
 	jammed = entry.get("jammed", false)
 	_needs = entry["needs"] if entry.get("needs") is Dictionary else {}
 	_mat = StandardMaterial3D.new()
@@ -164,7 +167,7 @@ func _someone_near() -> bool:
 				return true
 		else:
 			_told = false
-	if is_locked():
+	if is_locked() or personnel:
 		return false
 	for a in level.actors:
 		if is_instance_valid(a) and not a.dead and (a.awake or (a.off_duty and a.going_somewhere())) and a.global_position.distance_to(global_position) < 3.4:      # ... or off duty and going somewhere

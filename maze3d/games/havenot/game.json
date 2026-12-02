@@ -102,7 +102,8 @@
  "afflictions": {
   "burn": {"name": "Burning", "dps": 6, "kind": "fire", "color": [1.0, 0.5, 0.1], "text": "You're on fire!"},
   "poison": {"name": "Poisoned", "dps": 3, "kind": "poison", "color": [0.55, 0.9, 0.2], "text": "Poisoned!"},
-  "stun": {"name": "Stunned", "stun": true, "color": [1.0, 0.9, 0.4], "text": "Stunned! You can't move!"}
+  "stun": {"name": "Stunned", "stun": true, "color": [1.0, 0.9, 0.4], "text": "Stunned! You can't move!"},
+  "slow": {"name": "Foamed", "slow": 0.4, "color": [0.85, 0.85, 0.8], "text": "Restraint foam! You can barely move."}
  },
  "generators": [
   "rooms",

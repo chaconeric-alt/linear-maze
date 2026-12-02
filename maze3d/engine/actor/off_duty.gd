@@ -22,6 +22,7 @@ var _drill_on := false
 var _od := ""                     # "back": on its way home after a drill
 var _dock_in := false
 var _rouse_t := 0.0
+var parked := false               # sent somewhere to stay (the "park" effect): it goes there and stands
 var _chat_t := 4.0
 var _roam_t := 3.0
 var _roam_for := 0.0
@@ -33,8 +34,11 @@ func setup(actor: Actor) -> void:
 	d = actor.d
 
 
-## Where it is now is its post (called once it has settled: after the level's furniture is in).
+## Where it is now is its post (called once it has settled: after the level's furniture is in). One sent somewhere
+## (park) keeps that.
 func remember_post() -> void:
+	if parked:
+		return
 	post = a.position
 	_post_yaw = a.rotation.y
 	_post_lounge = a.lounge.current if a.lounge else {}
@@ -67,6 +71,15 @@ func stop() -> void:
 func attend() -> void:
 	a.roused = true
 	_rouse_t = 0.0
+
+
+## Sent somewhere to stay (the "park" effect): that is its post now; it goes there and stands, wandering nowhere.
+func send(to: Vector3) -> void:
+	parked = true
+	post = to
+	_post_lounge = {}
+	_od = "back"
+	_roam_for = 0.0
 
 
 ## Put back at its post by somebody else.
@@ -177,7 +190,7 @@ func _go_back(dt: float) -> void:
 ## or wander about near its post.
 func _stay(dt: float, flat: Vector3, dist: float) -> void:
 	var mv := a.move
-	if a.dock != null or a.fixed or a.surf != 0 or d.get("mount", "") == "ceiling" or d.get("still", false) or a.e.get("still", false):
+	if a.dock != null or a.fixed or a.surf != 0 or d.get("mount", "") == "ceiling" or d.get("still", false) or a.e.get("still", false) or parked:
 		if a.roused and a.dock == null and a.surf == 0 and dist < 1e8:
 			mv.turn_to(flat, dt, 3.0)
 		mv.stand(dt, a.dock == null and a.surf == 0 and d.get("mount", "") != "ceiling")

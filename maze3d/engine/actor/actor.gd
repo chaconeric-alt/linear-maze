@@ -24,6 +24,15 @@ func stand_down() -> void:
 	_play(d.get("dormant_clip", "idle"))
 
 
+## Sent to `to` to stay there, standing down for good (the "park" effect: the Asylum's guardian to its service bay).
+func park(to: Vector3) -> void:
+	if dead:
+		return
+	stand_down()
+	if od != null:
+		od.send(to)
+
+
 # ------------------------------------------------------------------ questions others ask
 func state_name() -> String:
 	return STATE_NAMES[state]
@@ -58,6 +67,8 @@ func remember() -> Dictionary:
 		r["angry"] = true
 	if brood and not brood.sealed.is_empty():
 		r["sealed"] = brood.sealed.duplicate()       # the doors it sealed, opened again when it dies
+	if od != null and od.parked:
+		r["parked"] = [od.post.x, od.post.y, od.post.z]
 	return r
 
 
@@ -79,6 +90,10 @@ func recall(r: Dictionary) -> void:
 		off_duty = false
 		od.stop()
 		remove_from_group("usable")
+	if r.has("parked"):                              # it was sent away, and got there while the player was gone
+		var to := Vector3(float(r["parked"][0]), float(r["parked"][1]), float(r["parked"][2]))
+		park(to)
+		global_position = to
 
 
 ## On a wall or the ceiling.

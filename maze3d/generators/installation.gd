@@ -92,13 +92,9 @@ static func _finds(prog: Dictionary, contents: InstallationContents, n: int, rng
 		return
 	var got: Array = []
 	for kind in ["weapon", "armor"]:
-		var t := n + (1 if rng.randf() < float(rules.get("up", 0.0)) and n < Threat.levels() else 0)
-		var ids: Array = LM.defs.get("items", {}).keys().filter(func(id: String) -> bool:
-			var d: Dictionary = LM.defs["items"][id]
-			return int(d.get("tier", 0)) == t and (d.get("kind") == "weapon" if kind == "weapon" else d.get("armor") is Dictionary))
-		ids.sort()
-		if not ids.is_empty():
-			got.append(ids[rng.randi() % ids.size()])
+		var id := Threat.find_item(kind, n, rng)
+		if id != "":
+			got.append(id)
 	var room: Dictionary = rooms[rng.randi() % rooms.size()]
 	var box := contents.container("box")
 	room["things"] = room.get("things", []) + ([{"prop": box, "holds": got, "blocks": false, "at": "wall", "find": true}] if box != "" \

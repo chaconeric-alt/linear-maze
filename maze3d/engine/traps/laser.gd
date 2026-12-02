@@ -4,10 +4,14 @@ extends TrapKind
 ## it ("damage", 14, every half second). "trip": true makes it a tripwire: no damage; it runs its "effects" once and goes
 ## out. An end with no wall to hold its emitters (a laser out on a room's floor) has a post instead (the kit's
 ## "trap_laser_post"), standing a little inside the cell, solid, with the emitters on its face.
+## A razor field (the Artilect Asylum's cutter): "hidden": true shows no beam until it fires, and "rearm": seconds makes
+## it strike once, whoever crosses it, then lie dark that long before it can strike again (a single great hit, not a
+## burn every half second). It flashes for half a second as it strikes, so the plane can be seen after the first.
 class_name TrapLaser
 
 const POST_IN := 0.3             # how far inside the cell's edge a post's face stands
 const POST_BOX := Vector3(0.32, 2.3, 0.32)
+const FLASH := 0.5               # seconds a hidden beam shows after it strikes
 
 var _beams: Array = []
 var along_x := true              # the beams run east and west (else north and south)
@@ -81,10 +85,12 @@ func harmless() -> bool:
 
 func tick(_dt: float, pl: Node3D, who: Array) -> void:
 	on = _laser_on(0.0)
+	var rearm := float(e.get("rearm", 0.0))
+	var seen: bool = on and (not e.get("hidden", false) or trap.cool > rearm - FLASH)
 	for b in _beams:
-		b.visible = on
-	trap.light.light_energy = 0.8 if on else 0.0
-	if not on:
+		b.visible = seen
+	trap.light.light_energy = 0.8 if seen else 0.0
+	if not on or trap.cool > 0.0:                    # a razor still rearming strikes nobody
 		return
 	for v in who:
 		var rel: Vector3 = v.global_position - trap.global_position
@@ -106,11 +112,15 @@ func tick(_dt: float, pl: Node3D, who: Array) -> void:
 		Fx.sparks(trap.level, Vector3(v.global_position.x, trap.global_position.y + at_h, v.global_position.z), Color(1, 0.3, 0.1), 8)
 		if v == pl:
 			Game.run_effects(e.get("effects"))
+		if rearm > 0.0:                                # a razor: one stroke, then dark while it rearms
+			trap.cool = rearm
+			LM.sound("crash", trap.global_position)
+			return
 
 
 func danger(_who: Node3D, rel: Vector3, sp: Vector2, room: float, lead: float) -> bool:
 	var across: float = rel.z if along_x else rel.x
-	return _laser_on(lead) and trap.here(rel, Trap.SPARE) and absf(across) < room and _beam_in(Vector2(sp.x - 0.1, sp.y + 0.1))
+	return _laser_on(lead) and trap.cool <= lead and trap.here(rel, Trap.SPARE) and absf(across) < room and _beam_in(Vector2(sp.x - 0.1, sp.y + 0.1))
 
 
 ## Is any beam within that span (bottom, top)?

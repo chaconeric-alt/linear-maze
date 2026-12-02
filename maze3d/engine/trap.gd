@@ -1,6 +1,6 @@
 extends Node3D
 ## Trap - a hazard built into a cell: a laser, darts, a shock floor, a gas vent; a crusher, a flame jet, a sweeping
-## laser, a mine, a spore pod. What it does is its kind's (engine/traps/, made by make_kind); what every kind
+## laser, a mine, a spore pod; a plasma emitter. What it does is its kind's (engine/traps/, made by make_kind); what every kind
 ## shares is here: its entry, its clock, its light, who it spares, the measures of a body, and switching it off.
 ## Every one can be switched off by a story flag ("off": a flag, or a list of them) or a "disable" effect on its tag.
 ## It hurts whatever is in it, the player, monsters and robots alike, except those it is told to spare: "ignore":
@@ -70,6 +70,8 @@ static func make_kind(k: String, t: Trap) -> TrapKind:
 			return TrapMine.new(t)
 		"spores":
 			return TrapSpores.new(t)
+		"plasma":
+			return TrapPlasma.new(t)
 	return TrapKind.new(t)
 
 

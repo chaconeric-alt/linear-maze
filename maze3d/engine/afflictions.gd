@@ -6,7 +6,8 @@ extends Node3D
 ##   {"burn": {"name": "Burning", "dps": 5, "kind": "fire", "color": [1.0, 0.5, 0.1], "text": "You're on fire!"},
 ##    "stun": {"name": "Stunned", "stun": true, "color": [1.0, 0.9, 0.4], "text": "Stunned!"}}
 ## One with "dps" hurts that much a second, of its "kind" (a body that takes none of that kind is not afflicted by it);
-## one with "stun" stops a monster acting (its stun) and the player moving and shooting while it lasts. Each shows on
+## one with "stun" stops a monster acting (its stun) and the player moving and shooting while it lasts; one with "slow"
+## (0.4) holds the player's walking to that share of its speed while it lasts. Each shows on
 ## the body as sparks of its colour; the player is told its "text" when it starts. Added to a body the first time it
 ## is afflicted (engine/player.gd, engine/actor/actor_core.gd call on_hurt).
 
@@ -55,6 +56,16 @@ func give(kind: String, secs: float) -> void:
 
 func has(kind: String) -> bool:
 	return left.get(kind, 0.0) > 0.0
+
+
+## How fast it may move now: the least of its "slow" afflictions (0.4: at 40%, the Asylum's restraint foam), 1 with
+## none.
+func speed_factor() -> float:
+	var f := 1.0
+	for k in left:
+		if left[k] > 0.0:
+			f = minf(f, float(LM.game.get("afflictions", {}).get(k, {}).get("slow", 1.0)))
+	return f
 
 
 ## Stunned now: it can neither move nor shoot.

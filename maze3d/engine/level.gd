@@ -40,6 +40,7 @@ var f_min := 0
 var f_max := 0
 var rooms: Array = []
 var tags: Dictionary = {}        # tag -> Array of Vector2i
+var belts: Dictionary = {}       # Vector3i(x, y, storey) -> Belt: the conveyor belts, by cell
 var nav: AStar3D                 # points: ground, deck 1, deck 2 and ramp, per cell
 var tiles_at: Dictionary = {}    # Vector2i -> [[tile id, where it was laid], ..]: which tile is where (Identify)
 var lights_by_room: Dictionary = {}
@@ -167,6 +168,16 @@ func air(x: int, y: int, s: int) -> Dictionary:
 
 func open_s(x: int, y: int, s: int) -> bool:
 	return ld.open_s(x, y, s)
+
+
+## What a conveyor belt under `pos` adds to the velocity of whoever stands there (Belt); nothing off one, or on one
+## that is stopped.
+func belt_push(pos: Vector3) -> Vector3:
+	if belts.is_empty():
+		return Vector3.ZERO
+	var c := cell_of(pos)
+	var b: Variant = belts.get(Vector3i(c.x, c.y, floor_of(pos)))
+	return (b as Belt).push if b != null and (b as Belt).running else Vector3.ZERO
 
 
 func floor_of(pos: Vector3) -> int:

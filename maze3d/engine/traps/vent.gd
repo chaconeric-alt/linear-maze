@@ -45,7 +45,10 @@ func tick(_dt: float, _pl: Node3D, who: Array) -> void:
 	for v in who:
 		var rel: Vector3 = v.global_position - trap.global_position
 		if Vector2(rel.x, rel.z).length() < 1.3 and trap.span(v, v.global_position).x + 0.05 < 3.0 and trap.due(v, 0.4):
-			v.hurt(e.get("damage", 7.0), {"type": "toxic", "from": trap.global_position})
+			var info := {"type": "toxic", "from": trap.global_position}
+			if e.has("afflict"):                       # what its breath leaves behind (the Asylum's foam: "slow")
+				info["afflict"] = e["afflict"]
+			v.hurt(e.get("damage", 7.0), info)
 
 
 func danger(_who: Node3D, rel: Vector3, sp: Vector2, room: float, lead: float) -> bool:
