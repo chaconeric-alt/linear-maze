@@ -128,7 +128,7 @@ func _refresh() -> void:
 		c = LOCK_COLORS["flag"]
 	_mat.albedo_color = Color(c.r * 2.5, c.g * 2.5, c.b * 2.5)
 	_light.light_color = c
-	level.block(cell_pos, is_locked(), storey)
+	level.block(cell_pos, is_locked() or personnel, storey)      # monsters plan no way through a personnel door
 
 
 func command(what: String) -> void:

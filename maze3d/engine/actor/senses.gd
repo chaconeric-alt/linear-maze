@@ -5,6 +5,7 @@ extends Node
 ## Five times a second it looks: can it see the target (glass and railings do not stop sight), could it shoot it (they
 ## do), and at what height (LevelPerception: its chest, else its head, else its hips), has the player seen it (then it
 ## shows on the map), and if it was asleep, does what it sees wake it.
+## One that keeps to lanes (an entry's "keep_to": the Asylum's guardian) sees nobody off them (ActorWay.off_lanes).
 class_name ActorSenses
 
 var a: Actor
@@ -34,6 +35,8 @@ func look(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 	aim_y = a.level.perception.shot_height(a.eye(), pl) if clear else -1.0
 	shot = aim_y >= 0.0
 	see = not Game.calm and dist < (d.get("sight", 24.0) if a.awake else d.get("wake_sight", d.get("sight", 24.0) * 0.75)) and clear
+	if see and a.e.has("keep_to") and a.move != null and a.move.way.off_lanes(pl):
+		see = false                                  # it watches its lanes only: in a refuge off them, they are not seen
 	if see and not a.awake:
 		var fwd := a.global_transform.basis.z
 		if dist < 7.0 or a.surf != 0 or d.has("dormant_clip") or fwd.dot(flat.normalized()) > 0.2 or a.aware.wary():      # from a wall, or lately searching, they see all round

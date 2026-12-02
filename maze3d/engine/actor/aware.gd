@@ -12,6 +12,7 @@ extends Node
 ##              beat, asleep, and for WARY seconds it sees all round.
 ## A kind whose def says "relentless": true knows where you are from the moment it wakes and follows you anywhere, as
 ## every monster did before this.
+## One that keeps to lanes ("keep_to") goes to look only on them: at the lane cell nearest where it would have gone.
 ## Noticing you from asleep, it startles (ActorStartle): a jump and a turn toward what it noticed, its feelers and
 ## stalks twitching, and its alert sound (wake).
 class_name ActorAware
@@ -183,7 +184,7 @@ func _send(to: int, at: Vector3) -> void:
 	state = to
 	_eyes = false
 	place = at
-	spot = at
+	spot = _lanes(at)
 	_look = 0.0
 	_there = false
 	if to == ALERTED:
@@ -248,7 +249,7 @@ func seek(dt: float) -> void:
 	if _search <= 0.0:
 		give_up()
 	elif _look >= LOOK and state == SEARCHING:
-		spot = _near(place)
+		spot = _lanes(_near(place))
 		_look = 0.0
 
 
@@ -274,6 +275,11 @@ func _near(at: Vector3) -> Vector3:
 	if out.is_empty():
 		return at
 	return nav.astar.get_point_position(out[a.rng.randi() % out.size()])
+
+
+## Where it goes to look: there, or the nearest lane cell for one that keeps to lanes (ActorWay.on_lanes).
+func _lanes(at: Vector3) -> Vector3:
+	return a.move.way.on_lanes(at) if a.move != null and a.e.has("keep_to") else at
 
 
 ## The search is over: back to its post (its beat, if it walks one), asleep, warier.

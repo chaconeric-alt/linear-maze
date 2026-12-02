@@ -87,11 +87,21 @@ func off_lanes(pl: Node3D) -> bool:
 	return _lane_spot(pl) != null
 
 
+## A place to go and look (a search, a noise): itself, or for one that keeps to lanes and `at` off them, the middle
+## of the lane cell nearest it (ActorAware).
+func on_lanes(at: Vector3) -> Vector3:
+	var near: Variant = _nearest_lane(a.level.cell_of(at))
+	return near if near != null else at
+
+
 ## Where on its lanes it waits for `pl`, who is off them: the centre of the lane cell nearest them. Null when it keeps
 ## to no lanes, or they are on them.
 func _lane_spot(pl: Node3D) -> Variant:
+	return _nearest_lane(a.level.cell_of(pl.global_position))
+
+
+func _nearest_lane(pc: Vector2i) -> Variant:
 	var cells: Array = a.level.tags.get(str(a.e.get("keep_to", "")), [])
-	var pc := a.level.cell_of(pl.global_position)
 	if cells.is_empty() or cells.has(pc):
 		return null
 	var best: Vector2i = cells[0]

@@ -109,10 +109,7 @@ func _on_body(b: Node) -> void:
 			return
 	match d.get("kind", "treasure"):
 		"treasure":
-			Game.add_credits(int(d.get("value", 10)))
-			Game.stats["treasure"] += 1
-			Game.haul[d.get("item", "")] = int(Game.haul.get(d.get("item", ""), 0)) + 1
-			Game.say("%s  +%d cr" % [name, d.get("value", 10)], "loot")
+			_treasure(name)
 		"health":
 			if pl.hp >= pl.max_hp:
 				return
@@ -156,6 +153,17 @@ func _on_body(b: Node) -> void:
 	Events.emit("item.taken", {"key": level.key_of(self), "item": str(d.get("item", d.get("weapon", d.get("id", "")))), "kind": str(d.get("kind", "treasure")), "count": 1})
 	Game.changed.emit()
 	queue_free()
+
+
+## Treasure: its credits, and into the haul. One worth nothing in credits but with words of its own says them (LBS1).
+func _treasure(name: String) -> void:
+	Game.add_credits(int(d.get("value", 10)))
+	Game.stats["treasure"] += 1
+	Game.haul[d.get("item", "")] = int(Game.haul.get(d.get("item", ""), 0)) + 1
+	if int(d.get("value", 10)) == 0 and d.has("text"):
+		Game.say(d["text"], "key")
+	else:
+		Game.say("%s  +%d cr" % [name, d.get("value", 10)], "loot")
 
 
 ## Into the pack: the run's haul, banked in the bunker if the player gets out (a weapon to the rack, gear to the store).
