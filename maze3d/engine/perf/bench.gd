@@ -7,6 +7,11 @@ extends Node
 ## time and counters go into a BenchStats; at the end a BenchReport is written, put on the clipboard and summed up on
 ## the screen. Vsync is off while it runs, so the numbers say how much the computer has to spare.
 ##
+## The diagnose run (Diagnose, or --bench --diagnose) plays the bench's `diagnose` levels again and again, each time with
+## one cost taken away (BenchTrials: no shadows, half of them, furniture casting none, one plain material, half the
+## resolution, no screen effects, monsters frozen), the level built afresh for each, and reports how each changed the
+## frame time against the level as it is: what limits the game on this computer.
+##
 ## It never touches the saved world: the run lives in memory only, as the self-test's does. From the title screen
 ## (Benchmark) the results stay up until a key is pressed, and the game then closes (the world in memory is not the
 ## saved one); from the command line (--bench) it quits as soon as the report is written; --bench=check is the test's
@@ -19,8 +24,10 @@ const TURN := 10.0               # seconds for the player to turn once round, in
 
 var main: Node                   # Main: start_level, level, player, perf
 var how := "title"               # "title", "check", or the command line
-var scenes: Array = []           # the game's bench entries: {"level", "name", "fight"}
-var done: Array = []             # BenchStats, one per scene played
+var diagnose := false            # the diagnose run (BenchTrials) rather than the benchmark
+var scenes: Array = []           # the game's bench entries played: {"level", "name", "fight"}
+var runs: Array = []             # [entry, trial]: what is played, in order (trial "" in the benchmark)
+var done: Array = []             # BenchStats, one per run
 var report := ""
 var report_path := ""
 var seconds := SECONDS
@@ -32,20 +39,33 @@ var _t := 0.0
 var _phase := ""                 # "warm", "run", "load" (between scenes), "done"
 var _vsync := DisplayServer.VSYNC_ENABLED
 var _max_fps := 0
+var window_before: Dictionary = {}     # the 3D resolution and anti-aliasing, put back after every trial
 
 
-## Start the benchmark (the title screen's button, --bench); null if the game has no bench scenes.
-static func begin(m: Node, mode := "title") -> Bench:
+## Start the benchmark or the diagnose run (the title screen's buttons, --bench, --diagnose); null if the game has no
+## bench scenes (or none to diagnose).
+static func begin(m: Node, mode := "title", diag := false) -> Bench:
 	var bench: Dictionary = LM.game.get("bench", {})
-	if bench.get("scenes", []).is_empty():
-		push_warning("the game has no bench scenes (game.json \"bench\")")
-		return null
 	var b := Bench.new()
 	b.name = "Bench"
 	b.main = m
 	b.how = mode
-	b.scenes = bench["scenes"]
+	b.diagnose = diag
 	b.seconds = float(bench.get("seconds", SECONDS))
+	for e in bench.get("scenes", []):
+		if not diag:
+			b.scenes.append(e)
+			b.runs.append([e, ""])
+		elif bench.get("diagnose", {}).get("levels", []).has(e["level"]):
+			b.scenes.append(e)
+			for t in BenchTrials.ALL:
+				b.runs.append([e, t[0]])
+	if diag:
+		b.seconds = float(bench.get("diagnose", {}).get("seconds", SECONDS))
+	if b.runs.is_empty():
+		push_warning("the game has nothing to %s (game.json \"bench\")" % ("diagnose" if diag else "bench"))
+		b.free()
+		return null
 	if mode == "check":
 		b.seconds = 1.0
 		b.warm = 0.2
@@ -62,17 +82,18 @@ func _start() -> void:
 	_max_fps = Engine.max_fps
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
+	window_before = BenchTrials.window(get_viewport())
 	main.perf.show_numbers(true)
 	_next()
 
 
 func _next() -> void:
 	_n += 1
-	if _n >= scenes.size():
+	if _n >= runs.size():
 		_finish()
 		return
-	var entry: Dictionary = scenes[_n]
-	_stats = BenchStats.new(entry)
+	var entry: Dictionary = runs[_n][0]
+	_stats = BenchStats.new(entry, runs[_n][1])
 	_tour = null
 	var t0 := Debug.now_msec()
 	main.start_level(entry["level"])
@@ -94,6 +115,8 @@ func _next() -> void:
 		for p in _tour.points:
 			_stats.rooms += 1 if p[1] else 0
 			_stats.cuts += 1 if p[2] else 0
+	if _stats.trial != "":
+		_stats.facts = BenchTrials.apply(_stats.trial, main.level, get_viewport())
 	_t = 0.0
 	_phase = "warm"
 
@@ -108,12 +131,15 @@ func _process(dt: float) -> void:
 	_move(dt)
 	_t += dt
 	var left := (warm if _phase == "warm" else seconds) - _t
-	main.perf.note = "BENCHMARK %d/%d · %s · %s %d s" % [_n + 1, scenes.size(), _stats.scene.get("name", ""), "warming up" if _phase == "warm" else "measuring", ceili(left)]
+	main.perf.note = "%s %d/%d · %s%s · %s %d s" % ["DIAGNOSE" if diagnose else "BENCHMARK", _n + 1, runs.size(), _stats.scene.get("name", ""),
+		"" if _stats.trial == "" else " · " + BenchTrials.words(_stats.trial), "warming up" if _phase == "warm" else "measuring", ceili(left)]
 	if left > 0.0:
 		return
 	_t = 0.0
 	if _phase == "warm":
 		_phase = "run"
+		if _stats.trial != "":                        # again, for anything the level made since it was built
+			BenchTrials.apply(_stats.trial, main.level, get_viewport())
 		return
 	_phase = "load"
 	_end_scene()
@@ -138,6 +164,7 @@ func _end_scene() -> void:
 	for a in main.level.actors:
 		if is_instance_valid(a) and not a.dead and a.aware.hunting():
 			_stats.hunting += 1
+	BenchTrials.restore(get_viewport(), window_before)
 	done.append(_stats)
 
 
@@ -146,9 +173,11 @@ func _finish() -> void:
 	DisplayServer.window_set_vsync_mode(_vsync)
 	Engine.max_fps = _max_fps
 	main.perf.note = ""
+	BenchTrials.restore(get_viewport(), window_before)
 	var when: Array = BenchReport.stamps()
 	var settings := PerfFacts.settings(get_viewport(), PerfFacts.environment_of(main.level))
-	report = BenchReport.text(str(LM.game.get("title", "maze3d")), settings, done, when[0])
+	var title := str(LM.game.get("title", "maze3d")) + (" diagnose run" if diagnose else " benchmark")
+	report = BenchReport.text(title, settings, done, when[0]) if not diagnose else BenchReport.trials_text(title, settings, done, when[0])
 	report_path = BenchReport.save(report, BenchReport.csv(done), when[1])
 	print(report)
 	print("BENCH report written to %s (and the frames beside it, .csv)" % report_path)
@@ -166,10 +195,11 @@ func _finish() -> void:
 
 ## The results in a few lines, for the screen.
 func _summary() -> String:
-	var out := PackedStringArray(["BENCHMARK DONE", ""])
+	var out := PackedStringArray(["DIAGNOSE RUN DONE" if diagnose else "BENCHMARK DONE", ""])
 	for st in done:
 		var s: Dictionary = (st as BenchStats).summary()
-		out.append("%-44s %5.0f fps · 1%% low %4.0f · 99%% %5.1f ms" % [str(st.scene.get("name", "")).left(44), s["fps"], s["low1"], s["p99"]])
+		var label: String = st.scene.get("name", "") if st.trial == "" else "%s: %s" % [st.scene.get("level", ""), BenchTrials.words(st.trial)]
+		out.append("%-58s %5.0f fps · 1%% low %4.0f · 95%% %5.1f ms" % [label.left(58), s["fps"], s["low1"], s["p95"]])
 	out.append("")
 	out.append("The full report is on the clipboard, and saved at")
 	out.append(report_path if report_path != "" else "(it could not be saved)")

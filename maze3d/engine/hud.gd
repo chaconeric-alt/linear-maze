@@ -10,7 +10,7 @@ signal restart_requested
 signal save_requested            # the pause screen's Save
 signal restore_requested         # the title screen's Restore from save
 signal new_game_requested        # the title screen's New game
-signal bench_requested           # the title screen's Benchmark (Bench)
+signal bench_requested(diagnose: bool)      # the title screen's Benchmark and Diagnose (Bench)
 
 var accent := Color("e8a23a")
 var root: Control

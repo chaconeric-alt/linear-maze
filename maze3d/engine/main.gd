@@ -5,7 +5,7 @@ extends Node3D
 ## F4 shows how fast the game runs (PerfReadout); the benchmark (Bench) measures it on a fixed tour of the game's levels.
 ##
 ## For testing from a terminal:  godot --path maze3d -- --level=<id> [--shot=out.png] [--frames=N] [--god] [--at=x,y] [--yaw=deg]
-## Measuring:                    godot --path maze3d -- --bench
+## Measuring:                    godot --path maze3d -- --bench [--diagnose]
 
 var hud: Hud
 var perf: PerfReadout            # F4: frames a second, what the graphics card draws, memory (the benchmark writes on it too)
@@ -40,7 +40,7 @@ func _ready() -> void:
 	hud.save_requested.connect(func(): save_game())
 	hud.restore_requested.connect(func(): restore_game())
 	hud.new_game_requested.connect(new_game)
-	hud.bench_requested.connect(func(): Bench.begin(self))
+	hud.bench_requested.connect(func(diag: bool): Bench.begin(self, "title", diag))
 	perf = PerfReadout.new()
 	add_child(perf)
 	Game.ended.connect(_on_ended)
@@ -63,7 +63,7 @@ func _ready() -> void:
 		get_tree().paused = true
 	if _args.has("bench"):                          # --bench: measure, write the report and quit (--bench=check: the test's short run)
 		var mode: String = _args["bench"]
-		(func() -> void: Bench.begin(self, mode)).call_deferred()
+		(func() -> void: Bench.begin(self, mode, _args.has("diagnose"))).call_deferred()
 
 
 ## The game to boot when neither --game nor Project Settings (maze3d/game) names one: the first folder in games/.

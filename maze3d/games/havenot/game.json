@@ -358,7 +358,8 @@
    {"level": "asylum_1", "name": "Machine halls (the Artilect Asylum)"},
    {"level": "anomalous", "name": "Crowded, on three floors (the Anomalous Structure)"},
    {"level": "depot", "name": "A fight: every monster at once (the Depot)", "fight": true}
-  ]
+  ],
+  "diagnose": {"seconds": 15, "levels": ["anomalous", "depot"]}
  },
  "menu": [
   "home",

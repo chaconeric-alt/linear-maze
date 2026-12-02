@@ -36,3 +36,4 @@ asylum_1        | --level=asylum_1 --selftest
 asylum_2        | --level=asylum_2 --selftest
 asylum_3        | --level=asylum_3 --selftest
 bench           | --bench=check --repeatable
+bench_diagnose  | --bench=check --diagnose --repeatable

@@ -9,12 +9,14 @@ class_name BenchStats
 const STALL_MS := 50.0
 
 var scene: Dictionary            # the game's bench entry: level, name, fight
+var trial := ""                  # the diagnose run's change laid over it (BenchTrials), or "" as the game draws it
+var facts: Dictionary = {}       # what that change changed, counted
 var load_ms := 0                 # how long the level took to build
 var ms: PackedFloat32Array = []
 var warm_ms: PackedFloat32Array = []
 var rows: Array = []             # [ms, draws, triangles, cpu ms, gpu ms, logic ms] per frame, for the raw file
-var _sum := {"draws": 0.0, "triangles": 0.0, "objects": 0.0, "cpu_ms": 0.0, "gpu_ms": 0.0, "logic_ms": 0.0}
-var _timed := 0                  # frames whose drawing times were believable (see add)
+var _sum := {"draws": 0.0, "triangles": 0.0, "objects": 0.0}
+var _times := {"cpu_ms": PackedFloat32Array(), "gpu_ms": PackedFloat32Array(), "logic_ms": PackedFloat32Array()}
 var _max := {"draws": 0, "triangles": 0}
 var memory := {"video": 0, "textures": 0, "ram": 0}       # the most in use at any frame
 var rooms := 0                  # the rooms on the tour's way round, and how many it cuts to (cannot walk to)
@@ -24,8 +26,9 @@ var stops := 0
 var hunting := 0                 # the monsters hunting the player at the end (the fight)
 
 
-func _init(entry: Dictionary) -> void:
+func _init(entry: Dictionary, change := "") -> void:
 	scene = entry
+	trial = change
 
 
 func warm(dt: float) -> void:
@@ -35,13 +38,10 @@ func warm(dt: float) -> void:
 func add(dt: float, s: Dictionary) -> void:
 	var t := dt * 1000.0
 	ms.append(t)
-	# the drawing timers can carry a building's seconds into the first frame after it: a time far past the frame's own
-	# is that, not drawing, and is left out of the averages
-	var timed: bool = s["cpu_ms"] <= t * 4.0 and s["gpu_ms"] <= t * 4.0
-	_timed += 1 if timed else 0
 	for k in _sum:
-		if timed or (k != "cpu_ms" and k != "gpu_ms"):
-			_sum[k] += float(s[k])
+		_sum[k] += float(s[k])
+	for k in _times:
+		_times[k].append(float(s[k]))
 	for k in _max:
 		_max[k] = maxi(_max[k], int(s[k]))
 	for k in memory:
@@ -54,7 +54,9 @@ func frames() -> int:
 
 
 ## What the frames come to: fps (frames over the time they took), median, p95, p99, low1 (fps), worst (ms), stalls,
-## and the averages and peaks of what was drawn.
+## the averages and peaks of what was drawn, and the typical (median) frame's drawing and script times: the drawing
+## timers can carry a level's building or a change of shadows into a frame as seconds that were never drawing, and a
+## median is not moved by a few such frames where an average is.
 func summary() -> Dictionary:
 	var n := ms.size()
 	var sorted := ms.duplicate()
@@ -74,7 +76,11 @@ func summary() -> Dictionary:
 		"p99": _at(sorted, 0.99), "low1": 1000.0 * slow / maxf(slow_total, 0.001), "worst": sorted[n - 1] if n > 0 else 0.0,
 		"stalls": stalls, "draws_max": _max["draws"], "triangles_max": _max["triangles"]}
 	for k in _sum:
-		out[k] = _sum[k] / maxf(1.0, _timed if k == "cpu_ms" or k == "gpu_ms" else n)
+		out[k] = _sum[k] / maxf(1.0, n)
+	for k in _times:
+		var v: PackedFloat32Array = _times[k].duplicate()
+		v.sort()
+		out[k] = _at(v, 0.5)
 	var warm_worst := 0.0
 	for t in warm_ms:
 		warm_worst = maxf(warm_worst, t)
@@ -99,7 +105,7 @@ func text() -> String:
 		s["fps"], s["median"], s["p95"], s["p99"], s["low1"], s["worst"], s["stalls"], int(STALL_MS)])
 	lines.append("  draws %d average, %d most · triangles %s average, %s most · objects %d average" % [
 		roundi(s["draws"]), s["draws_max"], PerfReadout.millions(s["triangles"]), PerfReadout.millions(s["triangles_max"]), roundi(s["objects"])])
-	lines.append("  a frame's time, on average: drawing, graphics card %.1f ms and processor %.1f ms · the game's scripts %.1f ms" % [s["gpu_ms"], s["cpu_ms"], s["logic_ms"]])
+	lines.append("  a typical frame's time: drawing, graphics card %.1f ms and processor %.1f ms · the game's scripts %.1f ms" % [s["gpu_ms"], s["cpu_ms"], s["logic_ms"]])
 	lines.append("  memory at most: video %s (textures %s) · RAM %s" % [PerfReadout.megabytes(memory["video"]), PerfReadout.megabytes(memory["textures"]), PerfReadout.megabytes(memory["ram"])])
 	if scene.get("fight", false):
 		lines.append("  %d frames · a fight: %d monsters hunting at the end" % [s["frames"], hunting])

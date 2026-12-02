@@ -2,23 +2,28 @@ extends RefCounted
 ## The benchmark's own test (--bench=check, a line of tests/baseline.txt): Bench plays every bench scene for a second
 ## and hands over what it measured; this checks that every scene was built and measured, that the tour had rooms to
 ## go round and the fight had monsters hunting, that the numbers are in order, that the report and the frames were
-## written, and that the saved world was never touched. With --fixed-fps 60 every frame takes 1/60 s, so the run
+## written, and that the saved world was never touched. With --diagnose (its own line) it plays the diagnose levels
+## under every change (BenchTrials) and checks too that each change changed something, that the window's resolution
+## and anti-aliasing were put back, and that the report has every change and its verdict. With --fixed-fps 60 every frame takes 1/60 s, so the run
 ## prints the same lines every time. It also holds every bitmap texture of the models to what keeps video memory down
 ## (SPEC 8.2): compressed for the graphics card, at most 2048 pixels a side, a normal map as a normal map.
 
 
 func run(b: Bench) -> void:
 	var fails := 0
-	fails += _say(b.done.size() == b.scenes.size(), "every bench scene was built and measured (%d of %d)" % [b.done.size(), b.scenes.size()])
+	fails += _say(b.done.size() == b.runs.size(), "every run was built and measured (%d of %d)" % [b.done.size(), b.runs.size()])
 	var frames := 0
 	for st in b.done:
 		var s: BenchStats = st
 		var m: Dictionary = s.summary()
-		var id: String = s.scene.get("level", "?")
+		var id: String = s.scene.get("level", "?") + ("" if s.trial == "" else " " + s.trial)
 		frames += s.frames()
 		print("INFO  bench %s: %d frames counted, %d warming up, %d rooms on the way round (%d cut to), %d hunting" % [id, s.frames(), s.warm_ms.size(), s.rooms, s.cuts, s.hunting])
 		fails += _say(s.frames() >= 55, "%s: a second of frames was counted" % id)
 		fails += _say(m["median"] <= m["p95"] and m["p95"] <= m["p99"] and m["p99"] <= m["worst"] and m["fps"] > 0.0 and m["low1"] <= m["fps"] + 0.001, "%s: median, 95%%, 99%% and worst frame are in order, and the 1%% low is no faster than the average" % id)
+		if s.trial != "" and s.trial != "as_is":
+			print("INFO  %s changed: %s" % [id, s.facts])
+			fails += _say(_changed(s), "%s: the change changed something" % id)
 		if s.scene.get("fight", false):
 			fails += _say(s.hunting > 0, "%s: in the fight, monsters are hunting the player" % id)
 		else:
@@ -28,12 +33,37 @@ func run(b: Bench) -> void:
 	for e in b.scenes:
 		named = named and text.contains(str(e.get("name", "")))
 	fails += _say(named and text.contains("Graphics card:") and text.contains("Renderer:"), "the report was written, with the machine and every scene")
+	if b.diagnose:
+		var all := text.count("Most help to the 95% frame time") == b.scenes.size()
+		for t in BenchTrials.ALL:
+			all = all and text.contains(t[1])
+		fails += _say(all, "the report has every change, and for each level what helped most")
+		var vp := b.get_viewport()
+		fails += _say(vp.scaling_3d_scale == b.window_before["scale"] and vp.msaa_3d == b.window_before["msaa"], "the window's resolution and anti-aliasing were put back")
 	var raw := FileAccess.get_file_as_string(b.report_path.get_basename() + ".csv") if b.report_path != "" else ""
 	fails += _say(raw.strip_edges().split("\n").size() == frames + 1, "the frames were written beside it, one row each (%d)" % frames)
 	fails += _say(State.memory_only, "the saved world was never read or written")
 	fails += _textures()
 	print("RESULT  %d failures" % fails)
 	b.get_tree().quit(fails)
+
+
+## Whether a diagnose change did what it says (BenchTrials.apply's count of what it changed).
+func _changed(s: BenchStats) -> bool:
+	match s.trial:
+		"no_shadows", "half_shadows":
+			return s.facts.get("lights", 0) > 0
+		"things_no_shadows":
+			return s.facts.get("things", 0) > 0
+		"plain":
+			return s.facts.get("plain", 0) > 0
+		"half_res":
+			return s.facts.get("scale", 0.0) == 0.5
+		"no_effects":
+			return s.facts.get("effects", 0) == 1
+		"frozen":
+			return s.facts.get("frozen", 0) > 0
+	return false
 
 
 ## Every .jpg and .png beside a model (the monsters' and the outside furniture's maps), by its import settings.
