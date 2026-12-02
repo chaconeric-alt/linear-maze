@@ -1936,9 +1936,9 @@
    "sign": "REJECTED DOES NOT NECESSARILY MEAN DESTROYED. CONSULT SUPERVISOR.",
    "at": [
     20,
-    4
+    5
    ],
-   "face": "w",
+   "face": "e",
    "size": 22,
    "y": 3.0,
    "color": [

@@ -33,10 +33,10 @@ def rooms():
     F.room('Stair S2 Landing', 10, 8, 3, 1, 'ai_shelter', lamps=(11, 8))                       # C01
     F.room('Interment Hub', 9, 10, 5, 3, 'ai_hub', height=2)                                   # C02
     F.room('Technician Shelter', 9, 14, 5, 1, 'ai_shelter', lamps=(11, 14))                    # C11
-    F.room('North Lane', 5, 5, 13, 2, 'ai_lane', every=3)                                      # C03
-    F.room('South Lane', 5, 16, 13, 2, 'ai_lane', every=3)                                     # C05
-    F.room('West Lane', 5, 7, 2, 9, 'ai_lane', every=3)                                        # C06
-    F.room('East Lane', 16, 7, 2, 9, 'ai_lane', every=3)                                       # C04
+    F.room('North Lane', 5, 5, 13, 2, 'ai_lane', every=2)                                      # C03
+    F.room('South Lane', 5, 16, 13, 2, 'ai_lane', every=2)                                     # C05
+    F.room('West Lane', 5, 7, 2, 9, 'ai_lane', every=2)                                        # C06
+    F.room('East Lane', 16, 7, 2, 9, 'ai_lane', every=2)                                       # C04
     F.room('The Scientist', 7, 3, 3, 1, 'ai_chamber', lamps=(8, 3))                            # C07
     F.room('Scientist’s Containment', 7, 1, 3, 1, 'ai_chamber', lamps=(8, 1))
     F.room('The Cinema Super-Star', 13, 3, 3, 1, 'ai_chamber', lamps=(14, 3))                  # C08
@@ -120,7 +120,7 @@ def guardian_and_grid():
           opt('Draw the transfer governor', [flag('governor_taken'), fx('drop', items=['aa_guardian_governor'])],
               when='guardian_parked', unless=['guardian_dead', 'governor_taken'], once=True, close=True),
           opt('Look at the bay', unless='guardian_parked', result='A bay three lanes wide, empty, a yellow box on the floor: PARK HERE.')]))
-    F.sign('SERVICE BAY', (11, 18), 's', size=40, y=3.3, color=AMBER)
+    F.sign('SERVICE BAY', (11, 19), 'n', size=40, y=3.3, color=AMBER)
 
 
 def chamber(name, at, wall, crystal, crystal_at, open_text, options, face='s', tag=None, **kw):
@@ -237,5 +237,5 @@ OBJECTIVES = [
 ]
 L = F.level('asylum_3', 'The Artilect Asylum: Interment', 'ai_lane',
             'Level 3, Interment. Blue light, black ceramic, and the sound of something large going round.', OBJECTIVES,
-            ambient=[0.16, 0.2, 0.32], ambient_energy=0.6, fog=dict(color=[0.02, 0.03, 0.06], density=0.008))
+            ambient=[0.16, 0.2, 0.32], ambient_energy=0.85, fog=dict(color=[0.02, 0.03, 0.06], density=0.008))
 write(L)

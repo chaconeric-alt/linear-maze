@@ -198,7 +198,7 @@ def incinerator():
           opt('Look at the furnace', result='White heat behind a heavy grille. Jets of flame roar across the floor before it on a '
               'four-second cycle. In a recess past them, a service spool sits on a hook, untouched.')]))
     F.sign('INSPECTION DECK\nDO NOT CROSS THE GRILLE', (20, 5), 'n', size=28, y=3.2, color=AMBER)
-    F.sign('REJECTED DOES NOT NECESSARILY MEAN DESTROYED. CONSULT SUPERVISOR.', (20, 4), 'w', size=22, y=3.0)
+    F.sign('REJECTED DOES NOT NECESSARILY MEAN DESTROYED. CONSULT SUPERVISOR.', (20, 5), 'e', size=22, y=3.0)
 
 
 def receiving():

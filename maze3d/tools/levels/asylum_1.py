@@ -32,7 +32,7 @@ def rooms():
     F.room('Broken Elevator', 13, 5, 1, 2, 'machine', lamps=(13, 6))                           # A12
     F.room('Public Canteen', 3, 6, 3, 3, 'an_cafe', lamps=(4, 7))                              # A06
     F.room('Reception', 7, 6, 5, 2, 'an_reception')                                             # A05
-    F.room('Inmate Exhibition', 7, 9, 5, 3, 'ex_gallery', height=2)                            # A04
+    F.room('Inmate Exhibition', 7, 9, 5, 3, 'white_hall', height=2)                            # A04: pale, tasteful
     F.room('Invitation Vault', 8, 13, 3, 2, 'vault', lamps=(9, 13), height=2)                  # A03
     F.room('Razor-Beam Corridor', 4, 14, 4, 1, 'bunker_hall', lamps=(5, 14))                   # A02
     F.room('Entry Airlock', 1, 13, 2, 2, 'bunker_hall', lamps=(1, 13))                         # A01
