@@ -350,6 +350,16 @@
   }
  },
  "start": "deepworks",
+ "bench": {
+  "seconds": 30,
+  "scenes": [
+   {"level": "deepworks", "name": "Offices and corridors (Kaveros Deepworks)"},
+   {"level": "atrium", "name": "A hall three storeys high (the Atrium)"},
+   {"level": "asylum_1", "name": "Machine halls (the Artilect Asylum)"},
+   {"level": "anomalous", "name": "Crowded, on three floors (the Anomalous Structure)"},
+   {"level": "depot", "name": "A fight: every monster at once (the Depot)", "fight": true}
+  ]
+ },
  "menu": [
   "home",
   "anomalous",

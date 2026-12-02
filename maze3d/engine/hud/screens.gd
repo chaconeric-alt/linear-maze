@@ -53,7 +53,11 @@ func title() -> void:
 	for gid in LM.generators:
 		_generator_grid(gid)
 	box.add_child(style.label("", 8, Color.WHITE))
-	box.add_child(style.label("WASD move · mouse look · click fire · Shift dash · Space jump\nE use · right mouse zoom · 1-9 / wheel weapons · F lamp · Tab map · Esc pause · F9 save · F10 load\nEasy mode: E also names what you look at · P then writes an image prompt for it (console and clipboard)", 15, Color(0.7, 0.75, 0.75)))
+	var bench: Dictionary = g.get("bench", {})
+	if not bench.get("scenes", []).is_empty():     # about a minute a scene: the time measured, warming up and building
+		var mins := ceili(bench["scenes"].size() * (float(bench.get("seconds", Bench.SECONDS)) + Bench.WARM + 12.0) / 60.0)
+		box.add_child(style.button("Benchmark: measure how fast the game runs on this computer (about %d minutes; your save is not touched)" % mins, func(): hud.bench_requested.emit()))
+	box.add_child(style.label("WASD move · mouse look · click fire · Shift dash · Space jump\nE use · right mouse zoom · 1-9 / wheel weapons · F lamp · Tab map · Esc pause · F9 save · F10 load · F4 speed\nEasy mode: E also names what you look at · P then writes an image prompt for it (console and clipboard)", 15, Color(0.7, 0.75, 0.75)))
 
 
 ## Restore from save, saying where it comes back to, and New game. A new game replaces the saved world, so when there

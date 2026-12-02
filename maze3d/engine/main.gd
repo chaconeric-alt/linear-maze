@@ -2,10 +2,13 @@ extends Node3D
 ## Main - boots the game named in Project Settings (maze3d/game), shows the title, and
 ## builds and tears down levels. It saves the game and comes back to the save (F9 and F10, the pause screen's Save,
 ## the title screen's Restore from save; SavePoint), and carries an expedition from one level to another (travel).
+## F4 shows how fast the game runs (PerfReadout); the benchmark (Bench) measures it on a fixed tour of the game's levels.
 ##
 ## For testing from a terminal:  godot --path maze3d -- --level=<id> [--shot=out.png] [--frames=N] [--god] [--at=x,y] [--yaw=deg]
+## Measuring:                    godot --path maze3d -- --bench
 
 var hud: Hud
+var perf: PerfReadout            # F4: frames a second, what the graphics card draws, memory (the benchmark writes on it too)
 var level: Level = null
 var player: Player = null
 var _level_id := ""
@@ -21,7 +24,7 @@ var _args: Dictionary = {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_inputs()
+	MainKeys.define()
 	for a in OS.get_cmdline_user_args():
 		var kv := a.trim_prefix("--").split("=")
 		_args[kv[0]] = kv[1] if kv.size() > 1 else "1"
@@ -37,6 +40,9 @@ func _ready() -> void:
 	hud.save_requested.connect(func(): save_game())
 	hud.restore_requested.connect(func(): restore_game())
 	hud.new_game_requested.connect(new_game)
+	hud.bench_requested.connect(func(): Bench.begin(self))
+	perf = PerfReadout.new()
+	add_child(perf)
 	Game.ended.connect(_on_ended)
 	Game.travel_requested.connect(func(id: String, way: String) -> void: travel.call_deferred(id, way))
 	var first: String = _args.get("level", LM.game.get("start", ""))
@@ -55,6 +61,9 @@ func _ready() -> void:
 	else:
 		hud.show_title()
 		get_tree().paused = true
+	if _args.has("bench"):                          # --bench: measure, write the report and quit (--bench=check: the test's short run)
+		var mode: String = _args["bench"]
+		(func() -> void: Bench.begin(self, mode)).call_deferred()
 
 
 ## The game to boot when neither --game nor Project Settings (maze3d/game) names one: the first folder in games/.
@@ -93,24 +102,6 @@ func _repeatable(n: int) -> void:
 	seed(n)
 	Dice.base = n
 	print("repeatable: seed %d, clock in physics frames (start Godot with --fixed-fps 60 for the same run every time)" % n)
-
-
-func _inputs() -> void:
-	var keys := {"move_forward": [KEY_W, KEY_UP], "move_back": [KEY_S, KEY_DOWN], "move_left": [KEY_A], "move_right": [KEY_D],
-		"jump": [KEY_SPACE], "dash": [KEY_SHIFT], "use": [KEY_E], "flashlight": [KEY_F], "map": [KEY_TAB],
-		"image_prompt": [KEY_P]}
-	for a in keys:
-		if not InputMap.has_action(a):
-			InputMap.add_action(a)
-		for k in keys[a]:
-			var ev := InputEventKey.new()
-			ev.physical_keycode = k
-			InputMap.action_add_event(a, ev)
-	if not InputMap.has_action("fire"):
-		InputMap.add_action("fire")
-	var mb := InputEventMouseButton.new()
-	mb.button_index = MOUSE_BUTTON_LEFT
-	InputMap.action_add_event("fire", mb)
 
 
 ## Start (or restart) a level by id, as the title screen does.
