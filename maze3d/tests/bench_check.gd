@@ -51,6 +51,8 @@ func run(b: Bench) -> void:
 ## Whether a diagnose change did what it says (BenchTrials.apply's count of what it changed).
 func _changed(s: BenchStats) -> bool:
 	match s.trial:
+		"shadows_full", "shadows_low":
+			return s.facts.get("tier", "") == s.trial.trim_prefix("shadows_")
 		"no_shadows", "half_shadows":
 			return s.facts.get("lights", 0) > 0
 		"things_no_shadows":

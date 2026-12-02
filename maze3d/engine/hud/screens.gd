@@ -43,6 +43,7 @@ func title() -> void:
 	box.add_child(tag)
 	box.add_child(_save_row())
 	box.add_child(_easy_button(g.get("easy", {})))
+	box.add_child(_shadows_button())
 	box.add_child(style.label("", 8, Color.WHITE))
 	for id in g.get("menu", LM.levels.keys()):
 		if Installations.has(id):                     # an installation, by its usual way in
@@ -119,6 +120,22 @@ func _easy_button(ez: Dictionary) -> Button:
 		Game.set_easy(not Game.easy)
 		name_it.call())
 	return eb
+
+
+## The Shadows setting (LevelShadows), saying what each does; each press the next.
+func _shadows_button() -> Button:
+	var sb := style.button("", func(): pass)
+	var words := {"full": "every shadow, as before 2 Dec: the slowest",
+		"balanced": "monsters cast shadows only near you, spinning things none: as designed",
+		"low": "as Balanced, monsters nearer still, small things none: for a slow computer"}
+	var name_it := func() -> void:
+		sb.text = "Shadows: %s   (%s)" % [Game.shadows.capitalize(), words.get(Game.shadows, "")]
+	name_it.call()
+	sb.pressed.connect(func():
+		var order := ["balanced", "low", "full"]
+		Game.set_shadows(order[(order.find(Game.shadows) + 1) % order.size()])
+		name_it.call())
+	return sb
 
 
 ## A generator's places (GeneratedPlaces): mixed, and every theme not kept off the title screen; or what the generator

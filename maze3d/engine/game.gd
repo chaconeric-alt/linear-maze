@@ -11,6 +11,7 @@ signal changed            # something the HUD shows changed
 signal ended(info: Dictionary)
 signal travel_requested(level_id: String, arrive: String)    # the travel effect: Main carries the expedition there
 
+var shadows := "balanced"    # which lights cast shadows: "full", "balanced" (as designed) or "low" (LevelShadows; title screen)
 var easy := false            # easy mode: the player's weapons hit harder and the player takes less (game.json "easy"; title screen, or --easy)
 var calm := false            # --calm: nothing notices the player (for looking at things)
 var player: Node3D = null
@@ -45,11 +46,12 @@ func _init() -> void:
 	_register_effects()
 
 
-## Easy mode is remembered between sessions (user://maze3d.cfg).
+## Easy mode and the Shadows setting are remembered between sessions (user://maze3d.cfg).
 func load_settings() -> void:
 	var cf := ConfigFile.new()
 	if cf.load("user://maze3d.cfg") == OK:
 		easy = cf.get_value("play", "easy", false)
+		shadows = cf.get_value("display", "shadows", "balanced")
 
 
 func set_easy(on: bool) -> void:
@@ -57,6 +59,16 @@ func set_easy(on: bool) -> void:
 	var cf := ConfigFile.new()
 	cf.load("user://maze3d.cfg")
 	cf.set_value("play", "easy", on)
+	cf.save("user://maze3d.cfg")
+	changed.emit()
+
+
+## The Shadows setting (LevelShadows): "full", "balanced" or "low"; the level being played takes it up at once.
+func set_shadows(t: String) -> void:
+	shadows = t
+	var cf := ConfigFile.new()
+	cf.load("user://maze3d.cfg")
+	cf.set_value("display", "shadows", t)
 	cf.save("user://maze3d.cfg")
 	changed.emit()
 

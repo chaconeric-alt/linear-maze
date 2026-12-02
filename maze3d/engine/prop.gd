@@ -170,6 +170,11 @@ func _pose() -> void:
 
 
 
+## Whether some part of it never stops turning (its model's "spin"): LevelShadows keeps such a thing's shadow off.
+func moves() -> bool:
+	return not _spin.is_empty()
+
+
 ## What happens when it is walked through (a scanner arch's "walk"), or {} if it is not an arch.
 func walk_spec() -> Dictionary:
 	return _walk

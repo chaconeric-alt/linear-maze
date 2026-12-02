@@ -25,6 +25,7 @@ var spawner: Spawner
 var triggers: Triggers
 var lights: LevelLights
 var nav_graph: LevelNav
+var shadows: LevelShadows         # which lights cast shadows, by the player's Shadows setting
 
 # What the rest of the engine reads. Containers are the parts' own, shared; sizes are fixed once the map is read.
 var data: Dictionary
@@ -137,6 +138,9 @@ func build(level_data: Dictionary, memory: Dictionary = {}) -> void:
 	triggers = Triggers.new(self, ld)
 	explored = triggers.explored
 	LevelMemory.lay(self, memory)
+	shadows = LevelShadows.new()                   # last: it chooses among the lights and things made above
+	add_child(shadows)
+	shadows.setup(self)
 	Game.flag_set.connect(_on_flag)
 	if data.get("home", false):
 		home = Home.new()

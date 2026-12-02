@@ -154,6 +154,8 @@ func _load(target: String, _attract: bool, back: Dictionary = {}) -> bool:
 	Game.calm = _args.has("calm")
 	if _args.has("easy"):                            # --easy / --easy=0: for this run only; the title screen button is the one that is remembered
 		Game.easy = _args["easy"] != "0"
+	if _args.has("shadows"):                         # --shadows=full|balanced|low: for this run only (the title screen's is remembered)
+		Game.shadows = _args["shadows"]
 	var data := _level_data(id, back)
 	if data.is_empty():
 		return false

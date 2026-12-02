@@ -47,6 +47,7 @@ static func settings(vp: Viewport, env: Environment) -> String:
 		parts.append("ambient occlusion %s" % ("on" if env.ssao_enabled else "off"))
 		parts.append("volumetric fog %s" % ("on" if env.volumetric_fog_enabled else "off"))
 		parts.append("glow %s" % ("on" if env.glow_enabled else "off"))
+	parts.append("shadows %s" % Game.shadows)
 	parts.append("shadow atlas %d" % int(ProjectSettings.get_setting("rendering/lights_and_shadows/positional_shadow/atlas_size", 4096)))
 	var hz := DisplayServer.screen_get_refresh_rate()
 	parts.append("screen %d Hz" % roundi(hz) if hz >= 1.0 else "screen refresh unknown")

@@ -9,8 +9,10 @@ class_name BenchTrials
 ## id, and the words the report gives it. "as_is" is the level as the game draws it, which the rest are held against.
 const ALL := [
 	["as_is", "As it is"],
+	["shadows_full", "Shadows on Full (every shadow, as before 2 Dec)"],
+	["shadows_low", "Shadows on Low"],
 	["no_shadows", "No shadows at all"],
-	["half_shadows", "Half the lights cast shadows"],
+	["half_shadows", "Half the shadow-casting lights left out"],
 	["things_no_shadows", "Furniture and things cast no shadows (walls, floors, monsters still do)"],
 	["plain", "One plain material on everything"],
 	["half_res", "3D drawn at half resolution"],
@@ -39,6 +41,9 @@ static func restore(vp: Viewport, was: Dictionary) -> void:
 ## Lay a trial over the level; what it changed, counted (the test checks each did something).
 static func apply(id: String, level: Level, vp: Viewport) -> Dictionary:
 	match id:
+		"shadows_full", "shadows_low":
+			level.shadows.force(id.trim_prefix("shadows_"))
+			return {"tier": level.shadows.tier}
 		"no_shadows", "half_shadows":
 			return {"lights": _shadows(level, id == "half_shadows")}
 		"things_no_shadows":
@@ -66,20 +71,20 @@ static func apply(id: String, level: Level, vp: Viewport) -> Dictionary:
 	return {}
 
 
-## Every light's shadow off, or every other one of those that cast one (in the order they were made). A light once
-## decided is marked, so laying the change again halves only lights made since, not the half left.
+## Every light's shadow off, or every other one of those the level made to cast one (in the order they were made).
+## The level's own choosing (LevelShadows) is told to leave them out, so it does not turn them back on.
 static func _shadows(level: Level, half: bool) -> int:
-	var n := 0
-	var k := 0
-	for l in level.find_children("*", "Light3D", true, false):
-		if not (l as Light3D).shadow_enabled or l.has_meta("bench_kept"):
-			continue
-		k += 1
-		if half and k % 2 == 0:
-			l.set_meta("bench_kept", true)
-			continue
-		(l as Light3D).shadow_enabled = false
-		n += 1
+	var out: Array = []
+	for i in level.shadows.lights.size():
+		if not half or i % 2 == 0:
+			out.append(level.shadows.lights[i])
+	level.shadows.exclude(out)
+	var n := out.size()
+	if not half:                                  # and any other light's (the player's lamp)
+		for l in level.find_children("*", "Light3D", true, false):
+			if (l as Light3D).shadow_enabled:
+				(l as Light3D).shadow_enabled = false
+				n += 1
 	return n
 
 
