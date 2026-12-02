@@ -37,7 +37,8 @@
   "arms",
   "curios",
   "home",
-  "anomalous"
+  "anomalous",
+  "asylum"
  ],
  "defs": [
   "defs/arsenal.json",
@@ -74,7 +75,10 @@
   "levels/pen.json",
   "levels/perception.json",
   "levels/plant.json",
-  "levels/installation.json"
+  "levels/installation.json",
+  "levels/asylum_1.json",
+  "levels/asylum_2.json",
+  "levels/asylum_3.json"
  ],
  "stand_ins": {
   "chair_plain": ["ht_chair_ops"],
@@ -360,7 +364,8 @@
   "blueprint",
   "blueprint2",
   "warlord",
-  "collections"
+  "collections",
+  "artilect_asylum"
  ],
  "character": {"base": 3, "min": 1, "max": 7, "skill_points": 3, "sense_reach": 7,
   "names": ["Dusty", "Rook", "Juniper", "Sable", "Tamsin", "Cobb", "Wren", "Ash", "Marlow", "Vesper", "Kestrel", "Bram"]},

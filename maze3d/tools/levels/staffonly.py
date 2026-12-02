@@ -99,6 +99,13 @@ DANGER = danger_monsters()
 RW = 32                         # cells of rooms in a wing
 SX = RW + 2                     # the spine: two columns, with a wall between it and the rooms either side
 BAND = 9                        # wall, five rows of rooms, wall with the doors in it, two rows of corridor
+def kit_furniture(kid):
+    """The pieces of a kit that its wing stands about its rooms."""
+    k = KITS[kid]
+    return sorted(n for n in k['props'] if not NOT_FURNITURE(n) and n not in ARCHES and not n.startswith(('rb_station', 'lt_')) and n not in SEATS.values()
+                  and n not in ('holo_table', 'cache', 'locker', 'locker_bad', 'health_station', 'terminal_wall'))
+
+
 kit_wings = [k for k in KITS if k in HALLS]
 SPECIAL = ['SHAPES', 'EXIT', 'BREAK', 'RANGE', 'STORES', 'NEST', 'DEPOT', 'FITTINGS', 'GRAND', 'ANGLES', 'AFTERMATH', 'CURIOS']
 LATER = SPECIAL[-5:]            # laid out last, after the monsters, so adding one moved nothing already on the floor
@@ -106,6 +113,9 @@ unknown = [k for k in KITS if KITS[k]['styles'] and k not in HALLS]
 for k in unknown:               # a new kit: its first style is its hall
     HALLS[k] = KITS[k]['styles'][0]
     kit_wings.append(k)
+WING_HOLDS = 39                 # pieces a wing of three rooms has places for: its walls, its middles, a row below
+for k in [k for k in kit_wings if len(kit_furniture(k)) > WING_HOLDS]:
+    kit_wings.insert(kit_wings.index(k) + 1, k + '+')       # a second wing for the rest
 # west and east of the spine, north to south. The break room and the range are in the middle.
 order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT'] + LATER
 if len(order) % 2:
@@ -232,17 +242,17 @@ def split(n, total=RW):
 
 
 # ------------------------------------------------------------------ a kit's wing: a room in each style, its furniture round the walls
-def kit_wing(b, side, kid):
+def kit_wing(b, side, kid, more=False):
+    """A kit's wing; `more`: its second, for the pieces the first had no room for (the Asylum's)."""
     k = KITS[kid]
     hall = HALLS[kid]
-    x0, y0 = corridor(b, side, hall, k['name'])
+    x0, y0 = corridor(b, side, hall, k['name'] + (', continued' if more else ''))
     styles = [s for s in k['styles'] if s != hall] or [hall]
     widths = split(len(styles))
-    furniture = sorted(n for n in k['props'] if not NOT_FURNITURE(n) and n not in ARCHES and not n.startswith(('rb_station', 'lt_')) and n not in SEATS.values()
-                       and n not in ('holo_table', 'cache', 'locker', 'locker_bad', 'health_station', 'terminal_wall'))
+    furniture = [n for n in kit_furniture(kid) if not more or n not in placed]
     big = [n for n in furniture if (k['props'][n].get('solid') and (k['props'][n]['solid'][2] > 1.7 or k['props'][n]['solid'][0] > 3.0)) or n in ('pillar',)]
     small = [n for n in furniture if n not in big]
-    all_slots, all_mid = [], []
+    all_slots, all_mid, all_extra = [], [], []
     x = x0
     for i, st in enumerate(styles):
         w = widths[i]
@@ -253,11 +263,12 @@ def kit_wing(b, side, kid):
         if st == 'vault':
             special = dict(model='door_vault', lock='blue', tag='vault_door')
         door(dx, y0 + 6, **(special or (dict(model=own[0]) if own else {})))
-        name = "%s · %s" % (k['name'], st)
+        name = "%s · %s%s" % (k['name'], st, ' (2)' if more else '')
         room(name, x, y0 + 1, w, 5, st)
         sign(st, dx, y0 + 5, 'n', size=30, yy=3.3, color=(0.8, 0.85, 0.9))
         all_slots.append(slots(x, y0 + 1, w, 5, [dx]))
         all_mid.append(middles(x, y0 + 1, w, 5))
+        all_extra.append([(xx, y0 + 4) for xx in range(x + 3, x + w - 3, 3) if xx != x + w // 2])     # past the walls: a row lower
         wander_spots.setdefault(st, []).extend([(x + 1, y0 + 4), (x + w - 2, y0 + 4), (x + w // 2, y0 + 4)])
         home_of[st] = (x, y0 + 1, w, 5)
         x += w + 1
@@ -271,9 +282,15 @@ def kit_wing(b, side, kid):
         cx, cy = all_mid[r].pop(0)
         prop(n, cx, cy)
     order_ = [s for row in zip(*[sl + [None] * 40 for sl in all_slots]) for s in row if s]      # round the rooms in turn
+    spare = [m for row in zip(*[ml + [None] * 40 for ml in all_mid]) for m in row if m]
+    spare += [m for row in zip(*[ml + [None] * 40 for ml in all_extra]) for m in row if m]
     for n in small:
-        (cx, cy), wl = order_.pop(0)
-        prop(n, cx, cy, wl)
+        if order_:
+            (cx, cy), wl = order_.pop(0)
+            prop(n, cx, cy, wl)
+        elif spare:                                  # more pieces than its walls hold (the Asylum): some stand out in the rooms
+            cx, cy = spare.pop(0)
+            prop(n, cx, cy)
     return x0, y0, order_
 
 
@@ -284,6 +301,8 @@ for i, what in enumerate(order):
     x0, y0 = wing_x(side), band_y(b)
     if what in LATER:
         later[what] = (b, side)                   # the Fittings, Grand Architecture, the slant, Aftermath, Curios: below
+    elif what.endswith('+') and what[:-1] in KITS:
+        kit_wing(b, side, what[:-1], more=True)
     elif what in KITS:
         _, _, left = kit_wing(b, side, what)
         if what == 'hightech':

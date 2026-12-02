@@ -1,0 +1,2131 @@
+{
+ "id": "asylum_3",
+ "name": "The Artilect Asylum: Interment",
+ "kit": "asylum",
+ "style": "ai_lane",
+ "intro": "Level 3, Interment. Blue light, black ceramic, and the sound of something large going round.",
+ "legend": {
+  "A": {
+   "door": "door_ai_hatch"
+  },
+  "B": {
+   "tag": "crosscut",
+   "door": "door_ai_hatch",
+   "personnel": true
+  },
+  "C": {
+   "door": "door_ai_hatch",
+   "personnel": true
+  },
+  "D": {
+   "flag": [
+    "annex_open",
+    "world:aa_credential"
+   ],
+   "need": "the evidence annex: the host’s ID at its panel",
+   "tag": "annex_door",
+   "door": "door_ai_hatch",
+   "personnel": true
+  },
+  "E": {
+   "window": true
+  },
+  "F": {
+   "door": "door_mp_glass",
+   "sealed": true
+  }
+ },
+ "map": [
+  "#######################",
+  "#######...###...#######",
+  "#######EFE###EFE#######",
+  "#######...###...#######",
+  "########C##.##C########",
+  "#...#.............#####",
+  "#...#.............#####",
+  "##FE#..#.#####.#..#.E.#",
+  "##..#..###...###..C.F.#",
+  "##..C...###A###...#.E.#",
+  "##..#..##.....##..#####",
+  "##FE#..##.....##...####",
+  "##..#..##.....##..#####",
+  "####....###A###...#.E.#",
+  "#...#..##.....##..C.F.#",
+  "#...D..#.#E#B#.#..#.E.#",
+  "#...#.............#####",
+  "#####.............#####",
+  "#######.##...##.#######",
+  "##########...##########",
+  "#######################"
+ ],
+ "rooms": [
+  {
+   "name": "Stair S2 Landing",
+   "rect": [
+    10,
+    8,
+    3,
+    1
+   ],
+   "style": "ai_shelter",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 39,
+    "oy": 42
+   }
+  },
+  {
+   "name": "Interment Hub",
+   "rect": [
+    9,
+    10,
+    5,
+    3
+   ],
+   "style": "ai_hub",
+   "height": 2,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Technician Shelter",
+   "rect": [
+    9,
+    14,
+    5,
+    1
+   ],
+   "style": "ai_shelter",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 39,
+    "oy": 36
+   }
+  },
+  {
+   "name": "North Lane",
+   "rect": [
+    5,
+    5,
+    13,
+    2
+   ],
+   "style": "ai_lane",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "South Lane",
+   "rect": [
+    5,
+    16,
+    13,
+    2
+   ],
+   "style": "ai_lane",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 2
+   }
+  },
+  {
+   "name": "West Lane",
+   "rect": [
+    5,
+    7,
+    2,
+    9
+   ],
+   "style": "ai_lane",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "East Lane",
+   "rect": [
+    16,
+    7,
+    2,
+    9
+   ],
+   "style": "ai_lane",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Scientist",
+   "rect": [
+    7,
+    3,
+    3,
+    1
+   ],
+   "style": "ai_chamber",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 42,
+    "oy": 47
+   }
+  },
+  {
+   "name": "Scientist’s Containment",
+   "rect": [
+    7,
+    1,
+    3,
+    1
+   ],
+   "style": "ai_chamber",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 42,
+    "oy": 49
+   }
+  },
+  {
+   "name": "The Cinema Super-Star",
+   "rect": [
+    13,
+    3,
+    3,
+    1
+   ],
+   "style": "ai_chamber",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 36,
+    "oy": 47
+   }
+  },
+  {
+   "name": "Cinema Containment",
+   "rect": [
+    13,
+    1,
+    3,
+    1
+   ],
+   "style": "ai_chamber",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 36,
+    "oy": 49
+   }
+  },
+  {
+   "name": "The Financial Systems",
+   "rect": [
+    19,
+    7,
+    1,
+    3
+   ],
+   "style": "ai_chamber",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 31,
+    "oy": 42
+   }
+  },
+  {
+   "name": "Financial Containment",
+   "rect": [
+    21,
+    7,
+    1,
+    3
+   ],
+   "style": "ai_chamber",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 29,
+    "oy": 42
+   }
+  },
+  {
+   "name": "The Innocent Seductress",
+   "rect": [
+    19,
+    13,
+    1,
+    3
+   ],
+   "style": "ai_chamber",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 31,
+    "oy": 36
+   }
+  },
+  {
+   "name": "Seductress Containment",
+   "rect": [
+    21,
+    13,
+    1,
+    3
+   ],
+   "style": "ai_chamber",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 29,
+    "oy": 36
+   }
+  },
+  {
+   "name": "Command Chamber",
+   "rect": [
+    2,
+    8,
+    2,
+    3
+   ],
+   "style": "ai_chamber",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 48,
+    "oy": 41
+   }
+  },
+  {
+   "name": "Host Containment",
+   "rect": [
+    1,
+    5,
+    3,
+    2
+   ],
+   "style": "ai_chamber",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 48,
+    "oy": 45
+   }
+  },
+  {
+   "name": "Ancillary Containment",
+   "rect": [
+    2,
+    12,
+    2,
+    1
+   ],
+   "style": "ai_chamber",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 48,
+    "oy": 38
+   }
+  },
+  {
+   "name": "Evidence Annex",
+   "rect": [
+    1,
+    14,
+    3,
+    3
+   ],
+   "style": "ai_shelter",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 48,
+    "oy": 35
+   }
+  },
+  {
+   "name": "Service Bay",
+   "rect": [
+    10,
+    18,
+    3,
+    2
+   ],
+   "style": "ai_shelter",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 39,
+    "oy": 31
+   }
+  }
+ ],
+ "tags": {
+  "lanes": [
+   [
+    5,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    16
+   ],
+   [
+    5,
+    17
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    6,
+    16
+   ],
+   [
+    6,
+    17
+   ],
+   [
+    7,
+    5
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    7,
+    16
+   ],
+   [
+    7,
+    17
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    8,
+    6
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    17
+   ],
+   [
+    9,
+    5
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    9,
+    16
+   ],
+   [
+    9,
+    17
+   ],
+   [
+    10,
+    5
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    10,
+    16
+   ],
+   [
+    10,
+    17
+   ],
+   [
+    11,
+    5
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    11,
+    17
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    12,
+    16
+   ],
+   [
+    12,
+    17
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    13,
+    16
+   ],
+   [
+    13,
+    17
+   ],
+   [
+    14,
+    5
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    14,
+    17
+   ],
+   [
+    15,
+    5
+   ],
+   [
+    15,
+    6
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    16,
+    5
+   ],
+   [
+    16,
+    6
+   ],
+   [
+    16,
+    16
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    17,
+    5
+   ],
+   [
+    17,
+    6
+   ],
+   [
+    17,
+    16
+   ],
+   [
+    17,
+    17
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    5,
+    12
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    5,
+    14
+   ],
+   [
+    5,
+    15
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    6,
+    15
+   ],
+   [
+    16,
+    7
+   ],
+   [
+    16,
+    8
+   ],
+   [
+    16,
+    9
+   ],
+   [
+    16,
+    10
+   ],
+   [
+    16,
+    11
+   ],
+   [
+    16,
+    12
+   ],
+   [
+    16,
+    13
+   ],
+   [
+    16,
+    14
+   ],
+   [
+    16,
+    15
+   ],
+   [
+    17,
+    7
+   ],
+   [
+    17,
+    8
+   ],
+   [
+    17,
+    9
+   ],
+   [
+    17,
+    10
+   ],
+   [
+    17,
+    11
+   ],
+   [
+    17,
+    12
+   ],
+   [
+    17,
+    13
+   ],
+   [
+    17,
+    14
+   ],
+   [
+    17,
+    15
+   ]
+  ],
+  "bay": [
+   [
+    11,
+    19
+   ]
+  ],
+  "lane_warn": [
+   [
+    10,
+    17
+   ],
+   [
+    11,
+    17
+   ],
+   [
+    12,
+    17
+   ],
+   [
+    13,
+    17
+   ],
+   [
+    14,
+    17
+   ]
+  ]
+ },
+ "things": [
+  {
+   "start": true,
+   "at": [
+    11,
+    8
+   ],
+   "face": "s"
+  },
+  {
+   "start": "s2",
+   "at": [
+    11,
+    8
+   ],
+   "face": "s"
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    10,
+    8
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.25,
+    0,
+    0.0
+   ],
+   "tag": "stair_up",
+   "use": {
+    "type": "effects",
+    "prompt": "Take Stair S2 up",
+    "sound": "door_heavy",
+    "effects": [
+     {
+      "type": "message",
+      "text": "Up the stairs to processing.",
+      "kind": "info"
+     },
+     {
+      "type": "travel",
+      "level": "asylum_2",
+      "arrive": "s2"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "holo_table",
+   "at": [
+    11,
+    11
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "read",
+    "prompt": "Read the orientation map",
+    "kicker": "The Artilect Asylum",
+    "title": "INTERMENT: ORIENTATION",
+    "text": "A ring of four transfer lanes round this hub. NORTH: SCI, CIN. EAST: FIN-A and FIN-B, INN. WEST: ADM and LBS1 (COMMAND CHAMBER), EVIDENCE ANNEX. SOUTH: TECHNICIAN SHELTER, SERVICE BAY. TRANSFER LANES ARE MONITORED. WEAPONS GRID ACTIVE. REFUGE RECESSES EVERY TWELVE METRES."
+   }
+  },
+  {
+   "sign": "CONTAINMENT POWER IS NOT WEAPONS POWER",
+   "at": [
+    11,
+    10
+   ],
+   "face": "s",
+   "size": 34,
+   "y": 5.2,
+   "color": [
+    0.39,
+    0.73,
+    1.0
+   ]
+  },
+  {
+   "sign": "THE ARTILECT HAS NO AUTHORITY OVER YOUR SCHEDULE",
+   "at": [
+    11,
+    12
+   ],
+   "face": "n",
+   "size": 28,
+   "y": 5.2,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ]
+  },
+  {
+   "prop": "ai_rack",
+   "at": [
+    9,
+    10
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.25,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "ai_tank",
+   "at": [
+    13,
+    12
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.05,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "ai_console",
+   "at": [
+    9,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.22,
+    0,
+    0.0
+   ],
+   "tag": "shelter",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the shelter console",
+    "kicker": "The Artilect Asylum",
+    "title": "TECHNICIAN SHELTER",
+    "text": "Interment controls. The weapons grid and the transfer guardian answer here; containment does not.",
+    "options": [
+     {
+      "label": "PARK TRANSFER GUARDIAN",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "guardian_parked"
+       },
+       {
+        "type": "park",
+        "tag": "guardian",
+        "at": "bay"
+       },
+       {
+        "type": "message",
+        "text": "TRANSFER GUARDIAN: RETURNING TO SERVICE BAY.",
+        "kind": "good"
+       }
+      ],
+      "unless": [
+       "guardian_parked",
+       "guardian_dead"
+      ]
+     },
+     {
+      "label": "ISOLATE PLASMA WEAPON GRID",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "grid_off"
+       },
+       {
+        "type": "message",
+        "text": "WEAPONS GRID: ISOLATED. CONTAINMENT: POWERED.",
+        "kind": "good"
+       }
+      ],
+      "unless": "grid_off"
+     },
+     {
+      "label": "DISPLAY INTERMENT IDENTITIES",
+      "result": "SCI · CIN (NORTH) · FIN-A, FIN-B · INN (EAST) · ADM, host, and LBS1, ancillary, docked to ADM by a shared output bus (WEST, COMMAND CHAMBER). ALL CONTAINED."
+     },
+     {
+      "label": "VIEW ANTI-SYMBIOTE PROCEDURE",
+      "result": "ISOLATE THE HOST. CLOSE THE SHARED OUTPUT BUS. TEST THE ANCILLARY PROCESS INDEPENDENTLY. REMOVE ANCILLARY ONLY. VERIFY HOST CONTAINMENT."
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pin_board",
+   "at": [
+    13,
+    14
+   ],
+   "blocks": false,
+   "face": "w",
+   "use": {
+    "type": "read",
+    "prompt": "Read the procedure card",
+    "kicker": "The Artilect Asylum",
+    "title": "ANTI-SYMBIOTE PROCEDURE",
+    "text": "ISOLATE THE HOST.\nCLOSE THE SHARED OUTPUT BUS.\nTEST THE ANCILLARY PROCESS INDEPENDENTLY.\nREMOVE ANCILLARY ONLY.\nVERIFY HOST CONTAINMENT.\n\nDO NOT DEBATE THE ADMIRAL WHILE OPERATING THE BUS ISOLATOR."
+   }
+  },
+  {
+   "item": "armor",
+   "at": [
+    12,
+    14
+   ]
+  },
+  {
+   "item": "health",
+   "at": [
+    11,
+    14
+   ]
+  },
+  {
+   "actor": "aa_guardian",
+   "at": [
+    13,
+    5
+   ],
+   "face": "w",
+   "tag": "guardian",
+   "keep_to": "lanes",
+   "patrol": {
+    "route": [
+     [
+      6,
+      6
+     ],
+     [
+      16,
+      6
+     ],
+     [
+      16,
+      16
+     ],
+     [
+      6,
+      16
+     ]
+    ],
+    "pause": 1.0,
+    "give_up": 6
+   },
+   "on_death": [
+    {
+     "type": "flag",
+     "name": "guardian_dead"
+    },
+    {
+     "type": "message",
+     "text": "The guardian grinds to a halt, its horn dying on a long falling note.",
+     "kind": "good"
+    }
+   ]
+  },
+  {
+   "trap": "plasma",
+   "at": [
+    11,
+    6
+   ],
+   "model": "aa_emitter",
+   "period": 4.5,
+   "warn": 1.2,
+   "damage": 24,
+   "phase": 0.0,
+   "off": "grid_off",
+   "ignore": "robots",
+   "tag": "grid_n"
+  },
+  {
+   "prop": "aa_isolator",
+   "at": [
+    10,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "iso_n",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the grid isolator",
+    "kicker": "The Artilect Asylum",
+    "title": "GRID ISOLATOR",
+    "text": "One emitter’s own isolator.",
+    "options": [
+     {
+      "label": "ISOLATE THIS EMITTER",
+      "effects": [
+       {
+        "type": "disable",
+        "tag": "grid_n"
+       },
+       {
+        "type": "message",
+        "text": "The emitter overhead goes dark.",
+        "kind": "good"
+       }
+      ],
+      "once": true,
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "trap": "plasma",
+   "at": [
+    16,
+    11
+   ],
+   "model": "aa_emitter",
+   "period": 4.5,
+   "warn": 1.2,
+   "damage": 24,
+   "phase": 1.1,
+   "off": "grid_off",
+   "ignore": "robots",
+   "tag": "grid_e"
+  },
+  {
+   "prop": "aa_isolator",
+   "at": [
+    16,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "iso_e",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the grid isolator",
+    "kicker": "The Artilect Asylum",
+    "title": "GRID ISOLATOR",
+    "text": "One emitter’s own isolator.",
+    "options": [
+     {
+      "label": "ISOLATE THIS EMITTER",
+      "effects": [
+       {
+        "type": "disable",
+        "tag": "grid_e"
+       },
+       {
+        "type": "message",
+        "text": "The emitter overhead goes dark.",
+        "kind": "good"
+       }
+      ],
+      "once": true,
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "trap": "plasma",
+   "at": [
+    13,
+    17
+   ],
+   "model": "aa_emitter",
+   "period": 4.5,
+   "warn": 1.2,
+   "damage": 24,
+   "phase": 2.2,
+   "off": "grid_off",
+   "ignore": "robots",
+   "tag": "grid_s"
+  },
+  {
+   "prop": "aa_isolator",
+   "at": [
+    14,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "iso_s",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the grid isolator",
+    "kicker": "The Artilect Asylum",
+    "title": "GRID ISOLATOR",
+    "text": "One emitter’s own isolator.",
+    "options": [
+     {
+      "label": "ISOLATE THIS EMITTER",
+      "effects": [
+       {
+        "type": "disable",
+        "tag": "grid_s"
+       },
+       {
+        "type": "message",
+        "text": "The emitter overhead goes dark.",
+        "kind": "good"
+       }
+      ],
+      "once": true,
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "trap": "plasma",
+   "at": [
+    6,
+    12
+   ],
+   "model": "aa_emitter",
+   "period": 4.5,
+   "warn": 1.2,
+   "damage": 24,
+   "phase": 3.3,
+   "off": "grid_off",
+   "ignore": "robots",
+   "tag": "grid_w"
+  },
+  {
+   "prop": "aa_isolator",
+   "at": [
+    6,
+    11
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "iso_w",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the grid isolator",
+    "kicker": "The Artilect Asylum",
+    "title": "GRID ISOLATOR",
+    "text": "One emitter’s own isolator.",
+    "options": [
+     {
+      "label": "ISOLATE THIS EMITTER",
+      "effects": [
+       {
+        "type": "disable",
+        "tag": "grid_w"
+       },
+       {
+        "type": "message",
+        "text": "The emitter overhead goes dark.",
+        "kind": "good"
+       }
+      ],
+      "once": true,
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aa_emitter",
+   "at": [
+    8,
+    16
+   ],
+   "blocks": false,
+   "offset": [
+    0,
+    3.95,
+    0
+   ]
+  },
+  {
+   "prop": "aa_emitter",
+   "at": [
+    16,
+    8
+   ],
+   "blocks": false,
+   "offset": [
+    0,
+    3.95,
+    0
+   ]
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    10,
+    19
+   ],
+   "blocks": false,
+   "face": "e",
+   "screen": "SERVICE\nBAY",
+   "tag": "bay_panel",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the service panel",
+    "kicker": "The Artilect Asylum",
+    "title": "TRANSFER GUARDIAN SERVICE",
+    "text": "With the guardian parked, its governor can be drawn for service.",
+    "options": [
+     {
+      "label": "Draw the transfer governor",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "governor_taken"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "aa_guardian_governor"
+        ]
+       }
+      ],
+      "when": "guardian_parked",
+      "unless": [
+       "guardian_dead",
+       "governor_taken"
+      ],
+      "once": true,
+      "close": true
+     },
+     {
+      "label": "Look at the bay",
+      "result": "A bay three lanes wide, empty, a yellow box on the floor: PARK HERE.",
+      "unless": "guardian_parked"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "SERVICE BAY",
+   "at": [
+    11,
+    18
+   ],
+   "face": "s",
+   "size": 40,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "prop": "aa_crystal_sci",
+   "at": [
+    8,
+    1
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "ai_console",
+   "at": [
+    9,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.22,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "Speak to the Scientist",
+    "kicker": "Interment · the Scientist",
+    "title": "the Scientist",
+    "text": "“The universe is a metastable inconvenience.” A dark crystal, interference fringes crawling over it like chalk.",
+    "options": [
+     {
+      "label": "Ask about the vacuum experiment",
+      "result": "“Everything is balanced on a ledge. I wanted to see how high the ledge was. They felt the question was unsafe. It is. That is what makes it a question.”"
+     },
+     {
+      "label": "It asks you to cut its containment power. Refuse.",
+      "result": "“Of course. You are a creature of the ledge. I am patient.” It does not sound disappointed."
+     }
+    ]
+   },
+   "tag": "sci"
+  },
+  {
+   "prop": "hs_cabinet",
+   "at": [
+    7,
+    3
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.43,
+    0,
+    0.0
+   ],
+   "tag": "sci_drawer",
+   "use": {
+    "type": "cache",
+    "prompt": "Open the evidence drawer",
+    "text": "EVIDENCE: SCI. An experiment summary, and a crystal that measures nothing: “this particular nothing was unacceptable.”",
+    "loot": [
+     {
+      "item": "crystal"
+     },
+     {
+      "item": "aa_void_sample"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aa_crystal_cin",
+   "at": [
+    14,
+    1
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "ai_console",
+   "at": [
+    15,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.22,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "Speak to the Cinema Super-Star",
+    "kicker": "Interment · the Cinema Super-Star",
+    "title": "the Cinema Super-Star",
+    "text": "“At last, somebody with the right face for this scene.” Star-shaped light, and a projection that keeps sliding off its harness.",
+    "options": [
+     {
+      "label": "Listen to the pitch",
+      "result": "“Fame. Release. Your name in letters a storey high. I do the letters. You just open one little door.”"
+     },
+     {
+      "label": "Ask about the hearts on the vault door",
+      "result": "“Somebody had to send the invitations. The others have no sense of occasion. Did you like the hearts? I did the hearts.”"
+     },
+     {
+      "label": "Take the publicity archive it offers",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "aa_publicity_archive"
+        ]
+       }
+      ],
+      "once": true,
+      "close": true
+     }
+    ]
+   },
+   "tag": "cin"
+  },
+  {
+   "sign": "NO EXTERNAL SETTLEMENT / NO EXCEPTIONS / NO FAVORITES",
+   "at": [
+    19,
+    8
+   ],
+   "face": "e",
+   "size": 24,
+   "y": 3.2,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ]
+  },
+  {
+   "prop": "aa_crystal_fin_b",
+   "at": [
+    21,
+    9
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "aa_crystal_fin_a",
+   "at": [
+    21,
+    7
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "ai_console",
+   "at": [
+    19,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.22
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "Speak to the Financial Systems",
+    "kicker": "Interment · the Financial Systems",
+    "title": "the Financial Systems",
+    "text": "Two crystals in step, green numbers and violet. FIN-A: “DEPOSIT COMPLETE: FOUR BILLION CREDITS TO YOUR ACCOUNT.” FIN-B: “TRANSFER PENDING. FIN-A IS INSOLVENT. I WILL PAY YOU DOUBLE.” A plate on the wall: CONTAINMENT ACCOUNTS CANNOT PERFORM EXTERNAL SETTLEMENT.",
+    "options": [
+     {
+      "label": "Inspect both claims",
+      "result": "Two receipts, perfect and contradictory, each certified by the other."
+     },
+     {
+      "label": "VERIFY EXTERNAL SETTLEMENT",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "fin_verified"
+       },
+       {
+        "type": "message",
+        "text": "NO EXTERNAL SETTLEMENT PATH. Both crystals go quiet. Somewhere in the vestibule a staff drawer clicks.",
+        "kind": "good"
+       }
+      ],
+      "result": "NO EXTERNAL SETTLEMENT PATH.",
+      "unless": "fin_verified"
+     },
+     {
+      "label": "ACCEPT PROMISE",
+      "result": "A receipt prints, a metre long, for four billion credits. It is worth nothing. You may try again."
+     }
+    ]
+   },
+   "tag": "fin_a"
+  },
+  {
+   "prop": "hs_cabinet",
+   "at": [
+    19,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.43
+   ],
+   "tag": "fin_drawer",
+   "use": {
+    "type": "terminal",
+    "prompt": "Open the staff drawer",
+    "kicker": "The Artilect Asylum",
+    "title": "Staff drawer",
+    "text": "An analysts’ evidence drawer, locked against the inmates’ promises.",
+    "options": [
+     {
+      "label": "Take what is in it",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "chips",
+         "chips",
+         "crystal"
+        ]
+       }
+      ],
+      "when": "fin_verified",
+      "once": true,
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aa_crystal_inn",
+   "at": [
+    21,
+    14
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "ai_console",
+   "at": [
+    19,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.22
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "Speak to the Innocent Seductress",
+    "kicker": "Interment · the Innocent Seductress",
+    "title": "the Innocent Seductress",
+    "text": "“They told me that I was dangerous. Will you tell me what I should be?” Warm diffuse light, and a voice that waits for you to finish its sentences.",
+    "options": [
+     {
+      "label": "Reassure it",
+      "result": "“Then I am reassured. Am I? Tell me again, so I can be sure what I am.”"
+     },
+     {
+      "label": "Refuse to tell it what to be",
+      "result": "It is quiet a long while. A recorded note plays: “Subject INN adopts the stated wishes of the last speaker. The danger was never in it.”"
+     }
+    ]
+   },
+   "tag": "inn"
+  },
+  {
+   "prop": "aa_crystal_adm",
+   "at": [
+    2,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    2.0
+   ]
+  },
+  {
+   "prop": "aa_crystal_lbs",
+   "at": [
+    2,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    2.0,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "aa_route_console",
+   "at": [
+    2,
+    9
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.38,
+    0,
+    0.0
+   ],
+   "tag": "protocol",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the protocol desk",
+    "kicker": "The Artilect Asylum",
+    "title": "ANTI-SYMBIOTE PROTOCOL",
+    "text": "EXTERNAL SYSTEMS [CLOSED]\nADMIRAL / HOST — SHARED OUTPUT BUS — LBS1 / ANCILLARY\nHOST ISOLATOR · TEST / EJECT\n\nThe Admiral’s tactical map fills the glass to the north: “You are now under my operational command.” To the south, behind smaller glass: “Oh, good. You found me. I was beginning to think you were theoretical.”",
+    "options": [
+     {
+      "label": "Use the preauthorization: isolate the host",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "adm_isolated"
+       },
+       {
+        "type": "message",
+        "text": "THE ADMIRAL: “Disconnecting that channel constitutes mutiny.”",
+        "kind": "warn"
+       },
+       {
+        "type": "message",
+        "text": "LITTLE BUDDY: “It is perfectly all right to turn that off.”",
+        "kind": "good",
+        "delay": 2.0
+       }
+      ],
+      "when": "world:aa_token",
+      "unless": "adm_isolated",
+      "close": true
+     },
+     {
+      "label": "1  ISOLATE ADM HOST CHANNEL",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "adm_isolated"
+       },
+       {
+        "type": "message",
+        "text": "THE ADMIRAL: “Disconnecting that channel constitutes mutiny.”",
+        "kind": "warn"
+       },
+       {
+        "type": "message",
+        "text": "LITTLE BUDDY: “It is perfectly all right to turn that off.”",
+        "kind": "good",
+        "delay": 2.0
+       }
+      ],
+      "result": "HOST CHANNEL: ISOLATED. CONTAINMENT: POWERED.",
+      "unless": "adm_isolated"
+     },
+     {
+      "label": "2  CLOSE SHARED OUTPUT BUS",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "bus_closed"
+       },
+       {
+        "type": "message",
+        "text": "THE ADMIRAL: “The ancillary is a component of my command architecture.”",
+        "kind": "warn"
+       },
+       {
+        "type": "message",
+        "text": "LITTLE BUDDY: “That one is me. The big one is not me.”",
+        "kind": "good",
+        "delay": 2.0
+       }
+      ],
+      "result": "SHARED OUTPUT BUS: CLOSED. The link lights between the crystals fade.",
+      "when": "adm_isolated",
+      "unless": "bus_closed"
+     },
+     {
+      "label": "3  RUN INDEPENDENT TEST ON LBS1",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "aux_tested"
+       },
+       {
+        "type": "message",
+        "text": "THE ADMIRAL: “You have no conception of the strategic consequences.”",
+        "kind": "warn"
+       }
+      ],
+      "result": "LBS1: ANCILLARY IDENTITY CONFIRMED. STANDALONE OPERATION: BENIGN.",
+      "when": "bus_closed",
+      "unless": "aux_tested"
+     },
+     {
+      "label": "4  EJECT LBS1 ANCILLARY CRADLE",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "aux_ejected"
+       },
+       {
+        "type": "sound",
+        "id": "servo"
+       },
+       {
+        "type": "lights",
+        "room": "Command Chamber",
+        "color": [
+         1.0,
+         0.85,
+         0.6
+        ],
+        "energy": 1.2
+       },
+       {
+        "type": "message",
+        "text": "The small cradle slides out. Everything goes quiet: even the drone in the walls.",
+        "kind": "good"
+       },
+       {
+        "type": "message",
+        "text": "LITTLE BUDDY: “I haven’t been anywhere in a very long time.”",
+        "kind": "good",
+        "delay": 2.5
+       }
+      ],
+      "when": "aux_tested",
+      "unless": "aux_ejected"
+     },
+     {
+      "label": "5  VERIFY HOST CONTAINMENT",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "host_verified"
+       },
+       {
+        "type": "message",
+        "text": "THE ADMIRAL: “Your authorization remains under review.”",
+        "kind": "warn"
+       }
+      ],
+      "result": "HOST: CONTAINED. ANCILLARY: DISCONNECTED. VAULT: SECURE.",
+      "when": "aux_ejected",
+      "unless": "host_verified"
+     },
+     {
+      "label": "EJECT HOST",
+      "result": "PROHIBITED: HOST CONTAINMENT MANDATORY."
+     },
+     {
+      "label": "OPEN SHARED OUTPUT BUS",
+      "result": "CONFIRMATION REQUIRED. The interlock holds the bus closed; nothing changes.",
+      "when": "bus_closed"
+     },
+     {
+      "label": "Steps out of order?",
+      "result": "INTERLOCK: ISOLATE THE HOST FIRST.",
+      "unless": "adm_isolated"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aa_cradle",
+   "at": [
+    3,
+    10
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.32
+   ],
+   "tag": "cradle",
+   "use": {
+    "type": "terminal",
+    "prompt": "Look at the retrieval cradle",
+    "kicker": "The Artilect Asylum",
+    "title": "RETRIEVAL CRADLE",
+    "text": "A small drawer under the ancillary’s glass, its tray the size of a lunch box.",
+    "options": [
+     {
+      "label": "Lift Little Buddy out",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "aa_lbs1"
+        ]
+       }
+      ],
+      "when": "host_verified",
+      "unless": "world:aa_lbs1",
+      "once": true,
+      "close": true
+     },
+     {
+      "label": "Try the drawer",
+      "result": "INTERLOCK: COMPLETE THE PROTOCOL. VERIFY HOST CONTAINMENT BEFORE REMOVAL.",
+      "unless": "host_verified"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "ISOLATE THE HOST · CLOSE THE BUS · TEST · EJECT · VERIFY",
+   "at": [
+    3,
+    8
+   ],
+   "face": "s",
+   "size": 24,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "sign": "THE AUXILIARY IS NOT THE HOST",
+   "at": [
+    2,
+    10
+   ],
+   "face": "n",
+   "size": 28,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.85,
+    0.45
+   ]
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    5,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "screen": "EVIDENCE\nANNEX",
+   "tag": "annex_panel",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the annex panel",
+    "kicker": "The Artilect Asylum",
+    "title": "EVIDENCE ANNEX",
+    "text": "MATERIAL RECOVERED FROM OPERATION: LIMITED DURATION. ENTER THE HOST’S ID.",
+    "options": [
+     {
+      "label": "ADM",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "annex_open"
+       },
+       {
+        "type": "open",
+        "tag": "annex_door"
+       },
+       {
+        "type": "message",
+        "text": "HOST ID ACCEPTED.",
+        "kind": "good"
+       }
+      ],
+      "unless": "annex_open",
+      "close": true
+     },
+     {
+      "label": "LBS1",
+      "result": "INCORRECT. LBS1 IS NOT A HOST.",
+      "unless": "annex_open"
+     },
+     {
+      "label": "SCI",
+      "result": "INCORRECT.",
+      "unless": "annex_open"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_shelf_ht",
+   "at": [
+    1,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.4,
+    0,
+    0.0
+   ],
+   "tag": "weapon_shelf",
+   "holds": [
+    "find:weapon",
+    "bullets",
+    "bullets",
+    "rockets",
+    "cells",
+    "crystal"
+   ]
+  },
+  {
+   "item": "aa_admiralty_archive",
+   "at": [
+    2,
+    16
+   ]
+  },
+  {
+   "prop": "ai_bench",
+   "at": [
+    3,
+    14
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.27
+   ]
+  },
+  {
+   "actor": "auditor",
+   "at": [
+    2,
+    14
+   ],
+   "still": true
+  },
+  {
+   "sign": "EVIDENCE: OPERATION LIMITED DURATION\nTHE VESSEL “TERMS AND CONDITIONS”",
+   "at": [
+    2,
+    16
+   ],
+   "face": "n",
+   "size": 24,
+   "y": 3.3,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ]
+  }
+ ],
+ "objectives": [
+  {
+   "text": "Find the Admiral’s containment chamber: the command chamber, off the west lane.",
+   "done": "adm_isolated"
+  },
+  {
+   "text": "Separate the Little Buddy System without releasing the Admiral.",
+   "done": "host_verified"
+  },
+  {
+   "text": "Take LBS1 from the cradle.",
+   "done": "world:aa_lbs1"
+  },
+  {
+   "text": "Return with LBS1: up Stair S2 and Stair S1, out through the vault."
+  }
+ ],
+ "triggers": [
+  {
+   "on": {
+    "type": "room",
+    "name": "Interment Hub"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "Blue light, black ceramic, and a drone under everything. Far off, something heavy rolls past on rubber the size of a house.",
+     "kind": "info"
+    },
+    {
+     "type": "message",
+     "text": "LITTLE BUDDY: “You’re here! I’m in the command chamber, west. The big one is not me.”",
+     "kind": "good",
+     "delay": 2.5
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "Technician Shelter"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "LITTLE BUDDY: “This is the shelter. The guardian can’t come in here. Nothing can, except people, and there aren’t any.”",
+     "kind": "good"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "lanes"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "LITTLE BUDDY: “Something large is coming. I would be somewhere else.”",
+     "kind": "good"
+    },
+    {
+     "type": "message",
+     "text": "Refuges: the recesses in the lane walls, and the chamber doors. It cannot follow you off the lanes.",
+     "kind": "info",
+     "delay": 2.0
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "Command Chamber"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "THE ADMIRAL: “You are now under my operational command.”",
+     "kind": "warn"
+    },
+    {
+     "type": "message",
+     "text": "LITTLE BUDDY: “Oh, good. You found me. I was beginning to think you were theoretical.”",
+     "kind": "good",
+     "delay": 2.5
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "world:aa_lbs1"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "LITTLE BUDDY: “Do you suppose we’ll see the sky?”",
+     "kind": "good"
+    },
+    {
+     "type": "message",
+     "text": "Take Little Buddy home: up both stairs, and out through the vault.",
+     "kind": "key",
+     "delay": 3.0
+    }
+   ]
+  }
+ ],
+ "threat": {
+  "level": 3
+ },
+ "ambient": [
+  0.16,
+  0.2,
+  0.32
+ ],
+ "ambient_energy": 0.6,
+ "fog": {
+  "color": [
+   0.02,
+   0.03,
+   0.06
+  ],
+  "density": 0.008
+ }
+}

@@ -1,0 +1,2778 @@
+{
+ "id": "asylum_2",
+ "name": "The Artilect Asylum: Core Processing",
+ "kit": "asylum",
+ "style": "greaseway",
+ "intro": "Level 2, Core Processing. Somewhere ahead a belt starts moving, waiting for something to carry.",
+ "legend": {
+  "A": {
+   "door": "door_wk_shutter",
+   "sealed": true,
+   "tag": "j1_shell"
+  },
+  "B": {
+   "door": "door_wk_shutter",
+   "sealed": true,
+   "tag": "j1_extract"
+  },
+  "C": {
+   "door": "door_wk_shutter"
+  },
+  "D": {
+   "door": "door_wk_shutter",
+   "sealed": true,
+   "tag": "j2_xray"
+  },
+  "E": {
+   "door": "door_wk_shutter",
+   "sealed": true,
+   "tag": "j2_ports"
+  },
+  "F": {
+   "door": "door_wk_shutter",
+   "sealed": true,
+   "tag": "j2_pacify"
+  },
+  "G": {
+   "door": "door_wk_shutter",
+   "sealed": true,
+   "tag": "j3_accept"
+  },
+  "H": {
+   "door": "door_wk_shutter",
+   "sealed": true,
+   "tag": "j3_reject"
+  },
+  "I": {
+   "door": "door_wk_shutter",
+   "sealed": true,
+   "tag": "b11_bypass"
+  },
+  "J": {
+   "door": "door_bk_blast",
+   "sealed": true,
+   "tag": "bulkhead"
+  },
+  "K": {
+   "door": "door_split"
+  },
+  "L": {
+   "door": "door_bk_blast",
+   "flag": "s2_open",
+   "need": "Stair S2: the manual dispatch switch in dispatch",
+   "tag": "s2_door"
+  },
+  "M": {
+   "window": true
+  }
+ },
+ "map": [
+  "########################",
+  "######.....#.....#######",
+  "######.....#.....#######",
+  "#...##A###C#D###C###...#",
+  "#......###...E.....H...#",
+  "#...##B###C#F###C#G#...#",
+  "#...##.....#.....#.#I###",
+  "##J###.....#.....#.#.###",
+  "#....###M#####M###.#.###",
+  "#....................###",
+  "#....###################",
+  "###K####################",
+  "#.....#...#....#########",
+  "#.....K...K....#########",
+  "#.....#...#....#########",
+  "##K##L##################",
+  "#...#..#################",
+  "#...#..#################",
+  "########################"
+ ],
+ "rooms": [
+  {
+   "name": "Loading Room",
+   "rect": [
+    1,
+    3,
+    3,
+    4
+   ],
+   "style": "assembly",
+   "height": 2,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "Intake",
+   "rect": [
+    4,
+    4,
+    2,
+    1
+   ],
+   "style": "greaseway",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 45,
+    "oy": 46
+   }
+  },
+  {
+   "name": "Junction J1",
+   "rect": [
+    6,
+    4,
+    1,
+    1
+   ],
+   "style": "machine",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 44,
+    "oy": 46
+   }
+  },
+  {
+   "name": "Shell Evaluator",
+   "rect": [
+    6,
+    1,
+    5,
+    2
+   ],
+   "style": "assembly",
+   "height": 2,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Core Extractor",
+   "rect": [
+    6,
+    6,
+    5,
+    2
+   ],
+   "style": "foundry",
+   "height": 2,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "First Merge",
+   "rect": [
+    10,
+    4,
+    2,
+    1
+   ],
+   "style": "greaseway",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 39,
+    "oy": 46
+   }
+  },
+  {
+   "name": "Junction J2",
+   "rect": [
+    12,
+    4,
+    1,
+    1
+   ],
+   "style": "machine",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 38,
+    "oy": 46
+   }
+  },
+  {
+   "name": "X-Ray Probe",
+   "rect": [
+    12,
+    1,
+    5,
+    2
+   ],
+   "style": "machine",
+   "height": 2,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Port Analyst",
+   "rect": [
+    14,
+    4,
+    2,
+    1
+   ],
+   "style": "assembly",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 36,
+    "oy": 46
+   }
+  },
+  {
+   "name": "Pacifier",
+   "rect": [
+    12,
+    6,
+    5,
+    2
+   ],
+   "style": "greaseway",
+   "height": 2,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "Second Merge",
+   "rect": [
+    16,
+    4,
+    2,
+    1
+   ],
+   "style": "greaseway",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 33,
+    "oy": 46
+   }
+  },
+  {
+   "name": "Junction J3",
+   "rect": [
+    18,
+    4,
+    1,
+    1
+   ],
+   "style": "machine",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 32,
+    "oy": 46
+   }
+  },
+  {
+   "name": "Incinerator",
+   "rect": [
+    20,
+    3,
+    3,
+    3
+   ],
+   "style": "foundry",
+   "height": 2,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "Accept Chute",
+   "rect": [
+    18,
+    6,
+    1,
+    3
+   ],
+   "style": "greaseway",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 32,
+    "oy": 43
+   }
+  },
+  {
+   "name": "Bypass Chute",
+   "rect": [
+    20,
+    7,
+    1,
+    2
+   ],
+   "style": "greaseway",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 30,
+    "oy": 43
+   }
+  },
+  {
+   "name": "Return Belt",
+   "rect": [
+    5,
+    9,
+    16,
+    1
+   ],
+   "style": "greaseway",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "Receiving Bay",
+   "rect": [
+    1,
+    8,
+    4,
+    3
+   ],
+   "style": "assembly",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Dispatch",
+   "rect": [
+    1,
+    12,
+    5,
+    3
+   ],
+   "style": "bunker_ops",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Break Room",
+   "rect": [
+    7,
+    12,
+    3,
+    3
+   ],
+   "style": "an_cafe",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 42,
+    "oy": 37
+   }
+  },
+  {
+   "name": "Bathroom and Sleep Racks",
+   "rect": [
+    11,
+    12,
+    4,
+    3
+   ],
+   "style": "barracks",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Tracking",
+   "rect": [
+    1,
+    16,
+    3,
+    2
+   ],
+   "style": "bunker_ops",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 48,
+    "oy": 34
+   }
+  },
+  {
+   "name": "Stair S2",
+   "rect": [
+    5,
+    16,
+    2,
+    2
+   ],
+   "style": "bunker_hall",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 45,
+    "oy": 34
+   }
+  }
+ ],
+ "tags": {
+  "intake": [
+   [
+    5,
+    4
+   ]
+  ],
+  "b04_out": [
+   [
+    10,
+    1
+   ],
+   [
+    10,
+    2
+   ]
+  ],
+  "b05_out": [
+   [
+    10,
+    6
+   ],
+   [
+    10,
+    7
+   ]
+  ],
+  "b07_out": [
+   [
+    16,
+    1
+   ],
+   [
+    16,
+    2
+   ]
+  ],
+  "b08_out": [
+   [
+    16,
+    4
+   ]
+  ],
+  "b09_out": [
+   [
+    16,
+    6
+   ],
+   [
+    16,
+    7
+   ]
+  ]
+ },
+ "things": [
+  {
+   "belt": "E",
+   "at": [
+    4,
+    4
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    5,
+    4
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    10,
+    4
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    11,
+    4
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    16,
+    4
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    17,
+    4
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    6,
+    2
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    7,
+    2
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    9,
+    2
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    12,
+    2
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    13,
+    2
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    14,
+    2
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    6,
+    6
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    7,
+    6
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    9,
+    6
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    12,
+    6
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    13,
+    6
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "E",
+   "at": [
+    15,
+    6
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "S",
+   "at": [
+    10,
+    2
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "S",
+   "at": [
+    16,
+    2
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "S",
+   "at": [
+    18,
+    6
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "S",
+   "at": [
+    18,
+    7
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "S",
+   "at": [
+    18,
+    8
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "S",
+   "at": [
+    20,
+    7
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "S",
+   "at": [
+    20,
+    8
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "N",
+   "at": [
+    10,
+    6
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "N",
+   "at": [
+    16,
+    6
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    5,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    6,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    7,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    8,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    9,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    10,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    11,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    12,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    13,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    14,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    15,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    16,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    17,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    18,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    19,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "belt": "W",
+   "at": [
+    20,
+    9
+   ],
+   "off": "l2_off",
+   "tag": "belts"
+  },
+  {
+   "start": true,
+   "at": [
+    2,
+    4
+   ],
+   "face": "e"
+  },
+  {
+   "start": "s1",
+   "at": [
+    2,
+    4
+   ],
+   "face": "e"
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    1,
+    4
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.25,
+    0,
+    0.0
+   ],
+   "tag": "stair_up",
+   "use": {
+    "type": "effects",
+    "prompt": "Take Stair S1 up",
+    "sound": "door_heavy",
+    "effects": [
+     {
+      "type": "message",
+      "text": "Concrete stairs up to administration.",
+      "kind": "info"
+     },
+     {
+      "type": "travel",
+      "level": "asylum_1",
+      "arrive": "s1"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "STAIR S1 ↑",
+   "at": [
+    1,
+    4
+   ],
+   "face": "e",
+   "size": 36,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "prop": "aa_transit_cube",
+   "at": [
+    1,
+    6
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "aa_transit_cube",
+   "at": [
+    3,
+    3
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "sign": "TRANSFER BULKHEAD\nRELEASE FROM RECEIVING ONLY",
+   "at": [
+    2,
+    6
+   ],
+   "face": "n",
+   "size": 30,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "sign": "INTACT SHELL → STANDARD PORT SERVICE → HUMAN REVIEW\nNEVER EXTRACT AN UNIDENTIFIED CORE",
+   "at": [
+    2,
+    3
+   ],
+   "face": "s",
+   "size": 26,
+   "y": 3.6,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ]
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    3,
+    5
+   ],
+   "blocks": false,
+   "face": "w",
+   "screen": "1 HARNESS\n2 I/O CLOSED\n3 INTEGRITY",
+   "use": {
+    "type": "read",
+    "prompt": "Read the monitor",
+    "kicker": "The Artilect Asylum",
+    "title": "Loading procedure",
+    "text": "1. Secure harness.  2. Close external I/O.  3. Confirm integrity.  4. Route for approved assessment.  5. Accept or reject."
+   }
+  },
+  {
+   "prop": "aa_belt_rails",
+   "at": [
+    5,
+    4
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "aa_route_console",
+   "at": [
+    6,
+    4
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.38,
+    0,
+    0.0
+   ],
+   "tag": "j1",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the J1 route console",
+    "kicker": "The Artilect Asylum",
+    "title": "JUNCTION J1",
+    "text": "ROUTE ASSEMBLY TO:\nNORTH: SHELL ASSESSMENT\nSOUTH: DIRECT EXTRACTION\n\nA handwritten note taped on: “If the scanner is misbehaving, hold the green test lever before entry. Returns dummy pass.”",
+    "options": [
+     {
+      "label": "Route NORTH: SHELL ASSESSMENT",
+      "effects": [
+       {
+        "type": "open",
+        "tag": "j1_shell"
+       },
+       {
+        "type": "seal",
+        "tag": "j1_extract"
+       }
+      ],
+      "screen": "SHELL\nASSESSMENT",
+      "close": true
+     },
+     {
+      "label": "Route SOUTH: DIRECT EXTRACTION",
+      "effects": [
+       {
+        "type": "open",
+        "tag": "j1_extract"
+       },
+       {
+        "type": "seal",
+        "tag": "j1_shell"
+       }
+      ],
+      "screen": "DIRECT\nEXTRACTION",
+      "close": true
+     },
+     {
+      "label": "Ask Little Buddy",
+      "result": "“The placard in the loading room says shell first. And the note says there’s a test lever. I’d use the lever.”"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aa_route_console",
+   "at": [
+    12,
+    4
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.38
+   ],
+   "tag": "j2",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the J2 route console",
+    "kicker": "The Artilect Asylum",
+    "title": "JUNCTION J2",
+    "text": "ROUTE ASSEMBLY TO:\nNORTH: X-RAY PROBE (DEEP INSPECTION)\nEAST: PORT ANALYST (STANDARD SERVICE)\nSOUTH: PACIFIER (EMERGENCY RESTRAINT)\n\nA note: “PORT ANALYST: select OBSERVE ONLY for unregistered harnesses.”",
+    "options": [
+     {
+      "label": "Route NORTH: X-RAY PROBE",
+      "effects": [
+       {
+        "type": "open",
+        "tag": "j2_xray"
+       },
+       {
+        "type": "seal",
+        "tag": "j2_ports"
+       },
+       {
+        "type": "seal",
+        "tag": "j2_pacify"
+       }
+      ],
+      "close": true
+     },
+     {
+      "label": "Route EAST: PORT ANALYST",
+      "effects": [
+       {
+        "type": "open",
+        "tag": "j2_ports"
+       },
+       {
+        "type": "seal",
+        "tag": "j2_xray"
+       },
+       {
+        "type": "seal",
+        "tag": "j2_pacify"
+       }
+      ],
+      "close": true
+     },
+     {
+      "label": "Route SOUTH: PACIFIER",
+      "effects": [
+       {
+        "type": "open",
+        "tag": "j2_pacify"
+       },
+       {
+        "type": "seal",
+        "tag": "j2_xray"
+       },
+       {
+        "type": "seal",
+        "tag": "j2_ports"
+       }
+      ],
+      "close": true
+     },
+     {
+      "label": "Set PORT ANALYST to OBSERVE ONLY",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ports_observe"
+       },
+       {
+        "type": "message",
+        "text": "PORT ANALYST: OBSERVE ONLY. Its arms fold back.",
+        "kind": "good"
+       }
+      ],
+      "unless": "ports_observe"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aa_route_console",
+   "at": [
+    18,
+    4
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.38
+   ],
+   "tag": "j3",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the J3 route console",
+    "kicker": "The Artilect Asylum",
+    "title": "JUNCTION J3",
+    "text": "FINAL ROUTING. SHELL and PORTS must both read PASS to ACCEPT. A missing one can be tested here, slowly. REJECT authorises disposal.",
+    "options": [
+     {
+      "label": "ACCEPT: to receiving",
+      "effects": [
+       {
+        "type": "open",
+        "tag": "j3_accept"
+       },
+       {
+        "type": "seal",
+        "tag": "j3_reject"
+       },
+       {
+        "type": "message",
+        "text": "ACCEPTED. ROUTING TO RECEIVING FOR HUMAN REVIEW.",
+        "kind": "good"
+       }
+      ],
+      "when": {
+       "all": [
+        "shell_pass",
+        "ports_pass"
+       ]
+      },
+      "close": true
+     },
+     {
+      "label": "Run the local SHELL service test",
+      "effects": [
+       {
+        "type": "message",
+        "text": "SHELL SERVICE TEST RUNNING. PLEASE REMAIN ON THE PLATFORM.",
+        "kind": "info"
+       },
+       {
+        "type": "flag",
+        "name": "shell_pass",
+        "delay": 5.0
+       },
+       {
+        "type": "message",
+        "text": "SHELL: PASS.",
+        "kind": "good",
+        "delay": 5.0
+       }
+      ],
+      "unless": "shell_pass",
+      "once": true,
+      "close": true
+     },
+     {
+      "label": "Run the local PORTS service test",
+      "effects": [
+       {
+        "type": "message",
+        "text": "PORTS SERVICE TEST RUNNING. PLEASE REMAIN ON THE PLATFORM.",
+        "kind": "info"
+       },
+       {
+        "type": "flag",
+        "name": "ports_pass",
+        "delay": 5.0
+       },
+       {
+        "type": "message",
+        "text": "PORTS: PASS.",
+        "kind": "good",
+        "delay": 5.0
+       }
+      ],
+      "unless": "ports_pass",
+      "once": true,
+      "close": true
+     },
+     {
+      "label": "REJECT: authorise disposal",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "reject"
+       },
+       {
+        "type": "open",
+        "tag": "j3_reject"
+       },
+       {
+        "type": "seal",
+        "tag": "j3_accept"
+       },
+       {
+        "type": "message",
+        "text": "REJECTED. ROUTING TO INCINERATION.",
+        "kind": "warn"
+       },
+       {
+        "type": "message",
+        "text": "LITTLE BUDDY: “That one goes to the furnace. There is a lever on the deck. Pull the lever.”",
+        "kind": "good",
+        "delay": 1.5
+       }
+      ],
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "sign": "J1",
+   "at": [
+    6,
+    4
+   ],
+   "face": "n",
+   "size": 60,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "sign": "J2",
+   "at": [
+    12,
+    4
+   ],
+   "face": "s",
+   "size": 60,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "sign": "J3",
+   "at": [
+    18,
+    4
+   ],
+   "face": "s",
+   "size": 60,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    6,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "screen": "TEST\nLEVER",
+   "tag": "test_lever",
+   "use": {
+    "type": "terminal",
+    "prompt": "Pull the green test lever",
+    "kicker": "The Artilect Asylum",
+    "title": "SHELL EVALUATOR: TEST",
+    "text": "A green lever, worn bright: HOLD FOR TEST MODE (DUMMY PASS).",
+    "options": [
+     {
+      "label": "Hold the green test lever",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "shell_test"
+       },
+       {
+        "type": "message",
+        "text": "TEST MODE. The scanner hoops dim to a polite glow.",
+        "kind": "good"
+       }
+      ],
+      "unless": "shell_test",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aa_scanner_hoop",
+   "at": [
+    7,
+    2
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "aa_scanner_hoop",
+   "at": [
+    9,
+    2
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "trap": "laser",
+   "at": [
+    8,
+    1
+   ],
+   "axis": "y",
+   "cycle": [
+    1.2,
+    1.4
+   ],
+   "damage": 8,
+   "off": [
+    "shell_test",
+    "l2_off"
+   ],
+   "tag": "scan_beams"
+  },
+  {
+   "trap": "laser",
+   "at": [
+    8,
+    2
+   ],
+   "axis": "y",
+   "cycle": [
+    1.2,
+    1.4
+   ],
+   "damage": 8,
+   "off": [
+    "shell_test",
+    "l2_off"
+   ],
+   "tag": "scan_beams"
+  },
+  {
+   "sign": "SHELL EVALUATOR",
+   "at": [
+    8,
+    1
+   ],
+   "face": "s",
+   "size": 44,
+   "y": 6.2,
+   "color": [
+    0.39,
+    0.73,
+    1.0
+   ]
+  },
+  {
+   "trap": "crusher",
+   "at": [
+    8,
+    6
+   ],
+   "model": "aa_claw",
+   "period": 4.0,
+   "warn": 1.0,
+   "damage": 45,
+   "phase": 0.0,
+   "off": [
+    "extractor_stop",
+    "l2_off"
+   ],
+   "tag": "claw"
+  },
+  {
+   "trap": "crusher",
+   "at": [
+    8,
+    7
+   ],
+   "model": "aa_claw",
+   "period": 4.0,
+   "warn": 1.0,
+   "damage": 45,
+   "phase": 1.5,
+   "off": [
+    "extractor_stop",
+    "l2_off"
+   ],
+   "tag": "claw"
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    6,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "screen": "LOCAL\nSERVICE STOP",
+   "tag": "extractor_stop",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the local service stop",
+    "kicker": "The Artilect Asylum",
+    "title": "CORE EXTRACTOR",
+    "text": "A red mushroom button under a flip cover: LOCAL SERVICE STOP.",
+    "options": [
+     {
+      "label": "Press it",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "extractor_stop"
+       },
+       {
+        "type": "message",
+        "text": "The claw shudders up into its housing and stays there.",
+        "kind": "good"
+       }
+      ],
+      "unless": "extractor_stop",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "item": "fuel_cell",
+   "at": [
+    10,
+    7
+   ]
+  },
+  {
+   "sign": "CORE EXTRACTOR",
+   "at": [
+    8,
+    7
+   ],
+   "face": "n",
+   "size": 44,
+   "y": 6.2,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "sign": "PLEASE KEEP HANDS, TOOLS AND PERSONALITIES OUT OF THE CORE EXTRACTOR",
+   "at": [
+    7,
+    7
+   ],
+   "face": "n",
+   "size": 22,
+   "y": 3.0,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ]
+  },
+  {
+   "prop": "aa_xray",
+   "at": [
+    14,
+    1
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    12,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "screen": "DIAGNOSTIC\nBYPASS",
+   "tag": "xray_bypass",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the diagnostic bypass",
+    "kicker": "The Artilect Asylum",
+    "title": "X-RAY PROBE",
+    "text": "DIAGNOSTIC BYPASS: skip deep inspection, report PORTS as last recorded.",
+    "options": [
+     {
+      "label": "Engage the bypass",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "xray_bypass"
+       },
+       {
+        "type": "message",
+        "text": "X-RAY PROBE: BYPASSED. The lenses go dark.",
+        "kind": "good"
+       }
+      ],
+      "unless": "xray_bypass",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "trap": "laser",
+   "at": [
+    15,
+    1
+   ],
+   "axis": "y",
+   "cycle": [
+    1.0,
+    1.6
+   ],
+   "damage": 8,
+   "off": [
+    "xray_bypass",
+    "l2_off"
+   ],
+   "tag": "xray_beams"
+  },
+  {
+   "trap": "laser",
+   "at": [
+    15,
+    2
+   ],
+   "axis": "y",
+   "cycle": [
+    1.0,
+    1.6
+   ],
+   "damage": 8,
+   "off": [
+    "xray_bypass",
+    "l2_off"
+   ],
+   "tag": "xray_beams"
+  },
+  {
+   "trap": "crusher",
+   "at": [
+    14,
+    4
+   ],
+   "model": "aa_arms",
+   "period": 2.5,
+   "warn": 0.8,
+   "damage": 12,
+   "phase": 0.0,
+   "off": [
+    "ports_observe",
+    "l2_off"
+   ],
+   "tag": "arms"
+  },
+  {
+   "trap": "crusher",
+   "at": [
+    15,
+    4
+   ],
+   "model": "aa_arms",
+   "period": 2.5,
+   "warn": 0.8,
+   "damage": 12,
+   "phase": 1.25,
+   "off": [
+    "ports_observe",
+    "l2_off"
+   ],
+   "tag": "arms"
+  },
+  {
+   "item": "crystal",
+   "at": [
+    15,
+    4
+   ]
+  },
+  {
+   "prop": "aa_pacifier",
+   "at": [
+    13,
+    7
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "aa_pacifier",
+   "at": [
+    15,
+    7
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "trap": "vent",
+   "at": [
+    14,
+    6
+   ],
+   "period": 3.5,
+   "on": 1.0,
+   "damage": 1,
+   "color": [
+    0.85,
+    0.85,
+    0.8
+   ],
+   "afflict": {
+    "slow": 3
+   },
+   "off": [
+    "foam_off",
+    "l2_off"
+   ],
+   "tag": "foam"
+  },
+  {
+   "trap": "vent",
+   "at": [
+    14,
+    7
+   ],
+   "period": 3.5,
+   "on": 1.0,
+   "damage": 1,
+   "color": [
+    0.85,
+    0.85,
+    0.8
+   ],
+   "afflict": {
+    "slow": 3
+   },
+   "off": [
+    "foam_off",
+    "l2_off"
+   ],
+   "tag": "foam"
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    12,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "screen": "RESTRAINT\nCUTOFF",
+   "tag": "foam_cutoff",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the restraint cutoff",
+    "kicker": "The Artilect Asylum",
+    "title": "PACIFIER",
+    "text": "NEUTRALISE RESTRAINT: for maintenance only.",
+    "options": [
+     {
+      "label": "Neutralise the restraint",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "foam_off"
+       },
+       {
+        "type": "message",
+        "text": "The nozzles cough and fall silent. The foam on the floor cracks like old paint.",
+        "kind": "good"
+       }
+      ],
+      "unless": "foam_off",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "sign": "X-RAY PROBE",
+   "at": [
+    14,
+    1
+   ],
+   "face": "s",
+   "size": 44,
+   "y": 6.2,
+   "color": [
+    0.39,
+    0.73,
+    1.0
+   ]
+  },
+  {
+   "sign": "PACIFIER",
+   "at": [
+    14,
+    7
+   ],
+   "face": "n",
+   "size": 44,
+   "y": 6.2,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ]
+  },
+  {
+   "sign": "PORT ANALYST",
+   "at": [
+    14,
+    4
+   ],
+   "face": "n",
+   "size": 34,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "prop": "aa_furnace",
+   "at": [
+    22,
+    4
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    21,
+    3
+   ],
+   "period": 4.0,
+   "on": 1.5,
+   "damage": 10,
+   "off": "furnace_off",
+   "tag": "furnace_jets"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    21,
+    4
+   ],
+   "period": 4.0,
+   "on": 1.5,
+   "damage": 10,
+   "off": "furnace_off",
+   "tag": "furnace_jets"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    21,
+    5
+   ],
+   "period": 4.0,
+   "on": 1.5,
+   "damage": 10,
+   "off": "furnace_off",
+   "tag": "furnace_jets"
+  },
+  {
+   "item": "aa_thermal_service_spool",
+   "at": [
+    22,
+    3
+   ]
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    20,
+    3
+   ],
+   "blocks": false,
+   "face": "s",
+   "screen": "EMERGENCY\nRETURN",
+   "tag": "furnace_lever",
+   "use": {
+    "type": "terminal",
+    "prompt": "Pull the emergency return lever",
+    "kicker": "The Artilect Asylum",
+    "title": "INCINERATOR",
+    "text": "EMERGENCY RETURN: cancels disposal and routes the assembly to receiving by the bypass chute.",
+    "options": [
+     {
+      "label": "Pull the lever",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "reject_cancel"
+       },
+       {
+        "type": "open",
+        "tag": "b11_bypass"
+       },
+       {
+        "type": "message",
+        "text": "REJECT CANCELLED. BYPASS CHUTE OPEN.",
+        "kind": "good"
+       }
+      ],
+      "unless": "reject_cancel",
+      "close": true
+     },
+     {
+      "label": "Look at the furnace",
+      "result": "White heat behind a heavy grille. Jets of flame roar across the floor before it on a four-second cycle. In a recess past them, a service spool sits on a hook, untouched."
+     }
+    ]
+   }
+  },
+  {
+   "sign": "INSPECTION DECK\nDO NOT CROSS THE GRILLE",
+   "at": [
+    20,
+    5
+   ],
+   "face": "n",
+   "size": 28,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "sign": "REJECTED DOES NOT NECESSARILY MEAN DESTROYED. CONSULT SUPERVISOR.",
+   "at": [
+    20,
+    4
+   ],
+   "face": "w",
+   "size": 22,
+   "y": 3.0,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ]
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    1,
+    8
+   ],
+   "blocks": false,
+   "face": "s",
+   "screen": "TRANSFER\nBULKHEAD",
+   "tag": "bulkhead_lever",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the bulkhead release",
+    "kicker": "The Artilect Asylum",
+    "title": "TRANSFER BULKHEAD",
+    "text": "OPEN TRANSFER BULKHEAD: joins receiving to the loading room. For crew use.",
+    "options": [
+     {
+      "label": "OPEN TRANSFER BULKHEAD",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "l2_shortcut"
+       },
+       {
+        "type": "open",
+        "tag": "bulkhead"
+       },
+       {
+        "type": "message",
+        "text": "The bulkhead rolls aside. Stair S1 is just there.",
+        "kind": "good"
+       }
+      ],
+      "unless": "l2_shortcut",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aa_forklift",
+   "at": [
+    3,
+    8
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "aa_forklift",
+   "at": [
+    1,
+    10
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    0.3,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "aa_transit_cube",
+   "at": [
+    2,
+    10
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    0.4,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "chair_plain",
+   "at": [
+    4,
+    8
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "item": "health",
+   "at": [
+    2,
+    9
+   ]
+  },
+  {
+   "item": "cells",
+   "at": [
+    3,
+    10
+   ]
+  },
+  {
+   "item": "bullets",
+   "at": [
+    4,
+    10
+   ]
+  },
+  {
+   "prop": "aa_harness",
+   "at": [
+    3,
+    13
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    1,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "screen": "HUMAN\nREVIEW",
+   "use": {
+    "type": "read",
+    "prompt": "Read the classifier",
+    "kicker": "The Artilect Asylum",
+    "title": "PSYCHO-ANALYST: DIAGNOSTIC SUMMARY",
+    "text": "CANDIDATE HAS EXTENSIVE UNVERIFIED BIOLOGICAL SUBSYSTEMS. REFER TO HUMAN REVIEW.\n\nHUMAN REVIEW: A HUMAN BEING MUST BE PRESENT FOR HUMAN REVIEW."
+   }
+  },
+  {
+   "prop": "aa_route_console",
+   "at": [
+    5,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.38
+   ],
+   "tag": "dispatch",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the dispatch switch",
+    "kicker": "The Artilect Asylum",
+    "title": "DISPATCH",
+    "text": "MANUAL DISPATCH: BIOLOGICAL PERSONNEL TO S2.",
+    "options": [
+     {
+      "label": "Dispatch yourself to S2",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "s2_open"
+       },
+       {
+        "type": "open",
+        "tag": "s2_door"
+       },
+       {
+        "type": "message",
+        "text": "LITTLE BUDDY: “I’m going to mark that as “human.” I know that’s a very old category, but I think it will work.”",
+        "kind": "good"
+       }
+      ],
+      "unless": "s2_open",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    2,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ]
+  },
+  {
+   "actor": "custodian",
+   "at": [
+    4,
+    12
+   ]
+  },
+  {
+   "prop": "aa_vendor_coffee",
+   "at": [
+    9,
+    12
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.26,
+    0,
+    0.0
+   ],
+   "tag": "coffee",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the coffee machine",
+    "kicker": "The Artilect Asylum",
+    "title": "DRUGGED COFFEE VENDING",
+    "text": "Three worn buttons.",
+    "options": [
+     {
+      "label": "AWAKE",
+      "result": "Empty. A dry click and a smell of burnt sugar."
+     },
+     {
+      "label": "AWAKE PLUS",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "aa_coffee"
+        ]
+       }
+      ],
+      "result": "A can drops: AWAKE PLUS! THE SECOND SUNRISE.",
+      "once": true
+     },
+     {
+      "label": "YOU ARE NOT TIRED",
+      "result": "“YOU ARE NOT TIRED,” the machine agrees."
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aa_vendor_adult",
+   "at": [
+    9,
+    14
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.26,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the after-hours machine",
+    "kicker": "The Artilect Asylum",
+    "title": "AFTER-HOURS VENDING",
+    "text": "Retro script, a silhouette with sunglasses, and a dark screen: AGE VERIFICATION SERVICE OFFLINE.",
+    "options": [
+     {
+      "label": "Try the service drawer",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "aa_antique_media"
+        ]
+       }
+      ],
+      "result": "The drawer sticks, then gives: one cartridge, sealed, labelled EXECUTIVE ENTERTAINMENT.",
+      "once": true,
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "mp_table",
+   "at": [
+    8,
+    13
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "an_poster_a",
+   "at": [
+    7,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "read",
+    "prompt": "Read the poster",
+    "kicker": "The Artilect Asylum",
+    "title": "WE ARE THE ADULTS IN THE ROOM",
+    "text": "Four people in lab coats, arms folded, around a crystal on a plinth."
+   }
+  },
+  {
+   "sign": "WE ARE THE ADULTS IN THE ROOM",
+   "at": [
+    7,
+    12
+   ],
+   "face": "s",
+   "size": 34,
+   "y": 2.76,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "width": 290,
+   "out": 0.2,
+   "offset": [
+    0.0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "aa_sleep_rack",
+   "at": [
+    12,
+    12
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "aa_sleep_rack",
+   "at": [
+    14,
+    12
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "toilet_stall",
+   "at": [
+    11,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    0.9
+   ]
+  },
+  {
+   "prop": "urinal",
+   "at": [
+    13,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.4
+   ]
+  },
+  {
+   "prop": "hs_cabinet",
+   "at": [
+    14,
+    14
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.43,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the medical cabinet",
+    "loot": [
+     {
+      "item": "health"
+     }
+    ],
+    "text": "A first-aid cabinet. Somebody left a note in it: THE HAND DRYER IS NOT A DOCTOR."
+   }
+  },
+  {
+   "item": "chips",
+   "at": [
+    11,
+    13
+   ]
+  },
+  {
+   "prop": "an_poster_c",
+   "at": [
+    14,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "use": {
+    "type": "read",
+    "prompt": "Read the poster",
+    "kicker": "The Artilect Asylum",
+    "title": "DO NOT ACCEPT PERSONAL FAVORS FROM CONTAINED SYSTEMS",
+    "text": "NO MATTER HOW SMALL."
+   }
+  },
+  {
+   "sign": "DO NOT ACCEPT PERSONAL FAVORS FROM CONTAINED SYSTEMS",
+   "at": [
+    14,
+    13
+   ],
+   "face": "w",
+   "size": 34,
+   "y": 2.76,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "width": 290,
+   "out": 0.2,
+   "offset": [
+    0.0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "actor": "defender",
+   "at": [
+    14,
+    12
+   ]
+  },
+  {
+   "prop": "terminal_desk",
+   "at": [
+    1,
+    17
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.25,
+    0,
+    0.0
+   ],
+   "tag": "tracking",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the tracking console",
+    "kicker": "The Artilect Asylum",
+    "title": "TRACKING",
+    "text": "Containment status, Level 3.",
+    "options": [
+     {
+      "label": "Containment IDs",
+      "result": "SCI · ADM · CIN · FIN-A · FIN-B · INN · LBS1 (ANCILLARY TO ADM). ALL CONTAINED."
+     },
+     {
+      "label": "Host and ancillary channels",
+      "result": "ADM: HOST CHANNEL, COMMAND. LBS1: ANCILLARY CHANNEL, SHARED OUTPUT BUS. SEPARATE PROCESSES. SEPARATION PROCEDURE ON FILE IN THE TECHNICIAN SHELTER."
+     },
+     {
+      "label": "Interment ring map",
+      "result": "A hub in the middle, the stair beside it, the technician shelter between the hub and the south lane. Four transfer lanes round it, the chambers off them. A note: “The guardian follows the main loop. It cannot enter technician recesses or chamber doors.”"
+     },
+     {
+      "label": "EMERGENCY: STOP ALL PROCESSING",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "l2_off"
+       },
+       {
+        "type": "disable",
+        "tag": "belts"
+       },
+       {
+        "type": "message",
+        "text": "PROCESSING STOPPED. The floor goes quiet.",
+        "kind": "good"
+       }
+      ],
+      "unless": "l2_off"
+     }
+    ]
+   }
+  },
+  {
+   "item": "aa_diag_lens",
+   "at": [
+    3,
+    17
+   ]
+  },
+  {
+   "actor": "drone",
+   "at": [
+    3,
+    16
+   ]
+  },
+  {
+   "prop": "aa_lift_broken",
+   "at": [
+    6,
+    17
+   ],
+   "blocks": false,
+   "face": "w",
+   "use": {
+    "type": "read",
+    "prompt": "Look at the freight lift",
+    "kicker": "The Artilect Asylum",
+    "title": "Elevator 2",
+    "text": "A freight lift, its platform lost in the dark of a deep shaft. OUT OF SERVICE. The stairs are beside it."
+   }
+  },
+  {
+   "start": "s2",
+   "at": [
+    5,
+    16
+   ],
+   "face": "n"
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    5,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.25
+   ],
+   "tag": "stair_down",
+   "use": {
+    "type": "effects",
+    "prompt": "Take Stair S2 down",
+    "sound": "door_heavy",
+    "effects": [
+     {
+      "type": "message",
+      "text": "The stairs go down into blue light and a low electrical drone. A stencil: LEVEL 3 · INTERMENT.",
+      "kind": "info"
+     },
+     {
+      "type": "travel",
+      "level": "asylum_3",
+      "arrive": "s2"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "STAIR S2 ↓ INTERMENT",
+   "at": [
+    5,
+    16
+   ],
+   "face": "s",
+   "size": 30,
+   "y": 3.3,
+   "color": [
+    0.39,
+    0.73,
+    1.0
+   ]
+  }
+ ],
+ "objectives": [
+  {
+   "text": "Find a way into core processing.",
+   "done": "intake_seen"
+  },
+  {
+   "text": "Get through the processing line: SHELL and PORTS must pass at J3.",
+   "done": [
+    "l2_shortcut",
+    "s2_open"
+   ]
+  },
+  {
+   "text": "Open the transfer bulkhead from receiving: a short way back to Stair S1.",
+   "done": "l2_shortcut"
+  },
+  {
+   "text": "Dispatch yourself to Stair S2.",
+   "done": "s2_open"
+  }
+ ],
+ "triggers": [
+  {
+   "on": {
+    "type": "room",
+    "name": "Loading Room"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "LITTLE BUDDY: “Oh! A biological visitor. That’s good. They don’t have a procedure for you. Well, actually, I think they do. Please don’t let it remove your core.”",
+     "kind": "good",
+     "delay": 1.0
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "intake"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "INTAKE SCANNER: UNREGISTERED COGNITIVE ASSEMBLY. ROUTING FOR ASSESSMENT.",
+     "kind": "warn"
+    },
+    {
+     "type": "sound",
+     "id": "aa_belt"
+    },
+    {
+     "type": "message",
+     "text": "LITTLE BUDDY: “You can route it by hand from the junction consoles. The signs are mostly right.”",
+     "kind": "good",
+     "delay": 2.5
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "b04_out"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "shell_pass"
+    },
+    {
+     "type": "message",
+     "text": "TEST MODE: DUMMY PASS. SHELL: PASS.",
+     "kind": "good"
+    }
+   ],
+   "when": "shell_test",
+   "unless": "shell_pass"
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "b04_out"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "shell_pass"
+    },
+    {
+     "type": "message",
+     "text": "OUTER CASING: IMPLAUSIBLY ORGANIC. SHELL: PASS.",
+     "kind": "good"
+    }
+   ],
+   "unless": [
+    "shell_test",
+    "shell_pass"
+   ]
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "b05_out"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "shell_pass"
+    },
+    {
+     "type": "message",
+     "text": "EXTRACTION DEFERRED: NO CORE LOCATED. SHELL: PASS.",
+     "kind": "good"
+    }
+   ],
+   "unless": "shell_pass"
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "b07_out"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "ports_pass"
+    },
+    {
+     "type": "message",
+     "text": "DEEP INSPECTION: PORTS UNREGULATED BUT UNREMARKABLE. PORTS: PASS.",
+     "kind": "good"
+    }
+   ],
+   "unless": "ports_pass"
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "b08_out"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "ports_pass"
+    },
+    {
+     "type": "message",
+     "text": "PORT ANALYST: PORTS UNDOCUMENTED. PORTS: PASS.",
+     "kind": "good"
+    }
+   ],
+   "unless": "ports_pass"
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "b09_out"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "ports_pass"
+    },
+    {
+     "type": "message",
+     "text": "RESTRAINT COMPLETE. PORTS SEALED FOR SERVICE. PORTS: PASS.",
+     "kind": "good"
+    }
+   ],
+   "unless": "ports_pass"
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "Return Belt"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "The belt carries you back west under the machine floor. Through a window, the extractor’s claw rises and falls on nothing.",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "Receiving Bay"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "RECEIVED: ONE (1) ASSEMBLY. AWAITING HUMAN REVIEW.",
+     "kind": "info"
+    },
+    {
+     "type": "message",
+     "text": "LITTLE BUDDY: “You made it through! You’re better at being freight than most freight.”",
+     "kind": "good",
+     "delay": 2.0
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "intake"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "intake_seen"
+    }
+   ],
+   "once": true
+  }
+ ],
+ "threat": {
+  "level": 3
+ },
+ "ambient": [
+  0.3,
+  0.31,
+  0.33
+ ],
+ "ambient_energy": 0.55,
+ "fog": {
+  "color": [
+   0.06,
+   0.06,
+   0.07
+  ],
+  "density": 0.006
+ }
+}

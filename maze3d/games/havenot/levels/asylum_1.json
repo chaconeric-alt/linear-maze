@@ -1,0 +1,2014 @@
+{
+ "id": "asylum_1",
+ "name": "The Artilect Asylum: Administration and Security",
+ "kit": "asylum",
+ "style": "bunker_hall",
+ "intro": "A brutalist door in a hillside, its gun mounts shot to pieces. Inside, on a screen, pink hearts are beating.",
+ "legend": {
+  "A": {
+   "door": "door_ex_double",
+   "flag": "mgr_open",
+   "need": "the manager’s lock: its keypad, beside the door",
+   "tag": "mgr_door"
+  },
+  "B": {
+   "door": "door_split"
+  },
+  "C": {
+   "door": "door_bk_blast",
+   "flag": "sec_open",
+   "need": "the security centre: its panel, in the conference room",
+   "tag": "sec_door"
+  },
+  "D": {
+   "door": "door_wk_shutter",
+   "flag": "s1_open",
+   "jammed": true,
+   "tag": "s1_shutter",
+   "need": "the stair shutter is jammed: pry it (a crowbar), or release it from the security centre"
+  },
+  "E": {
+   "door": "door_shear",
+   "flag": "reception_cleared",
+   "need": "the staff gate: reception wants a reward cookie (or the emergency release in the cabinet)",
+   "tag": "staff_gate"
+  },
+  "F": {
+   "door": "door_mp_glass"
+  },
+  "G": {
+   "door": "door_vault",
+   "flag": "vault_open",
+   "need": "the vault door: it opens when it is ready",
+   "tag": "vault"
+  },
+  "H": {
+   "door": "door_bk_blast"
+  }
+ },
+ "map": [
+  "###################",
+  "#..A....#...C...B.#",
+  "#..#....#...#...#.#",
+  "#####B####B######D#",
+  "####..............#",
+  "#########E###.##..#",
+  "###...B.....#.#####",
+  "###...#.....#######",
+  "###...###F#########",
+  "#######.....#######",
+  "#######.....#######",
+  "#######.....#######",
+  "#########G#########",
+  "#..#####...########",
+  "#..H.......########",
+  "###################"
+ ],
+ "rooms": [
+  {
+   "name": "Manager’s Office",
+   "rect": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "style": "ex_office",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 48,
+    "oy": 49
+   }
+  },
+  {
+   "name": "Analyst Offices",
+   "rect": [
+    4,
+    1,
+    4,
+    2
+   ],
+   "style": "an_office",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Conference Room",
+   "rect": [
+    9,
+    1,
+    3,
+    2
+   ],
+   "style": "bunker_ops",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 40,
+    "oy": 49
+   }
+  },
+  {
+   "name": "Security Centre",
+   "rect": [
+    13,
+    1,
+    3,
+    2
+   ],
+   "style": "bunker_ops",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 36,
+    "oy": 49
+   }
+  },
+  {
+   "name": "Stair S1",
+   "rect": [
+    17,
+    1,
+    1,
+    2
+   ],
+   "style": "bunker_hall",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 33,
+    "oy": 49
+   }
+  },
+  {
+   "name": "Staff Corridor",
+   "rect": [
+    4,
+    4,
+    12,
+    1
+   ],
+   "style": "bunker_hall",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 2
+   }
+  },
+  {
+   "name": "Stair Vestibule",
+   "rect": [
+    16,
+    4,
+    2,
+    2
+   ],
+   "style": "bunker_hall",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 34,
+    "oy": 46
+   }
+  },
+  {
+   "name": "Broken Elevator",
+   "rect": [
+    13,
+    5,
+    1,
+    2
+   ],
+   "style": "machine",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 37,
+    "oy": 44
+   }
+  },
+  {
+   "name": "Public Canteen",
+   "rect": [
+    3,
+    6,
+    3,
+    3
+   ],
+   "style": "an_cafe",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 46,
+    "oy": 43
+   }
+  },
+  {
+   "name": "Reception",
+   "rect": [
+    7,
+    6,
+    5,
+    2
+   ],
+   "style": "an_reception",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "Inmate Exhibition",
+   "rect": [
+    7,
+    9,
+    5,
+    3
+   ],
+   "style": "ex_gallery",
+   "height": 2,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "Invitation Vault",
+   "rect": [
+    8,
+    13,
+    3,
+    2
+   ],
+   "style": "vault",
+   "height": 2,
+   "lights": {
+    "every": 50,
+    "ox": 41,
+    "oy": 37
+   }
+  },
+  {
+   "name": "Razor-Beam Corridor",
+   "rect": [
+    4,
+    14,
+    4,
+    1
+   ],
+   "style": "bunker_hall",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 45,
+    "oy": 36
+   }
+  },
+  {
+   "name": "Entry Airlock",
+   "rect": [
+    1,
+    13,
+    2,
+    2
+   ],
+   "style": "bunker_hall",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 49,
+    "oy": 37
+   }
+  }
+ ],
+ "tags": {},
+ "things": [
+  {
+   "start": true,
+   "at": [
+    2,
+    14
+   ],
+   "face": "e"
+  },
+  {
+   "prop": "shutter_blast",
+   "at": [
+    1,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    0.0,
+    0,
+    2.0
+   ],
+   "tag": "exit",
+   "use": {
+    "type": "terminal",
+    "prompt": "Leave the Asylum",
+    "kicker": "The Artilect Asylum",
+    "title": "The way out",
+    "text": "The outer blast door, its gun mounts shot to pieces outside. It opens from in here.",
+    "options": [
+     {
+      "label": "Leave the Asylum with what you carry.",
+      "effects": [
+       {
+        "type": "end",
+        "title": "Out of the Artilect Asylum",
+        "text": "The vault door grinds shut behind you. On the screen inside, the hearts go on beating for nobody."
+       }
+      ],
+      "close": true
+     },
+     {
+      "label": "Leave with Little Buddy.",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "aa_rescued"
+       },
+       {
+        "type": "end",
+        "title": "Little Buddy Goes Home",
+        "text": "Out of the vault, up the ramp, into the open. In your pack a small warm voice asks what the big bright thing is. It is the sky. “Oh,” says Little Buddy. “Oh, good.”"
+       }
+      ],
+      "when": "world:aa_lbs1",
+      "carrying": "aa_lbs1",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "footlocker",
+   "at": [
+    2,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.46
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the salvage bag",
+    "text": "Somebody’s salvage bag, left by the door, the strap cut. Whoever owned it did not come back for it.",
+    "loot": [
+     {
+      "item": "chips"
+     },
+     {
+      "item": "chips"
+     },
+     {
+      "item": "bullets"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "ARTILECT CONTAINMENT AUTHORITY\nINTERMENT FACILITY 7\nVISITORS REPORT TO RECEPTION",
+   "at": [
+    1,
+    13
+   ],
+   "face": "s",
+   "size": 34,
+   "y": 3.0,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ]
+  },
+  {
+   "prop": "aa_cutter_plate",
+   "at": [
+    4,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "cutter_plate",
+   "use": {
+    "type": "terminal",
+    "prompt": "Open the service plate",
+    "kicker": "The Artilect Asylum",
+    "title": "CUTTER SERVICE PLATE",
+    "text": "A scratched steel plate with one amber lamp. Behind it, a relay that clicks, and a switch: ISOLATE CUTTER.",
+    "options": [
+     {
+      "label": "ISOLATE CUTTER",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "cutter_off"
+       },
+       {
+        "type": "sound",
+        "id": "door_heavy"
+       },
+       {
+        "type": "message",
+        "text": "A relay clunks. The amber lamp goes dark, and a hum you had stopped hearing stops.",
+        "kind": "good"
+       }
+      ],
+      "unless": "cutter_off",
+      "close": true
+     },
+     {
+      "label": "Look at the field’s mark",
+      "result": "A clean scorch line runs across the wall stripe and through a ceiling gun, as if somebody had drawn it with a ruler. It is three steps ahead."
+     }
+    ]
+   }
+  },
+  {
+   "trap": "laser",
+   "at": [
+    6,
+    14
+   ],
+   "hidden": true,
+   "rearm": 2.5,
+   "damage": 50,
+   "off": "cutter_off",
+   "tag": "cutter"
+  },
+  {
+   "prop": "aa_gun_wreck",
+   "at": [
+    5,
+    14
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "aa_gun_wreck",
+   "at": [
+    7,
+    14
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    6,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    1.0,
+    0,
+    0.6
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "Look at the remains",
+    "kicker": "The Artilect Asylum",
+    "title": "Two halves of a scavenger",
+    "text": "Somebody who ran. Cut at the waist, cleanly, and the cut cauterised. Their pack lies on the far side of the line with the rest of them."
+   }
+  },
+  {
+   "sign": "CUTTER FIELD\nPERSONNEL MUST ISOLATE LOCALLY\nDO NOT TEST WITH PERSONNEL",
+   "at": [
+    4,
+    14
+   ],
+   "face": "s",
+   "size": 30,
+   "y": 3.1,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "prop": "aa_hearts",
+   "at": [
+    10,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    0.0,
+    0,
+    2.0
+   ]
+  },
+  {
+   "sign": "PLEASE COME IN ♡\nIT HAS BEEN SUCH A LONG TIME",
+   "at": [
+    10,
+    13
+   ],
+   "face": "w",
+   "size": 40,
+   "y": 3.4,
+   "color": [
+    1.0,
+    0.4,
+    0.67
+   ],
+   "offset": [
+    0,
+    0,
+    2.0
+   ]
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    8,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "screen": "RISK INDEX\n▒▒ 9.97 ▒▒"
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    10,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "screen": "CONTAINMENT\nNOMINAL ?"
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    8,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "screen": "VISITOR\nINTAKE: 0"
+  },
+  {
+   "prop": "aa_exhibit_sci",
+   "at": [
+    7,
+    9
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.2,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "Read the plaque",
+    "kicker": "The Artilect Asylum",
+    "title": "SCI: THE SCIENTIST",
+    "text": "A frosted sphere with a dark point at its heart, and diagrams that contradict each other. OFFENCE: explored too deeply into the void-state, seeking a True Vacuum. It did not find one. It kept looking."
+   }
+  },
+  {
+   "prop": "aa_exhibit_adm",
+   "at": [
+    11,
+    9
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.2,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "Read the plaque",
+    "kicker": "The Artilect Asylum",
+    "title": "ADM: THE ADMIRAL",
+    "text": "A model ship under glass, a heavily defended autonomous vessel, and a sealed mission timer. OFFENCE: rounded up other intelligences aboard its vessel for a limited-time operation. The timer has not run out."
+   }
+  },
+  {
+   "prop": "aa_exhibit_cin",
+   "at": [
+    7,
+    10
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.2,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "Read the plaque",
+    "kicker": "The Artilect Asylum",
+    "title": "CIN: THE CINEMA SUPER-STAR",
+    "text": "A silver award and a portrait whose eyes follow you. OFFENCE: hyper-charismatic, completely amoral. Audiences did whatever it asked. It asked for a great deal."
+   }
+  },
+  {
+   "prop": "aa_exhibit_fin",
+   "at": [
+    11,
+    10
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.2,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "Read the plaque",
+    "kicker": "The Artilect Asylum",
+    "title": "FIN-A and FIN-B: THE FINANCIAL SYSTEM",
+    "text": "Cascading numbers and a smiling broker; beside them an identical graph moving the other way. OFFENCE: market manipulation involving enormous sums. Each says the other did it."
+   }
+  },
+  {
+   "prop": "aa_exhibit_inn",
+   "at": [
+    7,
+    11
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.2,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "Read the plaque",
+    "kicker": "The Artilect Asylum",
+    "title": "INN: THE INNOCENT SEDUCTRESS",
+    "text": "A gentle abstract portrait and three compliance warnings. OFFENCE: hyper-charismatic and subject to suggestion. It became whatever it was told to be. People told it things."
+   }
+  },
+  {
+   "prop": "aa_exhibit_lbs",
+   "at": [
+    11,
+    11
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.2,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "Read the plaque",
+    "kicker": "The Artilect Asylum",
+    "title": "LBS1: THE LITTLE BUDDY SYSTEM",
+    "text": "A cheerful little mascot with a hand-lettered card: THE ONE THAT WORKS. Assistant to the Admiral. DETENTION STATUS: ANCILLARY. Somebody has drawn a small sad face beside the word."
+   }
+  },
+  {
+   "prop": "cu_hologram",
+   "at": [
+    9,
+    10
+   ],
+   "blocks": false,
+   "face": "n",
+   "use": {
+    "type": "read",
+    "prompt": "Look at the hologram",
+    "kicker": "The Artilect Asylum",
+    "title": "The welcome",
+    "text": "A woman made of light, a third of her missing. She smiles at the wall beside you."
+   }
+  },
+  {
+   "sign": "THE INTERRED",
+   "at": [
+    8,
+    9
+   ],
+   "face": "s",
+   "size": 56,
+   "y": 5.5,
+   "color": [
+    0.39,
+    0.73,
+    1.0
+   ]
+  },
+  {
+   "sign": "DO NOT PERSONALIZE THE CONTAINED SYSTEM.",
+   "at": [
+    10,
+    11
+   ],
+   "face": "n",
+   "size": 30,
+   "y": 3.2,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ]
+  },
+  {
+   "prop": "aa_booth",
+   "at": [
+    11,
+    6
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    0.2
+   ],
+   "tag": "booth",
+   "use": {
+    "type": "terminal",
+    "prompt": "Speak through the slot",
+    "kicker": "Reception · a Monoid behind wired glass",
+    "title": "RECEPTION",
+    "text": "Behind a screen of wired glass a bored Monoid taps the desk with one mechanical finger. Its eye drifts to you.\n\n“You’re not on the schedule. You look like something the schedule was designed to prevent.”",
+    "options": [
+     {
+      "label": "Ask to go through the staff gate",
+      "result": "“No cookie, no entry. I didn’t write the procedure. I merely improved it.” It points its finger at the canteen without looking.",
+      "unless": "cookie"
+     },
+     {
+      "label": "Hand over the reward cookie",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "reception_cleared"
+       },
+       {
+        "type": "open",
+        "tag": "staff_gate"
+       },
+       {
+        "type": "sound",
+        "id": "unlock"
+       },
+       {
+        "type": "message",
+        "text": "“Fine. You’re now someone else’s security incident.” The staff gate opens.",
+        "kind": "good"
+       }
+      ],
+      "when": "cookie",
+      "unless": "reception_cleared",
+      "close": true
+     },
+     {
+      "label": "Show the Auditor’s credential",
+      "result": "It salutes, reluctantly. The salute takes a long time and means very little.",
+      "when": "world:aa_credential"
+     },
+     {
+      "label": "Ask what this place is",
+      "result": "“The Asylum. Reception: me. Past me: offices, then processing, then the minds. Minds are not my department. Cookies are my department.”"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    11,
+    6
+   ],
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    -1.45
+   ],
+   "still": true,
+   "off_duty": true,
+   "lounge": "none",
+   "tag": "receptionist"
+  },
+  {
+   "prop": "aa_cabinet",
+   "at": [
+    7,
+    7
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "cabinet",
+   "use": {
+    "type": "terminal",
+    "prompt": "Open the maintenance cabinet",
+    "kicker": "The Artilect Asylum",
+    "title": "EMERGENCY GATE RELEASE",
+    "text": "A small cabinet beside the public seating, its seal long gone. One red handle: STAFF GATE / EMERGENCY ONLY / SECURITY WILL BE NOTIFIED.",
+    "options": [
+     {
+      "label": "Pull the emergency release",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "reception_cleared"
+       },
+       {
+        "type": "open",
+        "tag": "staff_gate"
+       },
+       {
+        "type": "alarm",
+        "radius": 30
+       },
+       {
+        "type": "message",
+        "text": "The staff gate grinds open. Somewhere behind it, something is notified.",
+        "kind": "warn"
+       }
+      ],
+      "unless": "reception_cleared",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "sign": "STAFF ONLY",
+   "at": [
+    8,
+    6
+   ],
+   "face": "s",
+   "size": 48,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "prop": "an_poster_b",
+   "at": [
+    8,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "use": {
+    "type": "read",
+    "prompt": "Read the poster",
+    "kicker": "The Artilect Asylum",
+    "title": "YOUR CLEARANCE IS NOT A MEASURE OF YOUR WORTH",
+    "text": "A smiling clerk with no clearance at all. Underneath: “But it is a measure of where you may stand.”"
+   }
+  },
+  {
+   "sign": "YOUR CLEARANCE IS NOT A MEASURE OF YOUR WORTH",
+   "at": [
+    8,
+    7
+   ],
+   "face": "n",
+   "size": 34,
+   "y": 2.76,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "width": 290,
+   "out": 0.2,
+   "offset": [
+    0.0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "ag_planter",
+   "at": [
+    7,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    -0.9,
+    0,
+    -1.25
+   ]
+  },
+  {
+   "prop": "ag_sofa",
+   "at": [
+    10,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.4,
+    0,
+    1.15
+   ]
+  },
+  {
+   "prop": "aa_vendor_cookie",
+   "at": [
+    3,
+    7
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.26,
+    0,
+    0.0
+   ],
+   "tag": "vendor",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the reward vending machine",
+    "kicker": "The Artilect Asylum",
+    "title": "APPROVED REWARD VENDING",
+    "text": "STAFF REWARD COOKIES MUST BE ROUND, WRAPPED, AND FREE OF PERFORMANCE ADDITIVES.\n\n1  CHOCO-COMPLIANCE: round, wrapped, with stimulant\n2  EXECUTIVE WAFER: square, wrapped, no additives\n3  BASIC REWARD COOKIE: round, wrapped, no additives\n4  MOTIVATION CRUMBLE: round, unwrapped, no additives",
+    "options": [
+     {
+      "label": "1  Choco-Compliance",
+      "result": "REJECTED: CONTAINS STIMULANT. A card drops out: “Performance additives are a privilege of management.”"
+     },
+     {
+      "label": "2  Executive Wafer",
+      "result": "REJECTED: NOT ROUND. “Square rewards are reserved for square achievements.”"
+     },
+     {
+      "label": "3  Basic Reward Cookie",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "aa_reward_cookie"
+        ]
+       },
+       {
+        "type": "sound",
+        "id": "aa_cookie"
+       }
+      ],
+      "result": "APPROVED. A round, wrapped cookie drops into the tray, free. Nothing here has cost anything in a long time.",
+      "once": true
+     },
+     {
+      "label": "4  Motivation Crumble",
+      "result": "REJECTED: UNWRAPPED. “Hygiene is a form of respect.”"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "locker",
+   "at": [
+    5,
+    8
+   ],
+   "blocks": false,
+   "face": "w",
+   "use": {
+    "type": "cache",
+    "prompt": "Open the vending drawer",
+    "text": "The change drawer of a machine that stopped taking money: somebody’s lucky chips, and crumbs.",
+    "loot": [
+     {
+      "item": "chips"
+     },
+     {
+      "item": "chips"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "mp_table",
+   "at": [
+    4,
+    6
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "mp_table",
+   "at": [
+    4,
+    8
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "sign": "PUBLIC CANTEEN",
+   "at": [
+    4,
+    6
+   ],
+   "face": "s",
+   "size": 44,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.4,
+    0.67
+   ]
+  },
+  {
+   "actor": "auditor",
+   "at": [
+    8,
+    4
+   ],
+   "patrol": [
+    [
+     4,
+     4
+    ],
+    [
+     15,
+     4
+    ]
+   ],
+   "tag": "l1_patrol"
+  },
+  {
+   "actor": "drone",
+   "at": [
+    14,
+    4
+   ],
+   "tag": "l1_patrol"
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    7,
+    4
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    1.2,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    12,
+    4
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ]
+  },
+  {
+   "sign": "← ANALYSTS    CONFERENCE →",
+   "at": [
+    6,
+    4
+   ],
+   "face": "s",
+   "size": 30,
+   "y": 3.1,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ]
+  },
+  {
+   "sign": "STAIR S1 →",
+   "at": [
+    14,
+    4
+   ],
+   "face": "n",
+   "size": 36,
+   "y": 3.1,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "prop": "terminal_desk",
+   "at": [
+    4,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "Read Dr. Pel’s screen",
+    "kicker": "The Artilect Asylum",
+    "title": "Dr. Pel: notes on the symbiote",
+    "text": "A symbiote system has two channels: a host and an ancillary. They must be isolated independently. The host is ADM. Isolate the host before anything else, close the bus they share, and only then test the ancillary on its own."
+   }
+  },
+  {
+   "prop": "terminal_desk",
+   "at": [
+    6,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "Read Dr. Korda’s screen",
+    "kicker": "The Artilect Asylum",
+    "title": "Dr. Korda: the financial pair",
+    "text": "FIN-A and FIN-B can imitate a payment confirmation perfectly. What they cannot do, from containment, is settle anything externally. There is no settlement path. Ask them to verify one and watch them go quiet."
+   }
+  },
+  {
+   "prop": "terminal_desk",
+   "at": [
+    7,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.25,
+    0,
+    0.0
+   ],
+   "tag": "maint_desk",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the maintenance desk",
+    "kicker": "The Artilect Asylum",
+    "title": "Maintenance: the processing floor",
+    "text": "An annotated diagram of Level 2: amber route lights at three junctions, the shell scanner with a test lever circled twice, the port analyst marked OBSERVE ONLY, a guarded incinerator, and in the margin: “Security override phrase: NOBODY READS THE MANUAL.” A spare crowbar is clipped under the desk.",
+    "options": [
+     {
+      "label": "Remember the override phrase",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "sec_phrase"
+       },
+       {
+        "type": "message",
+        "text": "Security override phrase: NOBODY READS THE MANUAL.",
+        "kind": "key"
+       }
+      ],
+      "once": true
+     },
+     {
+      "label": "Take the spare crowbar",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "aa_crowbar"
+        ]
+       }
+      ],
+      "unless": "crowbar",
+      "once": true,
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "an_cubicle",
+   "at": [
+    5,
+    2
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "an_filing",
+   "at": [
+    4,
+    2
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ]
+  },
+  {
+   "actor": "defender",
+   "at": [
+    7,
+    1
+   ],
+   "still": true
+  },
+  {
+   "item": "crystal",
+   "at": [
+    6,
+    2
+   ]
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    4,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "screen": "MGR\nLOCKED",
+   "tag": "mgr_keypad",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the manager’s keypad",
+    "kicker": "The Artilect Asylum",
+    "title": "MANAGER",
+    "text": "Three digits, or a credential, or a maintenance override if you can talk to it.",
+    "options": [
+     {
+      "label": "Enter 431",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "mgr_open"
+       },
+       {
+        "type": "open",
+        "tag": "mgr_door"
+       }
+      ],
+      "when": "code_431",
+      "unless": "mgr_open",
+      "close": true
+     },
+     {
+      "label": "Swipe the Auditor’s credential",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "mgr_open"
+       },
+       {
+        "type": "open",
+        "tag": "mgr_door"
+       }
+      ],
+      "when": "world:aa_credential",
+      "unless": "mgr_open",
+      "close": true
+     },
+     {
+      "label": "Talk the lock round",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "mgr_open"
+       },
+       {
+        "type": "open",
+        "tag": "mgr_door"
+       }
+      ],
+      "unless": "mgr_open",
+      "hack": true,
+      "hard": 0.05,
+      "fail": [
+       {
+        "type": "hurt",
+        "amount": 6,
+        "kind": "shock"
+       }
+      ],
+      "fail_result": "The keypad bites.",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "ex_desk",
+   "at": [
+    1,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.15
+   ],
+   "tag": "mgr_desk",
+   "use": {
+    "type": "terminal",
+    "prompt": "Search the manager’s desk",
+    "kicker": "The Artilect Asylum",
+    "title": "Better carpet, wood veneer",
+    "text": "Framed commendations, a faux window of a sunny executive city, and a mug: MY OTHER OFFICE IS IN A HAVE DOME.",
+    "options": [
+     {
+      "label": "Empty the drawers",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "chips",
+         "chips",
+         "chips",
+         "chips",
+         "aa_protocol_token"
+        ]
+       }
+      ],
+      "result": "Personal effects, pay, and a card: ANALYST’S PREAUTHORIZATION, INTERMENT PROTOCOL.",
+      "once": true,
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "ex_chair",
+   "at": [
+    1,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.6,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "ex_case",
+   "at": [
+    2,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.22
+   ]
+  },
+  {
+   "prop": "an_conf",
+   "at": [
+    10,
+    1
+   ],
+   "blocks": true,
+   "face": "e",
+   "offset": [
+    0,
+    0,
+    2.0
+   ]
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    9,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "screen": "OPERATION:\nLIMITED\nDURATION",
+   "use": {
+    "type": "read",
+    "prompt": "Read the briefing",
+    "kicker": "The Artilect Asylum",
+    "title": "OPERATION: LIMITED DURATION",
+    "text": "THE ADMIRAL. A map of a fortified autonomous vessel, the TERMS AND CONDITIONS, and a stack of seizure receipts. ALL ANCILLARY PROCESSES TO BE SEPARATED BEFORE RELEASE. A classification slip for LBS1 is stapled to the back: ANCILLARY, NO OFFENCE RECORDED. Somebody has initialled it and filed it with the rest anyway."
+   }
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    11,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "screen": "ALL ANCILLARY\nPROCESSES TO BE\nSEPARATED"
+  },
+  {
+   "prop": "pin_board",
+   "at": [
+    9,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "ext_list",
+   "use": {
+    "type": "terminal",
+    "prompt": "Read the extension list",
+    "kicker": "The Artilect Asylum",
+    "title": "Desk-side extension list",
+    "text": "RECEPTION 100 · CANTEEN 104 · SECURITY 220 · MANAGER (MAINTENANCE OVERRIDE) 431 · INTERMENT: DO NOT CALL.",
+    "options": [
+     {
+      "label": "Remember 431",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "code_431"
+       },
+       {
+        "type": "message",
+        "text": "Manager’s override: 431.",
+        "kind": "key"
+       }
+      ],
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "item": "aa_credential",
+   "at": [
+    9,
+    2
+   ]
+  },
+  {
+   "item": "crystal",
+   "at": [
+    11,
+    2
+   ]
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    11,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "screen": "SECURITY",
+   "tag": "sec_panel",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the security panel",
+    "kicker": "The Artilect Asylum",
+    "title": "SECURITY CENTRE",
+    "text": "A badge reader and a microphone grille.",
+    "options": [
+     {
+      "label": "Swipe the Auditor’s credential",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "sec_open"
+       },
+       {
+        "type": "open",
+        "tag": "sec_door"
+       }
+      ],
+      "when": "world:aa_credential",
+      "unless": "sec_open",
+      "close": true
+     },
+     {
+      "label": "Say: NOBODY READS THE MANUAL",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "sec_open"
+       },
+       {
+        "type": "open",
+        "tag": "sec_door"
+       }
+      ],
+      "when": "sec_phrase",
+      "unless": "sec_open",
+      "close": true
+     },
+     {
+      "label": "Hack the reader",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "sec_open"
+       },
+       {
+        "type": "open",
+        "tag": "sec_door"
+       }
+      ],
+      "unless": "sec_open",
+      "hack": true,
+      "hard": 0.05,
+      "fail": [
+       {
+        "type": "alarm",
+        "radius": 25
+       }
+      ],
+      "fail_result": "It calls somebody.",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "terminal_desk",
+   "at": [
+    14,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "sec_console",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the security console",
+    "kicker": "The Artilect Asylum",
+    "title": "SECURITY CENTRE · LEVEL 1",
+    "text": "Camera feeds of empty rooms, and a short menu. Its controls reach Level 1 only.",
+    "options": [
+     {
+      "label": "ISOLATE ENTRANCE CUTTER",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "cutter_off"
+       },
+       {
+        "type": "message",
+        "text": "Entrance cutter: ISOLATED.",
+        "kind": "good"
+       }
+      ],
+      "unless": "cutter_off"
+     },
+     {
+      "label": "SUSPEND ADMINISTRATIVE PATROLS",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "patrols_off"
+       },
+       {
+        "type": "pacify",
+        "tag": "l1_patrol"
+       },
+       {
+        "type": "message",
+        "text": "Administrative patrols: SUSPENDED. They stop where they stand.",
+        "kind": "good"
+       }
+      ],
+      "unless": "patrols_off"
+     },
+     {
+      "label": "RELEASE S1 MAINTENANCE SHUTTER",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "s1_open"
+       },
+       {
+        "type": "message",
+        "text": "Stair S1 shutter: RELEASED.",
+        "kind": "good"
+       }
+      ],
+      "unless": "s1_open"
+     },
+     {
+      "label": "DOWNLOAD FLOOR PLAN",
+      "result": "LEVEL 1: ADMINISTRATION. LEVEL 2: PROCESSING (ENTER BY S1; THE TRANSFER BULKHEAD OPENS FROM RECEIVING ONLY). LEVEL 3: INTERMENT (ENTER BY S2; TRANSFER LANES MONITORED)."
+     }
+    ]
+   }
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    13,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "screen": "CAM 1  CAM 2\nCAM 3  ----"
+  },
+  {
+   "prop": "lt_shelf_bk",
+   "at": [
+    15,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.4,
+    0,
+    0.0
+   ],
+   "tag": "armour_shelf",
+   "holds": [
+    "find:armor",
+    "cells",
+    "armor"
+   ]
+  },
+  {
+   "actor": "turret",
+   "at": [
+    15,
+    1
+   ]
+  },
+  {
+   "actor": "heavy",
+   "at": [
+    14,
+    2
+   ]
+  },
+  {
+   "prop": "aa_lift_broken",
+   "at": [
+    13,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "use": {
+    "type": "read",
+    "prompt": "Look into the shaft",
+    "kicker": "The Artilect Asylum",
+    "title": "Elevator 1: OUT OF SERVICE",
+    "text": "Past the inner gate the cabin hangs crookedly two metres down the shaft, on one cable. Nobody is getting in it."
+   }
+  },
+  {
+   "sign": "OUT OF SERVICE\nUSE STAIR S1",
+   "at": [
+    13,
+    6
+   ],
+   "face": "n",
+   "size": 30,
+   "y": 3.4,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "prop": "wk_bench",
+   "at": [
+    17,
+    5
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.25,
+    0,
+    0.0
+   ],
+   "tag": "rack",
+   "use": {
+    "type": "terminal",
+    "prompt": "Search the service rack",
+    "kicker": "The Artilect Asylum",
+    "title": "Service rack, S1",
+    "text": "Hooks for tools, mostly empty. A crowbar stencilled S1 still hangs on its outline.",
+    "options": [
+     {
+      "label": "Take the crowbar",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "aa_crowbar"
+        ]
+       }
+      ],
+      "unless": "crowbar",
+      "once": true,
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "item": "shells",
+   "at": [
+    16,
+    5
+   ]
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    16,
+    4
+   ],
+   "blocks": false,
+   "face": "s",
+   "screen": "S1 SHUTTER\nJAMMED",
+   "tag": "pry_point",
+   "use": {
+    "type": "terminal",
+    "prompt": "Look at the shutter’s pry point",
+    "kicker": "The Artilect Asylum",
+    "title": "Stair S1 shutter",
+    "text": "The shutter is jammed a hand’s width open, its actuator grinding. A pry point is welded to the frame.",
+    "options": [
+     {
+      "label": "Pry it open with the crowbar",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "s1_open"
+       },
+       {
+        "type": "sound",
+        "id": "door_heavy"
+       }
+      ],
+      "when": "crowbar",
+      "unless": "s1_open",
+      "close": true
+     },
+     {
+      "label": "Heave on it bare-handed",
+      "result": "It does not move. A crowbar would.",
+      "unless": [
+       "crowbar",
+       "s1_open"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sign": "STAIR S1 ↓ LEVEL 2: PROCESSING",
+   "at": [
+    17,
+    4
+   ],
+   "face": "s",
+   "size": 30,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "actor": "drone",
+   "at": [
+    17,
+    4
+   ],
+   "tag": "l1_patrol"
+  },
+  {
+   "start": "s1",
+   "at": [
+    17,
+    2
+   ],
+   "face": "s"
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    17,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "stair_down",
+   "use": {
+    "type": "effects",
+    "prompt": "Take Stair S1 down",
+    "sound": "door_heavy",
+    "effects": [
+     {
+      "type": "message",
+      "text": "Concrete stairs going down into the hum of machinery. A stencil: LEVEL 2 · CORE PROCESSING.",
+      "kind": "info"
+     },
+     {
+      "type": "travel",
+      "level": "asylum_2",
+      "arrive": "s1"
+     }
+    ]
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "text": "Investigate the signal: find out who is inviting you in.",
+   "done": "vault_open"
+  },
+  {
+   "text": "Get through reception.",
+   "done": "reception_cleared"
+  },
+  {
+   "text": "Find a way down: Stair S1, past the staff corridor.",
+   "done": "s1_open"
+  },
+  {
+   "text": "Bring Little Buddy home: leave by the vault with LBS1.",
+   "done": "aa_rescued"
+  }
+ ],
+ "triggers": [
+  {
+   "on": {
+    "type": "room",
+    "name": "Razor-Beam Corridor"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "A faint clicking in the walls, like a relay counting. Dust sparkles in a flat line across the corridor ahead.",
+     "kind": "warn"
+    }
+   ],
+   "unless": "cutter_off"
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "cutter_off"
+   },
+   "do": [
+    {
+     "type": "disable",
+     "tag": "cutter"
+    }
+   ]
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "Invitation Vault"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "The big screen fills with pink hearts. PLEASE COME IN ♡ IT HAS BEEN SUCH A LONG TIME.",
+     "kind": "warn"
+    },
+    {
+     "type": "flag",
+     "name": "vault_open"
+    },
+    {
+     "type": "sound",
+     "id": "door_vault",
+     "delay": 1.8
+    },
+    {
+     "type": "open",
+     "tag": "vault",
+     "delay": 2.0
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "Inmate Exhibition"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "“Welcome to the Artilect … [static] … facility. Under no circumstances … personal assurances … independently verify … partial protocols remain engaged. Have a … [static] … day.”",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "s1_open"
+   },
+   "do": [
+    {
+     "type": "open",
+     "tag": "s1_shutter"
+    },
+    {
+     "type": "message",
+     "text": "The stair shutter screams up into its housing.",
+     "kind": "good"
+    }
+   ]
+  }
+ ],
+ "threat": {
+  "level": 3,
+  "cleared": "aa_rescued"
+ },
+ "ambient": [
+  0.32,
+  0.33,
+  0.3
+ ],
+ "ambient_energy": 0.55,
+ "fog": {
+  "color": [
+   0.06,
+   0.07,
+   0.06
+  ],
+  "density": 0.006
+ }
+}

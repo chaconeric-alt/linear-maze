@@ -18,6 +18,14 @@
     {"name": "The vehicle ramp", "level": "warlord_1", "arrive": "ramp"},
     {"name": "The ventilation shaft", "level": "warlord_1", "arrive": "vent"}
    ]
+  },
+  "artilect_asylum": {
+   "name": "The Artilect Asylum (Threat 3)",
+   "text": "A prison for dangerous artificial minds, three floors down: administration and security, core processing, interment. A pink-heart invitation on the vault door. Something inside wants a friend.",
+   "levels": ["asylum_1", "asylum_2", "asylum_3"],
+   "entrances": [
+    {"name": "The vault entrance", "level": "asylum_1"}
+   ]
   }
  }
 }

@@ -2,6 +2,19 @@
 
 What changed and when, newest first. The reference for how things are now is `SPEC.md`; how to work on the code is `CLAUDE.md`.
 
+## 2026-12-02
+
+- **The Artilect Asylum** (Eric, 1 Dec: "Create the glorious Artilect Asylum!"; his prompt; SPEC 2.5, 4.1, 4.5, 5.19, 5.24, 5.26, 7). A built installation of three floors at threat 3 (`artilect_asylum`: `asylum_1`, `asylum_2`, `asylum_3`), on the title menu, and on the bunker's lift once a world has opened threat 3. Bringing LBS1 out through the vault clears it and opens threat 4.
+  - **Level 1, Administration and Security**: the cutter field and its plate, the invitation vault, the exhibition of the interred, the Monoid at reception and its reward cookie (or the emergency release), the staff corridor's patrol, the analysts' desks, the manager's office (431), the conference room, the security centre (its console, the place's suit of armour), the broken lift, the jammed stair shutter and its crowbar.
+  - **Level 2, Core Processing**: the loading room's sealed bulkhead; the processing line on belts through three routing junctions and six machines (the shell evaluator's beams and test lever, the core extractor's claw, the X-ray probe, the port analyst's arms and OBSERVE ONLY, the pacifier's foam, the incinerator's jets and its emergency lever); SHELL and PORTS, J3's ACCEPT, its slow service test, REJECT; receiving's release, dispatch, the break room, the racks, tracking's stop.
+  - **Level 3, Interment**: the ring of transfer lanes and the guardian that keeps to them, the plasma grid and its isolators, the technician shelter (park the guardian, isolate the grid), the minds' chambers behind sealed glass (the Scientist, the Cinema Super-Star, the Financial pair and their impossible transaction, the Innocent Seductress), the command chamber's anti-symbiote protocol and the cradle that gives up LBS1, once, and the evidence annex (the host's ID; the place's weapon).
+  - **The Admiral's ship** is not named in the books: the briefing calls it the TERMS AND CONDITIONS.
+  - **New content**: the `asylum` kit (its pieces, the interment tiles and four styles; `tools/blender/kits_asylum.py`, `kits_asylum2.py`; image-prompt wording), the monster `aa_guardian` (`tools/blender/actors_asylum.py`), thirteen items, three sounds; `tools/levels/asylum_kit.py` and a script for each floor. The omni kit borrows the new kit.
+  - **The guardian's lanes, finished**: one that keeps to lanes sees nobody off them and goes to look only on them (`ActorSenses`, `ActorAware`, `ActorWay.on_lanes`); monsters plan no way through a personnel door (`Door`).
+  - **A treasure worth nothing in credits with words of its own** says them when taken, not "+0 cr" (`Pickup`; LBS1).
+  - **Staff Only**: a kit with more pieces than a wing holds gets a second wing for the rest ("The Artilect Asylum, continued"); the Asylum's pieces, its monster and its items are on the floor.
+  - **Tests.** Three new runs in the baseline, one for each floor (`asylum_1_test.gd`, `asylum_2_test.gd`, `asylum_3_test.gd`, on `asylum_floor.gd`): each floor played by script, then the standard parts that fit. **Changed:** Staff Only has the Asylum's two wings (the bands after them move down one); the title menu lists one more place.
+
 ## 2026-12-01
 
 - **New capabilities for the Artilect Asylum** (Eric, 1 Dec: "go ahead and create the necessary new capabilities"; his Asylum prompt; SPEC 4.5, 4.10, 4.11, 5.17, 5.26).

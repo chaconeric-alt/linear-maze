@@ -32,3 +32,6 @@ perception      | --level=perception --selftest
 plant           | --level=plant --selftest
 installation    | --level=installation --selftest
 gen_installation | --level=gen:installation --seed=5 --selftest
+asylum_1        | --level=asylum_1 --selftest
+asylum_2        | --level=asylum_2 --selftest
+asylum_3        | --level=asylum_3 --selftest
