@@ -1765,6 +1765,11 @@
        },
        {
         "type": "message",
+        "text": "THE ADMIRAL: “Belay that! He is my little buddy!”",
+        "kind": "warn"
+       },
+       {
+        "type": "message",
         "text": "LITTLE BUDDY: “I haven’t been anywhere in a very long time.”",
         "kind": "good",
         "delay": 2.5
@@ -1973,7 +1978,14 @@
     0.0,
     0,
     -1.27
-   ]
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "Read the vessel’s log",
+    "kicker": "The Artilect Asylum",
+    "title": "Recovered: the vessel’s log",
+    "text": "A short outing, the orders say: three hours out and back, a full complement, the Admiral in command and his ancillary at his side. The last entry reads WEATHER DETERIORATING. Every entry after it is dated the same day."
+   }
   },
   {
    "actor": "auditor",
@@ -1984,7 +1996,7 @@
    "still": true
   },
   {
-   "sign": "EVIDENCE: OPERATION LIMITED DURATION\nTHE VESSEL “TERMS AND CONDITIONS”",
+   "sign": "EVIDENCE: OPERATION LIMITED DURATION\nPLANNED DURATION 3 HRS · ACTUAL: ONGOING",
    "at": [
     2,
     16

@@ -186,6 +186,7 @@ def command_chamber():
         opt('4  EJECT LBS1 ANCILLARY CRADLE', [flag('aux_ejected'), fx('sound', id='servo'),
             fx('lights', room='Command Chamber', color=[1.0, 0.85, 0.6], energy=1.2),
             msg('The small cradle slides out. Everything goes quiet: even the drone in the walls.', 'good'),
+            adm('Belay that! He is my little buddy!'),
             buddy('I haven’t been anywhere in a very long time.', delay=2.5)], when='aux_tested', unless='aux_ejected'),
         opt('5  VERIFY HOST CONTAINMENT', [flag('host_verified'), adm('Your authorization remains under review.')],
             when='aux_ejected', unless='host_verified', result='HOST: CONTAINED. ANCILLARY: DISCONNECTED. VAULT: SECURE.'),
@@ -218,9 +219,9 @@ def annex():
           opt('SCI', unless='annex_open', result='INCORRECT.')]))
     F.put('lt_shelf_ht', (1, 15), 'w', tag='weapon_shelf', holds=['find:weapon', 'bullets', 'bullets', 'rockets', 'cells', 'crystal'])
     F.item('aa_admiralty_archive', (2, 16))
-    F.put('ai_bench', (3, 14), 'n')
+    F.put('ai_bench', (3, 14), 'n', use=read('Read the vessel’s log', 'Recovered: the vessel’s log', 'A short outing, the orders say: three hours out and back, a full complement, the Admiral in command and his ancillary at his side. The last entry reads WEATHER DETERIORATING. Every entry after it is dated the same day.'))
     F.actor('auditor', (2, 14), still=True)
-    F.sign('EVIDENCE: OPERATION LIMITED DURATION\nTHE VESSEL “TERMS AND CONDITIONS”', (2, 16), 'n', size=24, y=3.3, color=STENCIL)
+    F.sign('EVIDENCE: OPERATION LIMITED DURATION\nPLANNED DURATION 3 HRS \u00b7 ACTUAL: ONGOING', (2, 16), 'n', size=24, y=3.3, color=STENCIL)
 
 
 rooms()

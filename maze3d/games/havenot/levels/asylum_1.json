@@ -609,7 +609,7 @@
     "prompt": "Read the plaque",
     "kicker": "The Artilect Asylum",
     "title": "ADM: THE ADMIRAL",
-    "text": "A model ship under glass, a heavily defended autonomous vessel, and a sealed mission timer. OFFENCE: rounded up other intelligences aboard its vessel for a limited-time operation. The timer has not run out."
+    "text": "A model ship under glass, a heavily defended autonomous vessel, its brass nameplate scratched away after S.S. MIN, and a sealed mission timer that reads 2:59:59 and has for a very long time. OFFENCE: rounded up other intelligences aboard its vessel for a limited-time operation, planned to last three hours. It is still going."
    }
   },
   {
@@ -725,6 +725,21 @@
     0.39,
     0.73,
     1.0
+   ]
+  },
+  {
+   "sign": "S.S. MIN▒▒▒",
+   "at": [
+    11,
+    9
+   ],
+   "face": "w",
+   "size": 22,
+   "y": 2.2,
+   "color": [
+    0.85,
+    0.7,
+    0.35
    ]
   },
   {
@@ -1446,7 +1461,7 @@
     "prompt": "Read the briefing",
     "kicker": "The Artilect Asylum",
     "title": "OPERATION: LIMITED DURATION",
-    "text": "THE ADMIRAL. A map of a fortified autonomous vessel, the TERMS AND CONDITIONS, and a stack of seizure receipts. ALL ANCILLARY PROCESSES TO BE SEPARATED BEFORE RELEASE. A classification slip for LBS1 is stapled to the back: ANCILLARY, NO OFFENCE RECORDED. Somebody has initialled it and filed it with the rest anyway."
+    "text": "THE ADMIRAL. PLANNED DURATION: 3 HRS. A chart of a fortified autonomous vessel, its name inked out, a weather report clipped to it (DETERIORATING), and a stack of seizure receipts. ALL ANCILLARY PROCESSES TO BE SEPARATED BEFORE RELEASE. A classification slip for LBS1 is stapled to the back: ANCILLARY, NO OFFENCE RECORDED. Somebody has initialled it and filed it with the rest anyway."
    }
   },
   {

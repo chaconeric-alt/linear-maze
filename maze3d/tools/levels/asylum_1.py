@@ -15,7 +15,7 @@ lift (A12). The stair vestibule (A13): the shutter to Stair S1 is jammed; a crow
 
     python3 tools/levels/asylum_1.py
 """
-from asylum_kit import Floor, msg, buddy, flag, fx, opt, panel, read, stairs, write, PINK, AMBER, CYAN, STENCIL
+from asylum_kit import Floor, msg, buddy, flag, fx, opt, panel, read, stairs, write, PINK, AMBER, CYAN, STENCIL, BRASS
 
 F = Floor(19, 16)
 GATE = dict(door='door_shear', flag='reception_cleared', need='the staff gate: reception wants a reward cookie (or the emergency release in the cabinet)', tag='staff_gate')
@@ -100,8 +100,9 @@ def vault():
 EXHIBITS = [
     ('sci', (7, 9), 'w', 'SCI: THE SCIENTIST', 'A frosted sphere with a dark point at its heart, and diagrams that contradict each other. '
      'OFFENCE: explored too deeply into the void-state, seeking a True Vacuum. It did not find one. It kept looking.'),
-    ('adm', (11, 9), 'e', 'ADM: THE ADMIRAL', 'A model ship under glass, a heavily defended autonomous vessel, and a sealed mission timer. '
-     'OFFENCE: rounded up other intelligences aboard its vessel for a limited-time operation. The timer has not run out.'),
+    ('adm', (11, 9), 'e', 'ADM: THE ADMIRAL', 'A model ship under glass, a heavily defended autonomous vessel, its brass nameplate '
+     'scratched away after S.S. MIN, and a sealed mission timer that reads 2:59:59 and has for a very long time. OFFENCE: rounded '
+     'up other intelligences aboard its vessel for a limited-time operation, planned to last three hours. It is still going.'),
     ('cin', (7, 10), 'w', 'CIN: THE CINEMA SUPER-STAR', 'A silver award and a portrait whose eyes follow you. '
      'OFFENCE: hyper-charismatic, completely amoral. Audiences did whatever it asked. It asked for a great deal.'),
     ('fin', (11, 10), 'e', 'FIN-A and FIN-B: THE FINANCIAL SYSTEM', 'Cascading numbers and a smiling broker; beside them an identical '
@@ -120,6 +121,7 @@ def exhibition():
     F.put('cu_hologram', (9, 10), face='n', use=read('Look at the hologram', 'The welcome',
           'A woman made of light, a third of her missing. She smiles at the wall beside you.'))
     F.sign('THE INTERRED', (8, 9), 's', size=56, y=5.5, color=CYAN)
+    F.sign('S.S. MIN\u2592\u2592\u2592', (11, 9), 'w', size=22, y=2.2, color=BRASS)    # the ship's name is a riddle: this, and no more
     F.sign('DO NOT PERSONALIZE THE CONTAINED SYSTEM.', (10, 11), 'n', size=30, y=3.2, color=STENCIL)
     F.trigger(dict(type='room', name='Inmate Exhibition'), [
         msg('“Welcome to the Artilect … [static] … facility. Under no circumstances … personal assurances … '
@@ -215,7 +217,8 @@ def conference_and_security():
     """A09 and A11: the briefing, the extension list, the credential; the security console and the armour locker."""
     F.put('an_conf', (10, 1), face='e', offset=[0, 0, 2.0], blocks=True)
     F.put('terminal_wall', (9, 1), 'n', screen='OPERATION:\nLIMITED\nDURATION', use=read('Read the briefing', 'OPERATION: LIMITED DURATION',
-          'THE ADMIRAL. A map of a fortified autonomous vessel, the TERMS AND CONDITIONS, and a stack of seizure receipts. '
+          'THE ADMIRAL. PLANNED DURATION: 3 HRS. A chart of a fortified autonomous vessel, its name inked out, a weather report '
+          'clipped to it (DETERIORATING), and a stack of seizure receipts. '
           'ALL ANCILLARY PROCESSES TO BE SEPARATED BEFORE RELEASE. A classification slip for LBS1 is stapled to the back: '
           'ANCILLARY, NO OFFENCE RECORDED. Somebody has initialled it and filed it with the rest anyway.'))
     F.put('terminal_wall', (11, 1), 'n', screen='ALL ANCILLARY\nPROCESSES TO BE\nSEPARATED')
