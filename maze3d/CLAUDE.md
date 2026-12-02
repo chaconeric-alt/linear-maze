@@ -68,7 +68,7 @@ The baseline is `tests/baseline.txt`: `staffonly`, `deepworks`, `menagerie`, `an
 - Staff Only peaks near 3 GB: do not run two at once on a small machine.
 - The baseline's `bench` line is the benchmark's short run (`--bench=check`), not a self-test. To measure how fast the game runs, use the title screen's Benchmark or `--bench` on the computer it is played on (not headless: nothing is drawn there), and compare reports from before and after a change.
 - `--dump=file.json` with `--frames=2` writes a generated level and quits; compare before and after a generator change.
-- Godot rewrites `.import` files when it runs; revert them before committing (`git checkout -- '*.import'`). New scripts get `.uid` files: commit those.
+- Godot rewrites `.import` files when it runs; revert them before committing (`git checkout -- '*.import'`). New scripts get `.uid` files: commit those. The one kind of `.import` change that is meant: a model's bitmap texture set VRAM Compressed, at most 2048 px, a normal map as a normal map (SPEC 8.2); commit those, and the benchmark's test checks them.
 
 ## Changing things
 
@@ -77,5 +77,6 @@ The baseline is `tests/baseline.txt`: `staffonly`, `deepworks`, `menagerie`, `an
 - A new level thing: `Spawner.register_kind`; document it in `SPEC.md` 4.5; add it to `Schema.THING_KINDS`.
 - A new feature check: a `SelfTestPart` in `tests/`, listed in `SelfTest.STANDARD`; a check for one level only goes in `games/<game>/levels/<id>_test.gd`.
 - New content (a kit, style, model, door, monster, item): run `python3 tools/levels/staffonly.py` so the test floor has it, then the Staff Only self-test.
+- A model from elsewhere (Tripo, Meshy, hand-made) with its own textures: import its maps VRAM Compressed, `process/size_limit=2048`, normal maps `compress/normal_map=1` (SPEC 8.2), or the `bench` line fails; keep its triangles within the budgets in the project doc `claude/maze3d-model-budgets.md`.
 - Level scripts: after editing one, run it and check the level file changed only as intended (`git diff`).
 - Write the change into `CHANGELOG.md`.
