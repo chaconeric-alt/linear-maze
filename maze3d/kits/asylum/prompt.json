@@ -1,0 +1,48 @@
+{
+ "about": "How easy mode's P describes this kit to an image generator (engine/imageprompt.gd). tail: the kit's style line. styles: a different line for a room style. looks: what a model is, by id ({name, look, class}; class is wall, mounted, floor, centrepiece or corner). tag: the kit's id prefix.",
+ "tag": "aa",
+ "tail": "a prison and forensic laboratory for dangerous artificial superintelligences, Age-of-War paranoia built round Age-of-Wonders technology, distressed concrete, yellow and black warning stripes, wired glass, institutional green and nicotine white, chunky blast doors, with an unnatural pink-heart accent",
+ "styles": {
+  "ai_hub": "the interment floor's hub, black ceramic floor and walls, cobalt and ultramarine glowing wall panels, cold cyan light, overhead cable bundles, eerie and reverent",
+  "ai_lane": "a wide transfer lane on the interment floor, black ceramic, cobalt glowing ribs, cold cyan light, huge suspended plasma emitters and cable bundles far too big for the corridor, scuffed by heavy drum tyres",
+  "ai_chamber": "a containment chamber for an imprisoned artificial mind, black ceramic, blue glow, a luminous crystal in a heavy harness behind thick glass, input-laser posts and projectors",
+  "ai_shelter": "a cramped technician's shelter on the interment floor, black ceramic, screens and gauges, a slit window on to the lane, warm work lights against cold blue"
+ },
+ "looks": {
+  "aa_hearts": {
+   "name": "Invitation Display",
+   "look": "an oversized wall monitor in a concrete vault, flashing big pink hearts over the words PLEASE COME IN",
+   "class": "mounted"
+  },
+  "aa_crystal_adm": {
+   "name": "Interred Mind (ADM)",
+   "look": "a massive angular translucent crystal lattice held in a heavy rotating harness ring over a ceramic plinth, military-blue light, laser posts aimed at it",
+   "class": "centrepiece"
+  },
+  "aa_crystal_lbs": {
+   "name": "Interred Mind (LBS1)",
+   "look": "a small cheerful crystal in a little cradle, warm ivory and yellow glow",
+   "class": "floor"
+  },
+  "aa_booth": {
+   "name": "Reception Booth",
+   "look": "a long institutional reception desk behind a screen of wired glass to the ceiling, a slot and a tray to pass things through",
+   "class": "wall"
+  },
+  "aa_vendor_cookie": {
+   "name": "Approved Reward Vending",
+   "look": "a cream and pink vending machine with four big buttons and four cookies behind glass, round, square, round, crumbled",
+   "class": "wall"
+  },
+  "aa_claw": {
+   "name": "Core Extractor",
+   "look": "an enormous overhead industrial claw with rotary drills, oxidised orange and gunmetal",
+   "class": "centrepiece"
+  },
+  "aa_emitter": {
+   "name": "Plasma Emitter",
+   "look": "a huge cylindrical plasma lamp hung from the ceiling, its aperture glowing blue",
+   "class": "centrepiece"
+  }
+ }
+}

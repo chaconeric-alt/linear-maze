@@ -1,0 +1,698 @@
+{
+ "aa_amber": {
+  "color": [
+   1.0,
+   0.7,
+   0.18
+  ],
+  "emit": [
+   1.0,
+   0.65,
+   0.15
+  ],
+  "energy": 3.0,
+  "pulse": 0.2,
+  "shader": "glow"
+ },
+ "aa_black": {
+  "color": [
+   0.09,
+   0.1,
+   0.1
+  ],
+  "metal": 0.1,
+  "rough": 0.6
+ },
+ "aa_bone": {
+  "color": [
+   0.83,
+   0.84,
+   0.8
+  ],
+  "grime": 0.4,
+  "metal": 0.1,
+  "rough": 0.55,
+  "shader": "worn"
+ },
+ "aa_brass": {
+  "color": [
+   0.75,
+   0.6,
+   0.3
+  ],
+  "metal": 0.9,
+  "rough": 0.35
+ },
+ "aa_coffee": {
+  "color": [
+   0.32,
+   0.18,
+   0.09
+  ],
+  "metal": 0.2,
+  "rough": 0.5
+ },
+ "aa_concrete": {
+  "color": [
+   0.47,
+   0.48,
+   0.46
+  ],
+  "grime": 0.8,
+  "metal": 0.0,
+  "rough": 0.9,
+  "shader": "worn"
+ },
+ "aa_cream": {
+  "color": [
+   0.93,
+   0.86,
+   0.72
+  ],
+  "metal": 0.1,
+  "rough": 0.5
+ },
+ "aa_cyan": {
+  "color": [
+   0.33,
+   0.82,
+   0.85
+  ],
+  "emit": [
+   0.33,
+   0.82,
+   0.85
+  ],
+  "energy": 3.0,
+  "pulse": 0.1,
+  "shader": "glow"
+ },
+ "aa_dark": {
+  "color": [
+   0.07,
+   0.08,
+   0.09
+  ],
+  "grime": 0.4,
+  "metal": 0.6,
+  "rough": 0.5,
+  "shader": "worn"
+ },
+ "aa_ember": {
+  "color": [
+   0.9,
+   0.2,
+   0.05
+  ],
+  "emit": [
+   0.9,
+   0.18,
+   0.04
+  ],
+  "energy": 2.5,
+  "pulse": 0.3,
+  "shader": "glow"
+ },
+ "aa_foam": {
+  "color": [
+   0.78,
+   0.78,
+   0.74
+  ],
+  "metal": 0.0,
+  "rough": 0.95
+ },
+ "aa_glass": {
+  "alpha": 0.22,
+  "color": [
+   0.7,
+   0.82,
+   0.85
+  ],
+  "shader": "glass"
+ },
+ "aa_green": {
+  "color": [
+   0.33,
+   0.43,
+   0.38
+  ],
+  "grime": 0.5,
+  "metal": 0.1,
+  "rough": 0.7,
+  "shader": "worn"
+ },
+ "aa_hazard": {
+  "color": [
+   0.91,
+   0.75,
+   0.2
+  ],
+  "grime": 0.7,
+  "metal": 0.1,
+  "rough": 0.6,
+  "shader": "worn"
+ },
+ "aa_hot": {
+  "color": [
+   1.0,
+   0.85,
+   0.6
+  ],
+  "emit": [
+   1.0,
+   0.6,
+   0.25
+  ],
+  "energy": 5.0,
+  "flicker": 0.3,
+  "pulse": 0.4,
+  "shader": "glow"
+ },
+ "aa_mattress": {
+  "color": [
+   0.46,
+   0.5,
+   0.56
+  ],
+  "grime": 0.9,
+  "metal": 0.0,
+  "rough": 1.0,
+  "shader": "worn"
+ },
+ "aa_nicotine": {
+  "color": [
+   0.8,
+   0.78,
+   0.68
+  ],
+  "grime": 0.6,
+  "metal": 0.0,
+  "rough": 0.7,
+  "shader": "worn"
+ },
+ "aa_pink": {
+  "color": [
+   1.0,
+   0.4,
+   0.67
+  ],
+  "emit": [
+   1.0,
+   0.36,
+   0.64
+  ],
+  "energy": 3.0,
+  "pulse": 0.35,
+  "shader": "glow"
+ },
+ "aa_purple": {
+  "color": [
+   0.2,
+   0.06,
+   0.24
+  ],
+  "metal": 0.3,
+  "rough": 0.4
+ },
+ "aa_red": {
+  "color": [
+   0.75,
+   0.08,
+   0.06
+  ],
+  "metal": 0.2,
+  "rough": 0.5
+ },
+ "aa_rubber": {
+  "color": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "metal": 0.0,
+  "rough": 0.9
+ },
+ "aa_rust": {
+  "color": [
+   0.7,
+   0.42,
+   0.21
+  ],
+  "grime": 0.8,
+  "metal": 0.4,
+  "rough": 0.7,
+  "shader": "worn"
+ },
+ "aa_scan": {
+  "color": [
+   0.85,
+   0.95,
+   1.0
+  ],
+  "emit": [
+   0.8,
+   0.95,
+   1.0
+  ],
+  "energy": 2.0,
+  "flicker": 0.1,
+  "pulse": 0.5,
+  "shader": "glow"
+ },
+ "aa_screen": {
+  "color": [
+   0.01,
+   0.05,
+   0.06
+  ],
+  "emit": [
+   0.3,
+   0.85,
+   0.9
+  ],
+  "energy": 1.2,
+  "shader": "screen"
+ },
+ "aa_screen_pk": {
+  "color": [
+   0.08,
+   0.01,
+   0.05
+  ],
+  "emit": [
+   0.5,
+   0.08,
+   0.3
+  ],
+  "energy": 0.6,
+  "shader": "screen"
+ },
+ "aa_steel": {
+  "color": [
+   0.2,
+   0.24,
+   0.27
+  ],
+  "grime": 0.6,
+  "metal": 0.75,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "aa_violet": {
+  "color": [
+   0.75,
+   0.3,
+   1.0
+  ],
+  "emit": [
+   0.7,
+   0.25,
+   1.0
+  ],
+  "energy": 2.0,
+  "pulse": 0.3,
+  "shader": "glow"
+ },
+ "aa_wire": {
+  "color": [
+   0.35,
+   0.36,
+   0.36
+  ],
+  "metal": 0.8,
+  "rough": 0.5
+ },
+ "aa_wood": {
+  "color": [
+   0.3,
+   0.19,
+   0.11
+  ],
+  "metal": 0.0,
+  "rough": 0.6
+ },
+ "aa_yellow": {
+  "color": [
+   0.91,
+   0.75,
+   0.2
+  ],
+  "grime": 0.6,
+  "metal": 0.1,
+  "rough": 0.6,
+  "shader": "worn"
+ },
+ "accent": {
+  "color": [
+   0.224,
+   0.345,
+   0.71
+  ],
+  "grime": 0.3,
+  "metal": 0.3,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "accent2": {
+  "color": [
+   0.39,
+   0.725,
+   1.0
+  ],
+  "metal": 0.2,
+  "rough": 0.4
+ },
+ "ai_adm": {
+  "color": [
+   0.25,
+   0.5,
+   1.0
+  ],
+  "emit": [
+   0.2,
+   0.45,
+   1.0
+  ],
+  "energy": 3.0,
+  "pulse": 0.25,
+  "shader": "glow"
+ },
+ "ai_cin": {
+  "color": [
+   1.0,
+   0.92,
+   0.7
+  ],
+  "emit": [
+   1.0,
+   0.85,
+   0.55
+  ],
+  "energy": 3.5,
+  "flicker": 0.15,
+  "pulse": 0.3,
+  "shader": "glow"
+ },
+ "ai_fin_a": {
+  "color": [
+   0.3,
+   1.0,
+   0.5
+  ],
+  "emit": [
+   0.25,
+   1.0,
+   0.45
+  ],
+  "energy": 2.8,
+  "pulse": 0.6,
+  "shader": "glow"
+ },
+ "ai_fin_b": {
+  "color": [
+   0.75,
+   0.35,
+   1.0
+  ],
+  "emit": [
+   0.7,
+   0.3,
+   1.0
+  ],
+  "energy": 2.8,
+  "pulse": 0.6,
+  "shader": "glow"
+ },
+ "ai_green": {
+  "color": [
+   0.2,
+   0.9,
+   0.35
+  ],
+  "emit": [
+   0.2,
+   0.9,
+   0.35
+  ],
+  "energy": 2.5,
+  "shader": "glow"
+ },
+ "ai_inn": {
+  "color": [
+   1.0,
+   0.7,
+   0.6
+  ],
+  "emit": [
+   1.0,
+   0.6,
+   0.5
+  ],
+  "energy": 2.2,
+  "pulse": 0.15,
+  "shader": "glow"
+ },
+ "ai_lbs": {
+  "color": [
+   1.0,
+   0.9,
+   0.6
+  ],
+  "emit": [
+   1.0,
+   0.85,
+   0.45
+  ],
+  "energy": 3.0,
+  "pulse": 0.2,
+  "shader": "glow"
+ },
+ "ai_red": {
+  "color": [
+   0.99,
+   0.26,
+   0.24
+  ],
+  "emit": [
+   0.99,
+   0.26,
+   0.24
+  ],
+  "energy": 3.0,
+  "pulse": 0.3,
+  "shader": "glow"
+ },
+ "ai_sci": {
+  "color": [
+   0.12,
+   0.06,
+   0.2
+  ],
+  "emit": [
+   0.55,
+   0.45,
+   1.0
+  ],
+  "energy": 1.0,
+  "flicker": 0.2,
+  "pulse": 0.5,
+  "shader": "glow"
+ },
+ "cable": {
+  "color": [
+   0.02,
+   0.025,
+   0.035
+  ],
+  "metal": 0.0,
+  "rough": 0.5
+ },
+ "chrome": {
+  "color": [
+   0.42,
+   0.48,
+   0.6
+  ],
+  "metal": 0.9,
+  "rough": 0.3
+ },
+ "copper": {
+  "color": [
+   0.16,
+   0.22,
+   0.36
+  ],
+  "grime": 0.3,
+  "metal": 0.8,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "dial": {
+  "color": [
+   0.6,
+   0.7,
+   0.85
+  ],
+  "metal": 0.0,
+  "rough": 0.6
+ },
+ "floor": {
+  "color": [
+   0.04,
+   0.05,
+   0.075
+  ],
+  "grime": 0.4,
+  "metal": 0.35,
+  "rough": 0.2,
+  "shader": "worn"
+ },
+ "glow_a": {
+  "color": [
+   0.39,
+   0.725,
+   1.0
+  ],
+  "emit": [
+   0.35,
+   0.65,
+   1.0
+  ],
+  "energy": 3.2,
+  "flicker": 0.02,
+  "pulse": 0.1,
+  "shader": "glow"
+ },
+ "glow_white": {
+  "color": [
+   0.8,
+   0.88,
+   1.0
+  ],
+  "emit": [
+   0.75,
+   0.85,
+   1.0
+  ],
+  "energy": 2.6,
+  "pulse": 0.05,
+  "shader": "glow"
+ },
+ "hull": {
+  "color": [
+   0.063,
+   0.078,
+   0.114
+  ],
+  "grime": 0.3,
+  "metal": 0.25,
+  "rough": 0.22,
+  "shader": "worn"
+ },
+ "hull_dark": {
+  "color": [
+   0.025,
+   0.03,
+   0.045
+  ],
+  "grime": 0.3,
+  "metal": 0.4,
+  "rough": 0.3,
+  "shader": "worn"
+ },
+ "rot_a": {
+  "color": [
+   0.04,
+   0.05,
+   0.07
+  ],
+  "metal": 0.1,
+  "rough": 0.9
+ },
+ "rot_b": {
+  "color": [
+   0.1,
+   0.12,
+   0.17
+  ],
+  "metal": 0.1,
+  "rough": 0.9
+ },
+ "rot_c": {
+  "color": [
+   0.02,
+   0.025,
+   0.035
+  ],
+  "metal": 0.3,
+  "rough": 0.2
+ },
+ "rust": {
+  "color": [
+   0.05,
+   0.06,
+   0.09
+  ],
+  "metal": 0.3,
+  "rough": 0.6
+ },
+ "screen": {
+  "color": [
+   0.01,
+   0.03,
+   0.06
+  ],
+  "emit": [
+   0.39,
+   0.725,
+   1.0
+  ],
+  "energy": 1.5,
+  "shader": "screen"
+ },
+ "screen_dead": {
+  "color": [
+   0.02,
+   0.025,
+   0.04
+  ],
+  "metal": 0.3,
+  "rough": 0.12
+ },
+ "tank": {
+  "color": [
+   0.3,
+   0.55,
+   1.0
+  ],
+  "emit": [
+   0.3,
+   0.55,
+   1.0
+  ],
+  "energy": 1.6,
+  "pulse": 0.2,
+  "shader": "glow"
+ },
+ "trim": {
+  "color": [
+   0.13,
+   0.235,
+   0.475
+  ],
+  "grime": 0.3,
+  "metal": 0.65,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "water": {
+  "color": [
+   0.02,
+   0.03,
+   0.05
+  ],
+  "metal": 0.6,
+  "rough": 0.05
+ }
+}

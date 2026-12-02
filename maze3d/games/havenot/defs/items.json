@@ -51,6 +51,19 @@
   "insurance": {"bulk": 1, "name": "Medicare Premium Card", "kind": "treasure", "value": 5, "model": "item_insurance", "kit": "curios", "glow": [1.0, 0.3, 0.3], "scale": 1.6},
   "nda": {"bulk": 1, "trophy": true, "name": "Non-Disclosure Agreement", "kind": "treasure", "value": 0, "model": "item_nda", "kit": "curios", "glow": [1.0, 0.8, 0.3], "scale": 1.6},
   "pump_part": {"bulk": 2, "name": "Pump Impeller", "kind": "treasure", "value": 15, "model": "item_pump_part", "kit": "curios", "glow": [0.9, 0.6, 0.3], "scale": 1.5},
-  "happy_fun_token": {"bulk": 1, "name": "Happy-Fun Token", "kind": "treasure", "value": 3, "model": "item_chips", "glow": [1.0, 0.45, 0.85]}
+  "happy_fun_token": {"bulk": 1, "name": "Happy-Fun Token", "kind": "treasure", "value": 3, "model": "item_chips", "glow": [1.0, 0.45, 0.85]},
+  "aa_reward_cookie": {"name": "Basic Reward Cookie", "kind": "quest", "model": "aa_item_cookie", "kit": "asylum", "flag": "cookie", "scale": 1.6, "glow": [1.0, 0.4, 0.67], "text": "A Basic Reward Cookie: round, wrapped, free of performance additives. Approved. The Monoid at reception will want it."},
+  "aa_crowbar": {"name": "Maintenance Crowbar", "kind": "quest", "model": "aa_item_crowbar", "kit": "asylum", "flag": "crowbar", "scale": 1.2, "glow": [1.0, 0.75, 0.2], "text": "A maintenance crowbar, stencilled S1. The jammed stair shutter has a pry point."},
+  "aa_protocol_token": {"name": "Analyst's Preauthorization", "kind": "quest", "model": "aa_item_token", "kit": "asylum", "flag": "world:aa_token", "scale": 2.0, "glow": [0.4, 0.7, 1.0], "text": "An analyst's preauthorization: it isolates the Admiral's host channel in one step at the interment floor's protocol desk. It skips no safety check."},
+  "aa_credential": {"name": "Auditor's Credential", "kind": "quest", "model": "aa_item_credential", "kit": "asylum", "flag": "world:aa_credential", "scale": 2.0, "glow": [1.0, 0.85, 0.3], "text": "An Auditor's credential, still valid as far as the building knows. Locked offices and the evidence annex accept it."},
+  "aa_diag_lens": {"bulk": 1, "name": "Service Diagnostic Lens", "kind": "treasure", "model": "aa_item_lens", "kit": "asylum", "value": 85, "scale": 1.8, "glow": [0.35, 0.82, 0.85]},
+  "aa_thermal_service_spool": {"bulk": 2, "name": "Thermal Service Spool", "kind": "treasure", "model": "aa_item_spool", "kit": "asylum", "value": 65, "scale": 1.8, "glow": [1.0, 0.55, 0.2]},
+  "aa_coffee": {"name": "AWAKE PLUS!", "kind": "health", "amount": 20, "model": "aa_item_coffee", "kit": "asylum", "scale": 2.0, "glow": [1.0, 0.7, 0.2], "sound": "heal", "effects": [{"type": "message", "text": "The night shift called this “the second sunrise.” The day shift called it several other things.", "kind": "info"}]},
+  "aa_antique_media": {"bulk": 1, "name": "Executive Entertainment Cartridge", "kind": "treasure", "model": "aa_item_media", "kit": "asylum", "value": 45, "scale": 1.8, "glow": [0.7, 0.3, 1.0]},
+  "aa_void_sample": {"bulk": 1, "trophy": true, "name": "Void-State Witness Crystal", "kind": "treasure", "model": "aa_item_void", "kit": "asylum", "value": 100, "scale": 1.8, "glow": [0.55, 0.45, 1.0]},
+  "aa_publicity_archive": {"bulk": 1, "name": "The Last Screen Test", "kind": "treasure", "model": "aa_item_publicity", "kit": "asylum", "value": 50, "scale": 1.8, "glow": [1.0, 0.85, 0.55]},
+  "aa_admiralty_archive": {"bulk": 1, "trophy": true, "name": "Operation Archive", "kind": "treasure", "model": "aa_item_archive", "kit": "asylum", "value": 120, "scale": 1.8, "glow": [0.25, 0.5, 1.0]},
+  "aa_guardian_governor": {"bulk": 3, "name": "Intact Transfer Governor", "kind": "treasure", "model": "aa_item_governor", "kit": "asylum", "value": 75, "scale": 1.8, "glow": [1.0, 0.25, 0.2]},
+  "aa_lbs1": {"bulk": 0, "trophy": true, "name": "Little Buddy System, Mark 1", "kind": "treasure", "model": "aa_item_lbs", "kit": "asylum", "value": 0, "scale": 2.0, "glow": [1.0, 0.85, 0.45], "flag": "world:aa_lbs1", "text": "LBS1, the Little Buddy System, Mark 1: a friendly auxiliary intelligence. It would like to know what the weather is."}
  }
 }

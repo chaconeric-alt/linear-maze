@@ -415,6 +415,34 @@
    "gain": 0.3,
    "lowpass": 0.22,
    "loop": true
+  },
+  "aa_horn": {
+   "freq": 330,
+   "to": 300,
+   "dur": 0.9,
+   "wave": "square",
+   "decay": 0.8,
+   "gain": 0.5,
+   "vibrato": 0.35,
+   "lowpass": 0.5
+  },
+  "aa_belt": {
+   "freq": 55,
+   "to": 60,
+   "dur": 1.2,
+   "wave": "saw",
+   "noise": 0.4,
+   "decay": 0.5,
+   "gain": 0.25,
+   "lowpass": 0.2
+  },
+  "aa_cookie": {
+   "freq": 880,
+   "to": 1320,
+   "dur": 0.25,
+   "wave": "sine",
+   "decay": 4,
+   "gain": 0.4
   }
  }
 }

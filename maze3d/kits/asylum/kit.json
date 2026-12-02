@@ -1,0 +1,302 @@
+{
+ "name": "The Artilect Asylum",
+ "about": "A prison, forensic laboratory and evidence repository for artificial superintelligences (Eric's design prompt, 1 Dec). Its first floor borrows the Bunker's concrete, the Anomalous Structure's institutional offices and the Executive Floor's galleries, its second the Works' machine halls and the Hospital's tiles; this kit adds the Asylum's own pieces (the pink-heart invitation, the cutter's plate, the exhibit cases, the reception booth, the vending machines, the processing line's cube, rails, consoles, claw, arms, hoop, lens, foam nozzles, furnace, forklift and harness, the sleep racks; the seven interred crystals, the weapons grid's emitters and isolators, the retrieval cradle; its items) and the interment floor's look: black ceramic, cobalt and cold cyan light (tag ai).",
+ "uses": [
+  "hightech",
+  "robots",
+  "loot",
+  "fittings",
+  "bunker",
+  "executive",
+  "agency",
+  "works",
+  "anomalous",
+  "megaplex",
+  "hospital"
+ ],
+ "cell": 4.0,
+ "height": 4.0,
+ "grime": 0.5,
+ "styles": {
+  "ai_hub": {
+   "floor": [
+    [
+     "floor_ai_plate",
+     4
+    ],
+    [
+     "floor_ai_glow",
+     2
+    ],
+    [
+     "floor_ai_grate",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_ai_rib",
+     4
+    ],
+    [
+     "wall_ai_rib2",
+     3
+    ],
+    [
+     "wall_ai_light",
+     2
+    ],
+    [
+     "wall_ai_screens",
+     2
+    ],
+    [
+     "wall_ai_bigscreen",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_ai_plate",
+     3
+    ],
+    [
+     "wall_ai_rib",
+     2
+    ],
+    [
+     "wall_ai_plate2",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_ai_cables",
+     3
+    ],
+    [
+     "ceil_ai_rib",
+     2
+    ],
+    [
+     "ceil_ai_plain",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_ai_light",
+    "every": 3,
+    "flicker": 0.05,
+    "dead": 0.05,
+    "dead_tile": "ceil_ai_plain"
+   },
+   "wall_plain": "wall_ai_plate"
+  },
+  "ai_lane": {
+   "floor": [
+    [
+     "floor_ai_plate",
+     4
+    ],
+    [
+     "floor_ai_grate",
+     2
+    ],
+    [
+     "floor_ai_glow",
+     1
+    ],
+    [
+     "floor_ai_broken",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_ai_rib",
+     3
+    ],
+    [
+     "wall_ai_plate",
+     3
+    ],
+    [
+     "wall_ai_works",
+     2
+    ],
+    [
+     "wall_ai_rack",
+     1
+    ],
+    [
+     "wall_ai_light",
+     1
+    ],
+    [
+     "wall_ai_breach",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_ai_plate",
+     3
+    ],
+    [
+     "wall_ai_works",
+     2
+    ],
+    [
+     "wall_ai_rib2",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_ai_cables",
+     4
+    ],
+    [
+     "ceil_ai_works",
+     2
+    ],
+    [
+     "ceil_ai_plain",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_ai_light",
+    "every": 4,
+    "flicker": 0.15,
+    "dead": 0.2,
+    "dead_tile": "ceil_ai_plain"
+   },
+   "wall_plain": "wall_ai_plate"
+  },
+  "ai_chamber": {
+   "floor": [
+    [
+     "floor_ai_plate2",
+     3
+    ],
+    [
+     "floor_ai_glow",
+     2
+    ],
+    [
+     "floor_ai_plate",
+     2
+    ]
+   ],
+   "wall": [
+    [
+     "wall_ai_tank",
+     2
+    ],
+    [
+     "wall_ai_gauges",
+     2
+    ],
+    [
+     "wall_ai_screens",
+     2
+    ],
+    [
+     "wall_ai_plate",
+     3
+    ],
+    [
+     "wall_ai_rib",
+     2
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_ai_plate",
+     3
+    ],
+    [
+     "wall_ai_rib",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_ai_rib",
+     3
+    ],
+    [
+     "ceil_ai_plain",
+     2
+    ],
+    [
+     "ceil_ai_cables",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_ai_light",
+    "every": 3,
+    "flicker": 0.08,
+    "dead": 0.1,
+    "dead_tile": "ceil_ai_plain"
+   },
+   "wall_plain": "wall_ai_plate"
+  },
+  "ai_shelter": {
+   "floor": [
+    [
+     "floor_ai_work",
+     3
+    ],
+    [
+     "floor_ai_plate",
+     2
+    ]
+   ],
+   "wall": [
+    [
+     "wall_ai_gauges",
+     3
+    ],
+    [
+     "wall_ai_screens",
+     3
+    ],
+    [
+     "wall_ai_rack",
+     2
+    ],
+    [
+     "wall_ai_plate",
+     2
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_ai_plate",
+     3
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_ai_plain",
+     3
+    ],
+    [
+     "ceil_ai_rib",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_ai_light",
+    "every": 2,
+    "flicker": 0.0,
+    "dead": 0.0,
+    "dead_tile": "ceil_ai_plain"
+   },
+   "wall_plain": "wall_ai_plate"
+  }
+ }
+}

@@ -1322,7 +1322,7 @@
     "hurt": [
      "THAT IS NOT AN ANSWER"
     ],
-    "kicker": "OFF DUTY · RIDDLES ARE COMPLIMENTARY",
+    "kicker": "OFF DUTY \u00b7 RIDDLES ARE COMPLIMENTARY",
     "prize": 25,
     "again": "Another riddle",
     "open": [
@@ -1922,7 +1922,7 @@
     "hurt": [
      "WE SHALL REMEMBER THAT"
     ],
-    "kicker": "OFF DUTY · AN AUDIENCE",
+    "kicker": "OFF DUTY \u00b7 AN AUDIENCE",
     "open": [
      "\"WE ARE NOT RECEIVING. WE ARE, HOWEVER, BORED. SPEAK.\""
     ],
@@ -4131,6 +4131,104 @@
      {
       "label": "Nudge it with your boot",
       "result": "It nudges back. It has your boot's measure now."
+     }
+    ]
+   }
+  },
+  "aa_guardian": {
+   "name": "Interment Transfer Guardian",
+   "robot": true,
+   "faction": "monsters",
+   "model": "actors/aa_guardian.glb",
+   "kit": "asylum",
+   "hp": 320,
+   "armor": 0.35,
+   "speed": 3.4,
+   "accel": 4,
+   "radius": 1.5,
+   "height": 2.4,
+   "eye": 2.0,
+   "mass": 40,
+   "sight": 26,
+   "hearing": 14,
+   "search": 6,
+   "behavior": "chaser",
+   "gib": false,
+   "blood": [
+    0.4,
+    0.6,
+    1.0
+   ],
+   "takes": {
+    "toxic": 0,
+    "fire": 0.5
+   },
+   "attacks": [
+    {
+     "type": "charge",
+     "range": 12,
+     "min_range": 5,
+     "windup": 1.2,
+     "speed": 9,
+     "damage": 30,
+     "knock": 10,
+     "stun": 2.0,
+     "smash": 40,
+     "cooldown": 5,
+     "windup_sound": "aa_horn",
+     "hit_sound": "clang",
+     "say": [
+      "UNAUTHORIZED PERSONNEL IN TRANSFER LANE"
+     ],
+     "say_chance": 0.6
+    },
+    {
+     "type": "melee",
+     "damage": 18,
+     "range": 1.9,
+     "windup": 0.5,
+     "recover": 0.8,
+     "cooldown": 2.0,
+     "knock": 9.0,
+     "sound": "clang"
+    }
+   ],
+   "drops": [
+    {
+     "item": "fuel_cell_big",
+     "chance": 1.0
+    }
+   ],
+   "sounds": {
+    "alert": "aa_horn",
+    "die": "crash"
+   },
+   "barks": [
+    "UNAUTHORIZED PERSONNEL IN TRANSFER LANE",
+    "TRANSFER IN PROGRESS. STAND CLEAR.",
+    "*beep. beep. beep.*",
+    "THIS LANE IS MONITORED FOR YOUR SAFETY"
+   ],
+   "bark_color": [
+    1.0,
+    0.3,
+    0.2
+   ],
+   "talk": {
+    "greet": [
+     "TRANSFER SUSPENDED"
+    ],
+    "idle": [
+     "*the drum tyres tick as they cool*",
+     "PARKED. AWAITING INSTRUCTION."
+    ],
+    "open": [
+     "The transfer guardian sits in its service bay, its status bars dimmed to a sleepy blue, its prow lowered. It is parked. It does not seem to mind."
+    ],
+    "options": [
+     {
+      "label": "Pat the prow",
+      "result": "Cold ceramic, and under it a slow electrical hum. A light blinks: GOOD JOB."
      }
     ]
    }
