@@ -3,8 +3,8 @@ extends RefCounted
 ## and hands over what it measured; this checks that every scene was built and measured, that the tour had rooms to
 ## go round and the fight had monsters hunting, that the numbers are in order, that the report and the frames were
 ## written, and that the saved world was never touched. With --diagnose (its own line) it plays the diagnose levels
-## under every change (BenchTrials) and checks too that each change changed something, that the window's resolution
-## and anti-aliasing were put back, and that the report has every change and its verdict. With --fixed-fps 60 every frame takes 1/60 s, so the run
+## under every change (BenchTrials) and checks too that each change changed something, that the window's resolution,
+## anti-aliasing and shadow atlas were put back, and that the report has every change and its verdict. With --fixed-fps 60 every frame takes 1/60 s, so the run
 ## prints the same lines every time. It also holds every bitmap texture of the models to what keeps video memory down
 ## (SPEC 8.2): compressed for the graphics card, at most 2048 pixels a side, a normal map as a normal map.
 
@@ -39,7 +39,7 @@ func run(b: Bench) -> void:
 			all = all and text.contains(t[1])
 		fails += _say(all, "the report has every change, and for each level what helped most")
 		var vp := b.get_viewport()
-		fails += _say(vp.scaling_3d_scale == b.window_before["scale"] and vp.msaa_3d == b.window_before["msaa"], "the window's resolution and anti-aliasing were put back")
+		fails += _say(BenchTrials.window(vp) == b.window_before, "the window's resolution, anti-aliasing and shadow atlas were put back")
 	var raw := FileAccess.get_file_as_string(b.report_path.get_basename() + ".csv") if b.report_path != "" else ""
 	fails += _say(raw.strip_edges().split("\n").size() == frames + 1, "the frames were written beside it, one row each (%d)" % frames)
 	fails += _say(State.memory_only, "the saved world was never read or written")
@@ -55,6 +55,8 @@ func _changed(s: BenchStats) -> bool:
 			return s.facts.get("tier", "") == s.trial.trim_prefix("shadows_")
 		"no_shadows", "half_shadows":
 			return s.facts.get("lights", 0) > 0
+		"slots_small", "slots_big":
+			return s.facts.get("slots", 0) == 256 and s.facts.get("atlas", 0) == (16384 if s.trial == "slots_big" else 8192)
 		"things_no_shadows":
 			return s.facts.get("things", 0) > 0
 		"plain":

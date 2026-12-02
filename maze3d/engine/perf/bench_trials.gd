@@ -2,8 +2,8 @@ extends RefCounted
 ## BenchTrials - the diagnose run's changes: one cost taken away at a time, so that the difference each makes to the
 ## frame time says what limits the game on this computer (the asset modernisation, 2 Dec: "identify the limit using
 ## controlled toggles"). Each is laid over a level just built, and laid again as measuring starts (for anything built
-## late); none is kept: the level is built afresh for the next, and what belongs to the window (its 3D resolution and
-## anti-aliasing) is put back by restore. They are for measuring only: a level played this way is not the game.
+## late); none is kept: the level is built afresh for the next, and what belongs to the window (its 3D resolution,
+## anti-aliasing and shadow atlas) is put back by restore. They are for measuring only: a level played this way is not the game.
 class_name BenchTrials
 
 ## id, and the words the report gives it. "as_is" is the level as the game draws it, which the rest are held against.
@@ -13,6 +13,8 @@ const ALL := [
 	["shadows_low", "Shadows on Low"],
 	["no_shadows", "No shadows at all"],
 	["half_shadows", "Half the shadow-casting lights left out"],
+	["slots_small", "Shadow store of 256 places, half the detail (8192 atlas, 512 px each)"],
+	["slots_big", "Shadow store of 256 places, today's detail (16384 atlas, 1024 px each)"],
 	["things_no_shadows", "Furniture and things cast no shadows (walls, floors, monsters still do)"],
 	["plain", "One plain material on everything"],
 	["half_res", "3D drawn at half resolution"],
@@ -28,14 +30,31 @@ static func words(id: String) -> String:
 	return id
 
 
-## What the window draws with now, to be put back after a trial that changes it.
+## What the window draws with now, to be put back after a trial that changes it: its 3D scale, anti-aliasing, and its
+## shadow atlas (the store every light's shadow is kept in: its size, and how many places each quarter is cut into).
 static func window(vp: Viewport) -> Dictionary:
-	return {"scale": vp.scaling_3d_scale, "msaa": vp.msaa_3d}
+	var cuts: Array = []
+	for q in 4:
+		cuts.append(vp.get_positional_shadow_atlas_quadrant_subdiv(q))
+	return {"scale": vp.scaling_3d_scale, "msaa": vp.msaa_3d, "atlas": vp.positional_shadow_atlas_size, "cuts": cuts}
 
 
 static func restore(vp: Viewport, was: Dictionary) -> void:
 	vp.scaling_3d_scale = was["scale"]
 	vp.msaa_3d = was["msaa"]
+	vp.positional_shadow_atlas_size = was["atlas"]
+	for q in 4:
+		vp.set_positional_shadow_atlas_quadrant_subdiv(q, was["cuts"][q])
+
+
+## A bigger shadow store: each quarter of the atlas cut into 64 places (256 in all, against the game's 16 a quarter, 64),
+## so that a level with more shadow-casting lights than places need not throw shadows out and draw them again as the
+## view turns. At the same atlas size each place has half the detail; at twice the size, the same.
+static func _slots(vp: Viewport, size: int) -> Dictionary:
+	vp.positional_shadow_atlas_size = size
+	for q in 4:
+		vp.set_positional_shadow_atlas_quadrant_subdiv(q, Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_64)
+	return {"slots": 256, "atlas": vp.positional_shadow_atlas_size}
 
 
 ## Lay a trial over the level; what it changed, counted (the test checks each did something).
@@ -46,6 +65,8 @@ static func apply(id: String, level: Level, vp: Viewport) -> Dictionary:
 			return {"tier": level.shadows.tier}
 		"no_shadows", "half_shadows":
 			return {"lights": _shadows(level, id == "half_shadows")}
+		"slots_small", "slots_big":
+			return _slots(vp, 16384 if id == "slots_big" else 8192)
 		"things_no_shadows":
 			return {"things": _things_dark(level)}
 		"plain":
