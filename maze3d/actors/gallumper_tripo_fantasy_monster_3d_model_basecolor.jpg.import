@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bc0elxveadoue"
-path="res://.godot/imported/gallumper_tripo_fantasy_monster_3d_model_basecolor.jpg-0f098036b44a1df0ecde937b4248f32d.ctex"
+path.s3tc="res://.godot/imported/gallumper_tripo_fantasy_monster_3d_model_basecolor.jpg-0f098036b44a1df0ecde937b4248f32d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "27d01716b260091edb1960916c97283d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://actors/gallumper_tripo_fantasy_monster_3d_model_basecolor.jpg"
-dest_files=["res://.godot/imported/gallumper_tripo_fantasy_monster_3d_model_basecolor.jpg-0f098036b44a1df0ecde937b4248f32d.ctex"]
+dest_files=["res://.godot/imported/gallumper_tripo_fantasy_monster_3d_model_basecolor.jpg-0f098036b44a1df0ecde937b4248f32d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +40,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dl33wfb83ivrn"
-path="res://.godot/imported/ht_chair_throne_sci-fi_throne_chair_3d_model_basecolor.jpg-d14653ff0968183fe0e6c0c1816125c5.ctex"
+path.s3tc="res://.godot/imported/ht_chair_throne_sci-fi_throne_chair_3d_model_basecolor.jpg-d14653ff0968183fe0e6c0c1816125c5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f45d4d90f798b07b4061064b3f673cae"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://kits/hightech/models/ext/ht_chair_throne_sci-fi_throne_chair_3d_model_basecolor.jpg"
-dest_files=["res://.godot/imported/ht_chair_throne_sci-fi_throne_chair_3d_model_basecolor.jpg-d14653ff0968183fe0e6c0c1816125c5.ctex"]
+dest_files=["res://.godot/imported/ht_chair_throne_sci-fi_throne_chair_3d_model_basecolor.jpg-d14653ff0968183fe0e6c0c1816125c5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +40,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

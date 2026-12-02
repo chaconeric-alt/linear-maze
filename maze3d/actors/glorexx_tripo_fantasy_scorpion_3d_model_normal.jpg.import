@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cw7s1otcfggta"
-path="res://.godot/imported/glorexx_tripo_fantasy_scorpion_3d_model_normal.jpg-566957b312c0a143e84e7dbcccd5fa80.ctex"
+path.s3tc="res://.godot/imported/glorexx_tripo_fantasy_scorpion_3d_model_normal.jpg-566957b312c0a143e84e7dbcccd5fa80.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "71923be49e379da904f9eba837931a12"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://actors/glorexx_tripo_fantasy_scorpion_3d_model_normal.jpg"
-dest_files=["res://.godot/imported/glorexx_tripo_fantasy_scorpion_3d_model_normal.jpg-566957b312c0a143e84e7dbcccd5fa80.ctex"]
+dest_files=["res://.godot/imported/glorexx_tripo_fantasy_scorpion_3d_model_normal.jpg-566957b312c0a143e84e7dbcccd5fa80.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -39,5 +40,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

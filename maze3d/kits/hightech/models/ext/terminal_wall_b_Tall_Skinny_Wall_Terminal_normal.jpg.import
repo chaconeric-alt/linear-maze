@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bs35qup1u4rfn"
-path="res://.godot/imported/terminal_wall_b_Tall_Skinny_Wall_Terminal_normal.jpg-62f7a990a1ced76412ef9e502228f810.ctex"
+path.s3tc="res://.godot/imported/terminal_wall_b_Tall_Skinny_Wall_Terminal_normal.jpg-62f7a990a1ced76412ef9e502228f810.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c79975d834f8358b5ed925482a0118f9"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://kits/hightech/models/ext/terminal_wall_b_Tall_Skinny_Wall_Terminal_normal.jpg"
-dest_files=["res://.godot/imported/terminal_wall_b_Tall_Skinny_Wall_Terminal_normal.jpg-62f7a990a1ced76412ef9e502228f810.ctex"]
+dest_files=["res://.godot/imported/terminal_wall_b_Tall_Skinny_Wall_Terminal_normal.jpg-62f7a990a1ced76412ef9e502228f810.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -39,5 +40,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1
