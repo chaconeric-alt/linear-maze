@@ -12,6 +12,7 @@ signal ended(info: Dictionary)
 signal travel_requested(level_id: String, arrive: String)    # the travel effect: Main carries the expedition there
 
 var shadows := "balanced"    # which lights cast shadows: "full", "balanced" (as designed) or "low" (LevelShadows; title screen)
+var looks: Array = []        # the game's alternative looks turned on, by id (LevelLooks; title screen, or --looks=a,b)
 var easy := false            # easy mode: the player's weapons hit harder and the player takes less (game.json "easy"; title screen, or --easy)
 var calm := false            # --calm: nothing notices the player (for looking at things)
 var player: Node3D = null
@@ -46,12 +47,13 @@ func _init() -> void:
 	_register_effects()
 
 
-## Easy mode and the Shadows setting are remembered between sessions (user://maze3d.cfg).
+## Easy mode, the Shadows setting and the looks turned on are remembered between sessions (user://maze3d.cfg).
 func load_settings() -> void:
 	var cf := ConfigFile.new()
 	if cf.load("user://maze3d.cfg") == OK:
 		easy = cf.get_value("play", "easy", false)
 		shadows = cf.get_value("display", "shadows", "balanced")
+		looks = cf.get_value("display", "looks", [])
 
 
 func set_easy(on: bool) -> void:
@@ -69,6 +71,18 @@ func set_shadows(t: String) -> void:
 	var cf := ConfigFile.new()
 	cf.load("user://maze3d.cfg")
 	cf.set_value("display", "shadows", t)
+	cf.save("user://maze3d.cfg")
+	changed.emit()
+
+
+## Turn one of the game's alternative looks (LevelLooks) on or off; levels built from now on take it up.
+func set_look(id: String, on: bool) -> void:
+	looks.erase(id)
+	if on:
+		looks.append(id)
+	var cf := ConfigFile.new()
+	cf.load("user://maze3d.cfg")
+	cf.set_value("display", "looks", looks)
 	cf.save("user://maze3d.cfg")
 	changed.emit()
 

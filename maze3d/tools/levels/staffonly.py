@@ -109,15 +109,17 @@ def kit_furniture(kid):
 kit_wings = [k for k in KITS if k in HALLS]
 SPECIAL = ['SHAPES', 'EXIT', 'BREAK', 'RANGE', 'STORES', 'NEST', 'DEPOT', 'FITTINGS', 'GRAND', 'ANGLES', 'AFTERMATH', 'CURIOS']
 LATER = SPECIAL[-5:]            # laid out last, after the monsters, so adding one moved nothing already on the floor
-unknown = [k for k in KITS if KITS[k]['styles'] and k not in HALLS]
-for k in unknown:               # a new kit: its first style is its hall
+LATE_KITS = [k for k in ('cafe',) if k in KITS]     # kits added since: their wings laid out last too, as LATER (a monster's
+unknown = [k for k in KITS if KITS[k]['styles'] and k not in HALLS and k not in LATE_KITS]     # random numbers follow its place)
+for k in unknown + LATE_KITS:   # a new kit: its first style is its hall
     HALLS[k] = KITS[k]['styles'][0]
-    kit_wings.append(k)
+    if k in unknown:
+        kit_wings.append(k)
 WING_HOLDS = 39                 # pieces a wing of three rooms has places for: its walls, its middles, a row below
 for k in [k for k in kit_wings if len(kit_furniture(k)) > WING_HOLDS]:
     kit_wings.insert(kit_wings.index(k) + 1, k + '+')       # a second wing for the rest
 # west and east of the spine, north to south. The break room and the range are in the middle.
-order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT'] + LATER
+order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT'] + LATER + LATE_KITS
 if len(order) % 2:
     order.append('SPARE')
 NB = len(order) // 2
@@ -299,8 +301,8 @@ vault_free, later = [], {}
 for i, what in enumerate(order):
     b, side = i // 2, i % 2
     x0, y0 = wing_x(side), band_y(b)
-    if what in LATER:
-        later[what] = (b, side)                   # the Fittings, Grand Architecture, the slant, Aftermath, Curios: below
+    if what in LATER or what in LATE_KITS:
+        later[what] = (b, side)                   # the Fittings, Grand Architecture, the slant, Aftermath, Curios, late kits: below
     elif what.endswith('+') and what[:-1] in KITS:
         kit_wing(b, side, what[:-1], more=True)
     elif what in KITS:
@@ -551,6 +553,8 @@ if 'grand' in KITS:
 WEAR = staffonly_aftermath.lay(types.SimpleNamespace(**globals()), *later['AFTERMATH']) if 'aftermath' in KITS else []
 if 'curios' in KITS:
     staffonly_curios.lay(types.SimpleNamespace(**globals()), *later['CURIOS'])
+for k in LATE_KITS:                                 # the Exalted Cup (Dec 2026), after everything that was here before it
+    kit_wing(*later[k], k)
 
 ONLY = os.environ.get('SO_ACTORS')                  # for looking at part of it: SO_ACTORS=monoid,sphinx keeps just those monsters
 if ONLY is not None:

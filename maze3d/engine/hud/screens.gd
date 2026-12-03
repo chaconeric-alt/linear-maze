@@ -1,7 +1,8 @@
 extends RefCounted
 ## HudScreens - the full-screen overlays: the title screen (Restore from save and New game, the game's levels and
-## generator themes, the easy-mode button), the pause screen (with Save), and the end of a level (dead or out, the
-## stats, the way home). It only builds them; the HUD decides when (its state), and its signals start levels and save.
+## generator themes, the easy-mode, Shadows and alternative-look buttons), the pause screen (with Save), and the end of
+## a level (dead or out, the stats, the way home). It only builds them; the HUD decides when (its state), and its signals
+## start levels and save.
 class_name HudScreens
 
 var hud: Hud
@@ -44,6 +45,8 @@ func title() -> void:
 	box.add_child(_save_row())
 	box.add_child(_easy_button(g.get("easy", {})))
 	box.add_child(_shadows_button())
+	for id in g.get("looks", {}):
+		box.add_child(_look_button(id, g["looks"][id]))
 	box.add_child(style.label("", 8, Color.WHITE))
 	for id in g.get("menu", LM.levels.keys()):
 		if Installations.has(id):                     # an installation, by its usual way in
@@ -136,6 +139,18 @@ func _shadows_button() -> Button:
 		Game.set_shadows(order[(order.find(Game.shadows) + 1) % order.size()])
 		name_it.call())
 	return sb
+
+
+## One of the game's alternative looks (LevelLooks), on or off, saying what it changes; each press turns it over.
+func _look_button(id: String, look: Dictionary) -> Button:
+	var lb := style.button("", func(): pass)
+	var name_it := func() -> void:
+		lb.text = "%s: %s   (%s)" % [look.get("name", id), "On" if Game.looks.has(id) else "Off", look.get("says", "")]
+	name_it.call()
+	lb.pressed.connect(func():
+		Game.set_look(id, not Game.looks.has(id))
+		name_it.call())
+	return lb
 
 
 ## A generator's places (GeneratedPlaces): mixed, and every theme not kept off the title screen; or what the generator

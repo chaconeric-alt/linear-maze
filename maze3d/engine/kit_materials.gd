@@ -60,7 +60,22 @@ static func make(p: Dictionary, grime: float, world_space: bool) -> Material:
 			st.emission_enabled = true
 			st.emission = LM.col(p["emit"])
 			st.emission_energy_multiplier = p.get("energy", 2.0)
+		if p.has("texture"):
+			KitMaterials._picture(st, p)
 		return st
+
+
+## A material that shows a picture from the kit's folder on the model's UVs (posters, labels, a sign's face; Marco's
+## guides put graphics first). One picture serves every piece that shows a part of it, so it is in video memory once.
+## `lit`: the picture is its own light (a screen, a sign), `energy` times as bright.
+static func _picture(st: StandardMaterial3D, p: Dictionary) -> void:
+	st.albedo_color = Color.WHITE
+	st.albedo_texture = load(str(p["texture"]))
+	if p.get("lit", false):
+		st.emission_enabled = true
+		st.emission = Color.BLACK                     # added to the picture: black leaves the picture's own colours
+		st.emission_texture = st.albedo_texture
+		st.emission_energy_multiplier = p.get("energy", 1.2)
 
 
 ## The grand architecture's shaders' numbers: glass lit from behind, a wall of screens, a fountain's water.

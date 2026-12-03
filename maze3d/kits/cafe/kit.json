@@ -1,0 +1,72 @@
+{
+ "name": "The Exalted Cup",
+ "about": "An Age of War coffee chain, built from Marco's design guides and picture sheets (Dec 2026) as an alternative to the Anomalous Structure's coffee shop: ivory tiles over a teal glazed dado and a cherry band, a cherry and ivory checkerboard, a ceiling of ivory panels in a teal grid with rings of neon on cables; the counter and till, a pedestal table and shell chairs, a stool, a diner booth, a teal sofa, the gel lounger, a jukebox, the Stim-Coffee station, the order machine with its red eye, the Reward Cookie dispenser, a utility unit, a delivery drone, a mood lamp, the menu screen, two posters, a lit COFFEE sign and a hanging sign. Its posters, labels, screens and signs share one picture, art/cf_graphics.png (made by tools/blender/cafe_art.py).",
+ "cell": 4.0,
+ "height": 4.0,
+ "grime": 0.6,
+ "styles": {
+  "cf_cafe": {
+   "floor": [
+    [
+     "floor_cf_check",
+     5
+    ],
+    [
+     "floor_cf_check2",
+     2
+    ],
+    [
+     "floor_cf_medallion",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_cf_tile",
+     4
+    ],
+    [
+     "wall_cf_cup",
+     1
+    ],
+    [
+     "wall_cf_posters",
+     1
+    ],
+    [
+     "wall_cf_menu",
+     1
+    ],
+    [
+     "wall_cf_slogan",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_cf_tile",
+     3
+    ],
+    [
+     "wall_cf_slogan",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_cf_grid",
+     4
+    ],
+    [
+     "ceil_cf_vent",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_cf_ring",
+    "every": 2
+   },
+   "wall_plain": "wall_cf_tile"
+  }
+ }
+}

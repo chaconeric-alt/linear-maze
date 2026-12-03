@@ -38,7 +38,8 @@
   "curios",
   "home",
   "anomalous",
-  "asylum"
+  "asylum",
+  "cafe"
  ],
  "defs": [
   "defs/arsenal.json",
@@ -80,6 +81,25 @@
   "levels/asylum_2.json",
   "levels/asylum_3.json"
  ],
+ "looks": {
+  "exalted_cup": {
+   "name": "The Exalted Cup",
+   "says": "coffee shops, canteens and break rooms in Marco's Age of War look",
+   "styles": {
+    "an_cafe": "cf_cafe"
+   },
+   "models": {
+    "an_counter": "cf_counter",
+    "an_till": "cf_till",
+    "mp_table": "cf_table_set",
+    "mp_vendor": "cf_stim",
+    "mp_autochef": "cf_barista",
+    "an_cooler": "cf_cookie",
+    "ag_sofa": "cf_sofa",
+    "an_poster_c": "cf_poster_cup"
+   }
+  }
+ },
  "stand_ins": {
   "chair_plain": ["ht_chair_ops"],
   "footlocker": ["crate"],

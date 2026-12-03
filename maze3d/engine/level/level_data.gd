@@ -63,6 +63,7 @@ func parse() -> void:
 	for e in data.get("things", []):         # lifts and pits change the shape of the place, so they are read before it is built
 		if e.has("at"):
 			_shaping_thing(e, int(e["at"][0]), int(e["at"][1]))
+	LevelLooks.furnish(self)                 # the furniture in rooms an alternative look restyled takes its models
 
 
 func _shaping_thing(e: Dictionary, x: int, y: int) -> void:
@@ -132,6 +133,10 @@ func _read_cell(e: Dictionary, frooms: Array, x: int, y: int, f: int, def_style:
 				c["style"] = rm.get("style", def_style)
 			c["height"] = int(rm.get("height", def_h))
 			break
+	var look := LevelLooks.look_for(c["style"], kit)        # an alternative look the player turned on (LevelLooks)
+	if look != "":
+		c["style"] = LevelLooks.style(c["style"], look)
+		c["look"] = look
 	if c["door"] != "" or c["window"] != "":
 		c["height"] = 1
 	if not c["ramp"].is_empty():

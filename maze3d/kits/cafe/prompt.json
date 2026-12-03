@@ -1,0 +1,9 @@
+{
+ "about": "How easy mode's P describes this kit to an image generator (engine/imageprompt.gd). tail: the kit's style line. styles: a different line for a room style. looks: what a model is, by id ({name, look, class}; class is wall, mounted, floor, centrepiece or corner). tag: the kit's id prefix.",
+ "tag": "cf",
+ "tail": "The Exalted Cup, an Age of War coffee chain, retro-futurist brutalist diner, warm ivory enamel, cherry red and tangerine bands, faded teal glazed tile, rusted steel frames, cyan under-glow, amber and magenta neon, wartime propaganda posters, a little shabby",
+ "styles": {
+  "cf_cafe": "The Exalted Cup coffee shop, ivory tile over a teal glazed dado with a cherry band, cherry and ivory checkerboard floor, rings of magenta neon hung from the ceiling, propaganda posters and a lit menu screen, retro-futurist, a little shabby"
+ },
+ "looks": {}
+}

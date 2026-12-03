@@ -1,0 +1,307 @@
+{
+ "cf_chrome": {
+  "color": [
+   0.78,
+   0.78,
+   0.76
+  ],
+  "metal": 1.0,
+  "rough": 0.18
+ },
+ "cf_cookie": {
+  "color": [
+   0.55,
+   0.34,
+   0.15
+  ],
+  "metal": 0.0,
+  "rough": 0.9
+ },
+ "cf_cream": {
+  "color": [
+   0.84,
+   0.77,
+   0.62
+  ],
+  "grime": 0.45,
+  "metal": 0.0,
+  "rough": 0.55,
+  "shader": "worn"
+ },
+ "cf_cream2": {
+  "color": [
+   0.66,
+   0.6,
+   0.48
+  ],
+  "grime": 0.55,
+  "metal": 0.0,
+  "rough": 0.7,
+  "shader": "worn"
+ },
+ "cf_dark": {
+  "color": [
+   0.09,
+   0.09,
+   0.1
+  ],
+  "grime": 0.4,
+  "metal": 0.4,
+  "rough": 0.5,
+  "shader": "worn"
+ },
+ "cf_gel": {
+  "color": [
+   0.95,
+   0.4,
+   0.07
+  ],
+  "emit": [
+   0.95,
+   0.38,
+   0.05
+  ],
+  "energy": 0.35,
+  "metal": 0.0,
+  "rough": 0.06
+ },
+ "cf_glow_a": {
+  "color": [
+   1.0,
+   0.75,
+   0.35
+  ],
+  "emit": [
+   1.0,
+   0.68,
+   0.28
+  ],
+  "energy": 2.2,
+  "pulse": 0.04,
+  "shader": "glow"
+ },
+ "cf_glow_c": {
+  "color": [
+   0.4,
+   0.95,
+   0.92
+  ],
+  "emit": [
+   0.3,
+   0.93,
+   0.88
+  ],
+  "energy": 2.4,
+  "pulse": 0.03,
+  "shader": "glow"
+ },
+ "cf_glow_g": {
+  "color": [
+   0.5,
+   1.0,
+   0.3
+  ],
+  "emit": [
+   0.45,
+   1.0,
+   0.25
+  ],
+  "energy": 1.8,
+  "pulse": 0.12,
+  "shader": "glow"
+ },
+ "cf_glow_p": {
+  "color": [
+   1.0,
+   0.35,
+   0.8
+  ],
+  "emit": [
+   1.0,
+   0.3,
+   0.78
+  ],
+  "energy": 2.4,
+  "pulse": 0.06,
+  "shader": "glow"
+ },
+ "cf_glow_r": {
+  "color": [
+   1.0,
+   0.25,
+   0.15
+  ],
+  "emit": [
+   1.0,
+   0.18,
+   0.1
+  ],
+  "energy": 2.4,
+  "pulse": 0.2,
+  "shader": "glow"
+ },
+ "cf_glow_v": {
+  "color": [
+   0.7,
+   0.4,
+   1.0
+  ],
+  "emit": [
+   0.62,
+   0.3,
+   1.0
+  ],
+  "energy": 1.8,
+  "pulse": 0.12,
+  "shader": "glow"
+ },
+ "cf_lit": {
+  "color": [
+   0.7,
+   0.52,
+   0.4
+  ],
+  "energy": 1.4,
+  "lit": true,
+  "texture": "art/cf_graphics.png"
+ },
+ "cf_mustard": {
+  "color": [
+   0.84,
+   0.58,
+   0.12
+  ],
+  "grime": 0.3,
+  "metal": 0.0,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "cf_orange": {
+  "color": [
+   0.82,
+   0.36,
+   0.13
+  ],
+  "grime": 0.4,
+  "metal": 0.0,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "cf_print": {
+  "color": [
+   0.7,
+   0.52,
+   0.4
+  ],
+  "rough": 0.7,
+  "texture": "art/cf_graphics.png"
+ },
+ "cf_red": {
+  "color": [
+   0.6,
+   0.13,
+   0.1
+  ],
+  "grime": 0.4,
+  "metal": 0.0,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "cf_rubber": {
+  "color": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "metal": 0.0,
+  "rough": 0.9
+ },
+ "cf_rust": {
+  "color": [
+   0.34,
+   0.19,
+   0.11
+  ],
+  "grime": 0.6,
+  "metal": 0.3,
+  "rough": 0.85,
+  "shader": "worn"
+ },
+ "cf_steel": {
+  "color": [
+   0.42,
+   0.41,
+   0.39
+  ],
+  "grime": 0.7,
+  "metal": 0.75,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "cf_teal": {
+  "color": [
+   0.14,
+   0.43,
+   0.39
+  ],
+  "grime": 0.4,
+  "metal": 0.0,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "cf_teal2": {
+  "color": [
+   0.07,
+   0.25,
+   0.24
+  ],
+  "grime": 0.5,
+  "metal": 0.1,
+  "rough": 0.5,
+  "shader": "worn"
+ },
+ "cf_tile_c": {
+  "color": [
+   0.74,
+   0.68,
+   0.55
+  ],
+  "grime": 0.65,
+  "metal": 0.0,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "cf_tile_r": {
+  "color": [
+   0.45,
+   0.12,
+   0.09
+  ],
+  "grime": 0.65,
+  "metal": 0.0,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "cf_vinyl": {
+  "color": [
+   0.58,
+   0.12,
+   0.09
+  ],
+  "grime": 0.3,
+  "metal": 0.0,
+  "rough": 0.3,
+  "shader": "worn"
+ },
+ "cf_vinyl2": {
+  "color": [
+   0.12,
+   0.4,
+   0.36
+  ],
+  "grime": 0.3,
+  "metal": 0.0,
+  "rough": 0.3,
+  "shader": "worn"
+ }
+}

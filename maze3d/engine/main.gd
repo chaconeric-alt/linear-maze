@@ -3,9 +3,8 @@ extends Node3D
 ## builds and tears down levels. It saves the game and comes back to the save (F9 and F10, the pause screen's Save,
 ## the title screen's Restore from save; SavePoint), and carries an expedition from one level to another (travel).
 ## F4 shows how fast the game runs (PerfReadout); the benchmark (Bench) measures it on a fixed tour of the game's levels.
-##
-## For testing from a terminal:  godot --path maze3d -- --level=<id> [--shot=out.png] [--frames=N] [--god] [--at=x,y] [--yaw=deg]
-## Measuring:                    godot --path maze3d -- --bench [--diagnose]
+## Testing: godot --path maze3d -- --level=<id> [--shot=out.png] [--frames=N] [--god] [--at=x,y] [--yaw=deg] [--looks=id]
+## Measuring: godot --path maze3d -- --bench [--diagnose]
 
 var hud: Hud
 var perf: PerfReadout            # F4: frames a second, what the graphics card draws, memory (the benchmark writes on it too)
@@ -156,6 +155,8 @@ func _load(target: String, _attract: bool, back: Dictionary = {}) -> bool:
 		Game.easy = _args["easy"] != "0"
 	if _args.has("shadows"):                         # --shadows=full|balanced|low: for this run only (the title screen's is remembered)
 		Game.shadows = _args["shadows"]
+	if _args.has("looks"):                           # --looks=id,id (or --looks= for none): for this run only, as --shadows
+		Game.looks = Array(str(_args["looks"]).split(",", false))
 	var data := _level_data(id, back)
 	if data.is_empty():
 		return false

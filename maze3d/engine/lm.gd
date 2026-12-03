@@ -94,6 +94,8 @@ func load_kit(id: String) -> void:
 					var v: Dictionary = kits[other][key][k].duplicate()
 					if v.has("model") and not str(v["model"]).begins_with("res://"):
 						v["model"] = kits[other]["root"] + v["model"]
+					if v.has("texture") and not str(v["texture"]).begins_with("res://"):     # a material's picture stays its kit's
+						v["texture"] = kits[other]["root"] + v["texture"]
 					if key == "tiles" or key == "models":
 						v["_kit"] = v.get("_kit", other)      # a borrowed model keeps its own kit's materials
 					kit[key][k] = v
@@ -138,6 +140,9 @@ func material(kit_id: String, name: String, world_space := true) -> Material:
 	if p == null:
 		_mat_cache[key] = null
 		return null
+	if p.has("texture") and not str(p["texture"]).begins_with("res://"):     # a picture, named from the kit's folder
+		p = (p as Dictionary).duplicate()
+		p["texture"] = kit["root"] + str(p["texture"])
 	var mat := KitMaterials.make(p, kit.get("grime", 1.0), world_space)
 	mat.resource_name = name
 	_mat_cache[key] = mat

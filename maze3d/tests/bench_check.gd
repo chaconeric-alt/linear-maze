@@ -71,12 +71,14 @@ func _changed(s: BenchStats) -> bool:
 	return false
 
 
-## Every .jpg and .png beside a model (the monsters' and the outside furniture's maps), by its import settings.
+## Every .jpg and .png beside a model (the monsters' and the outside furniture's maps) and in a kit's art folder (the
+## pictures its materials name), by its import settings.
 func _textures() -> int:
 	var dirs: Array = ["res://actors/"]
 	for k in DirAccess.get_directories_at("res://kits/"):
 		dirs.append("res://kits/%s/models/" % k)
 		dirs.append("res://kits/%s/models/ext/" % k)
+		dirs.append("res://kits/%s/art/" % k)
 	var n := 0
 	var bad: Array = []
 	for d in dirs:
