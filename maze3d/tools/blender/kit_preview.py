@@ -1,33 +1,39 @@
-"""cafe_preview.py - a contact sheet of the Exalted Cup kit, each piece rendered with its triangles and materials counted,
-like Marco's asset-pack sheets: for checking the models without the game, and for showing them.
+"""kit_preview.py - a contact sheet of one kit (and its monsters), each piece rendered with its triangles and materials
+counted, like Marco's asset-pack sheets: for checking the models without the game, and for showing them.
 
-    python3 tools/blender/cafe_preview.py /tmp/cafe_sheet.png [names...]     (Cycles on the processor; a minute or two)
+    python3 tools/blender/kit_preview.py <kit> /tmp/sheet.png [names...]     (Cycles on the processor; a minute or two)
 
-Every piece is built again here (nothing is exported), the shared picture is put on the printed and lit materials so
-the labels show, and the piece is drawn from where it is meant to be seen: walls from the room, floors from above,
-ceilings from below, furniture from the front left. Glow is real light in the render, a little brighter than in game."""
+The kits it knows are in KITS below. Every piece is built again here (nothing is exported), the kit's picture is put
+on the materials that name one so the labels show, and the piece is drawn from where it is meant to be seen: walls
+from the room, floors from above, ceilings from below, furniture and monsters from the front left. Glow is real light
+in the render, a little brighter than in game. Monsters are shown in their rest pose."""
 import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bpy
 from mathutils import Vector
-import mz, cafe_art, kits_cafe
+import importlib
+import mz, cafe_art
+
+KITS = {'cafe': ('kits_cafe', None), 'clinic': ('kits_clinic', 'actors_clinic'), 'warbunker': ('kits_warbunker', 'actors_warbunker')}
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 
 TILE = 300
 
 
-def _picture(img):
-    """Put the graphics sheet on the printed and lit materials, as the game's KitMaterials does."""
-    for name in ('cf_print', 'cf_lit'):
+def _picture(kit, mats):
+    """Put the kit's picture on the materials that name one, as the game's KitMaterials does."""
+    for name, p in mats.items():
         mat = bpy.data.materials.get(name)
-        if not mat:
+        if not mat or 'texture' not in p:
             continue
+        img = bpy.data.images.load(os.path.join(ROOT, 'kits', kit, p['texture']), check_existing=True)
         nt = mat.node_tree
         b = nt.nodes.get('Principled BSDF')
         tex = nt.nodes.new('ShaderNodeTexImage')
         tex.image = img
         nt.links.new(tex.outputs['Color'], b.inputs['Base Color'])
-        if name == 'cf_lit':
+        if p.get('lit'):
             nt.links.new(tex.outputs['Color'], b.inputs['Emission Color'])
             b.inputs['Emission Strength'].default_value = 1.3
 
@@ -90,19 +96,24 @@ def _shoot(path, kind):
     bpy.ops.render.render(write_still=True)
 
 
-def main(out, names):
+def main(kid, out, names):
     from PIL import Image, ImageDraw
-    kit = kits_cafe.KITS['cafe']
-    mz.define_materials(kit['mats'])
-    todo = [(n, f, n.split('_')[0]) for n, f in list(kit['tiles'].items()) + list(kit['props'].items()) if not names or n in names]
+    mod, acts = KITS[kid]
+    kit = importlib.import_module(mod).KITS[kid]
+    pieces = list(kit['tiles'].items()) + list(kit['props'].items())
+    if acts:
+        pieces += list(getattr(importlib.import_module(acts), 'ACTORS_' + acts.split('_', 1)[1].upper()).items())
+    todo = [(n, f, n.split('_')[0]) for n, f in pieces if not names or n in names]
     cards = []
     for name, fn, kind in todo:
         mz.reset()
+        mz.define_materials(kit['mats'])
+        mz.ATLAS = kit.get('atlas', {})
         r = fn()
         if isinstance(r, mz.Mesh):
             r.to_object()
         _linear()
-        _picture(bpy.data.images.load(cafe_art.OUT))
+        _picture(kid, kit['mats'])
         tris, mats = _count()
         shot = '/tmp/cf_shot_%s.png' % name
         _shoot(shot, kind)
@@ -123,4 +134,4 @@ def main(out, names):
 
 if __name__ == '__main__':
     args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
-    main(args[0] if args else '/tmp/cafe_sheet.png', args[1:])
+    main(args[0], args[1] if len(args) > 1 else '/tmp/%s_sheet.png' % args[0], args[2:])

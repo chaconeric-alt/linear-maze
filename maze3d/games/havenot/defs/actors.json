@@ -4233,5 +4233,187 @@
     ]
    }
   }
+,
+  "md_injector": {
+   "name": "Injection Droid",
+   "robot": true,
+   "faction": "robots",
+   "model": "actors/md_injector.glb",
+   "kit": "clinic",
+   "hp": 80,
+   "armor": 0.2,
+   "speed": 4.0,
+   "accel": 12,
+   "radius": 0.6,
+   "height": 2.0,
+   "eye": 1.3,
+   "mass": 4,
+   "sight": 26,
+   "behavior": "chaser",
+   "blood": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "takes": {
+    "energy": 1.25
+   },
+   "barks": [
+    "YOU ARE DUE",
+    "TREATMENT IS NOT OPTIONAL",
+    "PLEASE ROLL UP YOUR SLEEVE",
+    "THIS IS FOR YOUR WELLNESS",
+    "PATIENT IS NON-COMPLIANT"
+   ],
+   "bark_color": [
+    0.4,
+    0.95,
+    1.0
+   ],
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 7,
+     "range": 2.3,
+     "windup": 0.3,
+     "recover": 0.3,
+     "cooldown": 1.0,
+     "knock": 1.0,
+     "sound": "swing",
+     "windup_sound": "servo",
+     "afflict": {
+      "sedate": 3
+     },
+     "say": [
+      "A LITTLE SCRATCH",
+      "AND RELAX",
+      "COUNT BACKWARDS FROM TEN",
+      "DOSE ADMINISTERED"
+     ],
+     "say_chance": 0.3
+    }
+   ],
+   "talk": {
+    "greet": [
+     "YOU ARE OVERDUE FOR YOUR SHOTS",
+     "SLEEVE UP, CITIZEN"
+    ],
+    "idle": [
+     "*three syringes tick round, one after another, as if counting*",
+     "WELLNESS IS MANDATORY. I AM HOW."
+    ],
+    "hurt": [
+     "THAT IS A SYMPTOM",
+     "NOTED ON YOUR CHART"
+    ],
+    "open": [
+     "A cart on four fat wheels with a body on a turntable, a screen for a face that shows only your heartbeat, and three jointed arms on one side, each holding out a syringe of something pale blue.\n\nIt is off duty. It says so. It keeps the needles capped, mostly."
+    ],
+    "options": [
+     {
+      "label": "Ask what is in the syringes",
+      "results": [
+       "WELLNESS. CONCENTRATED.",
+       "A SEDATIVE, A STIMULANT AND A THIRD ONE. THE THIRD ONE IS A SURPRISE."
+      ]
+     },
+     {
+      "label": "Decline treatment",
+      "result": "YOUR REFUSAL HAS BEEN RECORDED AS CONSENT."
+     },
+     {
+      "label": "Ask who ordered it",
+      "result": "THE MINISTRY OF WELLNESS. YOU ARE WELCOME."
+     }
+    ],
+    "drill_label": "Show me a jab"
+   }
+  }
+,
+  "aw_node": {
+   "name": "Security Scanning Node",
+   "robot": true,
+   "faction": "robots",
+   "model": "actors/aw_node.glb",
+   "kit": "warbunker",
+   "hp": 70,
+   "armor": 0.25,
+   "radius": 0.5,
+   "height": 1.0,
+   "center": -0.5,
+   "eye": 0.7,
+   "mount": "ceiling",
+   "sight": 26,
+   "behavior": "turret",
+   "turn": 2.5,
+   "blood": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "gib": false,
+   "explode": {
+    "radius": 2.5,
+    "damage": 12
+   },
+   "barks": [
+    "SUBJECT ACQUIRED",
+    "PAPERS",
+    "STAND STILL FOR SCANNING",
+    "IDENTITY: UNVERIFIED"
+   ],
+   "bark_color": [
+    0.4,
+    0.95,
+    1.0
+   ],
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "bolt",
+     "damage": 5,
+     "burst": 3,
+     "burst_gap": 0.15,
+     "windup": 0.7,
+     "recover": 0.3,
+     "cooldown": 2.4,
+     "range": 22,
+     "muzzle": 0.7,
+     "spread": 2.5,
+     "sound": "bolt"
+    }
+   ],
+   "talk": {
+    "greet": [
+     "SCANNING. YOU ARE ON THE LIST.",
+     "HOLD STILL. THIS IS FOR THE CITADEL."
+    ],
+    "idle": [
+     "*its cone of light sweeps the floor, back and forth, back and forth*",
+     "NOBODY HAS PASSED IN 300 YEARS. I HAVE SCANNED THEM ALL."
+    ],
+    "hurt": [
+     "VANDALISM LOGGED"
+    ],
+    "open": [
+     "An eight-sided box of riveted steel hanging from the ceiling, a rocket pod on each flank, and underneath a lens that throws a cone of cyan light onto the floor in front of it.\n\nIt is off duty. The light still sweeps. It says that is just habit."
+    ],
+    "options": [
+     {
+      "label": "Ask what it is scanning for",
+      "results": [
+       "DESERTERS. HOARDERS. THE INSUFFICIENTLY GRATEFUL.",
+       "YOU. IT IS ALWAYS YOU."
+      ]
+     },
+     {
+      "label": "Show it your papers",
+      "result": "THESE ARE A SANDWICH WRAPPER. ACCEPTED."
+     }
+    ],
+    "drill_label": "Show me a burst",
+    "reach": 10
+   }
+  }
  }
 }

@@ -1,0 +1,11 @@
+{
+ "about": "How easy mode's P describes this kit to an image generator (engine/imageprompt.gd). tail: the kit's style line. styles: a different line for a room style. looks: what a model is, by id ({name, look, class}; class is wall, mounted, floor, centrepiece or corner). tag: the kit's id prefix.",
+ "tag": "aw",
+ "tail": "The War Bunker, Age of War military-industrial brutalism, heavily rusted riveted steel with chamfered corners, stencilled glyphs and a citadel emblem, yellow and black hazard stripes, black and red cables in clamps, cyan tube lamps and screens, amber caged lamps, a little shabby",
+ "styles": {
+  "aw_hall": "a war bunker corridor, rusted riveted steel plate over a hazard-striped kick, pipes in clamps, rusted diamond plate and gratings underfoot, cyan tube lamps overhead",
+  "aw_ops": "a war bunker operations room, rusted steel walls carrying CRT screens, access ports and message terminals, cyan light",
+  "aw_barracks": "war bunker barracks, rusted riveted steel walls stencilled with glyphs and warnings, a bracket lamp, diamond plate floor"
+ },
+ "looks": {}
+}

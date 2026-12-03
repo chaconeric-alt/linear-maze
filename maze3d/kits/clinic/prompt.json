@@ -1,0 +1,12 @@
+{
+ "about": "How easy mode's P describes this kit to an image generator (engine/imageprompt.gd). tail: the kit's style line. styles: a different line for a room style. looks: what a model is, by id ({name, look, class}; class is wall, mounted, floor, centrepiece or corner). tag: the kit's id prefix.",
+ "tag": "md",
+ "tail": "The Age of War Clinic, retro-futurist brutalist medical bay, worn ivory enamel, sage green and coral bands, graphite frames, brass fittings, cyan screens and status lights, glass vials, a little shabby, the Ministry of Wellness",
+ "styles": {
+  "md_hall": "a clinic corridor, ivory tile over a sage band, studded graphite rubber floor with a sage way-finding stripe, acoustic ceiling tiles and octagonal lamps",
+  "md_ward": "a clinic ward, ivory tile and service panels with a coral stripe, sage and ivory checkered floor, cyan sconces, MANDATORY WELLNESS signs",
+  "md_theatre": "a clinic operating theatre, ivory service panels with a coral stripe, sage and ivory checkered floor, bright octagonal lamps",
+  "md_pharmacy": "a clinic dispensary, ivory service panels and drug dispensers, studded rubber floor, cyan screens"
+ },
+ "looks": {}
+}

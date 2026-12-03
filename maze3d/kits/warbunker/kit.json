@@ -1,0 +1,209 @@
+{
+ "name": "The War Bunker",
+ "about": "An Age of War bunker, built from Marco's bunker sheet (Dec 2026) as an alternative to the Bunker's look: rusted plate in riveted steel frames over a hazard-striped kick, pipes in clamps, stencils in the bunker's own script under the citadel's emblem, and walls that carry his machines (the wall scanner, the CRT wall screen, the access port, the security station, the message terminal with the leader's broadcast, the bunker light); rusted diamond plate, a grating, a deck hatch; plated ceilings on riveted beams, a duct, a fitting of cyan tubes. Standing: the drone magazine, InterTain (a console of tapes and an evening's show, and its chair), the requisition station and ammunition crates. Its stencils, screens and labels share one picture, art/aw_graphics.png (made by tools/blender/warbunker_art.py and warbunker_paint.py).",
+ "cell": 4.0,
+ "height": 4.0,
+ "grime": 0.9,
+ "styles": {
+  "aw_hall": {
+   "floor": [
+    [
+     "floor_aw_deck",
+     4
+    ],
+    [
+     "floor_aw_grate",
+     2
+    ],
+    [
+     "floor_aw_hatch",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_aw_plate",
+     4
+    ],
+    [
+     "wall_aw_pipes",
+     3
+    ],
+    [
+     "wall_aw_stencil",
+     2
+    ],
+    [
+     "wall_aw_scanner",
+     1
+    ],
+    [
+     "wall_aw_security",
+     1
+    ],
+    [
+     "wall_aw_lamp",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_aw_plate",
+     3
+    ],
+    [
+     "wall_aw_pipes",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_aw_plate",
+     3
+    ],
+    [
+     "ceil_aw_duct",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_aw_light",
+    "every": 2,
+    "flicker": 0.2
+   },
+   "wall_plain": "wall_aw_plate"
+  },
+  "aw_ops": {
+   "floor": [
+    [
+     "floor_aw_deck",
+     3
+    ],
+    [
+     "floor_aw_grate",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_aw_crt",
+     2
+    ],
+    [
+     "wall_aw_message",
+     1
+    ],
+    [
+     "wall_aw_port",
+     1
+    ],
+    [
+     "wall_aw_security",
+     1
+    ],
+    [
+     "wall_aw_plate",
+     3
+    ],
+    [
+     "wall_aw_pipes",
+     2
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_aw_plate",
+     3
+    ],
+    [
+     "wall_aw_pipes",
+     1
+    ],
+    [
+     "wall_aw_stencil",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_aw_plate",
+     2
+    ],
+    [
+     "ceil_aw_duct",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_aw_light",
+    "every": 2,
+    "flicker": 0.05
+   },
+   "wall_plain": "wall_aw_plate"
+  },
+  "aw_barracks": {
+   "floor": [
+    [
+     "floor_aw_deck",
+     4
+    ],
+    [
+     "floor_aw_hatch",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_aw_plate",
+     4
+    ],
+    [
+     "wall_aw_stencil",
+     2
+    ],
+    [
+     "wall_aw_pipes",
+     2
+    ],
+    [
+     "wall_aw_message",
+     1
+    ],
+    [
+     "wall_aw_lamp",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_aw_plate",
+     3
+    ],
+    [
+     "wall_aw_stencil",
+     1
+    ],
+    [
+     "wall_aw_lamp",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_aw_plate",
+     3
+    ],
+    [
+     "ceil_aw_duct",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_aw_light",
+    "every": 3,
+    "flicker": 0.1
+   },
+   "wall_plain": "wall_aw_plate"
+  }
+ }
+}

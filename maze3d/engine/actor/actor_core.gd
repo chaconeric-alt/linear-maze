@@ -41,8 +41,7 @@ var seen := false                 # the player has laid eyes on it: it shows on 
 var dock: Node = null             # the Station it is waiting in, switched off (engine/station.gd)
 var vis: Node3D
 var anim: AnimationPlayer
-# components; null when the def does not ask for them
-var senses: ActorSenses
+var senses: ActorSenses           # these components are null when the def does not ask for them
 var aware: ActorAware            # what it knows of whom it is after (ActorStartle when it notices)
 var move: ActorLocomotion
 var remains: ActorRemains          # added when it dies
@@ -89,9 +88,10 @@ func setup(lv: Level, def: Dictionary, entry: Dictionary) -> void:
 	if d.get("mount", "") == "ceiling":
 		var mcc := lv.cell_of(position)
 		position.y = lv.ceiling_y(mcc.x, mcc.y, floori((position.y + 0.9) / lv.H))
-	var path: String = d.get("model", "")
-	vis = LM.spawn_scene(path if path.begins_with("res://") else "res://" + path, "" if d.get("own_materials", false) else d.get("kit", lv.kit_id))      # own_materials: a textured model keeps what it came with
-	vis.scale = Vector3.ONE * d.get("scale", 1.0)
+	var m := LevelLooks.actor_model(str(e.get("actor", "")), d)      # its model, or the one a look turned on dresses it in
+	var path: String = m.get("model", "")
+	vis = LM.spawn_scene(path if path.begins_with("res://") else "res://" + path, "" if m.get("own_materials", false) else m.get("kit", lv.kit_id))      # own_materials: a textured model keeps what it came with
+	vis.scale = Vector3.ONE * m.get("scale", 1.0)
 	add_child(vis)
 	anim = LM.find_type(vis, "AnimationPlayer") as AnimationPlayer
 	_collect(vis)
@@ -101,8 +101,8 @@ func setup(lv: Level, def: Dictionary, entry: Dictionary) -> void:
 	_overlay.albedo_color = Color(0.9, 0.5, 0.4)
 	home = position
 	_components()
-	vis.rotation.y = deg_to_rad(d.get("model_yaw", 0.0))      # models from elsewhere do not always face our way
-	vis.position.y = d.get("model_y", 0.0)
+	vis.rotation.y = deg_to_rad(m.get("model_yaw", 0.0))      # models from elsewhere do not always face our way
+	vis.position.y = m.get("model_y", 0.0)
 	var climb_t := rng.randf_range(1.0, 3.0)         # drawn for every kind, so its stream is the same whatever it can do
 	if climb:
 		climb.next_t = climb_t

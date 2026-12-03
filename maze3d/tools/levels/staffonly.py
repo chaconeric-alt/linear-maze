@@ -109,8 +109,9 @@ def kit_furniture(kid):
 kit_wings = [k for k in KITS if k in HALLS]
 SPECIAL = ['SHAPES', 'EXIT', 'BREAK', 'RANGE', 'STORES', 'NEST', 'DEPOT', 'FITTINGS', 'GRAND', 'ANGLES', 'AFTERMATH', 'CURIOS']
 LATER = SPECIAL[-5:]            # laid out last, after the monsters, so adding one moved nothing already on the floor
-LATE_KITS = [k for k in ('cafe',) if k in KITS]     # kits added since: their wings laid out last too, as LATER (a monster's
+LATE_KITS = [k for k in ('cafe', 'clinic', 'warbunker') if k in KITS]     # kits added since: their wings last, as LATER (a monster's
 unknown = [k for k in KITS if KITS[k]['styles'] and k not in HALLS and k not in LATE_KITS]     # random numbers follow its place)
+LATE_ACTORS = sorted(a for a in actors if actors[a].get('kit') in LATE_KITS)      # and their monsters, in their wings
 for k in unknown + LATE_KITS:   # a new kit: its first style is its hall
     HALLS[k] = KITS[k]['styles'][0]
     if k in unknown:
@@ -354,9 +355,10 @@ for i, what in enumerate(order):
         for j in range(4):
             target(x0 + RW - 2, y0 + 2 + j, 'w', 'range')
         sign("GUN RANGE\nwatch from behind the glass", x0 + 4, y0 + 1, 's', size=44, color=(1.0, 0.6, 0.2))
-        mobile = sorted(a for a, d in actors.items() if d.get('behavior') != 'turret' and not d.get('mount') and d.get('attacks'))
+        mobile = sorted(a for a, d in actors.items() if d.get('behavior') != 'turret' and not d.get('mount') and d.get('attacks') and a not in LATE_ACTORS)
         half = (len(mobile) + 1) // 2
-        for j, part in enumerate((mobile[:half], mobile[half:])):
+        late = [a for a in LATE_ACTORS if a not in mobile and actors[a].get('behavior') != 'turret' and not actors[a].get('mount') and actors[a].get('attacks')]
+        for j, part in enumerate((mobile[:half], mobile[half:] + late)):
             opts = [{"label": "Call %s" % actors[a].get('name', a), "effects": [{"type": "drill", "actor": a, "tag": "range"}], "result": "Called. Give it a moment to walk here."} for a in part]
             opts.append({"label": "Cease fire", "effects": [{"type": "drill_stop"}], "result": "Range is cold."})
             prop('terminal_desk', x0 + 6 + 4 * j, y0 + 1, 'n', seat=['ht_chair_cockpit', 'ht_chair_command'][j], screen="RANGE\n%d" % (j + 1),
@@ -478,7 +480,7 @@ if vault_free:
 hx, hy = wing_x(order.index('hightech') % 2), band_y(order.index('hightech') // 2)
 actor('sphinx', hx, hy + 7, face='e', still=True)           # at the dead end of the hightech hall, looking down it
 target(hx + 4, hy + 7, 'w')
-settled = sorted((a for a in actors if a not in DANGER), key=lambda a: (actors[a].get('kit') == 'curios', a))  # the books' (7c) last: none else moved
+settled = sorted((a for a in actors if a not in DANGER and a not in LATE_ACTORS), key=lambda a: (actors[a].get('kit') == 'curios', a))  # the books' (7c) last
 # The danger monsters' spots: the spine's rows south of the others' spots, walled both sides (no hall crosses there),
 # every other row, two to a row; one whose target stands beside it has a row to itself.
 quiet = [y for y in range(BAND + 6 + 5 * 9 + 3, Hh - 1) if g0[y][SX] != '#' and g0[y][SX - 1] == '#' and g0[y][SX + 2] == '#']
@@ -493,16 +495,10 @@ for aid in DANGER:
     slot += 1 if own and slot % 2 else 0
     danger_spots[aid] = (SX + slot % 2, quiet[slot // 2])
     slot += 2 if own else 1
-for aid in settled + DANGER:
-    if aid in ('monoid', 'roach', 'glorexx', 'snapper', 'fouler', 'sphinx'):
-        continue                                  # placed with their rooms above
-    home = HOMES.get(aid, 'SPINE')
-    if aid in DANGER:
-        spot = danger_spots[aid]
-    elif home == 'SPINE' or home not in wander_spots or not wander_spots[home]:
-        spot = (SX + (len(actors_used) % 2), BAND + 6 + 5 * (settled.index(aid) % 10))
-    else:
-        spot = wander_spots[home].pop(0)
+
+
+def put(aid, spot):
+    """A monster at `spot`, off duty; a turret or a thing on a wall or ceiling with a target of its own beside it."""
     more = {}
     d = actors[aid]
     if d.get('behavior') == 'turret' or d.get('mount'):          # it cannot go to the range: it gets a target where it is
@@ -516,6 +512,20 @@ for aid in settled + DANGER:
     if d.get('lounge'):
         more['lounge'] = 'none'                   # this one is up and about; the loungers are in the break room
     actor(aid, spot[0], spot[1], **more)
+
+
+for aid in settled + DANGER:
+    if aid in ('monoid', 'roach', 'glorexx', 'snapper', 'fouler', 'sphinx'):
+        continue                                  # placed with their rooms above
+    home = HOMES.get(aid, 'SPINE')
+    if aid in DANGER:
+        spot = danger_spots[aid]
+    elif home == 'SPINE' or home not in wander_spots or not wander_spots[home]:
+        spot = (SX + (len(actors_used) % 2), BAND + 6 + 5 * (settled.index(aid) % 10))
+    else:
+        spot = wander_spots[home].pop(0)
+    put(aid, spot)
+
 
 def wall_room(b, side, label, pieces, style, doors, sign_text, sign_dx, height=1, gap=None):
     """A room of its own in the last band (`label`, in `style`, `height` storeys) with one of each of `pieces` along
@@ -553,8 +563,11 @@ if 'grand' in KITS:
 WEAR = staffonly_aftermath.lay(types.SimpleNamespace(**globals()), *later['AFTERMATH']) if 'aftermath' in KITS else []
 if 'curios' in KITS:
     staffonly_curios.lay(types.SimpleNamespace(**globals()), *later['CURIOS'])
-for k in LATE_KITS:                                 # the Exalted Cup (Dec 2026), after everything that was here before it
+for k in LATE_KITS:                                 # the Exalted Cup, the Clinic, the War Bunker (Dec 2026): after all before them
     kit_wing(*later[k], k)
+    rooms_of = [st for st in KITS[k]['styles'] if st != HALLS[k]] or [HALLS[k]]
+    for i, aid in enumerate(a for a in LATE_ACTORS if actors[a].get('kit') == k):
+        put(aid, wander_spots[rooms_of[i % len(rooms_of)]].pop(-1))
 
 ONLY = os.environ.get('SO_ACTORS')                  # for looking at part of it: SO_ACTORS=monoid,sphinx keeps just those monsters
 if ONLY is not None:

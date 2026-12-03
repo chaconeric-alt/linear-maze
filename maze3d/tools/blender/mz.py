@@ -14,6 +14,9 @@ import bpy, bmesh, math, random
 from mathutils import Matrix, Vector, Euler, Quaternion
 
 PALETTE = {}   # name -> dict(color=(r,g,b), metal=, rough=, emit=(r,g,b), energy=, alpha=)
+ATLAS = {}     # name -> (picture material, (u, v)): faces of that material are given the picture's material instead, all
+               # their UVs on one patch of flat colour in it (a kit's swatches). The kit's small lights, vials, rubber and
+               # steel then cost no material (a draw in every pass) of their own. A kit sets it before it builds.
 
 
 def define_materials(table):
@@ -329,10 +332,28 @@ class Mesh:
                     moved += 1
         return moved
 
+    def _atlas(self):
+        """ATLAS: faces of a swatched material take the picture's material and its swatch's colour; the materials left
+        unused are dropped. After _unfight, which told the materials apart to keep them from fighting."""
+        if not any(n in ATLAS for n in self.mats):
+            return
+        lay = self.bm.loops.layers.uv.verify()
+        for f in self.bm.faces:
+            to = ATLAS.get(self.mats[f.material_index])
+            if to:
+                f.material_index = self._mi(to[0])
+                for loop in f.loops:
+                    loop[lay].uv = to[1]
+        used = sorted({f.material_index for f in self.bm.faces})
+        for f in self.bm.faces:
+            f.material_index = used.index(f.material_index)
+        self.mats = [self.mats[i] for i in used]
+
     def to_object(self, collection=None, origin=None):
         """Make the Blender object. `origin` puts the object's pivot there (doors, lids, spinners)."""
         bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
         self._unfight()
+        self._atlas()
         if origin is not None:
             bmesh.ops.translate(self.bm, verts=self.bm.verts, vec=-Vector(origin))
         me = bpy.data.meshes.new(self.name)

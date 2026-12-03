@@ -47,11 +47,12 @@ MATS = {
 }
 
 
-def art(m, region, w, h, at=(0, 0, 0), rot=(0, 0, 0), mat='cf_print', disc=0):
+def art(m, region, w, h, at=(0, 0, 0), rot=(0, 0, 0), mat='cf_print', disc=0, uv=None):
     """A flat w x h panel showing one picture of the graphics sheet, facing -Y (the front) unless turned by `rot`
-    (rot=(-90, 0, 0) faces up, (90, 0, 0) down). `disc`: a round panel of that many sides, the picture's middle."""
+    (rot=(-90, 0, 0) faces up, (90, 0, 0) down). `disc`: a round panel of that many sides, the picture's middle.
+    `uv`: another kit's sheet (its `uv(region)`; the Clinic's and the War Bunker's use this panel too)."""
     M = m.M @ T(*at) @ R(*rot)
-    u0, v0, u1, v1 = cafe_art.uv(region)
+    u0, v0, u1, v1 = (uv or cafe_art.uv)(region)
     if disc:
         pts = [(math.cos(2 * math.pi * i / disc) / 2, math.sin(2 * math.pi * i / disc) / 2) for i in range(disc)]
     else:

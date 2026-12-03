@@ -1,0 +1,200 @@
+{
+ "models": {
+  "md_bed": {
+   "model": "models/md_bed.glb",
+   "name": "Tracked Patient Bed",
+   "solid": [
+    1.1,
+    1.2,
+    2.2
+   ],
+   "type": "prop"
+  },
+  "md_cart": {
+   "model": "models/md_cart.glb",
+   "name": "Heavy Supply Cart",
+   "solid": [
+    0.95,
+    1.1,
+    0.7
+   ],
+   "type": "prop"
+  },
+  "md_dispenser": {
+   "model": "models/md_dispenser.glb",
+   "name": "Drug Dispenser",
+   "solid": [
+    1.1,
+    2.0,
+    0.55
+   ],
+   "type": "prop"
+  },
+  "md_dock": {
+   "model": "models/md_dock.glb",
+   "name": "Nurse Docking Station",
+   "solid": [
+    2.6,
+    2.2,
+    1.1
+   ],
+   "type": "prop"
+  },
+  "md_microscope": {
+   "model": "models/md_microscope.glb",
+   "name": "Diagnostic Microscope",
+   "solid": [
+    1.4,
+    1.8,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "md_monitor": {
+   "model": "models/md_monitor.glb",
+   "mount": "wall",
+   "name": "Signal Wall Monitor",
+   "type": "prop"
+  },
+  "md_mri": {
+   "model": "models/md_mri.glb",
+   "name": "MRI Scanner",
+   "solid": [
+    2.2,
+    2.3,
+    3.2
+   ],
+   "type": "prop"
+  },
+  "md_regen": {
+   "light": {
+    "at": [
+     0,
+     1.4,
+     0.9
+    ],
+    "color": [
+     0.45,
+     1.0,
+     0.95
+    ],
+    "energy": 0.5,
+    "range": 4.0
+   },
+   "model": "models/md_regen.glb",
+   "name": "Regeneration Tank",
+   "solid": [
+    1.5,
+    2.9,
+    1.3
+   ],
+   "type": "prop"
+  },
+  "md_sconce": {
+   "model": "models/md_sconce.glb",
+   "mount": "wall",
+   "name": "Wall Sconce",
+   "type": "prop"
+  },
+  "md_surgery": {
+   "light": {
+    "at": [
+     0,
+     1.3,
+     0.8
+    ],
+    "color": [
+     0.8,
+     0.95,
+     1.0
+    ],
+    "energy": 0.5,
+    "range": 4.0
+   },
+   "model": "models/md_surgery.glb",
+   "name": "Auto-Surgery Tank",
+   "solid": [
+    2.4,
+    2.1,
+    1.2
+   ],
+   "type": "prop"
+  },
+  "md_tank": {
+   "light": {
+    "at": [
+     0,
+     1.3,
+     0.8
+    ],
+    "color": [
+     0.5,
+     0.95,
+     1.0
+    ],
+    "energy": 0.4,
+    "range": 3.5
+   },
+   "model": "models/md_tank.glb",
+   "name": "Treatment Tank",
+   "solid": [
+    1.4,
+    2.5,
+    1.1
+   ],
+   "type": "prop"
+  }
+ },
+ "tiles": {
+  "ceil_md_acoustic": {
+   "kind": "ceiling",
+   "model": "models/ceil_md_acoustic.glb"
+  },
+  "ceil_md_light": {
+   "kind": "ceiling",
+   "light": {
+    "at": [
+     0,
+     -0.45,
+     0
+    ],
+    "color": [
+     1.0,
+     0.92,
+     0.8
+    ],
+    "energy": 1.5,
+    "range": 10
+   },
+   "model": "models/ceil_md_light.glb"
+  },
+  "ceil_md_vent": {
+   "kind": "ceiling",
+   "model": "models/ceil_md_vent.glb"
+  },
+  "floor_md_check": {
+   "kind": "floor",
+   "model": "models/floor_md_check.glb"
+  },
+  "floor_md_rubber": {
+   "kind": "floor",
+   "model": "models/floor_md_rubber.glb"
+  },
+  "floor_md_rubber2": {
+   "kind": "floor",
+   "model": "models/floor_md_rubber2.glb"
+  },
+  "wall_md_cross": {
+   "kind": "wall",
+   "model": "models/wall_md_cross.glb"
+  },
+  "wall_md_panel": {
+   "kind": "wall",
+   "model": "models/wall_md_panel.glb"
+  },
+  "wall_md_tile": {
+   "kind": "wall",
+   "model": "models/wall_md_tile.glb"
+  }
+ }
+}

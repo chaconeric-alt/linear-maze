@@ -4,7 +4,8 @@ extends RefCounted
 ## models, so new art can be tried in the places it was made for while the old stays, and the two compared in the same
 ## room (Eric, 2 Dec 2026: the Exalted Cup coffee shop from Marco's guides, beside the Anomalous Structure's).
 ## Only rooms the look restyles change: a food-court table elsewhere stays a food-court table. A style or model the
-## level's kit has not got is left as it was. Nothing is kept: turn the look off and the next level built is as before.
+## level's kit has not got is left as it was. A look may also dress a kind of monster in another model, everywhere
+## (actor_model). Nothing is kept: turn the look off and the next level built is as before.
 class_name LevelLooks
 
 
@@ -40,6 +41,35 @@ static func furnish(ld: LevelData) -> void:
 			continue
 		var models: Dictionary = LM.game["looks"][id].get("models", {})
 		for key in ["prop", "around", "seat"]:
-			var to: String = str(models.get(str(e.get(key, "")), ""))
+			var to := pick(models.get(str(e.get(key, "")), ""), e)
 			if to != "" and LM.model_path(ld.kit_id, to) != "":
 				e[key] = to
+
+
+## A look's model for a piece may be one of several ("hs_monitor": ["md_tank", "md_regen"]): which, is decided by
+## where the piece stands, not by a random number, so a room is furnished the same every time and nothing else's
+## numbers move.
+static func pick(to: Variant, e: Dictionary) -> String:
+	if not to is Array:
+		return str(to)
+	if to.is_empty():
+		return ""
+	var at: Array = e["at"]
+	return str(to[absi(int(at[0]) * 7 + int(at[1]) * 13 + int(e.get("level", 0)) * 5) % to.size()])
+
+
+## What a monster of kind `kind` (def `d`) looks like: as its def says, or, while a look that names the kind is on
+## (its "actors": {kind: {"model", "kit", "scale", "own_materials", "model_yaw", "model_y"}}), as the look says,
+## wherever it is (Eric, 3 Dec: Marco's Nurse Bot). Only how it looks changes: what it is and does is its def's.
+static func actor_model(kind: String, d: Dictionary) -> Dictionary:
+	if Game.looks.is_empty():
+		return d
+	var looks: Dictionary = LM.game.get("looks", {})
+	for id in looks:
+		if Game.looks.has(id) and looks[id].get("actors", {}).has(kind):
+			var m := d.duplicate()
+			for k in ["kit", "scale", "own_materials", "model_yaw", "model_y"]:      # the old model's, not the new one's
+				m.erase(k)
+			m.merge(looks[id]["actors"][kind], true)
+			return m
+	return d

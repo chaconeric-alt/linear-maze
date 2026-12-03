@@ -100,7 +100,7 @@ def main():
     mz.define_materials(agency.MATERIALS)
     import kits_works_bunker_crypt, kits_executive_megaplex_hospital_basilica, kits_robots_loot, kits_drowned_dust, kits_home, kits_anomalous, actors2
     import actors_collections, actors_overgrowth, kits_fittings2, kits_grand2, kits_aftermath, kits_arms, kits_curios3, actors_havenot
-    import kits_asylum2, actors_asylum, kits_cafe
+    import kits_asylum2, actors_asylum, kits_cafe, kits_clinic, actors_clinic, kits_warbunker, actors_warbunker
     later = dict(kits_works_bunker_crypt.KITS)
     later.update(kits_executive_megaplex_hospital_basilica.KITS)
     later.update(kits_robots_loot.KITS)
@@ -114,6 +114,8 @@ def main():
     later.update(kits_curios3.KITS)
     later.update(kits_asylum2.KITS)
     later.update(kits_cafe.KITS)
+    later.update(kits_clinic.KITS)
+    later.update(kits_warbunker.KITS)
     just = [k for k in os.environ.get('MZ_KITS', '').split(',') if k]        # MZ_KITS=hospital,basilica: only those kits, no actors
     acts = [k for k in os.environ.get('MZ_ACTORS', '').split(',') if k]     # MZ_ACTORS=heavy,emitter: only those actors, no kits
     if acts:
@@ -125,7 +127,9 @@ def main():
         if acts or (just and kid not in just):
             continue
         mz.define_materials(k['mats'])
+        mz.ATLAS = k.get('atlas', {})
         build_kit(kid, k['tiles'], k['props'], k['meta'], k['mats'])
+        mz.ATLAS = {}
     if just:
         print('done')
         return
@@ -135,11 +139,14 @@ def main():
     actors.ACTORS.update(actors_overgrowth.ACTORS_OVERGROWTH)
     actors.ACTORS.update(actors_havenot.ACTORS_HAVENOT)
     actors.ACTORS.update(actors_asylum.ACTORS_ASYLUM)
+    actors.ACTORS.update(actors_clinic.ACTORS_CLINIC)
+    actors.ACTORS.update(actors_warbunker.ACTORS_WARBUNKER)
     os.makedirs(os.path.join(ROOT, 'actors'), exist_ok=True)
     for name, fn in actors.ACTORS.items():
         if only and name not in only:
             continue
         mz.reset()
+        mz.ATLAS = {}                                   # (an actor of a kit with swatches sets its own)
         fn()
         mz.export(os.path.join(ROOT, 'actors', name + '.glb'))
         print('actor', name)

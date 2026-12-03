@@ -1,0 +1,204 @@
+{
+ "name": "The Age of War Clinic",
+ "about": "An Age of War clinic, built from Marco's medical sets (Dec 2026) as an alternative to the Hospital's look: ivory tiles over a sage band, modular ivory service panels with a coral stripe, sage and ivory checkered floors and studded rubber with a sage way-finding band, acoustic ceiling tiles in a graphite grid and an octagonal lamp; the MRI scanner, a robot microscope, a treatment tank, the regeneration tank, the drug dispenser, the signal wall monitor, a tracked patient bed, the auto-surgery tank, the nurse docking station, a heavy supply cart and a cyan sconce. Its screens, plates and signs share one picture, art/md_graphics.png (made by tools/blender/clinic_art.py and clinic_paint.py).",
+ "cell": 4.0,
+ "height": 4.0,
+ "grime": 0.5,
+ "styles": {
+  "md_hall": {
+   "floor": [
+    [
+     "floor_md_rubber",
+     3
+    ],
+    [
+     "floor_md_rubber2",
+     2
+    ]
+   ],
+   "wall": [
+    [
+     "wall_md_tile",
+     4
+    ],
+    [
+     "wall_md_panel",
+     2
+    ],
+    [
+     "wall_md_cross",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_md_tile",
+     3
+    ],
+    [
+     "wall_md_panel",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_md_acoustic",
+     3
+    ],
+    [
+     "ceil_md_vent",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_md_light",
+    "every": 2,
+    "flicker": 0.05
+   },
+   "wall_plain": "wall_md_tile"
+  },
+  "md_ward": {
+   "floor": [
+    [
+     "floor_md_check",
+     4
+    ],
+    [
+     "floor_md_rubber2",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_md_tile",
+     3
+    ],
+    [
+     "wall_md_panel",
+     3
+    ],
+    [
+     "wall_md_cross",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_md_tile",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_md_acoustic",
+     3
+    ],
+    [
+     "ceil_md_vent",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_md_light",
+    "every": 3,
+    "flicker": 0.05
+   },
+   "wall_plain": "wall_md_tile"
+  },
+  "md_theatre": {
+   "floor": [
+    [
+     "floor_md_check",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_md_panel",
+     3
+    ],
+    [
+     "wall_md_tile",
+     2
+    ],
+    [
+     "wall_md_cross",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_md_panel",
+     1
+    ],
+    [
+     "wall_md_tile",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_md_acoustic",
+     2
+    ],
+    [
+     "ceil_md_vent",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_md_light",
+    "every": 3
+   },
+   "wall_plain": "wall_md_tile"
+  },
+  "md_pharmacy": {
+   "floor": [
+    [
+     "floor_md_rubber2",
+     2
+    ],
+    [
+     "floor_md_check",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_md_panel",
+     4
+    ],
+    [
+     "wall_md_tile",
+     2
+    ],
+    [
+     "wall_md_cross",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_md_panel",
+     1
+    ],
+    [
+     "wall_md_tile",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_md_acoustic",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_md_light",
+    "every": 2,
+    "flicker": 0.1
+   },
+   "wall_plain": "wall_md_tile"
+  }
+ }
+}

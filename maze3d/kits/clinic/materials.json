@@ -1,0 +1,228 @@
+{
+ "md_brass": {
+  "color": [
+   0.76,
+   0.6,
+   0.27
+  ],
+  "grime": 0.5,
+  "metal": 0.8,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "md_coral": {
+  "color": [
+   0.78,
+   0.42,
+   0.34
+  ],
+  "grime": 0.4,
+  "metal": 0.0,
+  "rough": 0.5,
+  "shader": "worn"
+ },
+ "md_glass": {
+  "alpha": 0.14,
+  "color": [
+   0.55,
+   0.9,
+   0.88
+  ],
+  "metal": 0.0,
+  "rough": 0.06,
+  "shader": "glass"
+ },
+ "md_glow_a": {
+  "color": [
+   1.0,
+   0.72,
+   0.3
+  ],
+  "emit": [
+   1.0,
+   0.66,
+   0.22
+  ],
+  "energy": 2.0,
+  "pulse": 0.03,
+  "shader": "glow"
+ },
+ "md_glow_c": {
+  "color": [
+   0.4,
+   0.95,
+   0.9
+  ],
+  "emit": [
+   0.32,
+   0.93,
+   0.88
+  ],
+  "energy": 2.2,
+  "pulse": 0.03,
+  "shader": "glow"
+ },
+ "md_glow_r": {
+  "color": [
+   1.0,
+   0.3,
+   0.25
+  ],
+  "emit": [
+   1.0,
+   0.22,
+   0.16
+  ],
+  "energy": 2.2,
+  "pulse": 0.25,
+  "shader": "glow"
+ },
+ "md_graphite": {
+  "color": [
+   0.19,
+   0.19,
+   0.21
+  ],
+  "grime": 0.4,
+  "metal": 0.4,
+  "rough": 0.5,
+  "shader": "worn"
+ },
+ "md_ivory": {
+  "color": [
+   0.8,
+   0.76,
+   0.66
+  ],
+  "grime": 0.45,
+  "metal": 0.0,
+  "rough": 0.5,
+  "shader": "worn"
+ },
+ "md_ivory2": {
+  "color": [
+   0.68,
+   0.64,
+   0.55
+  ],
+  "grime": 0.5,
+  "metal": 0.0,
+  "rough": 0.65,
+  "shader": "worn"
+ },
+ "md_lit": {
+  "color": [
+   0.2,
+   0.6,
+   0.58
+  ],
+  "energy": 1.5,
+  "lit": true,
+  "texture": "art/md_graphics.png"
+ },
+ "md_mattress": {
+  "color": [
+   0.4,
+   0.53,
+   0.44
+  ],
+  "grime": 0.3,
+  "metal": 0.0,
+  "rough": 0.7,
+  "shader": "worn"
+ },
+ "md_print": {
+  "color": [
+   0.45,
+   0.55,
+   0.5
+  ],
+  "rough": 0.6,
+  "texture": "art/md_graphics.png"
+ },
+ "md_rubber": {
+  "color": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "metal": 0.0,
+  "rough": 0.9
+ },
+ "md_sage": {
+  "color": [
+   0.47,
+   0.58,
+   0.46
+  ],
+  "grime": 0.4,
+  "metal": 0.0,
+  "rough": 0.5,
+  "shader": "worn"
+ },
+ "md_sage2": {
+  "color": [
+   0.27,
+   0.38,
+   0.31
+  ],
+  "grime": 0.45,
+  "metal": 0.0,
+  "rough": 0.55,
+  "shader": "worn"
+ },
+ "md_steel": {
+  "color": [
+   0.58,
+   0.59,
+   0.6
+  ],
+  "metal": 0.85,
+  "rough": 0.3
+ },
+ "md_vial_c": {
+  "color": [
+   0.35,
+   0.85,
+   0.82
+  ],
+  "emit": [
+   0.15,
+   0.6,
+   0.58
+  ],
+  "energy": 0.7,
+  "metal": 0.0,
+  "rough": 0.1
+ },
+ "md_vial_r": {
+  "color": [
+   0.9,
+   0.42,
+   0.36
+  ],
+  "emit": [
+   0.6,
+   0.2,
+   0.15
+  ],
+  "energy": 0.6,
+  "metal": 0.0,
+  "rough": 0.1
+ },
+ "md_vial_w": {
+  "color": [
+   0.82,
+   0.9,
+   0.9
+  ],
+  "emit": [
+   0.35,
+   0.42,
+   0.42
+  ],
+  "energy": 0.5,
+  "metal": 0.0,
+  "rough": 0.1
+ }
+}

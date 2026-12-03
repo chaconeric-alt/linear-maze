@@ -1,0 +1,195 @@
+{
+ "aw_cable": {
+  "color": [
+   0.05,
+   0.05,
+   0.06
+  ],
+  "metal": 0.0,
+  "rough": 0.6
+ },
+ "aw_cable_r": {
+  "color": [
+   0.5,
+   0.08,
+   0.06
+  ],
+  "metal": 0.0,
+  "rough": 0.5
+ },
+ "aw_cable_y": {
+  "color": [
+   0.75,
+   0.55,
+   0.1
+  ],
+  "metal": 0.0,
+  "rough": 0.5
+ },
+ "aw_dark": {
+  "color": [
+   0.08,
+   0.08,
+   0.08
+  ],
+  "grime": 0.5,
+  "metal": 0.4,
+  "rough": 0.6,
+  "shader": "worn"
+ },
+ "aw_glass": {
+  "alpha": 0.3,
+  "color": [
+   0.5,
+   0.95,
+   0.92
+  ],
+  "metal": 0.0,
+  "rough": 0.08,
+  "shader": "glass"
+ },
+ "aw_glow_a": {
+  "color": [
+   1.0,
+   0.72,
+   0.3
+  ],
+  "emit": [
+   1.0,
+   0.66,
+   0.22
+  ],
+  "energy": 2.2,
+  "pulse": 0.04,
+  "shader": "glow"
+ },
+ "aw_glow_c": {
+  "color": [
+   0.4,
+   0.95,
+   0.9
+  ],
+  "emit": [
+   0.3,
+   0.93,
+   0.88
+  ],
+  "energy": 2.4,
+  "pulse": 0.03,
+  "shader": "glow"
+ },
+ "aw_glow_g": {
+  "color": [
+   0.4,
+   1.0,
+   0.4
+  ],
+  "emit": [
+   0.3,
+   1.0,
+   0.3
+  ],
+  "energy": 2.0,
+  "shader": "glow"
+ },
+ "aw_glow_r": {
+  "color": [
+   1.0,
+   0.3,
+   0.2
+  ],
+  "emit": [
+   1.0,
+   0.22,
+   0.14
+  ],
+  "energy": 2.2,
+  "pulse": 0.25,
+  "shader": "glow"
+ },
+ "aw_leather": {
+  "color": [
+   0.34,
+   0.08,
+   0.07
+  ],
+  "grime": 0.5,
+  "metal": 0.0,
+  "rough": 0.5,
+  "shader": "worn"
+ },
+ "aw_lit": {
+  "color": [
+   0.2,
+   0.6,
+   0.58
+  ],
+  "energy": 1.5,
+  "lit": true,
+  "texture": "art/aw_graphics.png"
+ },
+ "aw_olive": {
+  "color": [
+   0.28,
+   0.3,
+   0.17
+  ],
+  "grime": 0.6,
+  "metal": 0.2,
+  "rough": 0.7,
+  "shader": "worn"
+ },
+ "aw_print": {
+  "color": [
+   0.45,
+   0.42,
+   0.38
+  ],
+  "rough": 0.8,
+  "texture": "art/aw_graphics.png"
+ },
+ "aw_rust": {
+  "color": [
+   0.42,
+   0.22,
+   0.11
+  ],
+  "grime": 0.7,
+  "metal": 0.3,
+  "rough": 0.85,
+  "shader": "worn"
+ },
+ "aw_scan": {
+  "alpha": 0.12,
+  "color": [
+   0.45,
+   0.95,
+   0.9
+  ],
+  "metal": 0.0,
+  "rough": 0.1,
+  "shader": "glass"
+ },
+ "aw_steel": {
+  "color": [
+   0.4,
+   0.37,
+   0.33
+  ],
+  "grime": 0.9,
+  "metal": 0.5,
+  "rough": 0.7,
+  "shader": "worn"
+ },
+ "aw_steel2": {
+  "color": [
+   0.27,
+   0.25,
+   0.23
+  ],
+  "grime": 0.9,
+  "metal": 0.5,
+  "rough": 0.7,
+  "shader": "worn"
+ }
+}
