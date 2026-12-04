@@ -224,6 +224,34 @@ func _loadout() -> void:
 	say(again["weapons"] == cfg["weapons"] and again["gear"] == ["sling"], "coming home with that load, it is the load next time")
 	Profile.take_off("sling")
 	say(Profile.load_of()["weapons"] == ["handgun", "plasma"], "  without the sling, the gun chosen last stays behind")
+	_armourer(hm)
+
+
+## The outfitter as an armourer (the Carbon House, 4 Dec): its guns and suits come in with the threat levels the world
+## opens; a gun bought goes on the rack, a suit into the store; anything it sells it buys back for half.
+func _armourer(hm: Home) -> void:
+	var was: Variant = State.world().get("threat")
+	State.world()["threat"] = 1
+	var ids := func() -> Array: return hm.armoury.goods().map(func(g: Array) -> String: return str(g[0]))
+	var at_one: Array = ids.call()
+	State.world()["threat"] = 2
+	var at_two: Array = ids.call()
+	say(at_one.has("mesh_armor") and not at_one.has("sharkha") and at_two.has("sharkha") and at_two.has("hard_jacket") and not at_two.has("gauss"),
+		"the outfitter sells Tier 1 guns and suits at Threat 1, and Tier 2 once Threat 2 is open (%d, then %d for sale)" % [at_one.size(), at_two.size()])
+	Profile.d["credits"] = 2000
+	var sh: int = at_two.find("sharkha")
+	var hj: int = at_two.find("hard_jacket")
+	var bought := hm.armoury.buy(sh) and hm.armoury.buy(hj) and not hm.armoury.buy(sh)
+	say(bought and Profile.d["weapons"].has("sharkha") and Profile.d["gear"].has("hard_jacket") and int(Profile.d["credits"]) == 500,
+		"  a Sharkha (700 cr) goes on the rack and a Hard Jacket (800) into the store, once each (%d cr left)" % int(Profile.d["credits"]))
+	Profile.wear("hard_jacket")
+	var sold := hm.armoury.sell("hard_jacket") and hm.armoury.sell("sharkha") and not hm.armoury.sell("handgun")
+	say(sold and int(Profile.d["credits"]) == 1250 and not Profile.d["gear"].has("hard_jacket") and not Profile.worn().has("hard_jacket")
+		and not Profile.d["weapons"].has("sharkha"), "  sold back, each fetches half (%d cr), and is gone from the rack, the store and the load; the handgun is not for sale" % int(Profile.d["credits"]))
+	if was == null:
+		State.world().erase("threat")
+	else:
+		State.world()["threat"] = was
 
 
 ## What the lift would set out with now.

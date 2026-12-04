@@ -17,7 +17,7 @@ const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale",
 const ITEM := ["name", "kind", "value", "amount", "ammo", "color", "weapon", "model", "kit", "scale", "glow", "sound",
 	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier", "resist"]
 const ITEM_ARMOR := ["points", "soak"]                            # worn armour (gear): SPEC.md 5.17
-const INSTALLATION := ["name", "text", "levels", "entrances"]
+const INSTALLATION := ["name", "text", "blurb", "levels", "entrances"]
 const ENTRANCE := ["name", "level", "arrive"]
 const STAT := ["name", "text", "gives"]                          # the character (SPEC.md 5.22)
 const SKILL := ["name", "text", "max", "gives"]

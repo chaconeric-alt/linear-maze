@@ -244,6 +244,10 @@ func _shoot(at: Dictionary, pl: Node3D) -> void:
 	if aiming and d["aim"].has("muzzle"):            # out of the barrel itself: a point that rides the gun bone
 		from = rig.muzzle()
 	var target_at: Vector3 = pl.global_position + Vector3(0, a.senses.aim_y if a.senses.aim_y >= 0.0 else 1.1, 0) + pl.velocity * at.get("lead", 0.0) * (from.distance_to(pl.global_position) / 30.0)
+	var pd: Dictionary = LM.get_def("projectiles", at.get("projectile", "bolt"))
+	if at.get("lob", false) and float(pd.get("gravity", 0.0)) > 0.0:     # thrown up by what it will drop on the way, or it falls short
+		var flight := from.distance_to(target_at) / maxf(1.0, float(pd.get("speed", 20.0)))
+		target_at.y += 0.5 * float(pd["gravity"]) * flight * flight
 	var dir: Vector3 = (target_at - from).normalized()
 	if aiming:                                       # a shot leaves along the barrel: it cannot go where the gun is not pointing
 		var bore: Vector3 = rig.bore()

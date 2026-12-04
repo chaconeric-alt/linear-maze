@@ -1,0 +1,555 @@
+{
+ "name": "The Carbon House",
+ "about": "The Carbon House: Marco's War Bunker and the old Bunker, burned black by the bombs that took the base, with the Clinic's ward and the Executive Floor's officers' rooms charred the same way. The kit re-skins those kits' models with its own burned materials (kits/carbon/materials.json, made by tools/blender/carbon_materials.py); its styles are the base's sectors.",
+ "uses": [
+  "warbunker",
+  "bunker",
+  "clinic",
+  "executive",
+  "drowned",
+  "hightech",
+  "robots",
+  "loot",
+  "fittings",
+  "arms",
+  "aftermath",
+  "grand",
+  "curios",
+  "anomalous",
+  "works"
+ ],
+ "reskins": [
+  "warbunker",
+  "bunker",
+  "clinic",
+  "executive"
+ ],
+ "cell": 4.0,
+ "height": 4.0,
+ "grime": 1.0,
+ "styles": {
+  "ch_garrison": {
+   "floor": [
+    [
+     "floor_bk_slab",
+     4
+    ],
+    [
+     "floor_bk_duck",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_bk_concrete",
+     4
+    ],
+    [
+     "wall_bk_cracked",
+     3
+    ],
+    [
+     "wall_bk_conduit",
+     2
+    ],
+    [
+     "wall_bk_concrete2",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_bk_slab",
+     3
+    ],
+    [
+     "ceil_bk_vents",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_aw_light",
+    "every": 4,
+    "flicker": 0.35,
+    "shadows": false,
+    "dead": 0.6,
+    "energy": 0.55
+   },
+   "wall_plain": "wall_bk_concrete"
+  },
+  "ch_bunks": {
+   "floor": [
+    [
+     "floor_bk_slab",
+     4
+    ],
+    [
+     "floor_bk_hatch",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_bk_lockers",
+     3
+    ],
+    [
+     "wall_bk_concrete",
+     3
+    ],
+    [
+     "wall_bk_cracked",
+     2
+    ],
+    [
+     "wall_aw_stencil",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_bk_slab",
+     3
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_aw_light",
+    "every": 4,
+    "flicker": 0.35,
+    "shadows": false,
+    "dead": 0.6,
+    "energy": 0.5
+   },
+   "wall_plain": "wall_bk_concrete"
+  },
+  "ch_hall": {
+   "floor": [
+    [
+     "floor_aw_deck",
+     4
+    ],
+    [
+     "floor_aw_grate",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_aw_plate",
+     4
+    ],
+    [
+     "wall_aw_pipes",
+     2
+    ],
+    [
+     "wall_aw_stencil",
+     2
+    ],
+    [
+     "wall_bk_cracked",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_aw_plate",
+     3
+    ],
+    [
+     "ceil_aw_duct",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_aw_light",
+    "every": 3,
+    "flicker": 0.35,
+    "shadows": false,
+    "dead": 0.4,
+    "energy": 0.6
+   },
+   "wall_plain": "wall_aw_plate"
+  },
+  "ch_quarters": {
+   "floor": [
+    [
+     "floor_aw_deck",
+     4
+    ],
+    [
+     "floor_aw_hatch",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_aw_plate",
+     4
+    ],
+    [
+     "wall_aw_stencil",
+     2
+    ],
+    [
+     "wall_aw_message",
+     1
+    ],
+    [
+     "wall_bk_lockers",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_aw_plate",
+     3
+    ],
+    [
+     "ceil_aw_duct",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_aw_light",
+    "every": 3,
+    "flicker": 0.35,
+    "shadows": false,
+    "dead": 0.4,
+    "energy": 0.6
+   },
+   "wall_plain": "wall_aw_plate"
+  },
+  "ch_ward": {
+   "floor": [
+    [
+     "floor_md_rubber",
+     3
+    ],
+    [
+     "floor_md_check",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_md_tile",
+     3
+    ],
+    [
+     "wall_md_panel",
+     2
+    ],
+    [
+     "wall_md_cross",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_md_acoustic",
+     3
+    ],
+    [
+     "ceil_md_vent",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_md_light",
+    "every": 3,
+    "flicker": 0.35,
+    "shadows": false,
+    "dead": 0.4,
+    "energy": 0.6
+   },
+   "wall_plain": "wall_md_tile"
+  },
+  "ch_ops": {
+   "floor": [
+    [
+     "floor_aw_deck",
+     4
+    ],
+    [
+     "floor_aw_grate",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_aw_crt",
+     2
+    ],
+    [
+     "wall_aw_security",
+     1
+    ],
+    [
+     "wall_aw_port",
+     1
+    ],
+    [
+     "wall_aw_plate",
+     3
+    ],
+    [
+     "wall_aw_pipes",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_aw_duct",
+     1
+    ],
+    [
+     "ceil_aw_plate",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_aw_light",
+    "every": 2,
+    "flicker": 0.35,
+    "shadows": false,
+    "dead": 0.25,
+    "energy": 0.7
+   },
+   "wall_plain": "wall_aw_plate"
+  },
+  "ch_armory": {
+   "floor": [
+    [
+     "floor_aw_deck",
+     4
+    ],
+    [
+     "floor_aw_hatch",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_aw_plate",
+     4
+    ],
+    [
+     "wall_aw_security",
+     1
+    ],
+    [
+     "wall_aw_port",
+     1
+    ],
+    [
+     "wall_aw_stencil",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_aw_plate",
+     3
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_aw_light",
+    "every": 2,
+    "flicker": 0.35,
+    "shadows": false,
+    "dead": 0.15,
+    "energy": 0.8
+   },
+   "wall_plain": "wall_aw_plate"
+  },
+  "ch_officers": {
+   "floor": [
+    [
+     "floor_ex_inlay",
+     1
+    ],
+    [
+     "floor_ex_marble",
+     3
+    ]
+   ],
+   "wall": [
+    [
+     "wall_ex_panel",
+     4
+    ],
+    [
+     "wall_ex_marble",
+     2
+    ],
+    [
+     "wall_ex_sconce",
+     1
+    ],
+    [
+     "wall_ex_art",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_ex_coffer",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_ex_light",
+    "every": 3,
+    "flicker": 0.35,
+    "shadows": false,
+    "dead": 0.5,
+    "energy": 0.5
+   },
+   "wall_plain": "wall_ex_panel"
+  },
+  "ch_records": {
+   "floor": [
+    [
+     "floor_bk_slab",
+     3
+    ],
+    [
+     "floor_aw_deck",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_bk_shelves",
+     3
+    ],
+    [
+     "wall_bk_concrete",
+     3
+    ],
+    [
+     "wall_bk_map",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_bk_slab",
+     3
+    ],
+    [
+     "ceil_bk_vents",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_aw_light",
+    "every": 3,
+    "flicker": 0.35,
+    "shadows": false,
+    "dead": 0.4,
+    "energy": 0.55
+   },
+   "wall_plain": "wall_bk_concrete"
+  },
+  "ch_plant": {
+   "floor": [
+    [
+     "floor_aw_grate",
+     2
+    ],
+    [
+     "floor_aw_deck",
+     2
+    ]
+   ],
+   "wall": [
+    [
+     "wall_aw_pipes",
+     3
+    ],
+    [
+     "wall_bk_conduit",
+     2
+    ],
+    [
+     "wall_aw_plate",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_aw_duct",
+     2
+    ],
+    [
+     "ceil_aw_plate",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_aw_light",
+    "every": 3,
+    "flicker": 0.35,
+    "shadows": false,
+    "dead": 0.4,
+    "energy": 0.55
+   },
+   "wall_plain": "wall_aw_plate"
+  },
+  "ch_core": {
+   "floor": [
+    [
+     "floor_aw_deck",
+     4
+    ],
+    [
+     "floor_aw_hatch",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_aw_crt",
+     2
+    ],
+    [
+     "wall_aw_port",
+     1
+    ],
+    [
+     "wall_aw_plate",
+     3
+    ],
+    [
+     "wall_aw_security",
+     1
+    ],
+    [
+     "wall_aw_lamp",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_aw_plate",
+     2
+    ],
+    [
+     "ceil_aw_duct",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_aw_light",
+    "every": 2,
+    "flicker": 0.05,
+    "shadows": false,
+    "dead": 0.0,
+    "energy": 1.0
+   },
+   "wall_plain": "wall_aw_plate"
+  }
+ }
+}

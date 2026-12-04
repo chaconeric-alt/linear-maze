@@ -41,7 +41,8 @@
   "asylum",
   "cafe",
   "clinic",
-  "warbunker"
+  "warbunker",
+  "carbon"
  ],
  "defs": [
   "defs/arsenal.json",
@@ -80,6 +81,7 @@
   "levels/plant.json",
   "levels/switchboard.json",
   "levels/trials.json",
+  "levels/carbon_house.json",
   "levels/installation.json",
   "levels/asylum_1.json",
   "levels/asylum_2.json",
@@ -422,6 +424,7 @@
  },
  "menu": [
   "home",
+  "carbon_house",
   "anomalous",
   "deepworks",
   "menagerie",

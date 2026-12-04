@@ -22,6 +22,11 @@ static func name_of(id: String) -> String:
 	return str(Installations.all().get(id, {}).get("name", id))
 
 
+## Its line for the outside map, when the mouse is over it ("blurb"; "" without one).
+static func blurb_of(id: String) -> String:
+	return str(Installations.all().get(id, {}).get("blurb", ""))
+
+
 ## Its ways in: [{"name", "level", "arrive"}], the first being the usual one.
 static func entrances(id: String) -> Array:
 	return Installations.all().get(id, {}).get("entrances", [])

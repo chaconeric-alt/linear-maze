@@ -7,7 +7,7 @@ extends SelfTestPart
 ## alive (one is angered for this).
 
 const WAIT := 1800          # frames it has to come down: on Staff Only its way is 45 m along the balcony to the ramp,
-                            # down and back under it, about 14 seconds; twice that
+                            # down and back under it, about 14 seconds; twice that (or twice its way at its own speed)
 
 
 func run() -> void:
@@ -32,8 +32,13 @@ func run() -> void:
 	else:
 		a.alert()
 	var nm: String = a.d.get("name", "?")
+	var way := 0.0                                   # a slow flyer (a Slorn, 4 m/s) gets twice its own way's time
+	var pts := level.path(a.global_position, pl.global_position)
+	for i in range(1, pts.size()):
+		way += pts[i - 1].distance_to(pts[i])
+	var wait := maxi(WAIT, roundi(2.0 * way / maxf(0.5, float(a.d.get("speed", 4.0))) * 60.0))
 	var t := 0
-	while t < WAIT and not _down(a):
+	while t < wait and not _down(a):
 		await get_tree().physics_frame
 		t += 1
 	say(_down(a), "a %s on a balcony %.0f m over the player comes down to it (%d frames; %.1f m above, %.1f m away)" % [nm, spot.z * level.H, t, a.global_position.y - pl.global_position.y, _flat(a)])

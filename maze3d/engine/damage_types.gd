@@ -33,3 +33,13 @@ static func taken(takes: Dictionary, kind: String) -> float:
 		if DamageTypes.canon(k) == c:
 			return float(takes[k])
 	return 1.0
+
+
+## Is a hurt of this kind one of those (a name or a list, by their types: "blast" is explosive)? What stops a Snorg's
+## mending, what a fall cannot rise from, what breaks rubble.
+static func among(kind: String, kinds: Variant) -> bool:
+	var c := DamageTypes.canon(kind)
+	for k in (kinds if kinds is Array else [kinds]):
+		if DamageTypes.canon(str(k)) == c:
+			return true
+	return false

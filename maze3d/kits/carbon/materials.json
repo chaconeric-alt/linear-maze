@@ -1,0 +1,682 @@
+{
+ "amber": {
+  "color": [
+   1.0,
+   0.64,
+   0.24
+  ],
+  "emit": [
+   1.0,
+   0.62,
+   0.22
+  ],
+  "energy": 0.935,
+  "pulse": 0.06,
+  "shader": "glow"
+ },
+ "aw_cable": {
+  "color": [
+   0.047,
+   0.045,
+   0.048
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 0.72,
+  "shader": "worn"
+ },
+ "aw_cable_r": {
+  "color": [
+   0.236,
+   0.058,
+   0.048
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 0.62,
+  "shader": "worn"
+ },
+ "aw_cable_y": {
+  "color": [
+   0.341,
+   0.255,
+   0.065
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 0.62,
+  "shader": "worn"
+ },
+ "aw_dark": {
+  "color": [
+   0.06,
+   0.058,
+   0.056
+  ],
+  "grime": 0.85,
+  "metal": 0.24,
+  "rough": 0.72,
+  "shader": "worn"
+ },
+ "aw_glass": {
+  "alpha": 0.3,
+  "color": [
+   0.236,
+   0.423,
+   0.409
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 0.2,
+  "shader": "glass"
+ },
+ "aw_glow_a": {
+  "color": [
+   1.0,
+   0.72,
+   0.3
+  ],
+  "emit": [
+   1.0,
+   0.66,
+   0.22
+  ],
+  "energy": 1.21,
+  "pulse": 0.04,
+  "shader": "glow"
+ },
+ "aw_glow_c": {
+  "color": [
+   0.4,
+   0.95,
+   0.9
+  ],
+  "emit": [
+   0.3,
+   0.93,
+   0.88
+  ],
+  "energy": 1.32,
+  "pulse": 0.03,
+  "shader": "glow"
+ },
+ "aw_glow_g": {
+  "color": [
+   0.4,
+   1.0,
+   0.4
+  ],
+  "emit": [
+   0.3,
+   1.0,
+   0.3
+  ],
+  "energy": 1.1,
+  "shader": "glow"
+ },
+ "aw_glow_r": {
+  "color": [
+   1.0,
+   0.3,
+   0.2
+  ],
+  "emit": [
+   1.0,
+   0.22,
+   0.14
+  ],
+  "energy": 1.21,
+  "pulse": 0.25,
+  "shader": "glow"
+ },
+ "aw_leather": {
+  "color": [
+   0.169,
+   0.058,
+   0.052
+  ],
+  "grime": 0.85,
+  "metal": 0.0,
+  "rough": 0.62,
+  "shader": "worn"
+ },
+ "aw_lit": {
+  "color": [
+   0.2,
+   0.6,
+   0.58
+  ],
+  "energy": 0.9,
+  "lit": true,
+  "texture": "res://kits/warbunker/art/aw_graphics.png"
+ },
+ "aw_olive": {
+  "color": [
+   0.144,
+   0.15,
+   0.094
+  ],
+  "grime": 0.95,
+  "metal": 0.12,
+  "rough": 0.82,
+  "shader": "worn"
+ },
+ "aw_print": {
+  "color": [
+   0.248,
+   0.231,
+   0.209
+  ],
+  "rough": 0.8,
+  "texture": "res://kits/warbunker/art/aw_graphics.png"
+ },
+ "aw_rust": {
+  "color": [
+   0.202,
+   0.117,
+   0.069
+  ],
+  "grime": 1.0,
+  "metal": 0.18,
+  "rough": 0.97,
+  "shader": "worn"
+ },
+ "aw_scan": {
+  "alpha": 0.12,
+  "color": [
+   0.215,
+   0.423,
+   0.401
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 0.22,
+  "shader": "glass"
+ },
+ "aw_steel": {
+  "color": [
+   0.194,
+   0.18,
+   0.161
+  ],
+  "grime": 1.0,
+  "metal": 0.3,
+  "rough": 0.82,
+  "shader": "worn"
+ },
+ "aw_steel2": {
+  "color": [
+   0.14,
+   0.129,
+   0.119
+  ],
+  "grime": 1.0,
+  "metal": 0.3,
+  "rough": 0.82,
+  "shader": "worn"
+ },
+ "book_a": {
+  "color": [
+   0.11,
+   0.066,
+   0.044
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 0.82,
+  "shader": "worn"
+ },
+ "book_b": {
+  "color": [
+   0.051,
+   0.087,
+   0.073
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 0.82,
+  "shader": "worn"
+ },
+ "book_c": {
+  "color": [
+   0.202,
+   0.159,
+   0.081
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 0.82,
+  "shader": "worn"
+ },
+ "bulb": {
+  "color": [
+   1.0,
+   0.8,
+   0.5
+  ],
+  "emit": [
+   1.0,
+   0.78,
+   0.45
+  ],
+  "energy": 2.2,
+  "shader": "glow"
+ },
+ "canvas": {
+  "color": [
+   0.152,
+   0.138,
+   0.098
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 1.0,
+  "shader": "worn"
+ },
+ "carpet_jade": {
+  "color": [
+   0.051,
+   0.117,
+   0.09
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 1.0,
+  "shader": "worn"
+ },
+ "concrete": {
+  "color": [
+   0.202,
+   0.201,
+   0.191
+  ],
+  "grime": 0.95,
+  "metal": 0.0,
+  "rough": 1.0,
+  "shader": "worn"
+ },
+ "concrete_dark": {
+  "color": [
+   0.127,
+   0.125,
+   0.119
+  ],
+  "grime": 1.0,
+  "metal": 0.0,
+  "rough": 1.0,
+  "shader": "worn"
+ },
+ "dial": {
+  "color": [
+   0.9,
+   0.85,
+   0.6
+  ],
+  "emit": [
+   0.95,
+   0.85,
+   0.5
+  ],
+  "energy": 0.77,
+  "shader": "glow"
+ },
+ "ebony": {
+  "color": [
+   0.081,
+   0.06,
+   0.046
+  ],
+  "grime": 0.5,
+  "metal": 0.0,
+  "rough": 0.54,
+  "shader": "worn"
+ },
+ "gold_burn": {
+  "color": [
+   0.32,
+   0.234,
+   0.102
+  ],
+  "grime": 0.6,
+  "metal": 0.6,
+  "rough": 0.54,
+  "shader": "worn"
+ },
+ "holo": {
+  "color": [
+   0.12,
+   0.72,
+   0.55
+  ],
+  "emit": [
+   0.12,
+   0.72,
+   0.55
+  ],
+  "energy": 0.825,
+  "pulse": 0.1,
+  "shader": "glow"
+ },
+ "jade": {
+  "color": [
+   0.064,
+   0.163,
+   0.119
+  ],
+  "grime": 0.45,
+  "metal": 0.03,
+  "rough": 0.28,
+  "shader": "worn"
+ },
+ "leather": {
+  "color": [
+   0.114,
+   0.062,
+   0.042
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 0.57,
+  "shader": "worn"
+ },
+ "marble_blk": {
+  "color": [
+   0.049,
+   0.054,
+   0.05
+  ],
+  "grime": 0.45,
+  "metal": 0.03,
+  "rough": 0.24,
+  "shader": "worn"
+ },
+ "md_brass": {
+  "color": [
+   0.345,
+   0.276,
+   0.136
+  ],
+  "grime": 0.85,
+  "metal": 0.48,
+  "rough": 0.47,
+  "shader": "worn"
+ },
+ "md_coral": {
+  "color": [
+   0.354,
+   0.201,
+   0.165
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 0.62,
+  "shader": "worn"
+ },
+ "md_glass": {
+  "alpha": 0.14,
+  "color": [
+   0.257,
+   0.402,
+   0.392
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 0.18,
+  "shader": "glass"
+ },
+ "md_glow_a": {
+  "color": [
+   1.0,
+   0.72,
+   0.3
+  ],
+  "emit": [
+   1.0,
+   0.66,
+   0.22
+  ],
+  "energy": 1.1,
+  "pulse": 0.03,
+  "shader": "glow"
+ },
+ "md_glow_c": {
+  "color": [
+   0.4,
+   0.95,
+   0.9
+  ],
+  "emit": [
+   0.32,
+   0.93,
+   0.88
+  ],
+  "energy": 1.21,
+  "pulse": 0.03,
+  "shader": "glow"
+ },
+ "md_glow_r": {
+  "color": [
+   1.0,
+   0.3,
+   0.25
+  ],
+  "emit": [
+   1.0,
+   0.22,
+   0.16
+  ],
+  "energy": 1.21,
+  "pulse": 0.25,
+  "shader": "glow"
+ },
+ "md_graphite": {
+  "color": [
+   0.106,
+   0.104,
+   0.111
+  ],
+  "grime": 0.75,
+  "metal": 0.24,
+  "rough": 0.62,
+  "shader": "worn"
+ },
+ "md_ivory": {
+  "color": [
+   0.362,
+   0.344,
+   0.3
+  ],
+  "grime": 0.8,
+  "metal": 0.0,
+  "rough": 0.62,
+  "shader": "worn"
+ },
+ "md_ivory2": {
+  "color": [
+   0.312,
+   0.293,
+   0.254
+  ],
+  "grime": 0.85,
+  "metal": 0.0,
+  "rough": 0.77,
+  "shader": "worn"
+ },
+ "md_lit": {
+  "color": [
+   0.2,
+   0.6,
+   0.58
+  ],
+  "energy": 0.9,
+  "lit": true,
+  "texture": "res://kits/clinic/art/md_graphics.png"
+ },
+ "md_mattress": {
+  "color": [
+   0.194,
+   0.247,
+   0.207
+  ],
+  "grime": 0.65,
+  "metal": 0.0,
+  "rough": 0.82,
+  "shader": "worn"
+ },
+ "md_print": {
+  "color": [
+   0.248,
+   0.303,
+   0.275
+  ],
+  "rough": 0.6,
+  "texture": "res://kits/clinic/art/md_graphics.png"
+ },
+ "md_rubber": {
+  "color": [
+   0.047,
+   0.045,
+   0.044
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 1.0,
+  "shader": "worn"
+ },
+ "md_sage": {
+  "color": [
+   0.224,
+   0.268,
+   0.216
+  ],
+  "grime": 0.75,
+  "metal": 0.0,
+  "rough": 0.62,
+  "shader": "worn"
+ },
+ "md_sage2": {
+  "color": [
+   0.14,
+   0.184,
+   0.153
+  ],
+  "grime": 0.8,
+  "metal": 0.0,
+  "rough": 0.67,
+  "shader": "worn"
+ },
+ "md_steel": {
+  "color": [
+   0.27,
+   0.272,
+   0.275
+  ],
+  "grime": 0.75,
+  "metal": 0.51,
+  "rough": 0.42,
+  "shader": "worn"
+ },
+ "md_vial_c": {
+  "color": [
+   0.35,
+   0.85,
+   0.82
+  ],
+  "emit": [
+   0.15,
+   0.6,
+   0.58
+  ],
+  "energy": 0.385,
+  "metal": 0.0,
+  "rough": 0.1
+ },
+ "md_vial_r": {
+  "color": [
+   0.9,
+   0.42,
+   0.36
+  ],
+  "emit": [
+   0.6,
+   0.2,
+   0.15
+  ],
+  "energy": 0.33,
+  "metal": 0.0,
+  "rough": 0.1
+ },
+ "md_vial_w": {
+  "color": [
+   0.82,
+   0.9,
+   0.9
+  ],
+  "emit": [
+   0.35,
+   0.42,
+   0.42
+  ],
+  "energy": 0.275,
+  "metal": 0.0,
+  "rough": 0.1
+ },
+ "olive": {
+  "color": [
+   0.11,
+   0.125,
+   0.073
+  ],
+  "grime": 0.9,
+  "metal": 0.3,
+  "rough": 0.67,
+  "shader": "worn"
+ },
+ "portrait": {
+  "color": [
+   0.85,
+   0.6,
+   0.25
+  ],
+  "emit": [
+   0.9,
+   0.62,
+   0.24
+  ],
+  "energy": 0.495,
+  "shader": "glow"
+ },
+ "rosewood": {
+  "color": [
+   0.14,
+   0.094,
+   0.058
+  ],
+  "grime": 0.5,
+  "metal": 0.0,
+  "rough": 0.57,
+  "shader": "worn"
+ },
+ "stencil": {
+  "color": [
+   0.383,
+   0.352,
+   0.212
+  ],
+  "grime": 1.0,
+  "metal": 0.0,
+  "rough": 0.92,
+  "shader": "worn"
+ },
+ "tin": {
+  "color": [
+   0.286,
+   0.285,
+   0.275
+  ],
+  "grime": 0.75,
+  "metal": 0.54,
+  "rough": 0.52,
+  "shader": "worn"
+ }
+}

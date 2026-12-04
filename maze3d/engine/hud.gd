@@ -316,7 +316,9 @@ func _fill_panel(text: String, working := "", final := false) -> void:
 	var n := 0
 	for it in Game.interaction.offered(final):
 		n += 1
-		_panel_body.add_child(_style.button("%d   %s" % [n, it[1]], Game.interaction.choose.bind(it[0]), n == 1))
+		var b := _style.button("%d   %s" % [n, it[1]], Game.interaction.choose.bind(it[0]), n == 1)
+		b.tooltip_text = it[2]                   # an option's "hint": a place's line on the lift, say
+		_panel_body.add_child(b)
 	_panel_body.add_child(_style.button("Esc   Step away", close_panel))
 
 

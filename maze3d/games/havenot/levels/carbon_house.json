@@ -1,0 +1,7403 @@
+{
+ "id": "carbon_house",
+ "name": "The Carbon House",
+ "kit": "carbon",
+ "style": "ch_hall",
+ "intro": "The blast door hangs off one hinge. Inside, ash, and shafts of grey daylight, and somewhere to the west a wet chuffing that stops when you stop.",
+ "threat": {
+  "level": 1,
+  "cleared": "ch_security_taken"
+ },
+ "objectives": [
+  {
+   "text": "Get what you can from the Garrison and get out alive."
+  },
+  {
+   "text": "Reach Security Control and take its console.",
+   "done": "ch_security_taken"
+  },
+  {
+   "text": "Open the Secure Vault.",
+   "done": "ch_vault_opened"
+  }
+ ],
+ "legend": {
+  "A": {
+   "door": "door_bk_blast",
+   "flag": "ch_egress_open",
+   "need": "NO ENTRY \u00b7 STAFF EGRESS ONLY. It does not open from this side."
+  },
+  "B": {
+   "door": "door_split"
+  },
+  "C": {
+   "door": "door_bk_blast",
+   "flag": "ch_qkey",
+   "need": "QUARTERMASTER \u00b7 KEY HOLDER ONLY."
+  },
+  "D": {
+   "door": "door_bk_blast",
+   "flag": "ch_security_taken",
+   "need": "INNER RING \u00b7 OPENED FROM SECURITY CONTROL."
+  },
+  "E": {
+   "door": "door_bk_blast",
+   "flag": "ch_armory_open",
+   "need": "ARMORY \u00b7 REQUISITION REQUIRED."
+  },
+  "F": {
+   "flag": "ch_passage_known",
+   "need": "Just a bookcase. Field manuals, all the same spine.",
+   "door": "door_split"
+  },
+  "G": {
+   "door": "door_vault",
+   "flag": "ch_vault_open",
+   "need": "The vault door. It does not move."
+  },
+  "H": {
+   "flag": "ch_welded",
+   "need": "Welded shut: weld beads down the seam.",
+   "door": "door_split"
+  },
+  "I": {
+   "window": true
+  },
+  "~": {
+   "fluid": true
+  }
+ },
+ "map": [
+  "####################################################",
+  "#.......#.#...#..F....H...#...#...##.....######....#",
+  "#................###..#...#...#...#................#",
+  "#.......#.#...#..####.##.###.##...#......###.##....#",
+  "#.......#.##########..........#G###.########.#######",
+  "#########.#....#####..........#..##.#.....#......###",
+  "#...#...#......B.###.............##..............###",
+  "#.........#....#.###..........#..##.#.....#......###",
+  "#...#...#.#....I.#########.########.#.....#......###",
+  "#########.################.########.################",
+  "##................................................##",
+  "######################I#D##I########################",
+  "#......#.#....#..##.#........#...##############...##",
+  "#.............#..##..........#...##############...##",
+  "#......#.#....#..##.#........#...##....########...##",
+  "#......#.##.###.###.###########.###....########.####",
+  "########........................................####",
+  "#......#.##.###.###.###.##.####.####II##E###.#######",
+  "#........#....#..#....#.#....#...##.......#....#####",
+  "#......#.#....#..#....#.#....#...##............#####",
+  "########.#....#..#....#.#....#...##.......#....#####",
+  "#........#########....#.#....#...##.......#....#####",
+  "#.#####################.############################",
+  "#.#####################.############################",
+  "#.#####################.############################",
+  "#.#####################.############################",
+  "#.#####################.############################",
+  "#.#####################.############################",
+  "#.#......#...#.....####.########......###...#....###",
+  "#.#..........#.....####A#..#####........#...#....###",
+  "#.#......#...#.....##..........#......#.#...#....###",
+  "#.#......#####.....##..........#......###...#....###",
+  "#.###.##########.####..........###.#######.###B#####",
+  "#................................................###",
+  "####.####.####.######..........##B###.##.###C#######",
+  "###....#....#...#####..........#...#...#..#...######",
+  "###....#....#...#########..#####...#...#..#...######",
+  "###....#....#...########....####...#...####...######",
+  "###....#....############....########################",
+  "####################################################"
+ ],
+ "rooms": [
+  {
+   "name": "The Gate",
+   "rect": [
+    24,
+    37,
+    4,
+    2
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Muster Hall",
+   "rect": [
+    21,
+    30,
+    10,
+    6
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Main Hall",
+   "rect": [
+    25,
+    29,
+    2,
+    1
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The West Corridor",
+   "rect": [
+    3,
+    33,
+    17,
+    1
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Mess Hall",
+   "rect": [
+    3,
+    28,
+    6,
+    4
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Kitchen",
+   "rect": [
+    10,
+    28,
+    3,
+    3
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Gymnasium",
+   "rect": [
+    14,
+    28,
+    5,
+    4
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Barracks A",
+   "rect": [
+    3,
+    35,
+    4,
+    4
+   ],
+   "style": "ch_bunks",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 0
+   }
+  },
+  {
+   "name": "Barracks B",
+   "rect": [
+    8,
+    35,
+    4,
+    4
+   ],
+   "style": "ch_bunks",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Latrines",
+   "rect": [
+    13,
+    35,
+    3,
+    3
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The East Corridor",
+   "rect": [
+    32,
+    33,
+    17,
+    1
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Motor Pool",
+   "rect": [
+    32,
+    28,
+    6,
+    4
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Bolt-Hole",
+   "rect": [
+    39,
+    29,
+    1,
+    2
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Duty Officer's Office",
+   "rect": [
+    41,
+    28,
+    3,
+    4
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Orderly Room",
+   "rect": [
+    45,
+    28,
+    4,
+    4
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Ready Room",
+   "rect": [
+    32,
+    35,
+    3,
+    3
+   ],
+   "style": "ch_bunks",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Briefing Room",
+   "rect": [
+    36,
+    35,
+    3,
+    3
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Custodial Closet",
+   "rect": [
+    40,
+    35,
+    2,
+    2
+   ],
+   "style": "ch_garrison",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Q-Store",
+   "rect": [
+    43,
+    35,
+    3,
+    3
+   ],
+   "style": "ch_bunks",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Dark Hall",
+   "rect": [
+    1,
+    22,
+    1,
+    12
+   ],
+   "style": "ch_hall",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The South Corridor",
+   "rect": [
+    1,
+    21,
+    8,
+    1
+   ],
+   "style": "ch_quarters",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Quarters Corridor",
+   "rect": [
+    8,
+    12,
+    1,
+    9
+   ],
+   "style": "ch_quarters",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 2
+   }
+  },
+  {
+   "name": "Alpha Barracks, Hall 1",
+   "rect": [
+    1,
+    12,
+    6,
+    4
+   ],
+   "style": "ch_quarters",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 2
+   }
+  },
+  {
+   "name": "Alpha Barracks, Hall 2",
+   "rect": [
+    1,
+    17,
+    6,
+    3
+   ],
+   "style": "ch_quarters",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Alpha Mess",
+   "rect": [
+    10,
+    12,
+    4,
+    3
+   ],
+   "style": "ch_quarters",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Quartermaster's Cage",
+   "rect": [
+    15,
+    12,
+    2,
+    3
+   ],
+   "style": "ch_quarters",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Quarters East Corridor",
+   "rect": [
+    9,
+    16,
+    8,
+    1
+   ],
+   "style": "ch_quarters",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Training Hall",
+   "rect": [
+    10,
+    18,
+    4,
+    3
+   ],
+   "style": "ch_quarters",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Indoctrination Centre",
+   "rect": [
+    15,
+    18,
+    2,
+    3
+   ],
+   "style": "ch_quarters",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Command Corridor",
+   "rect": [
+    18,
+    16,
+    16,
+    1
+   ],
+   "style": "ch_hall",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Gas Hall",
+   "rect": [
+    19,
+    12,
+    1,
+    4
+   ],
+   "style": "ch_ops",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 2
+   }
+  },
+  {
+   "name": "Security Control",
+   "rect": [
+    21,
+    12,
+    8,
+    3
+   ],
+   "style": "ch_ops",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Morgue",
+   "rect": [
+    30,
+    12,
+    3,
+    3
+   ],
+   "style": "ch_ward",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Medical Ward",
+   "rect": [
+    18,
+    18,
+    4,
+    4
+   ],
+   "style": "ch_ward",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Staff Egress",
+   "rect": [
+    23,
+    18,
+    1,
+    11
+   ],
+   "style": "ch_hall",
+   "height": 1,
+   "threat": 1,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Cybernetics Theatre",
+   "rect": [
+    25,
+    18,
+    4,
+    4
+   ],
+   "style": "ch_ward",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Pharmacy",
+   "rect": [
+    30,
+    18,
+    3,
+    4
+   ],
+   "style": "ch_ward",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Checkpoint",
+   "rect": [
+    35,
+    14,
+    4,
+    3
+   ],
+   "style": "ch_armory",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Armory Approach",
+   "rect": [
+    39,
+    16,
+    9,
+    1
+   ],
+   "style": "ch_armory",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Armory",
+   "rect": [
+    35,
+    18,
+    7,
+    4
+   ],
+   "style": "ch_armory",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Ordnance Store",
+   "rect": [
+    43,
+    18,
+    4,
+    4
+   ],
+   "style": "ch_armory",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Gunsmith's Shop",
+   "rect": [
+    47,
+    12,
+    3,
+    3
+   ],
+   "style": "ch_armory",
+   "height": 1,
+   "threat": 2,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Inner Ring",
+   "rect": [
+    2,
+    10,
+    48,
+    1
+   ],
+   "style": "ch_hall",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Officers' Corridor",
+   "rect": [
+    9,
+    1,
+    1,
+    8
+   ],
+   "style": "ch_officers",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Officers' Club",
+   "rect": [
+    1,
+    1,
+    7,
+    4
+   ],
+   "style": "ch_officers",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Officers' Mess",
+   "rect": [
+    1,
+    6,
+    3,
+    3
+   ],
+   "style": "ch_officers",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Map Room",
+   "rect": [
+    5,
+    6,
+    3,
+    3
+   ],
+   "style": "ch_records",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Commander's Office",
+   "rect": [
+    11,
+    1,
+    3,
+    3
+   ],
+   "style": "ch_officers",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Commander's Meeting Room",
+   "rect": [
+    15,
+    1,
+    2,
+    3
+   ],
+   "style": "ch_officers",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Records",
+   "rect": [
+    11,
+    5,
+    4,
+    4
+   ],
+   "style": "ch_records",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Sensitive Data Vault",
+   "rect": [
+    16,
+    6,
+    1,
+    3
+   ],
+   "style": "ch_records",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Commander's Passage",
+   "rect": [
+    18,
+    1,
+    2,
+    1
+   ],
+   "style": "ch_hall",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Signals Room",
+   "rect": [
+    20,
+    1,
+    2,
+    2
+   ],
+   "style": "ch_core",
+   "height": 1,
+   "threat": 4,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Communications",
+   "rect": [
+    23,
+    1,
+    3,
+    2
+   ],
+   "style": "ch_core",
+   "height": 1,
+   "threat": 4,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Document Processing",
+   "rect": [
+    27,
+    1,
+    3,
+    2
+   ],
+   "style": "ch_core",
+   "height": 1,
+   "threat": 4,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Compute Hall",
+   "rect": [
+    20,
+    4,
+    10,
+    4
+   ],
+   "style": "ch_core",
+   "height": 1,
+   "threat": 4,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Inner Checkpoint",
+   "rect": [
+    26,
+    8,
+    1,
+    2
+   ],
+   "style": "ch_core",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Vault Antechamber",
+   "rect": [
+    31,
+    5,
+    2,
+    3
+   ],
+   "style": "ch_core",
+   "height": 1,
+   "threat": 4,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Secure Vault",
+   "rect": [
+    31,
+    1,
+    3,
+    3
+   ],
+   "style": "ch_core",
+   "height": 1,
+   "threat": 4,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Operations Stair",
+   "rect": [
+    35,
+    2,
+    1,
+    8
+   ],
+   "style": "ch_plant",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Logistics",
+   "rect": [
+    36,
+    1,
+    5,
+    3
+   ],
+   "style": "ch_plant",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Robotics Bay",
+   "rect": [
+    37,
+    5,
+    5,
+    4
+   ],
+   "style": "ch_plant",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Operations Corridor",
+   "rect": [
+    42,
+    2,
+    4,
+    1
+   ],
+   "style": "ch_plant",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Mechanics Shop",
+   "rect": [
+    47,
+    1,
+    4,
+    3
+   ],
+   "style": "ch_plant",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Power Hall",
+   "rect": [
+    43,
+    5,
+    6,
+    4
+   ],
+   "style": "ch_plant",
+   "height": 1,
+   "threat": 3,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 0
+   }
+  }
+ ],
+ "floors": [
+  {
+   "level": -1,
+   "map": [
+    "####################################################",
+    "####################################.........#.....#",
+    "####################################....~....#.....#",
+    "####################################....~~...#.....#",
+    "####################################...............#",
+    "####################################.~~............#",
+    "####################################.~~~.....#.....#",
+    "####################################.........#.....#",
+    "####################################.........#.....#",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################",
+    "####################################################"
+   ],
+   "rooms": [
+    {
+     "name": "The Lower Plant",
+     "rect": [
+      36,
+      1,
+      9,
+      8
+     ],
+     "style": "ch_plant",
+     "height": 1,
+     "threat": 3,
+     "lights": {
+      "every": 3,
+      "ox": 2,
+      "oy": 2
+     }
+    },
+    {
+     "name": "The Slorn Garden",
+     "rect": [
+      46,
+      1,
+      5,
+      8
+     ],
+     "style": "ch_plant",
+     "height": 1,
+     "threat": 3,
+     "lights": {
+      "every": 3,
+      "ox": 0,
+      "oy": 2
+     }
+    }
+   ]
+  }
+ ],
+ "fluid": {
+  "level": 0.8,
+  "color": [
+   0.08,
+   0.12,
+   0.1,
+   0.85
+  ],
+  "glow": 0.05
+ },
+ "systems": {
+  "def_1": {
+   "kind": "defenses",
+   "name": "Sector 1 defenses",
+   "start": "active",
+   "rooms": [
+    "The Gate",
+    "The Muster Hall",
+    "The Main Hall",
+    "The West Corridor",
+    "The Mess Hall",
+    "The Kitchen",
+    "The Gymnasium",
+    "Barracks A",
+    "Barracks B",
+    "The Latrines",
+    "The East Corridor",
+    "The Motor Pool",
+    "The Bolt-Hole",
+    "The Duty Officer's Office",
+    "The Orderly Room",
+    "The Ready Room",
+    "The Briefing Room",
+    "The Custodial Closet",
+    "The Q-Store",
+    "The Dark Hall"
+   ]
+  },
+  "def_2": {
+   "kind": "defenses",
+   "name": "Sector 2 defenses",
+   "start": "active",
+   "rooms": [
+    "The South Corridor",
+    "The Quarters Corridor",
+    "Alpha Barracks, Hall 1",
+    "Alpha Barracks, Hall 2",
+    "The Alpha Mess",
+    "The Quartermaster's Cage",
+    "The Quarters East Corridor",
+    "The Training Hall",
+    "The Indoctrination Centre"
+   ]
+  },
+  "def_3": {
+   "kind": "defenses",
+   "name": "Sector 3 defenses",
+   "start": "active",
+   "rooms": [
+    "The Checkpoint",
+    "The Armory Approach",
+    "The Armory",
+    "The Ordnance Store",
+    "The Gunsmith's Shop"
+   ]
+  },
+  "def_4": {
+   "kind": "defenses",
+   "name": "Sector 4 defenses",
+   "start": "off",
+   "rooms": [
+    "The Command Corridor",
+    "The Gas Hall",
+    "Security Control",
+    "The Morgue",
+    "The Medical Ward",
+    "The Staff Egress",
+    "The Cybernetics Theatre",
+    "The Pharmacy",
+    "The Inner Ring"
+   ]
+  },
+  "def_5": {
+   "kind": "defenses",
+   "name": "Sector 5 defenses",
+   "start": "off",
+   "rooms": [
+    "The Officers' Corridor",
+    "The Officers' Club",
+    "The Officers' Mess",
+    "The Map Room",
+    "The Commander's Office",
+    "The Commander's Meeting Room",
+    "Records",
+    "The Sensitive Data Vault",
+    "The Commander's Passage"
+   ]
+  },
+  "def_6": {
+   "kind": "defenses",
+   "name": "Sector 6 defenses",
+   "start": "off",
+   "rooms": [
+    "The Operations Stair",
+    "Logistics",
+    "The Robotics Bay",
+    "The Operations Corridor",
+    "The Mechanics Shop",
+    "The Power Hall"
+   ]
+  },
+  "def_7": {
+   "kind": "defenses",
+   "name": "Sector 7 defenses",
+   "start": "active",
+   "rooms": [
+    "The Signals Room",
+    "Communications",
+    "Document Processing",
+    "The Compute Hall",
+    "The Inner Checkpoint",
+    "The Vault Antechamber",
+    "The Secure Vault"
+   ]
+  },
+  "lockdown": {
+   "start": "engaged",
+   "rooms": []
+  },
+  "power": {
+   "start": "off",
+   "rooms": [
+    "The Operations Stair",
+    "Logistics",
+    "The Robotics Bay",
+    "The Operations Corridor",
+    "The Mechanics Shop",
+    "The Power Hall"
+   ]
+  },
+  "air": {
+   "start": "on",
+   "rooms": []
+  },
+  "security": {
+   "start": "normal",
+   "rooms": []
+  },
+  "steam": {
+   "kind": "valve",
+   "name": "Steam to the Garden",
+   "start": "shut",
+   "rooms": []
+  }
+ },
+ "factions": {
+  "base": {
+   "name": "The base",
+   "hostile": [
+    "player",
+    "monsters",
+    "pests"
+   ]
+  },
+  "monsters": {
+   "hostile": [
+    "player",
+    "base"
+   ]
+  },
+  "pests": {
+   "name": "Office pests",
+   "hostile": [
+    "player"
+   ]
+  }
+ },
+ "tags": {
+  "hub_1": [
+   [
+    25,
+    32
+   ]
+  ],
+  "hub_2": [
+   [
+    8,
+    16
+   ]
+  ],
+  "hub_3": [
+   [
+    43,
+    16
+   ]
+  ],
+  "hub_4": [
+   [
+    26,
+    16
+   ]
+  ],
+  "hub_5": [
+   [
+    9,
+    5
+   ]
+  ],
+  "hub_6": [
+   [
+    40,
+    7
+   ]
+  ],
+  "hub_7": [
+   [
+    24,
+    5
+   ]
+  ],
+  "dark_drop": [
+   [
+    1,
+    27
+   ]
+  ],
+  "conversion_table": [
+   [
+    25,
+    20
+   ]
+  ],
+  "garden_hub": [
+   [
+    48,
+    4
+   ]
+  ]
+ },
+ "things": [
+  {
+   "start": true,
+   "at": [
+    26,
+    37
+   ],
+   "face": "n"
+  },
+  {
+   "prop": "shutter_blast",
+   "at": [
+    25,
+    38
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    2.0,
+    0,
+    0.0
+   ],
+   "tag": "exit",
+   "use": {
+    "type": "terminal",
+    "prompt": "Leave the Carbon House",
+    "kicker": "The Carbon House",
+    "title": "The way out",
+    "text": "The outer blast door, hanging off one hinge. Daylight, and the long walk home.",
+    "options": [
+     {
+      "label": "Leave the Carbon House with what you carry.",
+      "effects": [
+       {
+        "type": "end",
+        "title": "Out of the Carbon House",
+        "text": "Out past the blast door into the grey daylight. Behind you the House ticks as it cools, as it has for three hundred years."
+       }
+      ],
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "sign": "THE CARBON HOUSE\nGARRISON 7 \u00b7 SECTOR 1",
+   "at": [
+    25,
+    37
+   ],
+   "face": "n",
+   "size": 34,
+   "y": 3.0,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "plain": true
+  },
+  {
+   "sign": "CENTRAL COMMAND \u2192",
+   "at": [
+    25,
+    29
+   ],
+   "face": "s",
+   "size": 40,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.25,
+    0.15
+   ]
+  },
+  {
+   "prop": "af_rubble",
+   "at": [
+    25,
+    29
+   ],
+   "blocks": true
+  },
+  {
+   "prop": "af_rubble",
+   "at": [
+    26,
+    29
+   ],
+   "blocks": true
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    22,
+    31
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Search the dead soldier",
+    "text": "An Alpha Soldier, long dead and long looted: a steel skull under burned skin, the chest torn open and empty where its fuel cell was.",
+    "loot": [
+     {
+      "item": "chips"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    28,
+    33
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Search the dead soldier",
+    "text": "An Alpha Soldier, long dead and long looted: a steel skull under burned skin, the chest torn open and empty where its fuel cell was.",
+    "loot": []
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    24,
+    34
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Search the dead soldier",
+    "text": "An Alpha Soldier, long dead and long looted: a steel skull under burned skin, the chest torn open and empty where its fuel cell was.",
+    "loot": [
+     {
+      "item": "cells"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "af_rubble",
+   "at": [
+    23,
+    32
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "af_rubble",
+   "at": [
+    29,
+    31
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "af_rubble",
+   "at": [
+    27,
+    34
+   ],
+   "blocks": false
+  },
+  {
+   "actor": "scrubber",
+   "at": [
+    22,
+    34
+   ],
+   "off_duty": true,
+   "provoke": true,
+   "roam": 3,
+   "patrol": [
+    [
+     22,
+     34
+    ],
+    [
+     29,
+     34
+    ],
+    [
+     29,
+     31
+    ]
+   ],
+   "talk": {
+    "greet": [
+     "ALL ITEMS WILL BE HELD FOR THIRTY DAYS.",
+     "*whirr*"
+    ],
+    "idle": [
+     "*it mops round the ash*"
+    ],
+    "open": [
+     "A squat cleaning robot, still sweeping the ash into neat stripes after three hundred years. Anything loose it finds goes in the Lost Property bin."
+    ],
+    "reach": 8
+   }
+  },
+  {
+   "actor": "scrubber",
+   "at": [
+    16,
+    33
+   ],
+   "off_duty": true,
+   "provoke": true,
+   "roam": 3,
+   "patrol": [
+    [
+     4,
+     33
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     22,
+     31
+    ]
+   ],
+   "talk": {
+    "greet": [
+     "ALL ITEMS WILL BE HELD FOR THIRTY DAYS.",
+     "*whirr*"
+    ],
+    "idle": [
+     "*it mops round the ash*"
+    ],
+    "open": [
+     "A squat cleaning robot, still sweeping the ash into neat stripes after three hundred years. Anything loose it finds goes in the Lost Property bin."
+    ],
+    "reach": 8
+   }
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    1,
+    24
+   ],
+   "patrol": {
+    "route": [
+     [
+      1,
+      24
+     ],
+     [
+      1,
+      32
+     ],
+     [
+      10,
+      33
+     ],
+     [
+      19,
+      33
+     ],
+     [
+      24,
+      32
+     ],
+     [
+      19,
+      33
+     ],
+     [
+      10,
+      33
+     ],
+     [
+      1,
+      32
+     ]
+    ],
+    "pause": 2.0
+   },
+   "tag": "scout"
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    24,
+    32
+   ],
+   "patrol": {
+    "route": [
+     [
+      24,
+      32
+     ],
+     [
+      19,
+      33
+     ],
+     [
+      10,
+      33
+     ],
+     [
+      1,
+      32
+     ],
+     [
+      1,
+      24
+     ],
+     [
+      1,
+      32
+     ],
+     [
+      10,
+      33
+     ],
+     [
+      19,
+      33
+     ]
+    ],
+    "pause": 2.0
+   },
+   "tag": "scout"
+  },
+  {
+   "prop": "bk_table",
+   "at": [
+    4,
+    29
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "bk_table",
+   "at": [
+    7,
+    29
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "bk_table",
+   "at": [
+    4,
+    31
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "bk_table",
+   "at": [
+    7,
+    31
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    6,
+    30
+   ],
+   "blocks": false,
+   "hp": 12,
+   "explode": {
+    "radius": 4.5,
+    "damage": 60
+   },
+   "unstable": {
+    "near": 3.0,
+    "chance": 0.06,
+    "fuse": 1.5
+   }
+  },
+  {
+   "prop": "lt_shelf_bk",
+   "at": [
+    3,
+    28
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.4
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Search the mess shelf",
+    "text": "Tins burst by the heat, and one that was not.",
+    "loot": [
+     {
+      "item": "cookies"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "stove",
+   "at": [
+    10,
+    28
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.27
+   ]
+  },
+  {
+   "prop": "prep_table",
+   "at": [
+    12,
+    29
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.3,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "nest",
+   "at": [
+    11,
+    30
+   ],
+   "blocks": false,
+   "tag": "hole_kitchen",
+   "restock": {
+    "every": [
+     1,
+     3
+    ],
+    "max": 4,
+    "makes": [
+     "ch_cricket"
+    ]
+   },
+   "hp": 30
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    10,
+    29
+   ]
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    12,
+    30
+   ]
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    11,
+    28
+   ]
+  },
+  {
+   "prop": "weight_bench",
+   "at": [
+    15,
+    29
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "punching_bag",
+   "at": [
+    17,
+    30
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "nest",
+   "at": [
+    18,
+    28
+   ],
+   "blocks": false,
+   "tag": "hole_gym",
+   "restock": {
+    "every": [
+     1,
+     3
+    ],
+    "max": 4,
+    "makes": [
+     "ch_cricket"
+    ]
+   },
+   "hp": 30
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    16,
+    28
+   ]
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    17,
+    29
+   ]
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    14,
+    31
+   ]
+  },
+  {
+   "prop": "bk_bunk",
+   "at": [
+    3,
+    35
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.2,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "bk_bunk",
+   "at": [
+    6,
+    35
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.2,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "bk_bunk",
+   "at": [
+    3,
+    37
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.2,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "bk_bunk",
+   "at": [
+    6,
+    37
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.2,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "bk_bunk",
+   "at": [
+    8,
+    35
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.2,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "bk_bunk",
+   "at": [
+    11,
+    35
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.2,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "bk_bunk",
+   "at": [
+    8,
+    37
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.2,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "bk_bunk",
+   "at": [
+    11,
+    37
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.2,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "footlocker",
+   "at": [
+    4,
+    37
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Open the footlocker",
+    "text": "A soldier's things, burned to a crust. Nearly all.",
+    "loot": [
+     {
+      "item": "ch_watch"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "footlocker",
+   "at": [
+    10,
+    36
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Open the footlocker",
+    "text": "Letters home, ash now. A pouch that survived.",
+    "loot": [
+     {
+      "item": "chips"
+     },
+     {
+      "item": "ch_pay_envelope"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "ch_alpha_crawler",
+   "at": [
+    10,
+    38
+   ],
+   "tag": "crawler",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "trap": "laser",
+   "at": [
+    14,
+    34
+   ],
+   "damage": 20,
+   "ignore": [
+    "base"
+   ],
+   "pulse": true,
+   "needs": {
+    "def_1": "active"
+   },
+   "tag": "latrine_laser"
+  },
+  {
+   "prop": "toilet_stall",
+   "at": [
+    13,
+    37
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    0.9
+   ]
+  },
+  {
+   "prop": "toilet_stall",
+   "at": [
+    15,
+    37
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    0.9
+   ]
+  },
+  {
+   "trap": "laser",
+   "at": [
+    1,
+    25
+   ],
+   "damage": 18,
+   "cycle": [
+    2.0,
+    1.5
+   ],
+   "phase": 0.0,
+   "ignore": [
+    "base"
+   ],
+   "needs": {
+    "def_1": "active"
+   },
+   "tag": "dark_laser"
+  },
+  {
+   "trap": "laser",
+   "at": [
+    1,
+    28
+   ],
+   "damage": 18,
+   "cycle": [
+    2.0,
+    1.5
+   ],
+   "phase": 1.2,
+   "ignore": [
+    "base"
+   ],
+   "needs": {
+    "def_1": "active"
+   },
+   "tag": "dark_laser"
+  },
+  {
+   "trap": "laser",
+   "at": [
+    1,
+    31
+   ],
+   "damage": 18,
+   "cycle": [
+    2.0,
+    1.5
+   ],
+   "phase": 2.4,
+   "ignore": [
+    "base"
+   ],
+   "needs": {
+    "def_1": "active"
+   },
+   "tag": "dark_laser"
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    1,
+    30
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Search the scavenger",
+    "text": "Somebody who timed it wrong. Half of them, anyway.",
+    "loot": [
+     {
+      "item": "health"
+     },
+     {
+      "item": "chips"
+     },
+     {
+      "item": "chips"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "vehicle",
+   "at": [
+    34,
+    29
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "vehicle_lift",
+   "at": [
+    35,
+    30
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "shutter_roller",
+   "at": [
+    32,
+    28
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    2.0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    33,
+    31
+   ],
+   "blocks": false,
+   "hp": 12,
+   "explode": {
+    "radius": 4.5,
+    "damage": 60
+   },
+   "unstable": {
+    "near": 3.0,
+    "chance": 0.06,
+    "fuse": 1.5
+   }
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    36,
+    31
+   ],
+   "blocks": false,
+   "hp": 12,
+   "explode": {
+    "radius": 4.5,
+    "damage": 60
+   },
+   "unstable": {
+    "near": 3.0,
+    "chance": 0.06,
+    "fuse": 1.5
+   }
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    32,
+    30
+   ],
+   "blocks": false,
+   "hp": 12,
+   "explode": {
+    "radius": 4.5,
+    "damage": 60
+   },
+   "unstable": {
+    "near": 3.0,
+    "chance": 0.06,
+    "fuse": 1.5
+   }
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    37,
+    29
+   ],
+   "blocks": false,
+   "hp": 12,
+   "explode": {
+    "radius": 5.0,
+    "damage": 60
+   },
+   "offset": [
+    1.2,
+    0,
+    0
+   ],
+   "tag": "drum_by_bolthole"
+  },
+  {
+   "prop": "af_rubble",
+   "at": [
+    38,
+    29
+   ],
+   "blocks": true,
+   "hp": 25,
+   "breaks": "explosive",
+   "tag": "bolthole_rubble"
+  },
+  {
+   "prop": "lt_box_bk",
+   "at": [
+    37,
+    31
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.3,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the tool chest",
+    "text": "Spanners fused into one lump. Under them, salvage.",
+    "loot": [
+     {
+      "item": "circuit"
+     },
+     {
+      "item": "fuel_cell"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "nest",
+   "at": [
+    32,
+    31
+   ],
+   "blocks": false,
+   "tag": "hole_motor",
+   "restock": {
+    "every": [
+     1,
+     3
+    ],
+    "max": 4,
+    "makes": [
+     "ch_cricket"
+    ]
+   },
+   "hp": 30
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    33,
+    28
+   ]
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    35,
+    31
+   ]
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    36,
+    28
+   ]
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    39,
+    30
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Search the Duty Officer",
+    "text": "The Duty Officer, in his chair, his uniform burned to his back. He sealed himself in and waited.",
+    "loot": [
+     {
+      "item": "ch_safe_key"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lectern",
+   "at": [
+    39,
+    29
+   ],
+   "blocks": false,
+   "use": {
+    "type": "read",
+    "prompt": "Read the officer's last note",
+    "kicker": "The Carbon House",
+    "title": "DUTY LOG, LAST ENTRY",
+    "text": "They are in the walls. I can hear them eating. Sealed myself in. The safe key stays with me. If you are reading this you are not the relief."
+   }
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    42,
+    29
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.32
+   ]
+  },
+  {
+   "prop": "locker",
+   "at": [
+    43,
+    31
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "do_safe",
+   "use": {
+    "type": "terminal",
+    "prompt": "Look at the safe",
+    "kicker": "The Artilect Asylum",
+    "title": "THE DUTY OFFICER'S SAFE",
+    "text": "A squat steel safe, scorched but whole. A keyhole, no dial.",
+    "options": [
+     {
+      "label": "Open it with the Duty Officer's key",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "ch_scrip",
+         "ch_scrip",
+         "ch_garrison_pass",
+         "chips"
+        ]
+       },
+       {
+        "type": "message",
+        "text": "The safe swings open.",
+        "kind": "good"
+       }
+      ],
+      "result": "Scrip in wrappers, a Garrison Pass, a few chips. The Duty Officer's life savings.",
+      "carrying": "ch_safe_key",
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "actor": "defender",
+   "at": [
+    45,
+    28
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    46,
+    28
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    -0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    47,
+    28
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    48,
+    28
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    -0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    45,
+    29
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    46,
+    29
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    -0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    47,
+    29
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    48,
+    29
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    -0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    45,
+    30
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    46,
+    30
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    -0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    47,
+    30
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    48,
+    30
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    -0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    45,
+    31
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    46,
+    31
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    -0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    47,
+    31
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    48,
+    31
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    -0.8,
+    0,
+    0.6
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    46,
+    29
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    0,
+    0,
+    -0.9
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    47,
+    30
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    0,
+    0,
+    -0.9
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    45,
+    30
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    0,
+    0,
+    -0.9
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "actor": "defender",
+   "at": [
+    48,
+    28
+   ],
+   "faction": "pests",
+   "still": true,
+   "offset": [
+    0,
+    0,
+    -0.9
+   ],
+   "tag": "typing_pool"
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    45,
+    28
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    46,
+    28
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    47,
+    28
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    45,
+    29
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    46,
+    29
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    47,
+    29
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    48,
+    29
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    45,
+    30
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "lt_box_bk",
+   "at": [
+    48,
+    31
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the payroll chest",
+    "text": "GARRISON PAYROLL. Eight envelopes, never handed out.",
+    "loot": [
+     {
+      "item": "ch_pay_envelope"
+     },
+     {
+      "item": "ch_pay_envelope"
+     },
+     {
+      "item": "ch_pay_envelope"
+     },
+     {
+      "item": "ch_pay_envelope"
+     },
+     {
+      "item": "ch_pay_envelope"
+     },
+     {
+      "item": "ch_pay_envelope"
+     },
+     {
+      "item": "ch_pay_envelope"
+     },
+     {
+      "item": "ch_pay_envelope"
+     }
+    ]
+   }
+  },
+  {
+   "trap": "charge",
+   "at": [
+    33,
+    34
+   ],
+   "face": "e",
+   "door": "n",
+   "damage": 60,
+   "blast": 5.5,
+   "delay": 0.3,
+   "tag": "ready_rig",
+   "off": "ready_disarmed"
+  },
+  {
+   "prop": "aw_port",
+   "at": [
+    34,
+    33
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "terminal",
+    "prompt": "Look at the wiring",
+    "kicker": "The Artilect Asylum",
+    "title": "THE READY ROOM DOOR",
+    "text": "Wires taped down the door frame to a blinking box at the hinge. Whoever left this meant it for whoever came next.",
+    "options": [
+     {
+      "label": "Disarm it",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ready_disarmed"
+       }
+      ],
+      "result": "Two wires cut, in the right order. The light stops blinking.",
+      "skill": {
+       "mechanics": 1
+      },
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_shelf_bk",
+   "at": [
+    33,
+    37
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.4
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Take the masks",
+    "text": "Two gas masks on their hooks, and a medical pack.",
+    "loot": [
+     {
+      "item": "gas_mask"
+     },
+     {
+      "item": "gas_mask"
+     },
+     {
+      "item": "health"
+     },
+     {
+      "item": "shells"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lectern",
+   "at": [
+    37,
+    36
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "projection_screen",
+   "at": [
+    37,
+    35
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ]
+  },
+  {
+   "prop": "lt_box_bk",
+   "at": [
+    40,
+    35
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Look in the Lost Property bin",
+    "text": "LOST PROPERTY. CLAIM WITHIN 30 DAYS.",
+    "loot": [
+     {
+      "item": "chips"
+     },
+     {
+      "item": "circuit"
+     },
+     {
+      "item": "ch_cigar_case"
+     },
+     {
+      "item": "ch_watch"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_shelf_bk",
+   "at": [
+    44,
+    37
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.4
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Search the Q-Store",
+    "text": "Rations, a field radio, and a pack nobody signed out.",
+    "loot": [
+     {
+      "item": "backpack"
+     },
+     {
+      "item": "health"
+     },
+     {
+      "item": "health"
+     },
+     {
+      "item": "shells"
+     },
+     {
+      "item": "cells"
+     },
+     {
+      "item": "ch_radio_kit"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "QUARTERMASTER\nKEY HOLDER ONLY",
+   "at": [
+    44,
+    34
+   ],
+   "face": "s",
+   "size": 30,
+   "y": 3.0,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "plain": true
+  },
+  {
+   "sign": "SECTOR 2 \u00b7 ALPHA QUARTERS",
+   "at": [
+    5,
+    21
+   ],
+   "face": "n",
+   "size": 30,
+   "y": 3.0,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "plain": true
+  },
+  {
+   "prop": "cryo_pod",
+   "at": [
+    1,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.95
+   ]
+  },
+  {
+   "prop": "cryo_pod",
+   "at": [
+    2,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.95
+   ]
+  },
+  {
+   "prop": "cryo_pod_broken",
+   "at": [
+    3,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.95
+   ]
+  },
+  {
+   "prop": "cryo_pod",
+   "at": [
+    4,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.95
+   ]
+  },
+  {
+   "prop": "cryo_pod",
+   "at": [
+    5,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.95
+   ]
+  },
+  {
+   "prop": "cryo_pod_broken",
+   "at": [
+    6,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.95
+   ]
+  },
+  {
+   "prop": "cryo_pod",
+   "at": [
+    1,
+    17
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.95
+   ]
+  },
+  {
+   "prop": "cryo_pod",
+   "at": [
+    2,
+    17
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.95
+   ]
+  },
+  {
+   "prop": "cryo_pod_broken",
+   "at": [
+    3,
+    17
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.95
+   ]
+  },
+  {
+   "prop": "cryo_pod",
+   "at": [
+    4,
+    17
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.95
+   ]
+  },
+  {
+   "prop": "cryo_pod",
+   "at": [
+    5,
+    17
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.95
+   ]
+  },
+  {
+   "prop": "cryo_pod_broken",
+   "at": [
+    6,
+    17
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.95
+   ]
+  },
+  {
+   "actor": "ch_alpha",
+   "at": [
+    3,
+    13
+   ],
+   "tag": "sleeper",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "actor": "ch_alpha",
+   "at": [
+    5,
+    18
+   ],
+   "tag": "sleeper",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "actor": "ch_alpha_brawler",
+   "at": [
+    1,
+    14
+   ],
+   "tag": "sleeper",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    1,
+    13
+   ],
+   "blocks": false,
+   "tag": "cell_body",
+   "use": {
+    "type": "cache",
+    "prompt": "Pull its fuel cell",
+    "text": "An Alpha Soldier, dead in its alcove. The cell in its chest still glows. It comes out with a wet click, loud in the dark.",
+    "loot": [
+     {
+      "item": "ch_alpha_cell"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    4,
+    13
+   ],
+   "blocks": false,
+   "tag": "cell_body",
+   "use": {
+    "type": "cache",
+    "prompt": "Pull its fuel cell",
+    "text": "An Alpha Soldier, dead in its alcove. The cell in its chest still glows. It comes out with a wet click, loud in the dark.",
+    "loot": [
+     {
+      "item": "ch_alpha_cell"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    2,
+    18
+   ],
+   "blocks": false,
+   "tag": "cell_body",
+   "use": {
+    "type": "cache",
+    "prompt": "Pull its fuel cell",
+    "text": "An Alpha Soldier, dead in its alcove. The cell in its chest still glows. It comes out with a wet click, loud in the dark.",
+    "loot": [
+     {
+      "item": "ch_alpha_cell"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    6,
+    18
+   ],
+   "blocks": false,
+   "tag": "cell_body",
+   "use": {
+    "type": "cache",
+    "prompt": "Pull its fuel cell",
+    "text": "An Alpha Soldier, dead in its alcove. The cell in its chest still glows. It comes out with a wet click, loud in the dark.",
+    "loot": [
+     {
+      "item": "ch_alpha_cell"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    6,
+    13
+   ],
+   "blocks": false,
+   "tag": "cell_body",
+   "use": {
+    "type": "cache",
+    "prompt": "Pull its fuel cell",
+    "text": "An Alpha Soldier, dead in its alcove. The cell in its chest still glows. It comes out with a wet click, loud in the dark.",
+    "loot": [
+     {
+      "item": "ch_alpha_cell"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aw_drones",
+   "at": [
+    11,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "prop": "md_tank",
+   "at": [
+    13,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.15
+   ]
+  },
+  {
+   "prop": "nest",
+   "at": [
+    12,
+    14
+   ],
+   "blocks": false,
+   "tag": "hole_mess",
+   "restock": {
+    "every": [
+     1,
+     3
+    ],
+    "max": 4,
+    "makes": [
+     "ch_cricket"
+    ]
+   },
+   "hp": 30
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    10,
+    13
+   ]
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    13,
+    14
+   ]
+  },
+  {
+   "actor": "ch_alpha_brawler",
+   "at": [
+    16,
+    12
+   ],
+   "tag": "quartermaster",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "prop": "locker",
+   "at": [
+    15,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "key_hook",
+   "use": {
+    "type": "cache",
+    "prompt": "Take the key off its hook",
+    "text": "A heavy key on a wire tag: QUARTERMASTER.",
+    "loot": [
+     {
+      "item": "ch_key_qstore"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    16,
+    14
+   ],
+   "blocks": false,
+   "hp": 12,
+   "explode": {
+    "radius": 4.5,
+    "damage": 60
+   }
+  },
+  {
+   "prop": "range_target",
+   "at": [
+    10,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.4
+   ]
+  },
+  {
+   "prop": "firing_booth",
+   "at": [
+    10,
+    20
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.2
+   ]
+  },
+  {
+   "prop": "range_target",
+   "at": [
+    11,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.4
+   ]
+  },
+  {
+   "prop": "firing_booth",
+   "at": [
+    11,
+    20
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.2
+   ]
+  },
+  {
+   "prop": "range_target",
+   "at": [
+    12,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.4
+   ]
+  },
+  {
+   "prop": "firing_booth",
+   "at": [
+    12,
+    20
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.2
+   ]
+  },
+  {
+   "prop": "range_target",
+   "at": [
+    13,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.4
+   ]
+  },
+  {
+   "prop": "firing_booth",
+   "at": [
+    13,
+    20
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.2
+   ]
+  },
+  {
+   "prop": "locker",
+   "at": [
+    13,
+    19
+   ],
+   "blocks": false,
+   "face": "w",
+   "use": {
+    "type": "cache",
+    "prompt": "Open the range officer's locker",
+    "text": "Shells, and a ribbon for a marksman.",
+    "loot": [
+     {
+      "item": "shells"
+     },
+     {
+      "item": "ch_ribbon"
+     }
+    ]
+   },
+   "hidden": true,
+   "tag": "range_prize"
+  },
+  {
+   "prop": "aw_security",
+   "at": [
+    10,
+    19
+   ],
+   "blocks": false,
+   "face": "e",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the range panel",
+    "kicker": "The Artilect Asylum",
+    "title": "TRAINING CYCLE",
+    "text": "RANGE READY. QUALIFY: TWELVE HITS IN THIRTY SECONDS.",
+    "options": [
+     {
+      "label": "Run a training cycle",
+      "effects": [
+       {
+        "type": "show",
+        "tag": "range_prize"
+       },
+       {
+        "type": "alarm",
+        "radius": 24
+       }
+      ],
+      "result": "The targets snap up and down; you shoot until the buzzer. QUALIFIED. A locker clicks open. Down the hall, in the barracks, something stirs.",
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "restraint_chair",
+   "at": [
+    15,
+    19
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.22
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "Sit in the evaluation chair",
+    "kicker": "The Carbon House",
+    "title": "LOYALTY EVALUATION",
+    "text": "A screen comes on in front of the chair: three questions. The answers are on every wall of this sector.",
+    "options": [
+     {
+      "label": "\"Who feeds you?\"  The Citadel feeds me.",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ch_loyal_1"
+       }
+      ],
+      "result": "CORRECT. NEXT QUESTION.",
+      "once": true
+     },
+     {
+      "label": "\"Who keeps you?\"  The Citadel keeps me.",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ch_loyal_2"
+       }
+      ],
+      "result": "CORRECT.",
+      "once": true
+     },
+     {
+      "label": "\"Whom do you serve?\"  The Citadel, always.",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "ch_certificate",
+         "ch_lighter"
+        ]
+       }
+      ],
+      "result": "LOYALTY CONFIRMED. A certificate slides out of the tray, with a lighter someone left in it.",
+      "once": true,
+      "when": "ch_loyal_2"
+     },
+     {
+      "label": "\"Whom do you serve?\"  Myself.",
+      "effects": [
+       {
+        "type": "hurt",
+        "amount": 15
+       },
+       {
+        "type": "alarm",
+        "radius": 20
+       }
+      ],
+      "result": "DISLOYALTY DETECTED. CORRECTIVE MEASURE APPLIED. The chair bites.",
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aw_message",
+   "at": [
+    16,
+    18
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "sign": "THE CITADEL FEEDS YOU \u00b7 THE CITADEL KEEPS YOU",
+   "at": [
+    8,
+    15
+   ],
+   "face": "e",
+   "size": 26,
+   "y": 3.0,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "plain": true
+  },
+  {
+   "trap": "laser",
+   "at": [
+    17,
+    16
+   ],
+   "damage": 20,
+   "ignore": [
+    "base"
+   ],
+   "pulse": true,
+   "needs": {
+    "def_2": "active"
+   },
+   "tag": "quarters_laser"
+  },
+  {
+   "sign": "SECTOR 4 \u00b7 CENTRAL COMMAND",
+   "at": [
+    18,
+    16
+   ],
+   "face": "w",
+   "size": 28,
+   "y": 3.0,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "plain": true
+  },
+  {
+   "prop": "md_bed",
+   "at": [
+    18,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.6
+   ]
+  },
+  {
+   "prop": "md_bed",
+   "at": [
+    21,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.6
+   ]
+  },
+  {
+   "prop": "md_bed",
+   "at": [
+    18,
+    21
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "md_bed",
+   "at": [
+    21,
+    21
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "actor": "ch_alpha_brawler",
+   "at": [
+    18,
+    19
+   ],
+   "tag": "ward_sleeper",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "actor": "ch_alpha",
+   "at": [
+    21,
+    20
+   ],
+   "tag": "ward_sleeper",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    18,
+    21
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Pull its fuel cell",
+    "text": "An Alpha Soldier strapped to its bed, the straps burned through, still dead.",
+    "loot": [
+     {
+      "item": "ch_alpha_cell"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    21,
+    18
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Pull its fuel cell",
+    "text": "An Alpha Soldier strapped to its bed, the straps burned through, still dead.",
+    "loot": [
+     {
+      "item": "ch_alpha_cell"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "md_regen",
+   "at": [
+    20,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.05
+   ]
+  },
+  {
+   "prop": "md_regen",
+   "at": [
+    19,
+    21
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ]
+  },
+  {
+   "actor": "md_injector",
+   "at": [
+    19,
+    19
+   ],
+   "patrol": {
+    "route": [
+     [
+      18,
+      19
+     ],
+     [
+      21,
+      19
+     ],
+     [
+      21,
+      20
+     ],
+     [
+      18,
+      20
+     ]
+    ],
+    "pause": 3.0
+   },
+   "tag": "injector",
+   "off_duty": true,
+   "provoke": true,
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "actor": "md_injector",
+   "at": [
+    20,
+    20
+   ],
+   "patrol": {
+    "route": [
+     [
+      18,
+      19
+     ],
+     [
+      21,
+      19
+     ],
+     [
+      21,
+      20
+     ],
+     [
+      18,
+      20
+     ]
+    ],
+    "pause": 3.0
+   },
+   "tag": "injector",
+   "off_duty": true,
+   "provoke": true,
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "prop": "md_surgery",
+   "at": [
+    26,
+    19
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "md_mri",
+   "at": [
+    28,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.1
+   ]
+  },
+  {
+   "prop": "surgical_lamp",
+   "at": [
+    25,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.2
+   ]
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    27,
+    20
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Search the Surgeon",
+    "text": "The Surgeon, under the lamp that fell on him, his gown burned to his back. A key card on a lanyard.",
+    "loot": [
+     {
+      "item": "ch_keycard_officer"
+     },
+     {
+      "item": "ch_serum"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "restraint_chair",
+   "at": [
+    25,
+    21
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.22
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Take the implant from the half-made soldier",
+    "text": "A soldier half built on a steel table, wires everywhere, and in its open skull a gleaming implant.",
+    "loot": [
+     {
+      "item": "ch_implant"
+     }
+    ]
+   },
+   "tag": "conversion"
+  },
+  {
+   "prop": "morgue_drawers",
+   "at": [
+    30,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "prop": "morgue_drawers",
+   "at": [
+    32,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "actor": "ch_alpha_crawler",
+   "at": [
+    30,
+    13
+   ],
+   "tag": "drawer",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "actor": "ch_alpha_crawler",
+   "at": [
+    32,
+    14
+   ],
+   "tag": "drawer",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "prop": "footlocker",
+   "at": [
+    31,
+    14
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Search the drawer",
+    "text": "Drawer 6. Somebody's things, in a bag with a tag.",
+    "loot": [
+     {
+      "item": "ch_watch"
+     },
+     {
+      "item": "chips"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "md_dispenser",
+   "at": [
+    30,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.43
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the dispenser",
+    "text": "Medical packs, and vials of amber preservative.",
+    "loot": [
+     {
+      "item": "health"
+     },
+     {
+      "item": "health"
+     },
+     {
+      "item": "ch_serum"
+     },
+     {
+      "item": "ch_serum"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "md_dispenser",
+   "at": [
+    32,
+    21
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.43
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the dispenser",
+    "text": "More of the same.",
+    "loot": [
+     {
+      "item": "health"
+     },
+     {
+      "item": "health"
+     },
+     {
+      "item": "ch_serum"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "trap_plate",
+   "at": [
+    23,
+    26
+   ],
+   "blocks": false,
+   "tag": "egress_lever",
+   "use": {
+    "type": "terminal",
+    "prompt": "Pull the release",
+    "kicker": "The Carbon House",
+    "title": "STAFF EGRESS RELEASE",
+    "text": "A red lever behind a glass flap: EMERGENCY EGRESS. Pulling it opens the double doors at the bottom of the stairs, into the Garrison.",
+    "options": [
+     {
+      "label": "Pull it",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ch_egress_open"
+       },
+       {
+        "type": "message",
+        "text": "Far below, double doors clank open.",
+        "kind": "good"
+       }
+      ],
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "sign": "NO ENTRY\nSTAFF EGRESS ONLY",
+   "at": [
+    23,
+    30
+   ],
+   "face": "n",
+   "size": 30,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.25,
+    0.15
+   ],
+   "plain": true
+  },
+  {
+   "trap": "vent",
+   "at": [
+    19,
+    13
+   ],
+   "damage": 8,
+   "period": 5.0,
+   "on": 12.0,
+   "color": [
+    0.5,
+    0.85,
+    0.3
+   ],
+   "needs": {
+    "air": "on"
+   },
+   "off": "ch_security_taken",
+   "tag": "gas_vent"
+  },
+  {
+   "trap": "vent",
+   "at": [
+    19,
+    15
+   ],
+   "damage": 8,
+   "period": 5.0,
+   "on": 12.0,
+   "color": [
+    0.5,
+    0.85,
+    0.3
+   ],
+   "needs": {
+    "air": "on"
+   },
+   "off": "ch_security_taken",
+   "tag": "gas_vent"
+  },
+  {
+   "actor": "aw_node",
+   "at": [
+    19,
+    12
+   ],
+   "tag": "gas_node",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    19,
+    15
+   ],
+   "blocks": false,
+   "hp": 12,
+   "explode": {
+    "radius": 4.5,
+    "damage": 60
+   },
+   "unstable": {
+    "near": 3.0,
+    "chance": 0.08,
+    "fuse": 1.5
+   }
+  },
+  {
+   "sign": "DANGER\nACTIVE DEFENSES",
+   "at": [
+    19,
+    16
+   ],
+   "face": "w",
+   "size": 26,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.25,
+    0.15
+   ],
+   "plain": true
+  },
+  {
+   "actor": "ch_alpha",
+   "at": [
+    22,
+    12
+   ],
+   "tag": "console_guard",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "actor": "ch_alpha",
+   "at": [
+    25,
+    14
+   ],
+   "tag": "console_guard",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "actor": "ch_alpha",
+   "at": [
+    27,
+    12
+   ],
+   "tag": "console_guard",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "actor": "turret",
+   "at": [
+    24,
+    13
+   ],
+   "tag": "console_turret",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "prop": "terminal_desk",
+   "at": [
+    23,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "screen": "SECTORS",
+   "tag": "console_a",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the sector console",
+    "kicker": "The Carbon House",
+    "title": "SECTOR DEFENSES",
+    "text": "SECTOR 1 \u00b7 GARRISON: {sys:def_1}\nSECTOR 2 \u00b7 ALPHA QUARTERS: {sys:def_2}\nSECTOR 3 \u00b7 ARMORY: {sys:def_3}\nSECTOR 4 \u00b7 CENTRAL COMMAND: {sys:def_4}\nSECTOR 5 \u00b7 OFFICERS AND RECORDS: {sys:def_5}\nSECTOR 6 \u00b7 OPERATIONS: {sys:def_6}\nSECTOR 7 \u00b7 COMMAND AND CONTROL: {sys:def_7}\n\nAIR: {sys:air}    ALERT: {sys:security}",
+    "options": [
+     {
+      "label": "Take control of the base",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ch_security_taken"
+       },
+       {
+        "type": "system",
+        "system": "def_4",
+        "to": "off"
+       },
+       {
+        "type": "message",
+        "text": "SECURITY CONTROL: OPERATOR LOGGED IN.",
+        "kind": "good"
+       }
+      ],
+      "result": "The board comes alive under your hands. Somewhere above, a door to the Inner Ring unlocks.",
+      "once": true,
+      "unless": "ch_security_taken"
+     },
+     {
+      "label": "Sector 1: switch the defenses",
+      "effects": [
+       {
+        "type": "system",
+        "system": "def_1",
+        "next": true
+       }
+      ]
+     },
+     {
+      "label": "Sector 2: switch the defenses",
+      "effects": [
+       {
+        "type": "system",
+        "system": "def_2",
+        "next": true
+       }
+      ]
+     },
+     {
+      "label": "Sector 3: switch the defenses",
+      "effects": [
+       {
+        "type": "system",
+        "system": "def_3",
+        "next": true
+       }
+      ]
+     },
+     {
+      "label": "Sector 4: switch the defenses",
+      "effects": [
+       {
+        "type": "system",
+        "system": "def_4",
+        "next": true
+       }
+      ]
+     },
+     {
+      "label": "Sector 5: switch the defenses",
+      "effects": [
+       {
+        "type": "system",
+        "system": "def_5",
+        "next": true
+       }
+      ]
+     },
+     {
+      "label": "Sector 6: switch the defenses",
+      "effects": [
+       {
+        "type": "system",
+        "system": "def_6",
+        "next": true
+       }
+      ]
+     },
+     {
+      "label": "Sector 7: switch the defenses",
+      "effects": [
+       {
+        "type": "system",
+        "system": "def_7",
+        "next": true
+       }
+      ]
+     },
+     {
+      "label": "Sector 1: sound the klaxon",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "hub_1",
+        "radius": 60
+       }
+      ],
+      "result": "Somewhere in Sector 1 a klaxon starts and stops."
+     },
+     {
+      "label": "Sector 2: sound the klaxon",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "hub_2",
+        "radius": 60
+       }
+      ],
+      "result": "Somewhere in Sector 2 a klaxon starts and stops."
+     },
+     {
+      "label": "Sector 3: sound the klaxon",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "hub_3",
+        "radius": 60
+       }
+      ],
+      "result": "Somewhere in Sector 3 a klaxon starts and stops."
+     },
+     {
+      "label": "Sector 4: sound the klaxon",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "hub_4",
+        "radius": 60
+       }
+      ],
+      "result": "Somewhere in Sector 4 a klaxon starts and stops."
+     },
+     {
+      "label": "Sector 5: sound the klaxon",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "hub_5",
+        "radius": 60
+       }
+      ],
+      "result": "Somewhere in Sector 5 a klaxon starts and stops."
+     },
+     {
+      "label": "Sector 6: sound the klaxon",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "hub_6",
+        "radius": 60
+       }
+      ],
+      "result": "Somewhere in Sector 6 a klaxon starts and stops."
+     },
+     {
+      "label": "Sector 7: sound the klaxon",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "hub_7",
+        "radius": 60
+       }
+      ],
+      "result": "Somewhere in Sector 7 a klaxon starts and stops."
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aw_security",
+   "at": [
+    26,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "screen": "STATUS",
+   "tag": "console_b",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the status console",
+    "kicker": "The Carbon House",
+    "title": "BASE STATUS",
+    "text": "LOCKDOWN: {sys:lockdown}\n\nARACHNO 1, 2: STANDBY, SECTOR 3\nARACHNO 3, 4: STANDBY, SECTOR 6\nARACHNO 5: STANDBY, SECTOR 7\nHEAVY SECURITY DRONE: STANDBY, SECTOR 7\nALPHA COMPLEMENT: 7 OF 412 RESPONDING",
+    "options": [
+     {
+      "label": "Enter the Stand Down code",
+      "effects": [
+       {
+        "type": "system",
+        "system": "lockdown",
+        "to": "stood_down"
+       },
+       {
+        "type": "flag",
+        "name": "ch_stood_down"
+       }
+      ],
+      "result": "You read it back from memory: {code:standdown}. STAND DOWN ACKNOWLEDGED. THANK YOU FOR YOUR SERVICE.",
+      "when": "ch_code_heard",
+      "once": true
+     },
+     {
+      "label": "Hack the stand down",
+      "effects": [
+       {
+        "type": "system",
+        "system": "lockdown",
+        "to": "stood_down"
+       },
+       {
+        "type": "flag",
+        "name": "ch_stood_down"
+       }
+      ],
+      "hack": true,
+      "hard": 0.3,
+      "once": true,
+      "unless": "ch_code_heard",
+      "fail": [
+       {
+        "type": "system",
+        "system": "security",
+        "to": "alert"
+       },
+       {
+        "type": "alarm"
+       }
+      ],
+      "fail_result": "AUTHENTICATION FAILURE. INTRUDER PROTOCOL."
+     }
+    ]
+   }
+  },
+  {
+   "sign": "SECURITY CONTROL",
+   "at": [
+    24,
+    14
+   ],
+   "face": "s",
+   "size": 30,
+   "y": 3.0,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "plain": true
+  },
+  {
+   "sign": "SECTOR 3 \u00b7 ARMORY",
+   "at": [
+    35,
+    16
+   ],
+   "face": "w",
+   "size": 28,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.25,
+    0.15
+   ],
+   "plain": true
+  },
+  {
+   "station": "rb_station_plodder",
+   "actor": "ch_arachno",
+   "at": [
+    35,
+    14
+   ],
+   "face": "n",
+   "faction": "base",
+   "robot_needs": {
+    "lockdown": "engaged"
+   },
+   "tag": "checkpoint"
+  },
+  {
+   "station": "rb_station_plodder",
+   "actor": "ch_arachno",
+   "at": [
+    38,
+    14
+   ],
+   "face": "n",
+   "faction": "base",
+   "robot_needs": {
+    "lockdown": "engaged"
+   },
+   "tag": "checkpoint"
+  },
+  {
+   "actor": "aw_node",
+   "at": [
+    37,
+    16
+   ],
+   "tag": "checkpoint_node",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "prop": "signals_desk",
+   "at": [
+    36,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "Speak to the robots",
+    "kicker": "The Carbon House",
+    "title": "CHECKPOINT",
+    "text": "Two four-legged gun robots unfold from their cradles. \"Identification, citizen?\" says one. The other: \"It's a spy. Look at it.\"",
+    "options": [
+     {
+      "label": "\"Inventory inspection.\" (show the officer's card)",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ch_inspected"
+       },
+       {
+        "type": "pacify",
+        "tag": "checkpoint"
+       }
+      ],
+      "result": "\"Of course, Inspector.\" They fold back into their cradles.",
+      "carrying": "ch_keycard_officer"
+     },
+     {
+      "label": "\"Just passing through.\"",
+      "effects": [
+       {
+        "type": "anger",
+        "tag": "checkpoint"
+       }
+      ],
+      "result": "\"That is what spies say.\""
+     }
+    ]
+   }
+  },
+  {
+   "trap": "laser",
+   "at": [
+    41,
+    16
+   ],
+   "damage": 60,
+   "hidden": true,
+   "rearm": 3.0,
+   "ignore": [
+    "base"
+   ],
+   "needs": {
+    "def_3": "active"
+   },
+   "pulse": {
+    "damage": 60
+   },
+   "tag": "razor"
+  },
+  {
+   "trap": "laser",
+   "at": [
+    45,
+    16
+   ],
+   "damage": 60,
+   "hidden": true,
+   "rearm": 3.0,
+   "ignore": [
+    "base"
+   ],
+   "needs": {
+    "def_3": "active"
+   },
+   "pulse": {
+    "damage": 60
+   },
+   "tag": "razor"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    40,
+    16
+   ],
+   "face": "n",
+   "needs": {
+    "def_3": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "tag": "approach_charge"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    43,
+    16
+   ],
+   "face": "s",
+   "needs": {
+    "def_3": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "tag": "approach_charge"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    46,
+    16
+   ],
+   "face": "n",
+   "needs": {
+    "def_3": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "tag": "approach_charge"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    42,
+    16
+   ],
+   "face": "n",
+   "needs": {
+    "def_3": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "tag": "approach_charge"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    44,
+    16
+   ],
+   "face": "n",
+   "needs": {
+    "def_3": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "tag": "approach_charge"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    47,
+    16
+   ],
+   "face": "s",
+   "needs": {
+    "def_3": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "tag": "approach_charge"
+  },
+  {
+   "prop": "aw_requisition",
+   "at": [
+    40,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.2
+   ],
+   "tag": "requisition",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the requisition terminal",
+    "kicker": "The Carbon House",
+    "title": "ARMORY REQUISITION",
+    "text": "INSERT OFFICER CARD. ACTIVE DEFENSES MUST BE OFF.\nSECTOR 3: {sys:def_3}",
+    "options": [
+     {
+      "label": "Requisition: open the Armory",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ch_armory_open"
+       },
+       {
+        "type": "message",
+        "text": "The Armory door rolls up.",
+        "kind": "good"
+       }
+      ],
+      "result": "REQUISITION APPROVED. PLEASE SIGN FOR ALL ITEMS.",
+      "carrying": "ch_keycard_officer",
+      "needs": {
+       "def_3": "off"
+      },
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_shelf_ht",
+   "at": [
+    35,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.4
+   ],
+   "holds": [
+    "find:weapon",
+    "sharkha",
+    "shells"
+   ],
+   "tag": "armory_rack"
+  },
+  {
+   "prop": "lt_box_ht",
+   "at": [
+    41,
+    21
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the ammunition locker",
+    "text": "A full load of each, sealed.",
+    "loot": [
+     {
+      "item": "shells"
+     },
+     {
+      "item": "cells"
+     },
+     {
+      "item": "bullets"
+     },
+     {
+      "item": "rockets"
+     },
+     {
+      "item": "rockets"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aw_crates",
+   "at": [
+    35,
+    21
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.3,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the rocket crates",
+    "text": "Rockets, crated. No launcher.",
+    "loot": [
+     {
+      "item": "rockets"
+     },
+     {
+      "item": "rockets"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aw_drones",
+   "at": [
+    38,
+    21
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the drone magazine",
+    "text": "Three drone cores in their slots.",
+    "loot": [
+     {
+      "item": "ch_drone_core"
+     },
+     {
+      "item": "ch_drone_core"
+     },
+     {
+      "item": "ch_drone_core"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_shelf_bk",
+   "at": [
+    41,
+    18
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.4,
+    0,
+    0.0
+   ],
+   "holds": [
+    "find:armor",
+    "cells"
+   ],
+   "tag": "armory_suit"
+  },
+  {
+   "prop": "aw_light",
+   "at": [
+    38,
+    19
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "af_rubble",
+   "at": [
+    42,
+    19
+   ],
+   "blocks": true,
+   "hp": 25,
+   "breaks": "explosive",
+   "tag": "armory_rubble"
+  },
+  {
+   "prop": "aw_crates",
+   "at": [
+    43,
+    19
+   ],
+   "blocks": false,
+   "hp": 10,
+   "explode": {
+    "radius": 6.0,
+    "damage": 90
+   },
+   "tag": "split_crate",
+   "use": {
+    "type": "read",
+    "prompt": "Look at the split crate",
+    "kicker": "The Carbon House",
+    "title": "ORDNANCE",
+    "text": "A crate of old shells, split along one side and weeping something oily. It is up against a cracked wall."
+   }
+  },
+  {
+   "prop": "aw_crates",
+   "at": [
+    45,
+    18
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "aw_crates",
+   "at": [
+    46,
+    21
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "aw_crates",
+   "at": [
+    44,
+    21
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "prep_table",
+   "at": [
+    48,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Search the bench",
+    "text": "A scope, a stock, a rifle's action laid out in order.",
+    "loot": [
+     {
+      "item": "circuit"
+     },
+     {
+      "item": "circuit"
+     },
+     {
+      "item": "chips"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "nest",
+   "at": [
+    49,
+    14
+   ],
+   "blocks": false,
+   "tag": "hole_gunsmith",
+   "restock": {
+    "every": [
+     1,
+     3
+    ],
+    "max": 3,
+    "makes": [
+     "ch_cricket"
+    ]
+   },
+   "hp": 30
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    47,
+    13
+   ]
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    48,
+    14
+   ]
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    49,
+    12
+   ]
+  },
+  {
+   "sign": "SECTOR 5 \u00b7 OFFICERS AND RECORDS",
+   "at": [
+    9,
+    8
+   ],
+   "face": "s",
+   "size": 26,
+   "y": 3.0,
+   "color": [
+    0.95,
+    0.75,
+    0.35
+   ],
+   "plain": true
+  },
+  {
+   "trap": "charge",
+   "at": [
+    9,
+    2
+   ],
+   "face": "w",
+   "needs": {
+    "def_5": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "tag": "officer_charge"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    9,
+    3
+   ],
+   "face": "e",
+   "needs": {
+    "def_5": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "tag": "officer_charge"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    9,
+    4
+   ],
+   "face": "w",
+   "needs": {
+    "def_5": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "tag": "officer_charge"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    9,
+    5
+   ],
+   "face": "e",
+   "needs": {
+    "def_5": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "tag": "officer_charge"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    9,
+    6
+   ],
+   "face": "w",
+   "needs": {
+    "def_5": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "tag": "officer_charge"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    9,
+    7
+   ],
+   "face": "e",
+   "needs": {
+    "def_5": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "tag": "officer_charge"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    9,
+    3
+   ],
+   "damage": 15,
+   "needs": {
+    "def_5": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "pulse": true,
+   "tag": "officer_shock"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    9,
+    6
+   ],
+   "damage": 15,
+   "needs": {
+    "def_5": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "pulse": true,
+   "tag": "officer_shock"
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    2,
+    1
+   ],
+   "tag": "pack"
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    4,
+    1
+   ],
+   "tag": "pack"
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    6,
+    1
+   ],
+   "tag": "pack"
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    1,
+    2
+   ],
+   "tag": "pack"
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    3,
+    2
+   ],
+   "tag": "pack"
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    5,
+    3
+   ],
+   "tag": "pack"
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    7,
+    2
+   ],
+   "tag": "pack"
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    2,
+    4
+   ],
+   "tag": "pack"
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    4,
+    4
+   ],
+   "tag": "pack"
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    6,
+    4
+   ],
+   "tag": "pack"
+  },
+  {
+   "actor": "ch_snorg",
+   "at": [
+    7,
+    3
+   ],
+   "tag": "pack"
+  },
+  {
+   "actor": "ch_snorg_leader",
+   "at": [
+    1,
+    4
+   ],
+   "tag": "pack_leader"
+  },
+  {
+   "prop": "ex_bar",
+   "at": [
+    1,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.38
+   ]
+  },
+  {
+   "prop": "lt_shelf_ex",
+   "at": [
+    3,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.4
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Search the bar shelf",
+    "text": "The Commander's reserve, three bottles, unbroken.",
+    "loot": [
+     {
+      "item": "ch_bottle"
+     },
+     {
+      "item": "ch_bottle"
+     },
+     {
+      "item": "ch_bottle"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "ex_chair",
+   "at": [
+    5,
+    2
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "ex_chair",
+   "at": [
+    6,
+    3
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "af_junk",
+   "at": [
+    2,
+    3
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Dig through the heap",
+    "text": "What the pack dragged home: bones, boots, three scavengers' kit, and a ring of keys.",
+    "loot": [
+     {
+      "item": "ch_keyring"
+     },
+     {
+      "item": "varja"
+     },
+     {
+      "item": "cells"
+     },
+     {
+      "item": "health"
+     }
+    ]
+   },
+   "tag": "trophy_heap"
+  },
+  {
+   "prop": "ex_table",
+   "at": [
+    2,
+    7
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "lt_box_ex",
+   "at": [
+    1,
+    8
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Search the sideboard",
+    "text": "Silver service, scattered. A trophy cup and a cigar case.",
+    "loot": [
+     {
+      "item": "ch_trophy_cup"
+     },
+     {
+      "item": "ch_cigar_case"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "nest",
+   "at": [
+    3,
+    6
+   ],
+   "blocks": false,
+   "tag": "hole_officers",
+   "restock": {
+    "every": [
+     1,
+     3
+    ],
+    "max": 3,
+    "makes": [
+     "ch_cricket"
+    ]
+   },
+   "hp": 30
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    1,
+    6
+   ]
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    2,
+    8
+   ]
+  },
+  {
+   "prop": "map_table",
+   "at": [
+    6,
+    7
+   ],
+   "blocks": false,
+   "use": {
+    "type": "terminal",
+    "prompt": "Study the map table",
+    "kicker": "The Carbon House",
+    "title": "GARRISON 7 \u00b7 GENERAL PLAN",
+    "text": "The whole base, lit from under the glass. Every sector, every corridor. And one line no door leads to: from the Commander's meeting room, behind the wall, to the Signals Room.",
+    "options": [
+     {
+      "label": "Trace the hidden line",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ch_passage_known"
+       }
+      ],
+      "result": "Behind the books in the Commander's meeting room. Of course.",
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_shelf_ex",
+   "at": [
+    11,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.4
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "Open the Commander's safe",
+    "kicker": "The Carbon House",
+    "title": "THE COMMANDER'S SAFE",
+    "text": "A wall safe behind a slashed portrait. A keyhole that wants one of a ring of keys.",
+    "options": [
+     {
+      "label": "Open it",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "ch_scrip",
+         "ch_scrip",
+         "ch_scrip",
+         "ch_vault_key"
+        ]
+       }
+      ],
+      "result": "Gold scrip, and a heavy key with a vault tag.",
+      "carrying": "ch_keyring",
+      "once": true
+     }
+    ]
+   },
+   "tag": "commander_safe"
+  },
+  {
+   "prop": "ex_desk",
+   "at": [
+    12,
+    2
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "ex_table",
+   "at": [
+    15,
+    2
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "pin_board",
+   "at": [
+    16,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "use": {
+    "type": "read",
+    "prompt": "Look at the bookcase",
+    "kicker": "The Carbon House",
+    "title": "THE BOOKCASE",
+    "text": "One bookcase stands a hand's width proud of the wall. Field manuals, all the same spine."
+   }
+  },
+  {
+   "prop": "an_filing",
+   "at": [
+    11,
+    6
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.3,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "an_filing",
+   "at": [
+    13,
+    6
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.3,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "an_filing",
+   "at": [
+    11,
+    8
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.3,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "an_filing",
+   "at": [
+    13,
+    8
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.3,
+    0,
+    0.0
+   ]
+  },
+  {
+   "actor": "ch_slorn_red",
+   "at": [
+    12,
+    7
+   ],
+   "off_duty": true,
+   "provoke": true,
+   "tag": "reader"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    14,
+    5
+   ],
+   "face": "s",
+   "ignore": [
+    "base"
+   ],
+   "tag": "vault_charge"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    14,
+    7
+   ],
+   "face": "w",
+   "ignore": [
+    "base"
+   ],
+   "tag": "vault_charge"
+  },
+  {
+   "prop": "terminal_desk",
+   "at": [
+    12,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the clerk's terminal",
+    "kicker": "The Carbon House",
+    "title": "DATA VAULT \u00b7 ACCESS",
+    "text": "TWO CHARGES ON THE VAULT DOOR. STATUS: ARMED.",
+    "options": [
+     {
+      "label": "Disarm the vault charges",
+      "effects": [
+       {
+        "type": "disable",
+        "tag": "vault_charge"
+       },
+       {
+        "type": "message",
+        "text": "Two lamps on the vault door go out.",
+        "kind": "good"
+       }
+      ],
+      "skill": {
+       "mechanics": 2
+      },
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_shelf_ht",
+   "at": [
+    16,
+    7
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.4,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Take from the crystal rack",
+    "text": "Data crystals on a lit rack, and a dossier stamped in red.",
+    "loot": [
+     {
+      "item": "crystal"
+     },
+     {
+      "item": "crystal"
+     },
+     {
+      "item": "crystal"
+     },
+     {
+      "item": "crystal"
+     },
+     {
+      "item": "crystal"
+     },
+     {
+      "item": "crystal"
+     },
+     {
+      "item": "ch_dossier"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "SECTOR 6 \u00b7 OPERATIONS",
+   "at": [
+    35,
+    9
+   ],
+   "face": "s",
+   "size": 26,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.7,
+    0.25
+   ],
+   "plain": true
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    37,
+    1
+   ],
+   "blocks": false
+  },
+  {
+   "trap": "spores",
+   "at": [
+    37,
+    1
+   ],
+   "radius": 3.0,
+   "cloud": 3.0,
+   "time": 10.0,
+   "damage": 6,
+   "cooldown": 8.0,
+   "color": [
+    0.5,
+    0.85,
+    0.3
+   ],
+   "ignore": [],
+   "tag": "toxic_store"
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    39,
+    2
+   ],
+   "blocks": false
+  },
+  {
+   "trap": "spores",
+   "at": [
+    39,
+    2
+   ],
+   "radius": 3.0,
+   "cloud": 3.0,
+   "time": 10.0,
+   "damage": 6,
+   "cooldown": 8.0,
+   "color": [
+    0.5,
+    0.85,
+    0.3
+   ],
+   "ignore": [],
+   "tag": "toxic_store"
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    40,
+    1
+   ],
+   "blocks": false
+  },
+  {
+   "trap": "spores",
+   "at": [
+    40,
+    1
+   ],
+   "radius": 3.0,
+   "cloud": 3.0,
+   "time": 10.0,
+   "damage": 6,
+   "cooldown": 8.0,
+   "color": [
+    0.5,
+    0.85,
+    0.3
+   ],
+   "ignore": [],
+   "tag": "toxic_store"
+  },
+  {
+   "prop": "locker",
+   "at": [
+    36,
+    3
+   ],
+   "blocks": false,
+   "face": "e",
+   "use": {
+    "type": "cache",
+    "prompt": "Open the hazmat locker",
+    "text": "A spare mask and two medical packs.",
+    "loot": [
+     {
+      "item": "gas_mask"
+     },
+     {
+      "item": "health"
+     },
+     {
+      "item": "health"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    38,
+    3
+   ]
+  },
+  {
+   "actor": "ch_cricket",
+   "at": [
+    40,
+    3
+   ]
+  },
+  {
+   "actor": "ch_slorn",
+   "at": [
+    39,
+    2
+   ],
+   "tag": "slorn_upper"
+  },
+  {
+   "station": "rb_station_plodder",
+   "actor": "ch_arachno_heavy",
+   "at": [
+    37,
+    5
+   ],
+   "face": "n",
+   "faction": "base",
+   "robot_needs": {
+    "lockdown": "engaged"
+   },
+   "tag": "robotics",
+   "restock": {
+    "every": [
+     2,
+     4
+    ],
+    "off": "ch_bay_off"
+   }
+  },
+  {
+   "station": "rb_station_plodder",
+   "actor": "ch_arachno_heavy",
+   "at": [
+    41,
+    5
+   ],
+   "face": "n",
+   "faction": "base",
+   "robot_needs": {
+    "lockdown": "engaged"
+   },
+   "tag": "robotics",
+   "restock": {
+    "every": [
+     2,
+     4
+    ],
+    "off": "ch_bay_off"
+   }
+  },
+  {
+   "actor": "custodian",
+   "at": [
+    39,
+    7
+   ],
+   "patrol": {
+    "route": [
+     [
+      38,
+      6
+     ],
+     [
+      40,
+      6
+     ],
+     [
+      40,
+      7
+     ],
+     [
+      38,
+      7
+     ]
+    ],
+    "pause": 2.0
+   },
+   "tag": "robotics_custodian",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "prop": "fabricator",
+   "at": [
+    39,
+    8
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.0
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "Look at the Repair Bay",
+    "kicker": "The Carbon House",
+    "title": "REPAIR BAY",
+    "text": "A frame of arms over an empty cradle, waiting for parts. Its drive coupling glows in a housing at the back.",
+    "options": [
+     {
+      "label": "Pull the drive coupling",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ch_bay_off"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "ch_coupling"
+        ]
+       }
+      ],
+      "result": "The coupling comes out hot. The arms sag.",
+      "skill": {
+       "mechanics": 2
+      },
+      "once": true
+     },
+     {
+      "label": "Hack it to a stop",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ch_bay_off"
+       }
+      ],
+      "result": "REPAIR BAY: OFFLINE.",
+      "hack": true,
+      "hard": 0.2,
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "dr_bench",
+   "at": [
+    48,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.27
+   ]
+  },
+  {
+   "prop": "lt_shelf_wk",
+   "at": [
+    50,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.4,
+    0,
+    0.0
+   ],
+   "holds": [
+    "hauler",
+    "circuit",
+    "fuel_cell"
+   ]
+  },
+  {
+   "actor": "ch_slorn",
+   "at": [
+    44,
+    7
+   ],
+   "tag": "slorn_upper"
+  },
+  {
+   "prop": "gr_machine_turbine",
+   "at": [
+    45,
+    6
+   ],
+   "blocks": false,
+   "tag": "turbine",
+   "use": {
+    "type": "terminal",
+    "prompt": "Look at the turbine",
+    "kicker": "The Carbon House",
+    "title": "TURBINE 2",
+    "text": "Dead. An intake for a fuel cell gapes in its side.\nPOWER: {sys:power}",
+    "options": [
+     {
+      "label": "Feed it a fuel cell",
+      "effects": [
+       {
+        "type": "take",
+        "item": [
+         "ch_alpha_cell",
+         "fuel_cell_big"
+        ]
+       },
+       {
+        "type": "system",
+        "system": "power",
+        "to": "on"
+       }
+      ],
+      "result": "The cell goes in with a clunk. The turbine coughs, turns, and spins up to a howl.",
+      "carrying": [
+       "ch_alpha_cell",
+       "fuel_cell_big"
+      ],
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "bk_generator",
+   "at": [
+    48,
+    5
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.15,
+    0,
+    0.0
+   ],
+   "tag": "breakers",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the breaker wall",
+    "kicker": "The Carbon House",
+    "title": "BREAKERS",
+    "text": "POWER: {sys:power}\nAIR: {sys:air}\nSTEAM TO THE GARDEN: {sys:steam}",
+    "options": [
+     {
+      "label": "Close the signal breaker",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ch_signal_on"
+       },
+       {
+        "type": "message",
+        "text": "SIGNAL CIRCUIT: LIVE.",
+        "kind": "good"
+       }
+      ],
+      "result": "It holds. Somewhere north a speaker crackles.",
+      "needs": {
+       "power": "on"
+      },
+      "once": true
+     },
+     {
+      "label": "Switch the air",
+      "effects": [
+       {
+        "type": "system",
+        "system": "air",
+        "next": true
+       }
+      ]
+     },
+     {
+      "label": "Open the steam valve",
+      "effects": [
+       {
+        "type": "system",
+        "system": "steam",
+        "to": "open"
+       },
+       {
+        "type": "flag",
+        "name": "ch_garden_scalded"
+       }
+      ],
+      "result": "The main bangs and shrieks. Below your feet, something in the Garden screams with it."
+     },
+     {
+      "label": "Shut the steam valve",
+      "effects": [
+       {
+        "type": "system",
+        "system": "steam",
+        "to": "shut"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "trap": "collapse",
+   "at": [
+    47,
+    7
+   ],
+   "warn": 0.8,
+   "damage": 20,
+   "tag": "rotten"
+  },
+  {
+   "lift": [
+    -1,
+    0
+   ],
+   "at": [
+    43,
+    8
+   ],
+   "home": 0,
+   "color": [
+    1.0,
+    0.6,
+    0.2
+   ],
+   "tag": "plant_lift"
+  },
+  {
+   "actor": "ch_slorn",
+   "at": [
+    38,
+    3
+   ],
+   "level": -1,
+   "tag": "slorn_lower"
+  },
+  {
+   "actor": "ch_slorn",
+   "at": [
+    41,
+    6
+   ],
+   "level": -1,
+   "tag": "slorn_lower"
+  },
+  {
+   "actor": "ch_slorn",
+   "at": [
+    48,
+    4
+   ],
+   "level": -1,
+   "tag": "slorn_garden"
+  },
+  {
+   "actor": "ch_larva",
+   "at": [
+    47,
+    2
+   ],
+   "level": -1,
+   "tag": "larvae"
+  },
+  {
+   "actor": "ch_larva",
+   "at": [
+    49,
+    3
+   ],
+   "level": -1,
+   "tag": "larvae"
+  },
+  {
+   "actor": "ch_larva",
+   "at": [
+    47,
+    5
+   ],
+   "level": -1,
+   "tag": "larvae"
+  },
+  {
+   "actor": "ch_larva",
+   "at": [
+    50,
+    6
+   ],
+   "level": -1,
+   "tag": "larvae"
+  },
+  {
+   "actor": "ch_larva",
+   "at": [
+    48,
+    7
+   ],
+   "level": -1,
+   "tag": "larvae"
+  },
+  {
+   "actor": "ch_larva",
+   "at": [
+    46,
+    4
+   ],
+   "level": -1,
+   "tag": "larvae"
+  },
+  {
+   "actor": "ch_larva",
+   "at": [
+    49,
+    1
+   ],
+   "level": -1,
+   "tag": "larvae"
+  },
+  {
+   "actor": "ch_larva",
+   "at": [
+    50,
+    4
+   ],
+   "level": -1,
+   "tag": "larvae"
+  },
+  {
+   "prop": "cryo_pod_broken",
+   "at": [
+    50,
+    1
+   ],
+   "blocks": false,
+   "level": -1,
+   "hp": 40,
+   "tag": "garden_pod",
+   "restock": {
+    "every": [
+     2,
+     4
+    ],
+    "max": 8,
+    "makes": [
+     "ch_larva"
+    ],
+    "off": "ch_garden_scalded"
+   }
+  },
+  {
+   "trap": "flame",
+   "at": [
+    46,
+    2
+   ],
+   "level": -1,
+   "period": 2.0,
+   "on": 1.5,
+   "damage": 12,
+   "needs": {
+    "steam": "open"
+   },
+   "tag": "steam"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    50,
+    3
+   ],
+   "level": -1,
+   "period": 2.0,
+   "on": 1.5,
+   "damage": 12,
+   "needs": {
+    "steam": "open"
+   },
+   "tag": "steam"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    46,
+    6
+   ],
+   "level": -1,
+   "period": 2.0,
+   "on": 1.5,
+   "damage": 12,
+   "needs": {
+    "steam": "open"
+   },
+   "tag": "steam"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    49,
+    7
+   ],
+   "level": -1,
+   "period": 2.0,
+   "on": 1.5,
+   "damage": 12,
+   "needs": {
+    "steam": "open"
+   },
+   "tag": "steam"
+  },
+  {
+   "prop": "af_junk",
+   "at": [
+    49,
+    5
+   ],
+   "blocks": false,
+   "level": -1,
+   "use": {
+    "type": "cache",
+    "prompt": "Dig into the mound",
+    "text": "A century of what the Slorn brought home, sorted by nothing: scrip, jewellery, a statuette, and a rocket launcher, clean as the day it was lost.",
+    "loot": [
+     {
+      "item": "launcher"
+     },
+     {
+      "item": "ch_jewel"
+     },
+     {
+      "item": "ch_jewel"
+     },
+     {
+      "item": "ch_scrip"
+     },
+     {
+      "item": "statuette"
+     },
+     {
+      "item": "chips"
+     },
+     {
+      "item": "chips"
+     }
+    ]
+   },
+   "tag": "hoard"
+  },
+  {
+   "prop": "dr_pump",
+   "at": [
+    37,
+    2
+   ],
+   "blocks": false,
+   "level": -1
+  },
+  {
+   "prop": "dr_pump",
+   "at": [
+    43,
+    2
+   ],
+   "blocks": false,
+   "level": -1
+  },
+  {
+   "prop": "dr_pump",
+   "at": [
+    39,
+    6
+   ],
+   "blocks": false,
+   "level": -1
+  },
+  {
+   "sign": "SECTOR 7 \u00b7 AUTHORIZED PERSONNEL\nWILL BE PROTECTED",
+   "at": [
+    26,
+    9
+   ],
+   "face": "e",
+   "size": 24,
+   "y": 3.0,
+   "color": [
+    0.75,
+    0.55,
+    1.0
+   ],
+   "plain": true
+  },
+  {
+   "trap": "laser",
+   "at": [
+    26,
+    8
+   ],
+   "damage": 20,
+   "ignore": [
+    "base"
+   ],
+   "pulse": true,
+   "needs": {
+    "def_7": "active"
+   },
+   "tag": "inner_laser"
+  },
+  {
+   "trap": "laser",
+   "at": [
+    26,
+    9
+   ],
+   "damage": 20,
+   "ignore": [
+    "base"
+   ],
+   "pulse": true,
+   "needs": {
+    "def_7": "active"
+   },
+   "tag": "inner_laser"
+  },
+  {
+   "actor": "aw_node",
+   "at": [
+    26,
+    8
+   ],
+   "tag": "inner_node",
+   "faction": "base",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "station": "rb_station_plodder",
+   "actor": "ch_arachno_heavy",
+   "at": [
+    27,
+    7
+   ],
+   "face": "s",
+   "faction": "base",
+   "robot_needs": {
+    "lockdown": "engaged"
+   },
+   "tag": "inner_arachno"
+  },
+  {
+   "prop": "server_rack",
+   "at": [
+    21,
+    5
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "prop": "server_rack",
+   "at": [
+    21,
+    6
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "prop": "server_rack",
+   "at": [
+    22,
+    5
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "prop": "server_rack",
+   "at": [
+    22,
+    6
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "prop": "server_rack",
+   "at": [
+    27,
+    5
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "prop": "server_rack",
+   "at": [
+    27,
+    6
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "prop": "server_rack",
+   "at": [
+    28,
+    5
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "prop": "server_rack",
+   "at": [
+    28,
+    6
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "prop": "gr_screens_3",
+   "at": [
+    24,
+    4
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "station": "rb_station_plodder",
+   "actor": "ch_hsd",
+   "at": [
+    24,
+    6
+   ],
+   "face": "s",
+   "faction": "base",
+   "robot_needs": {
+    "lockdown": "engaged"
+   },
+   "tag": "drone"
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    23,
+    5
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Search the intruder",
+    "text": "Somebody who woke it. The wounds are wide and black.",
+    "loot": [
+     {
+      "item": "ch_lockbox_key"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    25,
+    7
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Search the intruder",
+    "text": "Somebody who woke it. The wounds are wide and black.",
+    "loot": [
+     {
+      "item": "gauss"
+     },
+     {
+      "item": "shells"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    20,
+    7
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Search the intruder",
+    "text": "Somebody who woke it. The wounds are wide and black.",
+    "loot": [
+     {
+      "item": "health"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    29,
+    4
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Search the intruder",
+    "text": "Somebody who woke it. The wounds are wide and black.",
+    "loot": []
+   }
+  },
+  {
+   "prop": "af_rubble",
+   "at": [
+    21,
+    3
+   ],
+   "blocks": true,
+   "hp": 25,
+   "breaks": "explosive",
+   "tag": "signals_rubble"
+  },
+  {
+   "prop": "signals_desk",
+   "at": [
+    20,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "screen": "ON AIR",
+   "tag": "radio",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the radio",
+    "kicker": "The Carbon House",
+    "title": "SIGNALS",
+    "text": "Reels, dials, a handset on a hook, a speaker grille, an ON AIR lamp.",
+    "options": [
+     {
+      "label": "Listen to the loop",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ch_code_heard"
+       }
+      ],
+      "result": "\"...all units, Carbon House, stand down, stand down. Authentication {code:standdown}. Repeat...\"",
+      "when": "ch_signal_on",
+      "unless": "ch_stood_down"
+     },
+     {
+      "label": "Listen",
+      "result": "\"Carbon House, report. Carbon House, report.\"",
+      "when": "ch_stood_down"
+     },
+     {
+      "label": "Try the handset",
+      "result": "Dead. Not a hiss. The signal circuit has no power.",
+      "unless": "ch_signal_on"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "signals_desk",
+   "at": [
+    24,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ]
+  },
+  {
+   "prop": "lt_box_hs",
+   "at": [
+    28,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "Open the Signals Officer's lockbox",
+    "kicker": "The Carbon House",
+    "title": "LOCKBOX",
+    "text": "A steel lockbox bolted to the desk. A small key would do it.",
+    "options": [
+     {
+      "label": "Open it",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "ch_cipher",
+         "ch_scrip",
+         "ch_scrip"
+        ]
+       }
+      ],
+      "result": "A cipher wheel, and scrip in a band.",
+      "carrying": "ch_lockbox_key",
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "trap": "shock",
+   "at": [
+    31,
+    6
+   ],
+   "damage": 15,
+   "needs": {
+    "def_7": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "pulse": true,
+   "tag": "ante_shock"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    32,
+    6
+   ],
+   "damage": 15,
+   "needs": {
+    "def_7": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "pulse": true,
+   "tag": "ante_shock"
+  },
+  {
+   "trap": "laser",
+   "at": [
+    31,
+    7
+   ],
+   "damage": 20,
+   "needs": {
+    "def_7": "active"
+   },
+   "ignore": [
+    "base"
+   ],
+   "pulse": true,
+   "tag": "ante_laser"
+  },
+  {
+   "prop": "aw_port",
+   "at": [
+    32,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "vault_lock",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the vault door",
+    "kicker": "The Carbon House",
+    "title": "SECURE VAULT",
+    "text": "A round hatch of four leaves. A keyhole, and a lamp: {sys:lockdown}.",
+    "options": [
+     {
+      "label": "Turn the Vault Key",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "ch_vault_open"
+       },
+       {
+        "type": "message",
+        "text": "The four leaves retract with a long hiss.",
+        "kind": "good"
+       }
+      ],
+      "carrying": "ch_vault_key",
+      "needs": {
+       "lockdown": "stood_down"
+      },
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_shelf_ht",
+   "at": [
+    31,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.4
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Take from the vault shelf",
+    "text": "The Alpha Program master record, in its case.",
+    "loot": [
+     {
+      "item": "ch_master_record"
+     },
+     {
+      "item": "ch_scrip"
+     },
+     {
+      "item": "ch_scrip"
+     },
+     {
+      "item": "fuel_cell_big"
+     },
+     {
+      "item": "fuel_cell_big"
+     }
+    ]
+   },
+   "tag": "vault_shelf"
+  },
+  {
+   "prop": "lt_shelf_bk",
+   "at": [
+    33,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.4,
+    0,
+    0.0
+   ],
+   "holds": [
+    "find:weapon",
+    "find:armor",
+    "fuel_cell_big",
+    "fuel_cell_big"
+   ],
+   "tag": "vault_finds"
+  }
+ ],
+ "triggers": [
+  {
+   "on": {
+    "type": "enter",
+    "tag": "dark_drop"
+   },
+   "do": [
+    {
+     "type": "spawn",
+     "tag": "dark_drop",
+     "actor": "ch_cricket",
+     "count": 3
+    },
+    {
+     "type": "message",
+     "text": "Something drops from the ceiling.",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "event",
+    "name": "item.taken",
+    "item": "ch_alpha_cell"
+   },
+   "do": [
+    {
+     "type": "chance",
+     "p": 0.5,
+     "do": [
+      {
+       "type": "alarm",
+       "radius": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "on": {
+    "type": "event",
+    "name": "item.taken",
+    "item": "ch_implant"
+   },
+   "do": [
+    {
+     "type": "spawn",
+     "tag": "conversion_table",
+     "actor": "ch_alpha_crawler",
+     "count": 1
+    },
+    {
+     "type": "message",
+     "text": "The thing on the table jerks. Its hand finds your sleeve.",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "event",
+    "name": "item.taken",
+    "item": "launcher"
+   },
+   "do": [
+    {
+     "type": "alarm",
+     "tag": "garden_hub",
+     "level": -1,
+     "radius": 60
+    },
+    {
+     "type": "message",
+     "text": "Something in the dark water turns toward you.",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "event",
+    "name": "item.taken",
+    "item": "ch_master_record"
+   },
+   "do": [
+    {
+     "type": "make_safe"
+    },
+    {
+     "type": "flag",
+     "name": "ch_vault_opened"
+    },
+    {
+     "type": "message",
+     "text": "CARBON HOUSE: STOOD DOWN. The place is yours.",
+     "kind": "good"
+    }
+   ],
+   "once": true
+  }
+ ],
+ "ambient_energy": 0.35
+}

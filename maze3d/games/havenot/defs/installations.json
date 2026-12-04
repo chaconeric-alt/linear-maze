@@ -1,5 +1,14 @@
 {
  "installations": {
+  "carbon_house": {
+   "name": "The Carbon House",
+   "text": "A burned garrison of the old Citadel, seven sectors deep. A new character can just live through the outer barracks; it takes about five visits, and better guns each time, to empty it.",
+   "blurb": "A burnt out ruin, but there are still good things there, scattered among the danger and death",
+   "levels": ["carbon_house"],
+   "entrances": [
+    {"name": "The Gate", "level": "carbon_house"}
+   ]
+  },
   "descent": {
    "name": "The Descent (two levels: travel between them)",
    "text": "A grey test installation: two levels joined by a lift and a stair, and two ways in.",

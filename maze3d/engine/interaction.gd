@@ -86,7 +86,7 @@ func offered(final := false) -> Array:
 			lab += "   [%s]" % OptionGates.skill_names(o)
 		if o.get("needs") is Dictionary and Game.level is Level and not (Game.level as Level).systems.ok(o["needs"]):
 			lab += "   [needs %s]" % (Game.level as Level).systems.wanted(o["needs"])      # and one the systems stop
-		out.append([i, lab])
+		out.append([i, lab, str(o.get("hint", ""))])   # "hint": what the button says when the mouse is over it
 	return out
 
 

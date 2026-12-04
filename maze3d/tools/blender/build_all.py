@@ -101,6 +101,7 @@ def main():
     import kits_works_bunker_crypt, kits_executive_megaplex_hospital_basilica, kits_robots_loot, kits_drowned_dust, kits_home, kits_anomalous, actors2
     import actors_collections, actors_overgrowth, kits_fittings2, kits_grand2, kits_aftermath, kits_arms, kits_curios3, actors_havenot
     import kits_asylum2, actors_asylum, kits_cafe, kits_clinic, actors_clinic, kits_warbunker, actors_warbunker
+    import actors_carbon, actors_carbon2
     later = dict(kits_works_bunker_crypt.KITS)
     later.update(kits_executive_megaplex_hospital_basilica.KITS)
     later.update(kits_robots_loot.KITS)
@@ -141,6 +142,8 @@ def main():
     actors.ACTORS.update(actors_asylum.ACTORS_ASYLUM)
     actors.ACTORS.update(actors_clinic.ACTORS_CLINIC)
     actors.ACTORS.update(actors_warbunker.ACTORS_WARBUNKER)
+    actors.ACTORS.update(actors_carbon.ACTORS_CARBON)
+    actors.ACTORS.update(actors_carbon2.ACTORS_CARBON2)
     os.makedirs(os.path.join(ROOT, 'actors'), exist_ok=True)
     for name, fn in actors.ACTORS.items():
         if only and name not in only:

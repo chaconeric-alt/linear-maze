@@ -22,14 +22,15 @@ class Build:
         self.m.bone = bone
         return self.m
 
-    def leg(self, name, hip, knee, foot, parent='body', r=(0.08, 0.05), mats=('hull', 'hull_dark'), joint='trim', kind='sprawl', phase=0.0, pad=None):
-        m = self.m
+    def leg(self, name, hip, knee, foot, parent='body', r=(0.08, 0.05), mats=('hull', 'hull_dark'), joint='trim', kind='sprawl', phase=0.0, pad=None,
+            seg=7):
+        m = self.m                                  # (seg: the limb's sides; a small, many monster wants fewer)
         m.bone = name + '_a'
-        m.ball(r[0] * 1.5, at=hip, mat=joint, seg=8)
-        m.tube([hip, knee], r[0], mat=mats[0], seg=7)
+        m.ball(r[0] * 1.5, at=hip, mat=joint, seg=seg + 1)
+        m.tube([hip, knee], r[0], mat=mats[0], seg=seg)
         m.bone = name + '_b'
-        m.ball(r[0] * 1.3, at=knee, mat=joint, seg=8)
-        m.tube([knee, (foot[0], foot[1], foot[2] + 0.04)], lambda t: r[0] + (r[1] - r[0]) * t, mat=mats[1], seg=7)
+        m.ball(r[0] * 1.3, at=knee, mat=joint, seg=seg + 1)
+        m.tube([knee, (foot[0], foot[1], foot[2] + 0.04)], lambda t: r[0] + (r[1] - r[0]) * t, mat=mats[1], seg=seg)
         if pad:
             m.cyl(pad, 0.08, at=(foot[0], foot[1], foot[2] + 0.04), r2=pad * 0.7, mat='rubber', seg=8)
         self.r.bone(name + '_a', hip, knee, parent)

@@ -97,7 +97,9 @@ func load_kit(id: String) -> void:
 					if v.has("texture") and not str(v["texture"]).begins_with("res://"):     # a material's picture stays its kit's
 						v["texture"] = kits[other]["root"] + v["texture"]
 					if key == "tiles" or key == "models":
-						v["_kit"] = v.get("_kit", other)      # a borrowed model keeps its own kit's materials
+						v["_kit"] = v.get("_kit", other)      # a borrowed model keeps its own kit's materials,
+						if kit.get("reskins", []).has(v["_kit"]):     # unless this kit re-skins that kit's (the Carbon
+							v["_kit"] = id                         # House: the War Bunker's models, burned)
 					kit[key][k] = v
 
 

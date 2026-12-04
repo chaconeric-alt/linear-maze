@@ -93,7 +93,8 @@ static func _around(sp: Spawner, e: Dictionary, pr: Prop, meta: Dictionary) -> v
 
 
 ## A container: what it holds sits in its places, to be taken. "find:weapon" and "find:armor" are the place's find
-## (Threat.find_item): a weapon or a suit of its threat level, the same in a world every visit.
+## (Threat.find_item): a weapon or a suit of its threat level (its room's, if the room has one: Threat.at), the same in a
+## world every visit.
 static func _holds(sp: Spawner, e: Dictionary, pr: Prop, meta: Dictionary) -> void:
 	var slots: Array = meta.get("slots", [])
 	var hi := 0
@@ -104,7 +105,9 @@ static func _holds(sp: Spawner, e: Dictionary, pr: Prop, meta: Dictionary) -> vo
 			hi += 1
 			continue
 		if held is String and str(held).begins_with("find:"):         # a built place's find, the world's pick
-			held = Threat.find_item(str(held).substr(5), Threat.of(sp.ld.data), Dice.derive(State.world_seed(),
+			var cell := Vector2i(int(e["at"][0]), int(e["at"][1])) if e.get("at") is Array else Vector2i(-1, -1)
+			var band := Threat.at(sp.level, cell, int(e.get("level", 0))) if cell.x >= 0 else Threat.of(sp.ld.data)
+			held = Threat.find_item(str(held).substr(5), band, Dice.derive(State.world_seed(),
 				"find %s %d" % [sp.ld.data.get("id", ""), hi]))
 			if held == "":
 				hi += 1

@@ -27,14 +27,14 @@ func setup(actor: Actor) -> void:
 func hurt(info: Dictionary) -> void:
 	unhurt = 0.0
 	var rg: Variant = a.d.get("regen")
-	if rg is Dictionary and _of(str(info.get("type", "")), rg.get("by", [])):
+	if rg is Dictionary and DamageTypes.among(str(info.get("type", "")), rg.get("by", [])):
 		stopped = float(rg.get("stop", 10.0))
 
 
 ## The blow that would kill it: does it go down instead? (ActorCore._die asks.)
 func rise(info: Dictionary) -> bool:
 	var r: Variant = a.d.get("rises")
-	if down or rises_left <= 0 or not r is Dictionary or _of(str(info.get("type", "")), r.get("unless", [])):
+	if down or rises_left <= 0 or not r is Dictionary or DamageTypes.among(str(info.get("type", "")), r.get("unless", [])):
 		return false
 	rises_left -= 1
 	down = true
@@ -67,12 +67,3 @@ func _physics_process(dt: float) -> void:
 	stopped -= dt
 	if stopped <= 0.0 and unhurt >= float(rg.get("after", 3.0)) and a.hp < a.max_hp:
 		a.hp = minf(a.max_hp, a.hp + float(rg.get("rate", 10.0)) * dt)
-
-
-## Is a hurt of this kind one of those (by their types: "blast" is explosive)?
-static func _of(kind: String, kinds: Variant) -> bool:
-	var c := DamageTypes.canon(kind)
-	for k in (kinds if kinds is Array else [kinds]):
-		if DamageTypes.canon(str(k)) == c:
-			return true
-	return false

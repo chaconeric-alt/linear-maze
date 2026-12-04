@@ -13,14 +13,15 @@ func _init(h: Home) -> void:
 
 
 ## Where the lift goes: "built", the game's menu (an installation once, by its name), and "wild", every generator and
-## theme, at the threat level chosen. Each is [label, what to start].
+## theme, at the threat level chosen. Each is [label, what to start]; a built place with a "blurb" (the line the outside
+## map will show when the mouse is over it) has it third, and its button says it under the mouse (Eric, 4 Dec).
 func destinations() -> Dictionary:
 	var built: Array = []
 	for id in LM.game.get("menu", []):
 		if not _open_to(id):
 			continue
 		if Installations.has(id):
-			built.append([Installations.name_of(id), id])
+			built.append([Installations.name_of(id), id, Installations.blurb_of(id)])
 		elif id != home.level.data.get("id", "home") and LM.levels.has(id):
 			built.append([LM.levels[id].get("name", id), id])
 	var wild: Array = []
@@ -61,7 +62,7 @@ func wild() -> void:
 func _list(title: String, places: Array, first: Array) -> void:
 	var opts: Array = first.duplicate()
 	for it in places:
-		opts.append({"label": it[0], "do": go.bind(it[1])})
+		opts.append({"label": it[0], "do": go.bind(it[1]), "hint": it[2] if it.size() > 2 else ""})
 	opts.append({"label": home.word("lift_back"), "do": open})
 	home.panel(home.word("lift_kicker"), title, home.word("lift_waiting"), opts)
 

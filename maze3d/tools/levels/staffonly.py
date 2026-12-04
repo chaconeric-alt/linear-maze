@@ -52,7 +52,11 @@ HALLS = {'hightech': 'corridor', 'agency': 'white_hall', 'works': 'greaseway', '
 # Where each monster is at home (a style), and how it spends its time there. Anything not listed wanders the spine.
 HOMES = {'monoid': 'BREAK', 'custodian': 'SPINE', 'eggbot': 'mp_concourse', 'dancer': 'mp_cinema', 'drone': 'showroom', 'defender': 'ex_office',
          'deadbot': 'bunker_hall', 'plodder': 'LOBBY', 'mourner': 'chapel', 'princess': 'bb_nave', 'grease_monkey': 'foundry',
-         'turret': 'machine', 'sphinx': 'corridor', 'snapper': 'NEST', 'fouler': 'NEST', 'roach': 'NEST', 'glorexx': 'NEST'}
+         'turret': 'machine', 'sphinx': 'corridor', 'snapper': 'NEST', 'fouler': 'NEST', 'roach': 'NEST', 'glorexx': 'NEST',
+         # the Carbon House's, in its kit's rooms (the spine's spots ran out and they stood on each other)
+         'ch_cricket': 'ch_garrison', 'ch_snorg': 'ch_hall', 'ch_snorg_leader': 'ch_officers', 'ch_slorn': 'ch_plant',
+         'ch_slorn_red': 'ch_records', 'ch_larva': 'ch_plant', 'ch_alpha': 'ch_quarters', 'ch_alpha_brawler': 'ch_bunks',
+         'ch_alpha_crawler': 'ch_ward', 'ch_arachno': 'ch_armory', 'ch_arachno_heavy': 'ch_ops', 'ch_hsd': 'ch_core'}
 USES = {
     'health_station': {"type": "heal", "prompt": "Use the Kaveros WellPoint", "charges": 9, "amount": 35},
     'locker': {"type": "locker", "prompt": "Open the locker", "loot": [{"item": "keycard", "color": "blue"}, {"item": "health"}]},
@@ -337,10 +341,12 @@ for i, what in enumerate(order):
         prop('health_station', x0 + 6, y0 + 1, 'n')
         sign("BLUE CARD: LOCKER 1", x0 + 2, y0 + 2, 's', size=26, yy=3.2, color=(0.3, 0.5, 1.0))
         carry = [n for n in items if n not in ('keycard',) and items[n].get('kind', '') != 'treasure' and 'credits' not in items[n]]
-        for j, n in enumerate(sorted(items)):
-            if n == 'keycard':
-                continue
-            item(n, x0 + 1 + j % (wa - 2), y0 + 4 + (j // (wa - 2)))
+        # two to a cell, 2 m apart, in the four rows under the lockers: there are more things to carry than cells
+        laid = [n for n in sorted(items) if n != 'keycard']
+        assert len(laid) <= 2 * 4 * (wa - 2), 'more things to carry than the Locker Room holds'
+        for j, n in enumerate(laid):
+            c = j // 2
+            item(n, x0 + 1 + c % (wa - 2), y0 + 2 + c // (wa - 2), offset=[-1.0 if j % 2 == 0 else 1.0, 0, 0])
         items_used.add('keycard')
         wander_spots['BREAK'] = [(bx + 3, y0 + 4)]
     elif what == 'RANGE':

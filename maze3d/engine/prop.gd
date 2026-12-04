@@ -383,7 +383,7 @@ func open_to_blast() -> bool:
 
 
 func hurt(amount: float, info: Dictionary = {}) -> void:
-	if hp <= 0.0 or (e.has("breaks") and not ActorMending._of(str(info.get("type", "")), e["breaks"])):
+	if hp <= 0.0 or (e.has("breaks") and not DamageTypes.among(str(info.get("type", "")), e["breaks"])):
 		return                                       # rubble: only the kinds of hurt in "breaks" (an explosion) touch it
 	hp -= amount
 	if hp > 0.0:
