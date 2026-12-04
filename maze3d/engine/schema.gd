@@ -42,7 +42,7 @@ const PROG_RELEASE := ["side", "thing"]
 # decides what to make), except that a "trap": "pit" is a pit.
 const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "find", "curio"]     # (find: a place's gear of its threat
 	# level; curio: one of the very Have-Not things; both for the test)
-const LEVEL_SYSTEM := ["start", "rooms", "do"]                   # a level's systems (SPEC.md 5.25)
+const LEVEL_SYSTEM := ["start", "rooms", "do", "kind", "name"]                   # a level's systems (SPEC.md 5.25)
 const SYSTEM := ["name", "states"]                               # the game's systems
 const LEVEL_THREAT := ["level", "cleared"]                        # a level's threat level (SPEC.md 5.26)
 const LEVEL_WEAR := ["rect", "cells", "level", "burn", "water", "growth", "decay", "line", "spill"]     # a worn part of a level (4.14)
@@ -51,7 +51,7 @@ const THING_KINDS := {
 	"start": ["start"],
 	"lift": ["lift", "home", "speed", "color", "travel", "lock"],
 	"target": ["target"],
-	"station": ["station", "actor", "shut", "wake", "blocks"],
+	"station": ["station", "actor", "shut", "wake", "blocks", "robot_needs", "faction"],
 	"maker": ["maker", "every", "zone", "when", "off", "max", "model", "say"],
 	"actor": ["actor", "still", "alert", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
 		"roam", "greet", "faction", "patrol", "keep_to"],
@@ -61,7 +61,7 @@ const THING_KINDS := {
 	"rebuild": ["rebuild", "as"],
 	"trap": ["trap", "off", "phase", "ignore", "cycle", "heights", "damage", "axis", "period", "on", "color", "hear", "quiet",
 		"trip", "effects", "delay", "volleys", "interval", "cooldown", "height", "radius", "blast", "cloud", "time",
-		"hidden", "rearm", "model", "warn", "afflict"],
+		"hidden", "rearm", "model", "warn", "afflict", "pulse"],
 	"belt": ["belt", "speed", "model", "off"],
 	"sign": ["sign", "size", "color", "y", "out", "width", "plain"],
 	"light": ["light", "y", "flicker", "shadows"],

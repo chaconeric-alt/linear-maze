@@ -296,9 +296,11 @@ func _station(e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Node3D:
 		level.block(p, true, s)
 	if str(e.get("actor", "")) != "":
 		var be := {"actor": e["actor"], "at": e["at"], "face": e.get("face", "s"), "lounge": "none", "still": true}
-		for k in ["off_duty", "tag", "greet"]:
+		for k in ["off_duty", "tag", "greet", "faction"]:
 			if e.has(k):
 				be[k] = e[k]
+		if e.get("robot_needs") is Dictionary:      # the robot's own needs: without them it powers down, in or out
+			be["needs"] = e["robot_needs"]
 		if s != 0:
 			be["level"] = s
 		stn.hold(spawn_thing(be, p, _making + "/robot") as Actor)

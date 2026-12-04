@@ -6,19 +6,22 @@ extends RefCounted
 ##   and sounds as the system comes to it, and what it does: to the lights of the rooms the system serves ("lights":
 ##   {"energy", "color"}), to how long a cloud hangs ("clouds": times as long), what a thing it stops says ("refuse").
 ##   A level's `systems` say which it has: the state each starts in ("start", else its first), the rooms it serves
-##   ("rooms": names, or "*", the default), and what happens as it comes to a state ("do": {state: [effects]}).
+##   ("rooms": names, or "*", the default), and what happens as it comes to a state ("do": {state: [effects]}). Several
+##   of one kind each name it ("kind": "defenses") and may have their own "name" ("Sector 3 defenses").
 ## A thing whose entry `needs` systems in states ({"power": "on"}, {"security": ["normal", "alert"]}) works only while
 ## they are: a door opens, a lift runs, a trap fires, a station lets its robot out, a maker makes, a terminal answers
-## (set_working, else set_enabled). A panel option that needs them says so and is refused without them. The `system`
+## (set_working, else set_enabled); a monster that needs them powers down for good when they go. A panel option that needs them says so and is refused without them. The `system`
 ## effect changes a state; `system.changed` says it did; the level's memory keeps the states. Every change shows: the
 ## lights of the rooms it serves, a line on the screen, a sound, and "{sys:<name>}" in a terminal's words.
 class_name LevelSystems
 
 var level: Level
 var kinds: Dictionary = {}        # the game's: name -> {"name", "states": {state: {...}}}
-var spec: Dictionary = {}         # the level's: name -> {"start", "rooms", "do"}
+var spec: Dictionary = {}         # the level's: name -> {"start", "rooms", "do", "kind", "name"}
 var state: Dictionary = {}        # name -> its state now
 var _watch: Array = []            # [node, needs]: everything whose entry needs a system
+var changing := false             # telling the things that need a system of a change made in play (set_state), not of
+                                  # the level being laid out or laid back as it was: a trap's "pulse" fires only then
 
 
 func _init(lv: Level) -> void:
@@ -38,12 +41,12 @@ func has(name: String) -> bool:
 
 ## Its states, in order.
 func states(name: String) -> Array:
-	return kinds.get(name, {}).get("states", {}).keys()
+	return _kind(name).get("states", {}).keys()
 
 
-## What the player calls it ("Main power").
+## What the player calls it ("Main power"): the level's own name for it, else its kind's.
 func display(name: String) -> String:
-	return str(kinds.get(name, {}).get("name", name.capitalize()))
+	return str(spec.get(name, {}).get("name", _kind(name).get("name", name.capitalize())))
 
 
 ## What the player calls its state now ("ON").
@@ -64,7 +67,7 @@ func ok(needs: Dictionary) -> bool:
 func refusal(needs: Dictionary) -> String:
 	for n in needs:
 		if state.has(n) and not LevelSystems._wanted(needs[n]).has(state[n]):
-			return str(_now(n).get("refuse", "%s is %s." % [display(n), state_name(n)]))
+			return str(_now(n).get("refuse", "%s is %s." % [display(n), state_name(n)])).replace("{name}", display(n))
 	return ""
 
 
@@ -74,7 +77,7 @@ func wanted(needs: Dictionary) -> String:
 	for n in needs:
 		if state.has(n):
 			var names: Array = LevelSystems._wanted(needs[n]).map(func(s: String) -> String:
-				return str(kinds.get(n, {}).get("states", {}).get(s, {}).get("name", s.to_upper())))
+				return str(_kind(n).get("states", {}).get(s, {}).get("name", s.to_upper())))
 			out.append("%s %s" % [display(n), "/".join(names)])
 	return ", ".join(out)
 
@@ -92,10 +95,12 @@ func set_state(name: String, to: String) -> void:
 		return
 	var was: String = state[name]
 	state[name] = to
+	changing = true
 	_apply()
+	changing = false
 	var now := _now(name)
 	if now.has("say"):
-		Game.say(str(now["say"]), str(now.get("kind", "info")))
+		Game.say(str(now["say"]).replace("{name}", display(name)), str(now.get("kind", "info")))
 	LM.sound(str(now.get("sound", "")))
 	Events.emit("system.changed", {"system": name, "state": to, "was": was})
 	Game.run_effects(spec[name].get("do", {}).get(to, []), {})
@@ -149,7 +154,7 @@ func _apply() -> void:
 ## tinted (color) by each such system's state (power off: the emergency lights; security on alert: red).
 func _lights() -> void:
 	var touching: Array = state.keys().filter(func(n: String) -> bool:
-		return kinds.get(n, {}).get("states", {}).values().any(func(s: Dictionary) -> bool: return s.has("lights")))
+		return _kind(n).get("states", {}).values().any(func(s: Dictionary) -> bool: return s.has("lights")))
 	if touching.is_empty():
 		return
 	for room in level.lights_by_room:
@@ -180,7 +185,12 @@ func _serves(name: String, room: String) -> bool:
 
 ## Its state now, as the game describes it.
 func _now(name: String) -> Dictionary:
-	return kinds.get(name, {}).get("states", {}).get(state.get(name, ""), {})
+	return _kind(name).get("states", {}).get(state.get(name, ""), {})
+
+
+## The game's kind of system it is: its "kind" (several of one kind, the seven sectors' defenses), else its own name.
+func _kind(name: String) -> Dictionary:
+	return kinds.get(str(spec.get(name, {}).get("kind", name)), {})
 
 
 static func _wanted(v: Variant) -> Array:

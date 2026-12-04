@@ -68,6 +68,7 @@ var home := Vector3.ZERO          # where it belongs: wanders near, dances round
 var fixed := false                # a turret: it turns, it does not walk
 var stun := 0.0                   # startled, or picking itself up: it does nothing else
 var roused := false               # off duty or dormant: somebody is here, so it is paying attention
+var powered_down := false         # the level's systems it needs are gone (its entry's "needs"): it does nothing, for good
 var bark_t := 3.0                 # until it next says something (barks, or a lounger's chatter)
 var cs: CollisionShape3D
 var _flash_t := 0.0
@@ -251,6 +252,9 @@ func _physics_process(dt: float) -> void:
 		remains.dead_tick(dt)
 		return
 	_body_tick(dt)
+	if powered_down:
+		state = State.DORMANT
+		return
 	var pl: Node3D = target()
 	if off_duty:
 		pl = od.tick(dt, pl)                         # its own doings, or the Target it is showing its attacks on

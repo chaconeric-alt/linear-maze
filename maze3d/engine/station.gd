@@ -80,7 +80,7 @@ func set_working(on: bool) -> void:
 
 ## Open up and switch the robot on. Called by the sensor, and by the robot itself when anything wakes it.
 func release() -> void:
-	if released or not working:
+	if released or not working or (bot != null and is_instance_valid(bot) and bot.powered_down):
 		return
 	released = true
 	if _open >= 0.999:

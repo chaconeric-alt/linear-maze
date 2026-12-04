@@ -78,6 +78,7 @@
   "levels/pen.json",
   "levels/perception.json",
   "levels/plant.json",
+  "levels/switchboard.json",
   "levels/installation.json",
   "levels/asylum_1.json",
   "levels/asylum_2.json",
@@ -1833,6 +1834,18 @@
    "off": {"name": "OFFLINE", "say": "Security offline. Nobody is watching. Probably.", "kind": "good", "refuse": "Security is offline."}}},
   "air": {"name": "Ventilation", "states": {
    "on": {"name": "RUNNING", "say": "Ventilation running.", "clouds": 0.4},
-   "off": {"name": "OFF", "say": "Ventilation off. The air goes still.", "kind": "warn", "clouds": 1.6, "refuse": "The air is not running."}}}
+   "off": {"name": "OFF", "say": "Ventilation off. The air goes still.", "kind": "warn", "clouds": 1.6, "refuse": "The air is not running."}}},
+  "defenses": {"name": "Active Defenses", "states": {
+   "active": {"name": "ACTIVE", "say": "{name}: ARMED.", "kind": "warn", "sound": "charge", "lights": {"color": [1.0, 0.55, 0.2]},
+              "refuse": "{name} are armed."},
+   "off": {"name": "OFF", "say": "{name}: SAFE.", "kind": "good", "sound": "confirm", "lights": {"energy": 0.35},
+           "refuse": "{name} are off."}}},
+  "lockdown": {"name": "Lockdown", "states": {
+   "engaged": {"name": "ENGAGED", "refuse": "LOCKDOWN ENGAGED."},
+   "stood_down": {"name": "STOOD DOWN", "say": "STAND DOWN ACKNOWLEDGED. THANK YOU FOR YOUR SERVICE.", "kind": "good", "sound": "confirm",
+                  "refuse": "The base has been stood down."}}},
+  "valve": {"name": "Valve", "states": {
+   "shut": {"name": "SHUT", "say": "{name}: shut.", "sound": "locker"},
+   "open": {"name": "OPEN", "say": "{name}: open.", "kind": "warn", "sound": "locker"}}}
  }
 }

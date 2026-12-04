@@ -1,0 +1,249 @@
+{
+ "id": "switchboard",
+ "name": "The Switchboard (sector defenses and stand down)",
+ "kit": "omni",
+ "style": "corridor",
+ "intro": "Seven sectors in the real thing. Two will do here.",
+ "ambient_energy": 0.8,
+ "legend": {
+  "+": {
+   "door": "door_split"
+  }
+ },
+ "map": [
+  "################",
+  "#....#....#....#",
+  "#....#....#....#",
+  "#....#....#....#",
+  "##+####.####.###",
+  "#..............#",
+  "#########...#..#",
+  "#########...#..#",
+  "#############..#",
+  "################"
+ ],
+ "rooms": [
+  {
+   "name": "The Console Room",
+   "rect": [
+    1,
+    1,
+    4,
+    3
+   ],
+   "style": "bunker_ops"
+  },
+  {
+   "name": "Sector A",
+   "rect": [
+    6,
+    1,
+    4,
+    3
+   ],
+   "style": "bunker_hall"
+  },
+  {
+   "name": "Sector B",
+   "rect": [
+    11,
+    1,
+    4,
+    3
+   ],
+   "style": "bunker_hall"
+  },
+  {
+   "name": "The Guard Post",
+   "rect": [
+    9,
+    6,
+    3,
+    2
+   ],
+   "style": "bunker_hall"
+  }
+ ],
+ "systems": {
+  "def_a": {
+   "kind": "defenses",
+   "name": "Sector A defenses",
+   "start": "off",
+   "rooms": [
+    "Sector A"
+   ]
+  },
+  "def_b": {
+   "kind": "defenses",
+   "name": "Sector B defenses",
+   "start": "active",
+   "rooms": [
+    "Sector B"
+   ]
+  },
+  "lockdown": {
+   "start": "engaged",
+   "rooms": []
+  }
+ },
+ "factions": {
+  "base": {
+   "name": "The base",
+   "hostile": [
+    "player",
+    "monsters"
+   ]
+  },
+  "monsters": {
+   "hostile": [
+    "player",
+    "base"
+   ]
+  }
+ },
+ "things": [
+  {
+   "start": true,
+   "face": "e",
+   "at": [
+    1,
+    5
+   ]
+  },
+  {
+   "prop": "terminal_desk",
+   "at": [
+    2,
+    2
+   ],
+   "face": "s",
+   "blocks": false,
+   "screen": "SECTORS",
+   "tag": "console",
+   "use": {
+    "type": "terminal",
+    "prompt": "Use the sector console",
+    "kicker": "Switchboard",
+    "title": "SECTOR DEFENSES",
+    "text": "Sector A: {sys:def_a}\nSector B: {sys:def_b}\nLockdown: {sys:lockdown}",
+    "options": [
+     {
+      "label": "Arm Sector A",
+      "effects": [
+       {
+        "type": "system",
+        "system": "def_a",
+        "to": "active"
+       }
+      ]
+     },
+     {
+      "label": "Disarm Sector A",
+      "effects": [
+       {
+        "type": "system",
+        "system": "def_a",
+        "to": "off"
+       }
+      ]
+     },
+     {
+      "label": "Switch Sector B",
+      "effects": [
+       {
+        "type": "system",
+        "system": "def_b",
+        "next": true
+       }
+      ]
+     },
+     {
+      "label": "Stand the base down",
+      "effects": [
+       {
+        "type": "system",
+        "system": "lockdown",
+        "to": "stood_down"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "trap": "laser",
+   "at": [
+    7,
+    4
+   ],
+   "damage": 6,
+   "heights": [
+    3.4
+   ],
+   "tag": "laser_a",
+   "ignore": [
+    "base"
+   ],
+   "pulse": {
+    "damage": 20,
+    "type": "laser"
+   },
+   "needs": {
+    "def_a": "active"
+   }
+  },
+  {
+   "trap": "laser",
+   "at": [
+    12,
+    4
+   ],
+   "damage": 6,
+   "heights": [
+    3.4
+   ],
+   "tag": "laser_b",
+   "ignore": [
+    "base"
+   ],
+   "pulse": true,
+   "needs": {
+    "def_b": "active"
+   }
+  },
+  {
+   "actor": "custodian",
+   "at": [
+    10,
+    7
+   ],
+   "face": "w",
+   "still": true,
+   "faction": "base",
+   "tag": "guard",
+   "needs": {
+    "lockdown": "engaged"
+   }
+  },
+  {
+   "station": "rb_station_custodian",
+   "actor": "custodian",
+   "at": [
+    14,
+    7
+   ],
+   "face": "w",
+   "tag": "station",
+   "faction": "base",
+   "robot_needs": {
+    "lockdown": "engaged"
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "text": "Arm a sector; stand the base down."
+  }
+ ],
+ "triggers": []
+}

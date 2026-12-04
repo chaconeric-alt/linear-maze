@@ -4,7 +4,9 @@ extends Node3D
 ## shares is here: its entry, its clock, its light, who it spares, the measures of a body, and switching it off.
 ## Every one can be switched off by a story flag ("off": a flag, or a list of them) or a "disable" effect on its tag.
 ## It hurts whatever is in it, the player, monsters and robots alike, except those it is told to spare: "ignore":
-## "robots", "monsters" (living things), "player", or a list of them. A tripwire is tripped by the player only.
+## "robots", "monsters" (living things), "player", a faction's name ("base": its own side), or a list of them. A
+## tripwire is tripped by the player only. One with "pulse" goes off once, at once, when the system it needs comes back
+## in play: a sector's defenses armed at the console sweep whoever is in them.
 ## Flyers and wall-climbers ask danger() before they move, and keep out (ActorWary); walkers do not see it coming.
 class_name Trap
 
@@ -22,7 +24,8 @@ var t := 0.0                      # seconds it has run, from its "phase": what i
 var cool := 0.0                   # seconds before it may go off again (the darts' cooldown)
 var light: OmniLight3D
 var job: TrapKind                 # what its kind does
-var ignore: Array = []            # who it spares: "player", "robots", "monsters"
+var ignore: Array = []            # who it spares: "player", "robots", "monsters", a faction
+var pulses := 0                   # times it has gone off on being armed in play ("pulse")
 var _next_hit: Dictionary = {}    # instance id -> the time (t) it may burn that one again: a beam or gas burns every
                                   # half second or so, not every frame
 
@@ -99,8 +102,25 @@ func set_enabled(on: bool) -> void:
 
 ## The power it needs come or gone (LevelSystems): it runs again only if nothing has switched it off.
 func set_working(on: bool) -> void:
+	var came := on and not _powered
 	_powered = on
 	_run()
+	if came and enabled and e.has("pulse") and level.systems.changing:
+		_pulse()
+
+
+## Armed in play: once, at once, it hurts everyone in it ("pulse": true, its "damage"; or {"damage", "type"}), with a
+## flash and a crack.
+func _pulse() -> void:
+	var pl := Game.player
+	if pl == null or not is_instance_valid(pl):
+		return
+	var p: Dictionary = e["pulse"] if e["pulse"] is Dictionary else {}
+	pulses += 1
+	for v in victims(pl):
+		v.hurt(float(p.get("damage", e.get("damage", 20.0))), {"type": str(p.get("type", "trap")), "from": global_position})
+	Fx.flash(level, global_position + Vector3(0, 1.2, 0), light.light_color, 3.0, 5.0, 0.3)
+	LM.sound("zap", global_position)
 
 
 func _run() -> void:
@@ -121,10 +141,11 @@ func _process(dt: float) -> void:
 	job.tick(dt, pl, victims(pl))
 
 
-## Does it hurt this one at all? Robots and living things are told apart by the actor def's "robot".
+## Does it hurt this one at all? Robots and living things are told apart by the actor def's "robot"; a faction named
+## in "ignore" is spared whatever it is made of.
 func hurts(who: Node3D) -> bool:
 	if who is Actor:
-		return not ignore.has("robots" if (who as Actor).is_robot() else "monsters")
+		return not ignore.has("robots" if (who as Actor).is_robot() else "monsters") and not ignore.has(Factions.of(who))
 	return not ignore.has("player")
 
 

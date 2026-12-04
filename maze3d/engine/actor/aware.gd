@@ -80,7 +80,7 @@ func hurt_lately() -> bool:
 ## (ActorStartle), makes its alert sound and wakes the others near it; woken by seeing them or being hurt, it also
 ## calls the others of its side (`_call`).
 func wake(how: String, at: Variant) -> void:
-	if a.awake or a.dead or a.off_duty:
+	if a.awake or a.dead or a.off_duty or a.powered_down:
 		return
 	if a.dock != null:                               # in its station: the station opens first, then switches it on
 		a.dock.release()

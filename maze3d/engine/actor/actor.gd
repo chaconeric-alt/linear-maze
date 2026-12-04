@@ -24,6 +24,22 @@ func stand_down() -> void:
 	_play(d.get("dormant_clip", "idle"))
 
 
+## The level's systems it needs (its entry's "needs", LevelSystems) are there or not. Gone, it powers down where it
+## stands, or in its station, and stays down for good, whatever wakes it: a base stood down (SPEC 5.25).
+func set_working(on: bool) -> void:
+	if on or dead or powered_down:
+		return
+	powered_down = true
+	awake = false
+	roused = false
+	stun = 0.0
+	if attacks:
+		attacks.drop_attack()
+	velocity = Vector3.ZERO
+	if not _play(d.get("dormant_clip", "")) and anim != null:
+		anim.pause()
+
+
 ## Sent to `to` to stay there, standing down for good (the "park" effect: the Asylum's guardian to its service bay).
 func park(to: Vector3) -> void:
 	if dead:

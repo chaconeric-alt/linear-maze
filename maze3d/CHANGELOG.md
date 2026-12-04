@@ -2,6 +2,15 @@
 
 What changed and when, newest first. The reference for how things are now is `SPEC.md`; how to work on the code is `CLAUDE.md`.
 
+## 2026-12-04
+
+- **The Carbon House, step 1: the switchboard** (Eric, 4 Dec: "let's build the Carbon House!"; the spec `claude/carbon-house-spec.md`, its build order's first step; SPEC 4.5, 4.6, 5.25, 7).
+  - **Several systems of one kind**: a level's system may name its `kind` and have its own `name` (`LevelSystems._kind`, `display`); `{name}` in a state's `say` and `refuse`. HaveNot's kinds `defenses` (active: amber light; off: lights at a third), `lockdown` (engaged, stood down) and `valve` (shut, open).
+  - **The purge**: a trap with `pulse` goes off once, at once, when a system it needs comes back in play (`LevelSystems.changing`: a `system` effect, not the level laid out or laid back), hurting everyone in it (`Trap.pulses`).
+  - **Traps that spare a faction**: `ignore` takes a faction's name (`Factions.of`), so a place's own robots and soldiers walk through their own defenses.
+  - **Actors that need a system**: an actor whose entry `needs` systems, or a station's robot (`robot_needs`), powers down for good when they go (`Actor.set_working`, `powered_down`): dormant where it stands or in its station, and nothing wakes it again. A station passes its `faction` to its robot.
+  - **The Switchboard** (`switchboard`, `tools/levels/switchboard.py`, its own test): two sectors' defenses, a console, the purge sparing the base, the stand down, and all of it as it was after leaving and coming back. New baseline line.
+
 ## 2026-12-03
 
 - **The Age of War Clinic and the War Bunker: two more alternative looks, two monsters** (Eric, 3 Dec: "We got some more assets that we want to turn into pictures. One is for military environments like the Bolt Hole or the Bunker and the other is a set of medical equipment including some robots. Can you see about turning these into assets and monsters of about the same complexity (or a little higher if necessary) as the coffee shop ones"; Marco's two medical sets and his Age of War bunker sheet; SPEC 2.5, 3.1, 5.23, 7, 8, 9).
