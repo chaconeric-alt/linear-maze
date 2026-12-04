@@ -263,6 +263,16 @@ func los(a: Vector3, b: Vector3, shot := false) -> bool:
 	return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 
+## A clear line from `a` to `b`, or one whose first hit is `n` itself (or a part of it): rubble or a wall charge is
+## reached by a blast though its own body stands in the way (Fx.explode asks, for things with open_to_blast()).
+func los_to(a: Vector3, b: Vector3, n: Node) -> bool:
+	var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(a, b, 1))
+	if hit.is_empty():
+		return true
+	var c: Object = hit["collider"]
+	return c == n or (c is Node and n.is_ancestor_of(c))
+
+
 ## The body the walls, floors and ceilings are part of, and the one windows are.
 func solid_body() -> StaticBody3D:
 	return builder.solid

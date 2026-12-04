@@ -168,7 +168,10 @@ func shake(s: float) -> void:
 func hurt(amount: float, info: Dictionary = {}) -> void:
 	if dead or movement.dashing() and DamageTypes.canon(str(info.get("type", ""))) != "explosive":       # a dash outruns all but a blast
 		return
-	amount *= Game.take_scale() * Threat.here("damage") * (1.0 - natural_armor)
+	var let_through := Carrying.resist(gear, str(info.get("type", "")))      # worn gear's "resist" (a gas mask: no poison)
+	if let_through <= 0.0:
+		return
+	amount *= Game.take_scale() * Threat.here("damage", global_position) * (1.0 - natural_armor) * let_through
 	if armor > 0.0:                               # armour soaks its share of the hit (worn armour's "soak", else 0.6)
 		var soak: float = min(armor, amount * float(Carrying.armour(gear).get("soak", 0.6)))
 		armor -= soak

@@ -1,5 +1,8 @@
 {
  "sounds": {
+  "hiss": {"freq": 3000, "to": 2400, "dur": 1.4, "noise": 1.0, "decay": 0.7, "gain": 0.3},
+  "tick": {"freq": 2400, "to": 2400, "dur": 0.05, "wave": "square", "decay": 20, "gain": 0.2},
+  "whine": {"freq": 500, "to": 2600, "dur": 1.2, "wave": "saw", "decay": 0.3, "gain": 0.22, "lowpass": 0.6},
   "shot": {
    "freq": 520,
    "to": 90,

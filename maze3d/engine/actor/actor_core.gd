@@ -59,6 +59,7 @@ var wounds: ActorWounds           # armour by side, splitting, fearing light
 var moves: ActorMoves             # beam, latch, charge, burst
 var brood: ActorBrood             # what it makes and the doors it seals while it fights
 var cloak: ActorCloak
+var mending: ActorMending         # it mends, or gets up again ("regen", "rises")
 var afflictions: Afflictions      # burning, poisoned, stunned: added the first time it is
 # shared state the components read and write
 var surf := 0                     # 0 floor · 1 on a wall · 2 on the ceiling · 3 falling off · 4 on foot, heading for a wall
@@ -81,7 +82,7 @@ func setup(lv: Level, def: Dictionary, entry: Dictionary) -> void:
 	d = def
 	e = entry
 	tag = e.get("tag", "")
-	hp = d.get("hp", 30.0) * e.get("hp_mul", 1.0) * Threat.scale(lv.data, "hp")      # (tougher at a higher threat level)
+	hp = d.get("hp", 30.0) * e.get("hp_mul", 1.0) * Threat.actor_scale(lv, e)      # (tougher at a higher threat level)
 	max_hp = hp
 	fixed = d.get("behavior", "chaser") == "turret"
 	_body()
@@ -169,6 +170,8 @@ func _components() -> void:
 		brood = _add(ActorBrood.new())
 	if d.has("cloak"):
 		cloak = _add(ActorCloak.new())
+	if d.has("regen") or d.has("rises"):
+		mending = _add(ActorMending.new())
 
 
 func _add(c: Node) -> Node:
@@ -351,6 +354,8 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 	amount *= 1.0 - (wounds.armor(info) if wounds else d.get("armor", 0.0))     # by the side it is hit on, or plain
 	hp -= amount
 	Afflictions.on_hurt(self, info)
+	if mending:
+		mending.hurt(info)
 	if foes:
 		foes.hurt_by(info.get("by"))
 	var someone: bool = info.get("by") is Node and is_instance_valid(info.get("by"))   # not a trap, a fall, a cloud:
@@ -395,6 +400,8 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 
 
 func _die(info: Dictionary) -> void:
+	if mending and mending.rise(info):
+		return
 	if moves:
 		moves.on_death()
 	if brood:

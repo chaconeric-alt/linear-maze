@@ -192,6 +192,7 @@ func _register_effects() -> void:
 	effects.register("hurt", _fx_hurt)
 	effects.register("quake", _fx_quake)
 	effects.register("chance", _fx_chance)
+	effects.register("take", _fx_take)
 	effects.register("end", func(ef: Dictionary, _c: Dictionary) -> void: finish(ef))
 	effects.register("travel", func(ef: Dictionary, _c: Dictionary) -> void: travel_requested.emit(str(ef.get("level", "")), str(ef.get("arrive", ""))))
 	effects.register("pass_time", func(ef: Dictionary, _c: Dictionary) -> void: State.pass_days(int(ef.get("days", 1))))
@@ -224,6 +225,24 @@ func _fx_hurt(ef: Dictionary, _ctx: Dictionary) -> void:
 func _fx_quake(ef: Dictionary, _ctx: Dictionary) -> void:
 	if player:
 		player.shake(ef.get("strength", 0.5))
+
+
+## {"item": id, or a list of ids: the first of them in the pack}: one of it taken out of the pack, its worth with it (a
+## fuel cell fed to a turbine). Nothing happens without one.
+func _fx_take(ef: Dictionary, _ctx: Dictionary) -> void:
+	for id in (ef.get("item") if ef.get("item") is Array else [ef.get("item", "")]):
+		var n := int(haul.get(str(id), 0))
+		if n <= 0:
+			continue
+		if n == 1:
+			haul.erase(str(id))
+		else:
+			haul[str(id)] = n - 1
+		var d: Dictionary = LM.defs.get("items", {}).get(str(id), {})
+		if str(d.get("kind", "treasure")) == "treasure":
+			add_credits(-int(d.get("value", 10)))
+		changed.emit()
+		return
 
 
 ## {"p": 0.5, "do": [effects]}: sometimes

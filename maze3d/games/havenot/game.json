@@ -79,6 +79,7 @@
   "levels/perception.json",
   "levels/plant.json",
   "levels/switchboard.json",
+  "levels/trials.json",
   "levels/installation.json",
   "levels/asylum_1.json",
   "levels/asylum_2.json",
@@ -1822,6 +1823,7 @@
   "base": 0.1,
   "per_level": 0.05
  },
+ "codes": {"words": ["KESTREL", "BASILISK", "HALBERD", "CINDER", "MARROW", "LANTERN", "OSPREY", "GRANITE", "VESPER", "TALON", "FURNACE", "MERIDIAN"]},
  "systems": {
   "power": {"name": "Main power", "states": {
    "off": {"name": "OFF", "say": "Main power is down. Emergency lighting only.", "kind": "warn", "sound": "denied",

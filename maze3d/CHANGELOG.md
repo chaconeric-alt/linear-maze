@@ -10,6 +10,17 @@ What changed and when, newest first. The reference for how things are now is `SP
   - **Traps that spare a faction**: `ignore` takes a faction's name (`Factions.of`), so a place's own robots and soldiers walk through their own defenses.
   - **Actors that need a system**: an actor whose entry `needs` systems, or a station's robot (`robot_needs`), powers down for good when they go (`Actor.set_working`, `powered_down`): dormant where it stands or in its station, and nothing wakes it again. A station passes its `faction` to its robot.
   - **The Switchboard** (`switchboard`, `tools/levels/switchboard.py`, its own test): two sectors' defenses, a console, the purge sparing the base, the stand down, and all of it as it was after leaving and coming back. New baseline line.
+- **The Carbon House, step 2: hazards and hardy monsters** (the spec's build order, step 2; SPEC 3.3, 4.5, 4.10, 4.12, 5.17, 5.26, 7).
+  - **Threat by room**: a room's `threat` makes the monsters the level puts in it, and the damage the player takes standing in it, as that level says (`Threat.at`, `actor_scale`, `here(kind, pos)`).
+  - **Rubble**: a prop's `breaks` (only those kinds of hurt break it: rubble cleared by an explosion), and a blast reaches such a thing, or a wall charge, though its own body is in the ray's way (`open_to_blast`, `Level.los_to`).
+  - **Unstable drums**: a prop's `unstable` may go off on its own while the player is near (`PropFuse`, the level's `unstable` stream).
+  - **Wall charges and rigged doors**: the trap kind `charge` (`TrapCharge`): a panel on a wall, a proximity fuse, set off at once by a shot or a blast, dead while its defenses are off; with `door`, a door wired from one side. Sounds `hiss`, `tick`, `whine`.
+  - **The world's codes**: `{code:<name>}` in a terminal's words is a word and three digits drawn from the world's seed (`WorldCodes`; the game's `codes`).
+  - **Gear that resists**: worn gear's `resist`; the gas mask (`gas_mask`, a stand-in model until the kit's) takes no poison.
+  - **Mending**: an actor's `regen` (mends after so long unhurt, stopped by fire and blasts) and `rises` (the killing blow drops it, and it gets up again unless it was burned or blown up) (`ActorMending`).
+  - **The take effect**: one of an item out of the pack, and its worth.
+  - **First defs**: `ch_snorg` (regenerates) and `ch_alpha` (rises), on stand-in models until their own, and the `ch_alpha_cell` treasure. Lasers already took a `cycle`, so the Dark Hall needs nothing new.
+  - **The Trials** (`trials`, its own test): every one of these. New baseline line.
 
 ## 2026-12-03
 

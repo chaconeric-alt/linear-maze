@@ -1,0 +1,180 @@
+{
+ "id": "trials",
+ "name": "The Trials (the Carbon House's hazards)",
+ "kit": "omni",
+ "style": "corridor",
+ "intro": "Everything here is a trap, or a trick.",
+ "ambient_energy": 0.8,
+ "legend": {
+  "+": {
+   "door": "door_split"
+  }
+ },
+ "map": [
+  "##################",
+  "#........#.......#",
+  "#................#",
+  "#........#.......#",
+  "#........#.......#",
+  "##.#########.#####",
+  "#................#",
+  "##############+###",
+  "#############....#",
+  "#############....#",
+  "#############....#",
+  "##################"
+ ],
+ "rooms": [
+  {
+   "name": "The Hall",
+   "rect": [
+    1,
+    1,
+    8,
+    4
+   ],
+   "style": "bunker_hall"
+  },
+  {
+   "name": "The Hot Room",
+   "rect": [
+    10,
+    1,
+    7,
+    4
+   ],
+   "style": "bunker_ops",
+   "threat": 3
+  },
+  {
+   "name": "The Ready Room",
+   "rect": [
+    13,
+    8,
+    4,
+    3
+   ],
+   "style": "barracks"
+  }
+ ],
+ "things": [
+  {
+   "start": true,
+   "face": "e",
+   "at": [
+    1,
+    6
+   ]
+  },
+  {
+   "prop": "af_rubble",
+   "at": [
+    12,
+    5
+   ],
+   "hp": 25,
+   "blocks": true,
+   "breaks": "explosive",
+   "tag": "rubble"
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    12,
+    6
+   ],
+   "offset": [
+    0,
+    0,
+    -1.0
+   ],
+   "hp": 12,
+   "explode": {
+    "radius": 5.0,
+    "damage": 60
+   },
+   "tag": "drum_by_rubble"
+  },
+  {
+   "prop": "barrel",
+   "at": [
+    4,
+    6
+   ],
+   "hp": 12,
+   "explode": {
+    "radius": 4.5,
+    "damage": 40
+   },
+   "unstable": {
+    "near": 4.5,
+    "chance": 1.0,
+    "fuse": 1.5
+   },
+   "tag": "fizzer"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    8,
+    6
+   ],
+   "face": "s",
+   "near": 2.5,
+   "delay": 1.2,
+   "blast": 3.5,
+   "damage": 45,
+   "tag": "charge_near"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    6,
+    6
+   ],
+   "face": "s",
+   "tag": "charge_shot"
+  },
+  {
+   "trap": "charge",
+   "at": [
+    14,
+    7
+   ],
+   "face": "e",
+   "door": "n",
+   "damage": 60,
+   "blast": 5.5,
+   "tag": "rigged"
+  },
+  {
+   "prop": "terminal_desk",
+   "at": [
+    3,
+    2
+   ],
+   "face": "s",
+   "blocks": false,
+   "screen": "RADIO",
+   "tag": "radio",
+   "use": {
+    "type": "terminal",
+    "prompt": "Listen to the radio",
+    "title": "SIGNALS",
+    "text": "...all units, stand down, stand down, authentication {code:standdown}, repeat...",
+    "options": [
+     {
+      "label": "Enter {code:standdown}",
+      "result": "{code:standdown} ACCEPTED."
+     }
+    ]
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "text": "Survive the Trials."
+  }
+ ],
+ "triggers": []
+}

@@ -19,9 +19,11 @@ func register(reg: EffectRegistry) -> void:
 ## Something to read or work: the HUD's panel, with the block's text and options.
 func panel(u: Dictionary, ctx: Dictionary) -> bool:
 	var spec := u
-	if str(u.get("text", "")).contains("{sys:"):     # the level's systems' states, as they are now (LevelSystems.fill)
-		spec = u.duplicate()
-		spec["text"] = (ctx["prop"].level as Level).systems.fill(str(u["text"]))
+	if JSON.stringify(u).contains("{code:"):          # the world's codes (WorldCodes): the Stand Down code, and the like
+		spec = WorldCodes.fill(u)
+	if str(spec.get("text", "")).contains("{sys:"):  # the level's systems' states, as they are now (LevelSystems.fill)
+		spec = spec.duplicate()
+		spec["text"] = (ctx["prop"].level as Level).systems.fill(str(spec["text"]))
 	Game.hud.open_panel(ctx["prop"], spec)
 	return true
 

@@ -13,9 +13,9 @@ const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale",
 	"flee_below", "flee_text", "barks", "bark_color", "drops", "explode", "sounds", "blood", "clips", "walk_rate",
 	"footfall", "dormant_clip", "startle_time", "startle_text", "lounge", "climb", "aim", "screen", "gait", "bob", "swim",
 	"own_materials", "model_yaw", "model_y", "jelly", "touch", "equalizer", "dance", "trail", "talk", "faction",
-	"sides", "split", "fears_light", "makes", "cloak", "drain", "stolen_item", "seals_doors"]
+	"sides", "split", "fears_light", "makes", "cloak", "drain", "stolen_item", "seals_doors", "regen", "rises"]
 const ITEM := ["name", "kind", "value", "amount", "ammo", "color", "weapon", "model", "kit", "scale", "glow", "sound",
-	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier"]
+	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier", "resist"]
 const ITEM_ARMOR := ["points", "soak"]                            # worn armour (gear): SPEC.md 5.17
 const INSTALLATION := ["name", "text", "levels", "entrances"]
 const ENTRANCE := ["name", "level", "arrive"]
@@ -56,12 +56,13 @@ const THING_KINDS := {
 	"actor": ["actor", "still", "alert", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
 		"roam", "greet", "faction", "patrol", "keep_to"],
 	"prop": ["prop", "use", "hp", "loot", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
-		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip", "broken"],
+		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip", "broken",
+		"breaks", "unstable"],
 	"item": ["item", "y", "rest"],                     # and any item def key, to override it for this one
 	"rebuild": ["rebuild", "as"],
 	"trap": ["trap", "off", "phase", "ignore", "cycle", "heights", "damage", "axis", "period", "on", "color", "hear", "quiet",
 		"trip", "effects", "delay", "volleys", "interval", "cooldown", "height", "radius", "blast", "cloud", "time",
-		"hidden", "rearm", "model", "warn", "afflict", "pulse"],
+		"hidden", "rearm", "model", "warn", "afflict", "pulse", "near", "door"],
 	"belt": ["belt", "speed", "model", "off"],
 	"sign": ["sign", "size", "color", "y", "out", "width", "plain"],
 	"light": ["light", "y", "flicker", "shadows"],

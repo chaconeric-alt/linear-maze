@@ -31,6 +31,7 @@ pen             | --level=pen --selftest
 perception      | --level=perception --selftest
 plant           | --level=plant --selftest
 switchboard     | --level=switchboard --selftest
+trials          | --level=trials --selftest
 installation    | --level=installation --selftest
 gen_installation | --level=gen:installation --seed=5 --selftest
 asylum_1        | --level=asylum_1 --selftest

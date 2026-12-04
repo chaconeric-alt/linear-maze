@@ -1322,7 +1322,7 @@
     "hurt": [
      "THAT IS NOT AN ANSWER"
     ],
-    "kicker": "OFF DUTY \u00b7 RIDDLES ARE COMPLIMENTARY",
+    "kicker": "OFF DUTY · RIDDLES ARE COMPLIMENTARY",
     "prize": 25,
     "again": "Another riddle",
     "open": [
@@ -1922,7 +1922,7 @@
     "hurt": [
      "WE SHALL REMEMBER THAT"
     ],
-    "kicker": "OFF DUTY \u00b7 AN AUDIENCE",
+    "kicker": "OFF DUTY · AN AUDIENCE",
     "open": [
      "\"WE ARE NOT RECEIVING. WE ARE, HOWEVER, BORED. SPEAK.\""
     ],
@@ -4232,8 +4232,7 @@
      }
     ]
    }
-  }
-,
+  },
   "md_injector": {
    "name": "Injection Droid",
    "robot": true,
@@ -4328,8 +4327,7 @@
     ],
     "drill_label": "Show me a jab"
    }
-  }
-,
+  },
   "aw_node": {
    "name": "Security Scanning Node",
    "robot": true,
@@ -4414,6 +4412,153 @@
     "drill_label": "Show me a burst",
     "reach": 10
    }
+  },
+  "ch_snorg": {
+   "name": "Stripped Hunting Snorg",
+   "model": "actors/dancer_tripo.glb",
+   "own_materials": true,
+   "scale": 2.0,
+   "hp": 160,
+   "speed": 9.0,
+   "accel": 40,
+   "radius": 0.6,
+   "height": 1.4,
+   "eye": 1.1,
+   "sight": 30,
+   "hearing": 30,
+   "relentless": true,
+   "behavior": "chaser",
+   "blood": [
+    0.75,
+    0.08,
+    0.06
+   ],
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 16,
+     "range": 2.2,
+     "windup": 0.25,
+     "recover": 0.3,
+     "cooldown": 0.9,
+     "knock": 3.0,
+     "sound": "bite"
+    },
+    {
+     "type": "melee",
+     "damage": 8,
+     "range": 2.0,
+     "windup": 0.15,
+     "recover": 0.2,
+     "cooldown": 0.5,
+     "knock": 1.0,
+     "sound": "swing"
+    },
+    {
+     "type": "pounce",
+     "range": 7.0,
+     "min_range": 3.0,
+     "windup": 0.3,
+     "speed": 15,
+     "damage": 10,
+     "knock": 4.0,
+     "recover": 0.25,
+     "recover_miss": 0.6,
+     "cooldown": 4.0,
+     "sound": "growl",
+     "hit_sound": "bite"
+    }
+   ],
+   "regen": {
+    "rate": 12,
+    "after": 3,
+    "stop": 10,
+    "by": [
+     "fire",
+     "explosive"
+    ]
+   },
+   "sounds": {
+    "alert": "growl",
+    "die": "squish"
+   },
+   "faction": "monsters"
+  },
+  "ch_alpha": {
+   "name": "Alpha Soldier",
+   "robot": true,
+   "model": "actors/deadbot_tripo.glb",
+   "own_materials": true,
+   "scale": 2.0,
+   "hp": 180,
+   "armor": 0.35,
+   "speed": 3.8,
+   "accel": 8,
+   "mass": 5,
+   "radius": 0.5,
+   "height": 2.0,
+   "eye": 1.8,
+   "sight": 26,
+   "wake_sight": 4,
+   "hearing": 10,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    14
+   ],
+   "dormant_clip": "dormant",
+   "startle_time": 1.1,
+   "blood": [
+    0.6,
+    0.65,
+    0.3
+   ],
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "bolt",
+     "damage": 6,
+     "burst": 3,
+     "burst_gap": 0.12,
+     "windup": 0.5,
+     "recover": 0.4,
+     "cooldown": 2.2,
+     "range": 20,
+     "muzzle": 1.5,
+     "spread": 2.5,
+     "sound": "shot"
+    }
+   ],
+   "rises": {
+    "after": 3,
+    "health": 0.5,
+    "unless": [
+     "fire",
+     "explosive"
+    ],
+    "times": 1
+   },
+   "barks": [
+    "UNIT REPORTING",
+    "SECTOR UNSECURED",
+    "IDENTIFY"
+   ],
+   "bark_color": [
+    0.9,
+    0.7,
+    0.3
+   ],
+   "drops": [
+    {
+     "item": "ch_alpha_cell",
+     "chance": 1.0
+    }
+   ],
+   "sounds": {
+    "alert": "servo",
+    "die": "crash"
+   },
+   "faction": "robots"
   }
  }
 }

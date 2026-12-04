@@ -71,6 +71,11 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 		hp = e["hp"]
 		_hp0 = hp
 		add_to_group("breakable")
+		if e.has("unstable"):                        # it may go off on its own when the player is near (PropFuse)
+			var fz := PropFuse.new()
+			fz.name = "Fuse"
+			add_child(fz)
+			fz.setup(self)
 	if e.has("use"):
 		add_to_group("usable")
 	if e.get("hidden", false):                       # not there until a "show" effect on its tag
@@ -372,9 +377,14 @@ func set_screen(text: String) -> void:
 
 
 # ------------------------------------------------------------------ breaking it
-func hurt(amount: float, _info: Dictionary = {}) -> void:
-	if hp <= 0.0:
-		return
+## Rubble ("breaks"): a blast reaches it though its own bulk stands in the ray's way (Fx.explode).
+func open_to_blast() -> bool:
+	return e.has("breaks")
+
+
+func hurt(amount: float, info: Dictionary = {}) -> void:
+	if hp <= 0.0 or (e.has("breaks") and not ActorMending._of(str(info.get("type", "")), e["breaks"])):
+		return                                       # rubble: only the kinds of hurt in "breaks" (an explosion) touch it
 	hp -= amount
 	if hp > 0.0:
 		return

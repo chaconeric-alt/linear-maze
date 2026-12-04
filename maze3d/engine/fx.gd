@@ -117,7 +117,8 @@ static func explode(level: Node3D, pos: Vector3, radius: float, damage: float, c
 		var d := tp.distance_to(pos)
 		if d > radius:
 			continue
-		if not level.los(pos + Vector3(0, 0.2, 0), tp) and d > 1.5:
+		if not level.los(pos + Vector3(0, 0.2, 0), tp) and d > 1.5 \
+				and not (t.has_method("open_to_blast") and t.open_to_blast() and level.los_to(pos + Vector3(0, 0.2, 0), tp, t)):
 			continue
 		var info := {"type": str(how.get("kind", "blast")), "from": pos, "by": by}
 		if how.has("knock"):

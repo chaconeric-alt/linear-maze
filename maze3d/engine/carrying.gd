@@ -92,6 +92,17 @@ static func armour(gear: Array) -> Dictionary:
 	return {}
 
 
+## What worn gear lets through of a hurt of this kind: each worn piece's "resist" ({"poison": 0}: a gas mask), by the
+## kind's type (DamageTypes.taken), multiplied; 1 with none.
+static func resist(gear: Array, kind: String) -> float:
+	var f := 1.0
+	for g in Carrying.wearable(gear):
+		var r: Variant = LM.defs.get("items", {}).get(g, {}).get("resist")
+		if r is Dictionary:
+			f *= DamageTypes.taken(r, kind)
+	return f
+
+
 static func _sum(gear: Array, key: String) -> int:
 	var n := 0
 	for g in Carrying.wearable(gear):
