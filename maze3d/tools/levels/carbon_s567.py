@@ -9,8 +9,8 @@ OCHRE = (0.95, 0.75, 0.35)
 
 def officers(C):
     """Sector 5: the corridor of charges, the den and its pack, the Commander's rooms, Records and its Reader."""
-    C.sign('SECTOR 5 · OFFICERS AND RECORDS', (9, 8), 's', size=26, plain=True, color=OCHRE)
-    for (y, side) in ((2, 'w'), (3, 'e'), (4, 'w'), (5, 'e'), (6, 'w'), (7, 'e')):
+    C.sign('SECTOR 5 · OFFICERS AND RECORDS', (9, 8), 'e', size=26, plain=True, color=OCHRE)
+    for (y, side) in ((1, 'e'), (3, 'w'), (4, 'e'), (5, 'w'), (6, 'e'), (8, 'w')):    # (side: the way it faces)
         C.trap('charge', (9, y), face=side, needs={'def_5': 'active'}, ignore=[BASE], tag='officer_charge')
     for y in (3, 6):
         C.trap('shock', (9, y), damage=15, needs={'def_5': 'active'}, ignore=[BASE], pulse=True, tag='officer_shock')
@@ -51,8 +51,8 @@ def officers(C):
 
 def _records(C):
     """Records, its Red-Bellied Slorn, and the Data Vault behind its two charges."""
-    for (x, y) in ((11, 6), (13, 6), (11, 8), (13, 8)):
-        C.put('an_filing', (x, y), 'w' if x == 11 else 'e')
+    for (x, y) in ((11, 7), (11, 8), (12, 8), (13, 8)):
+        C.put('an_filing', (x, y), 'w' if x == 11 else 's')
     C.actor('ch_slorn_red', (12, 7), off_duty=True, provoke=True, tag='reader')
     for (at, face) in (((14, 5), 's'), ((14, 7), 'w')):      # their own circuit: armed whatever the console says
         C.trap('charge', at, face=face, ignore=[BASE], tag='vault_charge')
@@ -66,19 +66,19 @@ def _records(C):
 
 def operations(C):
     """Sector 6 above: the toxic store, the Robotics Bay, the shop, the Power Hall's turbine, breakers, air and valve."""
-    C.sign('SECTOR 6 · OPERATIONS', (35, 9), 's', size=26, plain=True, color=AMBER)
+    C.sign('SECTOR 6 · OPERATIONS', (35, 9), 'w', size=26, plain=True, color=AMBER)
     for (x, y) in ((37, 1), (39, 2), (40, 1)):
         C.put('barrel', (x, y), None)
         C.trap('spores', (x, y), radius=3.0, cloud=3.0, time=10.0, damage=6, cooldown=8.0, color=[0.5, 0.85, 0.3],
                ignore=[], tag='toxic_store')
-    C.cache('locker', (36, 3), 'w', 'Open the hazmat locker', 'A spare mask and two medical packs.',
+    C.cache('locker', (40, 3), 'e', 'Open the hazmat locker', 'A spare mask and two medical packs.',
             ['gas_mask', 'health', 'health'])
     C.actor('ch_cricket', (38, 3))
     C.actor('ch_cricket', (40, 3))
     C.actor('ch_slorn', (39, 2), tag='slorn_upper')
     # Robotics: two Heavy Arachnos in their cradles, rebuilt every two to four days until the coupling is pulled
     for (x, y) in ((37, 5), (41, 5)):
-        C.cradle('rb_station_plodder', 'ch_arachno_heavy', (x, y), 'n', tag='robotics',
+        C.cradle('rb_station_plodder', 'ch_arachno_heavy', (x, y), 's', tag='robotics',
                  restock=dict(every=[2, 4], off='ch_bay_off'))
     C.base('custodian', (39, 7), patrol=dict(route=[[38, 6], [40, 6], [40, 7], [38, 7]], pause=2.0), tag='robotics_custodian')
     C.put('fabricator', (39, 8), 's', use=panel('Look at the Repair Bay', 'REPAIR BAY',
@@ -139,11 +139,11 @@ def control(C):
     for y in (8, 9):
         C.trap('laser', (26, y), damage=20, ignore=[BASE], pulse=True, needs={'def_7': 'active'}, tag='inner_laser')
     C.base('aw_node', (26, 8), tag='inner_node')
-    C.cradle('rb_station_plodder', 'ch_arachno_heavy', (27, 7), 's', tag='inner_arachno')
+    C.cradle('rb_station_plodder', 'ch_arachno_heavy', (29, 7), 'w', tag='inner_arachno')
     for x in (21, 22, 27, 28):
         for y in (5, 6):
-            C.put('server_rack', (x, y), 'n', blocks=True)
-    C.put('gr_screens_3', (24, 4), 'n')
+            C.put('server_rack', (x, y), None, face='n', blocks=True)
+    C.put('gr_screens_3', (26, 4), 'n')
     C.cradle('rb_station_plodder', 'ch_hsd', (24, 6), 's', tag='drone')
     for (x, y, loot) in ((23, 5, ['ch_lockbox_key']), (25, 7, ['gauss', 'shells']), (20, 7, ['health']), (29, 4, [])):
         C.put('dead_scavenger', (x, y), None, use=dict(type='cache', prompt='Search the intruder', text='Somebody who '

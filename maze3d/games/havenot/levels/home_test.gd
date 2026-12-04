@@ -166,12 +166,39 @@ func _vault_and_lift() -> void:
 	var dest := hm.destinations()
 	say(dest["built"].size() >= 3 and dest["wild"].size() >= 3, "the lift has somewhere to go (%d on record, %d unsurveyed)" % [dest["built"].size(), dest["wild"].size()])
 	_lift_threat(hm)
+	await _lift_targets(hm)
 	Debug.carry_anything = false                     # the game's own limits, for the armoury
 	var cfg := _outfit()
 	say(cfg["weapons"] == ["handgun", "scattergun"] and cfg["armor"] == 50.0 and cfg["ammo"]["shells"] > 0,
 		"leaving by the lift takes what was brought home, as far as two hands hold it: %s, armour %d, %s" % [cfg["weapons"], cfg["armor"], cfg["ammo"]])
 	await _loadout()
 	Debug.carry_anything = true
+
+
+## Every place on record takes the lift to a level that is there, by its way in (the first, where it asks which): the
+## lift's start is caught here instead of made. An installation with its own level's id went round for ever (4 Dec).
+func _lift_targets(hm: Home) -> void:
+	var sig: Signal = Game.hud.start_requested
+	var was := sig.get_connections()
+	for c in was:
+		sig.disconnect(c["callable"])
+	var got: Array = []
+	var catch := func(t: String) -> void: got.append(t)
+	sig.connect(catch)
+	var sortie := Profile.sortie
+	var built: Array = hm.destinations()["built"]
+	for p in built:
+		hm.lift.go(str(p[1]))
+		if Game.hud.in_panel():                      # more than one way in: it asks which
+			await Game.interaction.choose(0)
+		await frames(1)
+	sig.disconnect(catch)
+	for c in was:
+		sig.connect(c["callable"], c["flags"])
+	Profile.sortie = sortie
+	var there: bool = got.all(func(t: String) -> bool: return LM.levels.has(Installations.split(t)[0]))
+	say(got.size() == built.size() and there and got.has("carbon_house"),
+		"  every place on record takes the lift to a level that is there (%d of %d; the Carbon House among them)" % [got.size(), built.size()])
 
 
 ## The lift's unsurveyed places at a threat level (Threat): the highest the world has opened, or one chosen below it;

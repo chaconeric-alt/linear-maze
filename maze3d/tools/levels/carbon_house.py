@@ -10,7 +10,7 @@ cleared flag: Threat 2 opens. What is in each sector is in carbon_s12.py, carbon
 """
 import levelkit as lk
 import carbon_plan as P
-from carbon_kit import House, KICK, BASE
+from carbon_kit import House, KICK, BASE, META
 import carbon_s12
 import carbon_s34
 import carbon_s567
@@ -97,5 +97,11 @@ def build():
 
 if __name__ == '__main__':
     C = build()
-    print(lk.write(level(C)))
+    L = level(C)
+    hung = lk.unhung(L, META)                         # a panel or a sign with no wall behind it hangs in the air
+    for (what, cell, side) in hung:
+        print('NO WALL behind %s at %s (its %s side)' % (what, cell, side))
+    if hung:
+        raise SystemExit('not written: put those against a wall')
+    print(lk.write(L))
     print('\n'.join(lk.rows(C.g)))

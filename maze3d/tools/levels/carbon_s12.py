@@ -14,7 +14,7 @@ def garrison(C):
                   'for three hundred years.')], close=True)]
     C.put('shutter_blast', (25, 38), 's', along=2.0, tag='exit', use=panel('Leave the Carbon House', 'The way out',
           'The outer blast door, hanging off one hinge. Daylight, and the long walk home.', leave, kicker=KICK))
-    C.sign('THE CARBON HOUSE\nGARRISON 7 · SECTOR 1', (25, 37), 'n', size=34, plain=True)
+    C.sign('THE CARBON HOUSE\nGARRISON 7 · SECTOR 1', (27, 38), 'n', size=34, plain=True)
     # the Muster Hall: daylight, the looted dead, the placard that points at a wall of concrete
     C.sign('CENTRAL COMMAND →', (25, 29), 's', size=40, color=RED)
     for (x, y) in ((25, 29), (26, 29)):
@@ -97,7 +97,7 @@ def _east(C):
     C.put('lectern', (39, 29), None, use=read('Read the officer\'s last note', 'DUTY LOG, LAST ENTRY',
           'They are in the walls. I can hear them eating. Sealed myself in. The safe key stays with me. If you are '
           'reading this you are not the relief.', KICK))
-    C.put('typewriter_desk', (42, 29), 'n')
+    C.put('typewriter_desk', (42, 28), 'n')
     safe = [opt("Open it with the Duty Officer's key", [fx('drop', items=['ch_scrip', 'ch_scrip', 'ch_garrison_pass', 'chips']),
                 msg('The safe swings open.', 'good')], carrying='ch_safe_key', once=True,
                 result='Scrip in wrappers, a Garrison Pass, a few chips. The Duty Officer\'s life savings.')]
@@ -114,19 +114,19 @@ def _east(C):
             ['ch_pay_envelope'] * 8)
     # the Ready Room, its door rigged from the corridor side; the masks on the wall inside
     C.trap('charge', (33, 34), face='e', door='n', damage=60, blast=5.5, delay=0.3, tag='ready_rig', off='ready_disarmed')
-    C.put('aw_port', (34, 33), 'n', use=panel('Look at the wiring', 'THE READY ROOM DOOR',
+    C.put('aw_port', (34, 33), 's', use=panel('Look at the wiring', 'THE READY ROOM DOOR',
           'Wires taped down the door frame to a blinking box at the hinge. Whoever left this meant it for whoever '
           'came next.', [opt('Disarm it', [flag('ready_disarmed')], skill={'mechanics': 1},
                              result='Two wires cut, in the right order. The light stops blinking.', once=True)]))
     C.cache('lt_shelf_bk', (33, 37), 's', 'Take the masks', 'Two gas masks on their hooks, and a medical pack.',
             ['gas_mask', 'gas_mask', 'health', 'shells'])
     C.put('lectern', (37, 36), None)
-    C.put('projection_screen', (37, 35), 'n')
-    C.cache('lt_box_bk', (40, 35), 'n', 'Look in the Lost Property bin', 'LOST PROPERTY. CLAIM WITHIN 30 DAYS.',
+    C.put('projection_screen', (36, 35), 'n')
+    C.cache('lt_box_bk', (41, 35), 'n', 'Look in the Lost Property bin', 'LOST PROPERTY. CLAIM WITHIN 30 DAYS.',
             ['chips', 'circuit', 'ch_cigar_case', 'ch_watch'])
     C.cache('lt_shelf_bk', (44, 37), 's', 'Search the Q-Store', 'Rations, a field radio, and a pack nobody signed out.',
             ['backpack', 'health', 'health', 'shells', 'cells', 'ch_radio_kit'])
-    C.sign('QUARTERMASTER\nKEY HOLDER ONLY', (44, 34), 's', size=30, plain=True)
+    C.sign('QUARTERMASTER\nKEY HOLDER ONLY', (43, 33), 'n', size=30, plain=True)
 
 
 def quarters(C):

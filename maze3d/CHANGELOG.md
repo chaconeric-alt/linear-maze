@@ -4,6 +4,9 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-12-04
 
+- **Fixes from Eric's first walk round the Carbon House.**
+  - **The lift went round for ever** taking the player to the House: its installation has the same id as its level, and `HomeLift.go` asked again whether the level was an installation. Choosing a place (`go`) and leaving for a level (`leave`) are now separate. The home test now takes the lift (caught, not made) to every place on record.
+  - **A wiring panel hung in the air** (the Ready Room's, in front of the Motor Pool's doorway), and so did seventeen more signs, wall charges and wall pieces put against a gap. Moved onto walls; the Arachnos' cradles turned to stand with their backs to a wall. `levelkit.unhung(level, meta)` lists every sign, wall charge and wall-mounted model with no rock behind it, and `carbon_house.py` will not write the level while there are any.
 - **The Carbon House, the level** (the spec's build order, steps 3 and 5 in part; SPEC 3.6a, 4.10, 5.x panels, 7, 9). Playable from end to end on stand-in models; the code-built monsters and the House's own furniture come next.
   - **The level** (`carbon_house`, `tools/levels/carbon_house.py` with `carbon_plan.py`, `carbon_kit.py` and the sectors in `carbon_s12.py`, `carbon_s34.py`, `carbon_s567.py`): seven sectors on one storey and the Lower Plant and Slorn Garden below Sector 6; rooms banded Threat 1 to 4; the sector defenses, lockdown, power, air, security and the Garden's steam; the two consoles in Security Control (taking the first sets the place's cleared flag: Threat 2 opens), the Armory's requisition, the turbine and the breaker wall, the radio's Stand Down code, the Vault. The installation `carbon_house`, first on the game's menu.
   - **The kit `carbon`**, in the game's kits: the War Bunker's, Bunker's, Clinic's and Executive kit's models in its burned materials (`reskins`, `LM.load_kit`), its styles by sector.

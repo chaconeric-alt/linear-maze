@@ -10,7 +10,7 @@ TAKEN = 'ch_security_taken'                       # the level's "cleared" flag: 
 
 def command(C):
     """Sector 4: the Ward and its two droids, the Theatre and the Surgeon, the Morgue, the Pharmacy, the Egress lever."""
-    C.sign('SECTOR 4 · CENTRAL COMMAND', (18, 16), 'w', size=28, plain=True)
+    C.sign('SECTOR 4 · CENTRAL COMMAND', (18, 16), 'n', size=28, plain=True)
     for (x, y) in ((18, 18), (21, 18), (18, 21), (21, 21)):
         C.put('md_bed', (x, y), 'n' if y == 18 else 's')
     C.base('ch_alpha_brawler', (18, 19), tag='ward_sleeper')
@@ -53,7 +53,7 @@ def command(C):
           'A red lever behind a glass flap: EMERGENCY EGRESS. Pulling it opens the double doors at the bottom of the '
           'stairs, into the Garrison.', [opt('Pull it', [flag('ch_egress_open'), msg('Far below, double doors clank '
                                              'open.', 'good')], once=True)], kicker=KICK))
-    C.sign('NO ENTRY\nSTAFF EGRESS ONLY', (23, 30), 'n', size=30, plain=True, color=RED)
+    C.sign('NO ENTRY\nSTAFF EGRESS ONLY', (22, 30), 's', size=30, plain=True, color=RED)
     _security(C)
 
 
@@ -64,7 +64,7 @@ def _security(C):
                off=TAKEN, tag='gas_vent')
     C.base('aw_node', (19, 12), tag='gas_node')
     C.put('barrel', (19, 15), None, hp=12, explode=dict(radius=4.5, damage=60), unstable=dict(near=3.0, chance=0.08, fuse=1.5))
-    C.sign('DANGER\nACTIVE DEFENSES', (19, 16), 'w', size=26, plain=True, color=RED)
+    C.sign('DANGER\nACTIVE DEFENSES', (19, 15), 'w', size=26, plain=True, color=RED)
     for (x, y) in ((22, 12), (25, 14), (27, 12)):
         C.base('ch_alpha', (x, y), tag='console_guard')
     C.base('turret', (24, 13), tag='console_turret')
@@ -87,12 +87,12 @@ def _security(C):
           'LOCKDOWN: {sys:lockdown}\n\nARACHNO 1, 2: STANDBY, SECTOR 3\nARACHNO 3, 4: STANDBY, SECTOR 6\n'
           'ARACHNO 5: STANDBY, SECTOR 7\nHEAVY SECURITY DRONE: STANDBY, SECTOR 7\nALPHA COMPLEMENT: 7 OF 412 RESPONDING',
           code, kicker=KICK))
-    C.sign('SECURITY CONTROL', (24, 14), 's', size=30, plain=True)
+    C.sign('SECURITY CONTROL', (24, 14), 'n', size=30, plain=True)
 
 
 def armory(C):
     """Sector 3: the checkpoint's two talkers, the approach of beams and charges, the Armory, its back door."""
-    C.sign('SECTOR 3 · ARMORY', (35, 16), 'w', size=28, plain=True, color=RED)
+    C.sign('SECTOR 3 · ARMORY', (35, 16), 'n', size=28, plain=True, color=RED)
     talk = dict(open=['Two four-legged gun robots unfold from their cradles. "Identification, citizen?" says one. The '
                       'other: "It\'s a spy. Look at it."'], reach=6,
                 options=[dict(label='"Inventory inspection." (show the officer\'s card)', carrying='ch_keycard_officer',
@@ -101,21 +101,21 @@ def armory(C):
                          dict(label='"Just passing through."', effects=[fx('anger', tag='checkpoint')],
                               result='"That is what spies say."')])
     for (x, y) in ((35, 14), (38, 14)):
-        C.cradle('rb_station_plodder', 'ch_arachno', (x, y), 'n', tag='checkpoint')
+        C.cradle('rb_station_plodder', 'ch_arachno', (x, y), 's', tag='checkpoint')
     C.base('aw_node', (37, 16), tag='checkpoint_node')
-    C.put('signals_desk', (36, 15), 's', use=panel('Speak to the robots', 'CHECKPOINT', talk['open'][0], [
+    C.put('signals_desk', (36, 14), 'n', use=panel('Speak to the robots', 'CHECKPOINT', talk['open'][0], [
           opt(o['label'], o['effects'], o['result'], **({'carrying': o['carrying']} if 'carrying' in o else {}))
           for o in talk['options']], kicker=KICK))
     # the approach: two razor beams across it, three charges down each side; the requisition terminal at its end
     for x in (41, 45):
         C.trap('laser', (x, 16), damage=60, hidden=True, rearm=3.0, ignore=[BASE], needs={'def_3': 'active'},
                pulse={'damage': 60}, tag='razor')
-    for x, side in ((40, 'n'), (43, 's'), (46, 'n'), (42, 'n'), (44, 'n'), (47, 's')):
+    for x, side in ((39, 'n'), (40, 's'), (42, 'n'), (43, 's'), (45, 'n'), (46, 's')):    # (side: the way it faces)
         C.trap('charge', (x, 16), face=side, needs={'def_3': 'active'}, ignore=[BASE], tag='approach_charge')
     req = [opt('Requisition: open the Armory', [flag('ch_armory_open'), msg('The Armory door rolls up.', 'good')],
                carrying='ch_keycard_officer', needs={'def_3': 'off'}, once=True,
                result='REQUISITION APPROVED. PLEASE SIGN FOR ALL ITEMS.')]
-    C.put('aw_requisition', (40, 16), 's', tag='requisition', use=panel('Use the requisition terminal', 'ARMORY REQUISITION',
+    C.put('aw_requisition', (41, 16), 's', tag='requisition', use=panel('Use the requisition terminal', 'ARMORY REQUISITION',
           'INSERT OFFICER CARD. ACTIVE DEFENSES MUST BE OFF.\nSECTOR 3: {sys:def_3}', req, kicker=KICK))
     # the Armory: what the window shows
     C.put('lt_shelf_ht', (35, 18), 'n', holds=['find:weapon', 'sharkha', 'shells'], tag='armory_rack')

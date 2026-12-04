@@ -78,15 +78,21 @@ func go(id: String) -> void:
 	if Installations.has(id):
 		var ways := Installations.entrances(id)
 		if ways.size() <= 1:
-			go(Installations.start_of(id))
+			leave(Installations.start_of(id))
 			return
 		var opts: Array = []
 		for i in ways.size():
-			opts.append({"label": str(ways[i].get("name", "")), "do": go.bind(Installations.start_of(id, i))})
+			opts.append({"label": str(ways[i].get("name", "")), "do": leave.bind(Installations.start_of(id, i))})
 		opts.append({"label": home.word("lift_back"), "do": open})
 		home.panel(home.word("lift_kicker"), Installations.name_of(id), home.word("lift_which_way"), opts)
 		return
+	leave(id)
+
+
+## Take the lift to a level ("<level>" or "<level>@<way in>"). Never asks again whether it is an installation: one may
+## have the same id as its level (the Carbon House), and asking again went round for ever.
+func leave(target: String) -> void:
 	Profile.sortie = true
 	if Game.hud.in_panel():
 		Game.hud.close_panel()
-	Game.hud.start_requested.emit(id)
+	Game.hud.start_requested.emit(target)

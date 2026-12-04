@@ -139,6 +139,26 @@ class Legend(dict):
         return ch
 
 
+def unhung(level, meta):
+    """What would hang in the air: every sign, wall charge and wall-mounted model ("mount": "wall") whose wall, the
+    cell behind it as it faces, is not solid rock (an opening, a door, a window). A list of (what, cell, side)."""
+    maps = {0: level['map']}
+    for f in level.get('floors', []):
+        maps[f['level']] = f['map']
+    step = {'n': (0, -1), 's': (0, 1), 'e': (1, 0), 'w': (-1, 0)}
+    out = []
+    for t in level.get('things', []):
+        what = 'sign' if 'sign' in t else 'charge' if t.get('trap') == 'charge' else t.get('prop')
+        if 'face' not in t or what is None or (what not in ('sign', 'charge') and meta.get(what, {}).get('mount') != 'wall'):
+            continue
+        wall = FACE[t['face']]                       # the side opposite the way it faces
+        x, y = t['at']
+        dx, dy = step[wall]
+        if maps[t.get('level', 0)][y + dy][x + dx] != '#':
+            out.append((what, (x, y), wall))
+    return out
+
+
 def write(level, ensure_ascii=True):
     """Write the level to games/havenot/levels/<id>.json; returns the path."""
     out = os.path.join(GAME, 'levels', level['id'] + '.json')
