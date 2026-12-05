@@ -96,6 +96,9 @@ static func zone_sides(lv: Level, p: Vector2i, pf: int) -> Array:
 static func cell_color(lv: Level, p: Vector2i, pf: int, accent: Color) -> Color:
 	var col := Color(0.55, 0.62, 0.66, 0.8)
 	var lc := lv.cell(p.x, p.y, pf)
+	var tr := lv.trim_color(lc["room"])              # a room with a trim: its floor drawn in that colour, faintly
+	if tr.a > 0.0:
+		col = Color(col.lerp(tr, 0.45), 0.85)
 	if lc["window"] != "":
 		col = Color(0.4, 0.85, 1.0, 0.9)
 	elif not lc["ramp"].is_empty():

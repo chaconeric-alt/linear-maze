@@ -8,7 +8,7 @@ class_name MainKeys
 static func define() -> void:
 	var keys := {"move_forward": [KEY_W, KEY_UP], "move_back": [KEY_S, KEY_DOWN], "move_left": [KEY_A], "move_right": [KEY_D],
 		"jump": [KEY_SPACE], "dash": [KEY_SHIFT], "use": [KEY_E], "flashlight": [KEY_F], "map": [KEY_TAB],
-		"image_prompt": [KEY_P]}
+		"image_prompt": [KEY_P], "inventory": [KEY_I]}
 	for a in keys:
 		if not InputMap.has_action(a):
 			InputMap.add_action(a)

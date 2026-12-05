@@ -49,7 +49,8 @@ ROOMS = [
      [('sigil', 2, 2, {'size': 3.4})]),
     ('camp', [('af_tent', 0, 1, 'w', {}), ('af_bedroll', 2, 1, None, {}), ('af_bedroll', 2, 3, None, {}), ('af_fire_barrel', 1, 2, None, {}),
               ('af_junk', 3, 0, None, {})], [], [('scorch', 1, 2, {'size': 1.7, 'strength': 0.7})]),
-    ('renovation', [('af_scaffold', 1, 0, 'n', {}), ('af_barrier', 2, 3, None, {}), ('af_sheeting', 2, 2, 'e', {}), ('crate', 0, 4, None, {})], [], []),
+    ('renovation', [('af_scaffold', 1, 0, 'n', {}), ('af_barrier', 2, 3, None, {}), ('af_sheeting', 2, 2, 'e', {}), ('crate', 0, 4, None, {}),
+                    ('af_rubble_heap', 3, 1, None, {'face': 'e'})], [], []),
     ('glorphed', [('cu_poster_glorph', 0, 0, 'n', {}), ('cu_poster_glorph', 2, 0, 'n', {}), ('af_rubble', 1, 2, None, {})], [], []),
 ]
 

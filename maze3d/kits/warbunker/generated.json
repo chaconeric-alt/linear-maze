@@ -64,6 +64,29 @@
    ],
    "type": "prop"
   },
+  "aw_lever": {
+   "blocks": false,
+   "model": "models/aw_lever.glb",
+   "mount": "wall",
+   "name": "Emergency Release",
+   "parts": {
+    "lever": {
+     "rot_axis": [
+      1,
+      0,
+      0
+     ],
+     "rot_deg": 140
+    }
+   },
+   "solid": [
+    0.6,
+    0.9,
+    0.3
+   ],
+   "time": 0.5,
+   "type": "prop"
+  },
   "aw_light": {
    "light": {
     "at": [

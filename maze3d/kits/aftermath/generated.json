@@ -107,6 +107,16 @@
    ],
    "type": "prop"
   },
+  "af_rubble_heap": {
+   "model": "models/af_rubble_heap.glb",
+   "name": "Collapsed Doorway",
+   "solid": [
+    3.9,
+    2.6,
+    1.6
+   ],
+   "type": "prop"
+  },
   "af_sapling": {
    "model": "models/af_sapling.glb",
    "name": "Sapling",

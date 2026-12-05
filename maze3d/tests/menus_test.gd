@@ -19,12 +19,14 @@ func run() -> void:
 	var many: Array = []
 	for i in OPTIONS:
 		many.append({"label": "Option %d" % (i + 1), "do": func(): pass})
-	for what in ["title", "pause", "end", "panel"]:
+	for what in ["title", "pause", "inventory", "end", "panel"]:
 		match what:
 			"title":
 				hud.show_title()
 			"pause":
 				hud.show_pause()
+			"inventory":
+				hud.show_inventory()
 			"end":
 				hud.show_end({"title": "Out", "text": "How it went."})
 			"panel":

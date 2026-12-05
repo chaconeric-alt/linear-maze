@@ -18,6 +18,7 @@ func run() -> void:
 	await _full_pack()
 	await _hands_full()
 	await _gear()
+	await _keyring()
 	Debug.carry_anything = true
 	State.data["run"] = run_was
 	pl.arms.weapons = weapons_was
@@ -68,6 +69,45 @@ func _gear() -> void:
 	var after := Carrying.capacity(pl.gear)
 	say(not is_instance_valid(n) and pl.gear.has(g) and after == before + int(LM.defs["items"][g]["capacity"]) and Carrying.readout(pl.gear).contains("/%d" % after),
 		"gear (%s) is worn, and the pack holds more: %d -> %d, the HUD says \"%s\"" % [_name(g), before, after, Carrying.readout(pl.gear).strip_edges().trim_prefix("·").strip_edges()])
+
+
+## A key or pass (a "quest" item) found goes on the keyring and stays there: it is not in the pack, takes no room,
+## counts as carried for a panel's `carrying`, is listed on the inventory screen, and is still there after coming home
+## (banking an empty haul). The keyring is put back as it was.
+func _keyring() -> void:
+	var q := _item("quest")
+	if q == "":
+		say(true, "this game has no keys or passes")
+		return
+	var ring_was: Array = Profile.keyring().duplicate()
+	Profile.keyring().erase(q)
+	Game.haul.clear()
+	var n := _drop(q)
+	await frames(40)
+	var record: Dictionary = Profile.record()       # (the character's own dictionary: put back in place after banking)
+	var record_was: Dictionary = record.duplicate(true)
+	Profile.bank(0, [], 0.0, {})                      # home with nothing in the pack: the keyring is the world's, not the trip's
+	record.merge(record_was, true)
+	Game.hud.show_inventory()
+	await frames(2)
+	var listed := _shows(Game.hud.menu_fit(), _name(q))
+	Game.hud.begin_play()
+	say(not is_instance_valid(n) and Profile.keyring().has(q) and Game.haul.is_empty() and Carrying.carries(pl, q) and listed,
+		"a key or pass (%s) goes on the keyring, not the pack; it counts as carried, the inventory screen (I) lists it, and it is kept after coming home" % _name(q))
+	Profile.keyring().clear()
+	Profile.keyring().append_array(ring_was)
+
+
+func _shows(fit: HudFit, words: String) -> bool:
+	if fit == null:
+		return false
+	var todo: Array = [fit]
+	while not todo.is_empty():
+		var c: Node = todo.pop_back()
+		if c is Label and (c as Label).text.contains(words):
+			return true
+		todo.append_array(c.get_children())
+	return false
 
 
 ## The first item of that kind (with that key above 0).

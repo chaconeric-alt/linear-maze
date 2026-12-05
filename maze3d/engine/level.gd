@@ -121,6 +121,10 @@ func build(level_data: Dictionary, memory: Dictionary = {}) -> void:
 			way_home[k] = true
 	_way_marks = LevelWayHome.mark(self, homes)
 	builder.build_shell()
+	var trim := Node3D.new()                       # rooms' coloured bands (a room's "trim": LevelTrim)
+	trim.name = "Trim"
+	add_child(trim)
+	LevelTrim.new(ld).build(trim)
 	builder.build_collision()
 	nav_graph = builder.build_nav()
 	nav = nav_graph.astar
@@ -150,6 +154,11 @@ func build(level_data: Dictionary, memory: Dictionary = {}) -> void:
 
 
 # ------------------------------------------------------------------ the map (LevelData)
+## The colour of a room's trim (its "trim" "color"), or a clear colour when it has none: the map tints its cells.
+func trim_color(room: String) -> Color:
+	return LevelBuilder.tint_of(ld.trim_of(room).get("color"))
+
+
 func cell(x: int, y: int, f := 0) -> Dictionary:
 	return ld.cell(x, y, f)
 

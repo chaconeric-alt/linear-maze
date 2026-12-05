@@ -226,7 +226,7 @@ static func blank() -> Dictionary:
 
 
 static func blank_home() -> Dictionary:
-	return {"credits": 0, "weapons": [], "armor": 0, "gear": [], "salvage": {}, "trophies": [], "owned": {}, "decor": [], "robot": false}
+	return {"credits": 0, "weapons": [], "armor": 0, "gear": [], "salvage": {}, "trophies": [], "owned": {}, "decor": [], "robot": false, "keyring": []}
 
 
 static func blank_run() -> Dictionary:

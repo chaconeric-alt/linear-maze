@@ -110,13 +110,14 @@ static func _sum(gear: Array, key: String) -> int:
 	return n
 
 
-## The player has that item with them: worn, in hand (a weapon's item, by its "weapon"), or in the pack (the run's
-## haul). What a panel option's `carrying` gate asks (OptionGates).
+## The player has that item with them: worn, in hand (a weapon's item, by its "weapon"), in the pack (the run's
+## haul), or on the keyring (a key or pass found, Profile.keyring). What a panel option's `carrying` gate asks.
 static func carries(pl: Player, item_id: String) -> bool:
 	if pl == null or not is_instance_valid(pl):
 		return false
 	var d: Dictionary = LM.defs.get("items", {}).get(item_id, {})
-	return pl.gear.has(item_id) or int(Game.haul.get(item_id, 0)) > 0 or (d.has("weapon") and pl.weapons.has(d["weapon"]))
+	return pl.gear.has(item_id) or int(Game.haul.get(item_id, 0)) > 0 or (d.has("weapon") and pl.weapons.has(d["weapon"])) \
+		or Profile.keyring().has(item_id)          # a key or pass, kept on the keyring from the day it was found
 
 
 ## "A cutting torch or a plasma saw": the items' names, as a player reads them.

@@ -124,6 +124,7 @@ func _on_body(b: Node) -> void:
 				return
 			Game.say("%s  +%d" % [name, d.get("amount", 10)], "loot")
 		"quest":                                     # something the story wants: it sets its "flag", and says what it is
+			Profile.add_to_keyring(str(d.get("item", "")))      # ... and stays on the keyring for good
 			Game.say(d.get("text", name), "key")
 		"key":
 			Game.give_key(d.get("color", "red"))

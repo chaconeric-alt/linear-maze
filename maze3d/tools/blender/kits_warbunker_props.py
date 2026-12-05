@@ -170,6 +170,27 @@ def light(m, z=2.75):
                0.016, mat=mat, seg=6)
 
 
+def lever():
+    """The emergency release (the Carbon House's Staff Egress, 5 Dec): a red lever on a hub, standing up out of a
+    hazard-striped plate on the wall, a red lamp over it and a stencil under it. The lever is a part of its own,
+    turning on its hub: pulled, it swings out and down (meta "parts")."""
+    m = Mesh('aw_lever')
+    z = 1.35                                                                       # the hub, at shoulder height
+    slab(m, 0.56, 0.84, 0.08, (0, 0, z), c=0.05, mat='aw_steel2')
+    hazard(m, 0.5, 0.09, (0, -0.082, z - 0.35))
+    art(m, 'stencil', 0.3, 0.075, at=(0, -0.082, z - 0.22))
+    m.ball(0.035, at=(0.2, -0.1, z + 0.33), mat='aw_glow_r', seg=8)
+    m.cyl(0.075, 0.07, at=(0, -0.115, z), rot=(0, 90, 0), mat='aw_rust', seg=12)     # the hub, across the lever
+    for s in (-1, 1):
+        m.box((0.03, 0.06, 0.16), at=(s * 0.06, -0.11, z), mat='aw_steel')         # its cheeks
+    g = Mesh('lever')
+    g.box((0.045, 0.045, 0.36), at=(0, -0.115, z + 0.18), mat='aw_steel', bevel=0.01)
+    g.box((0.17, 0.065, 0.065), at=(0, -0.115, z + 0.39), mat='aw_cable_r', bevel=0.02)   # the grip
+    return dict(objects=[m.to_object(), g.to_object(origin=(0, -0.115, z))],
+                meta=dict(type='prop', name='Emergency Release', mount='wall', solid=(0.6, 0.9, 0.3), blocks=False,
+                          time=0.5, parts={'lever': dict(rot_axis=(1, 0, 0), rot_deg=140)}))
+
+
 def _mounted(name, title, draw, **more):
     def make():
         m = Mesh(name)
@@ -180,4 +201,5 @@ def _mounted(name, title, draw, **more):
 
 PROPS = {'aw_scanner': _mounted('aw_scanner', 'Wall Scanner', scanner), 'aw_crt': _mounted('aw_crt', 'CRT Wall Screen', crt),
          'aw_port': _mounted('aw_port', 'Access Port', port), 'aw_security': _mounted('aw_security', 'Security Station', security),
+         'aw_lever': lever,
          'aw_message': _mounted('aw_message', 'Message Terminal', message), 'aw_light': _mounted('aw_light', 'Bunker Light', light, light=LAMP((0.1, -0.62, 2.45), (0.55, 1.0, 0.95), 1.2, 7.0))}

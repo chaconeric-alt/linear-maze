@@ -148,7 +148,7 @@ def control(C):
     for (x, y, loot) in ((23, 5, ['ch_lockbox_key']), (25, 7, ['gauss', 'shells']), (20, 7, ['health']), (29, 4, [])):
         C.put('dead_scavenger', (x, y), None, use=dict(type='cache', prompt='Search the intruder', text='Somebody who '
               'woke it. The wounds are wide and black.', loot=[dict(item=i) for i in loot]))
-    C.put('af_rubble', (21, 3), None, hp=25, blocks=True, breaks='explosive', tag='signals_rubble')
+    C.put('af_rubble_heap', (21, 3), None, face='s', hp=25, blocks=True, breaks='explosive', tag='signals_rubble')
     radio = [opt('Listen to the loop', [flag('ch_code_heard')], when='ch_signal_on', unless='ch_stood_down',
                  result='"...all units, Carbon House, stand down, stand down. Authentication {code:standdown}. '
                         'Repeat..."'),

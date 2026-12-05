@@ -85,7 +85,7 @@ def _east(C):
     for (x, y) in ((33, 31), (36, 31), (32, 30)):
         C.put('barrel', (x, y), None, hp=12, explode=dict(radius=4.5, damage=60), unstable=dict(near=3.0, chance=0.06, fuse=1.5))
     C.put('barrel', (37, 29), None, hp=12, explode=dict(radius=5.0, damage=60), offset=[1.2, 0, 0], tag='drum_by_bolthole')
-    C.put('af_rubble', (38, 29), None, hp=25, blocks=True, breaks='explosive', tag='bolthole_rubble')
+    C.put('af_rubble_heap', (38, 29), None, face='e', hp=25, blocks=True, breaks='explosive', tag='bolthole_rubble')
     C.cache('lt_box_bk', (37, 31), 'e', 'Open the tool chest', 'Spanners fused into one lump. Under them, salvage.',
             ['circuit', 'fuel_cell'])
     C.put('nest', (32, 31), None, tag='hole_motor', **CRICKET_HOLE)

@@ -354,6 +354,14 @@ func show_pause() -> void:
 	_screens.pause()
 
 
+## What the player carries (HudScreens.inventory): the game waits while it is up.
+func show_inventory() -> void:
+	_state = "inventory"
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_screens.inventory()
+
+
 func _on_end(info: Dictionary) -> void:
 	await get_tree().create_timer(1.4 if info.get("dead", false) else 0.6, true).timeout
 	show_end(info)
@@ -386,8 +394,11 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 			elif ev.is_action("map"):
 				_map.set_big(not _map.big)
 				used = true
-		"pause":
-			if ev.keycode == KEY_ESCAPE:
+			elif ev.is_action("inventory"):
+				show_inventory()
+				used = true
+		"pause", "inventory":
+			if ev.keycode == KEY_ESCAPE or (_state == "inventory" and ev.is_action("inventory")):
 				begin_play()
 				used = true
 		"panel":

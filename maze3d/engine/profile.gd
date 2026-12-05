@@ -10,6 +10,7 @@ extends Node
 ##   trophies  item ids for the trophy case, in the order they were found
 ##   owned     catalogue model -> how many bought;  decor: what has been put down, and where
 ##   robot     the robot in the robot room has been repaired
+##   keyring   the keys and passes found (items of kind "quest"): kept for good, never sold, never lost (Carrying.carries)
 
 var d: Dictionary:
 	get:
@@ -31,6 +32,20 @@ func keep_in_memory() -> void:
 
 func save() -> void:
 	State.save()
+
+
+## The keys and passes found, in the order they were found (an old world has none yet).
+func keyring() -> Array:
+	if not d.get("keyring") is Array:
+		d["keyring"] = []
+	return d["keyring"]
+
+
+## A key or pass found (a "quest" item picked up): on the keyring from now on, whatever happens on the way home. The
+## Carbon House's officer's card and keys were lost on the way home before (Eric's playtesters, 5 Dec).
+func add_to_keyring(id: String) -> void:
+	if id != "" and not keyring().has(id):
+		keyring().append(id)
 
 
 func count(id: String) -> int:

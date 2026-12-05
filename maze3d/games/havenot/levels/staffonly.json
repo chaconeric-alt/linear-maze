@@ -8956,9 +8956,16 @@
    ]
   },
   {
-   "actor": "ch_slorn",
+   "actor": "ch_larva",
    "at": [
     65,
+    85
+   ]
+  },
+  {
+   "actor": "ch_slorn",
+   "at": [
+    64,
     85
    ]
   },
@@ -8986,8 +8993,8 @@
   {
    "actor": "custodian",
    "at": [
-    35,
-    25
+    34,
+    30
    ]
   },
   {
@@ -9029,18 +9036,18 @@
   {
    "target": "spot",
    "at": [
-    38,
-    55
+    31,
+    60
    ],
-   "face": "w"
+   "face": "e"
   },
   {
    "actor": "emitter",
    "at": [
-    35,
-    55
+    34,
+    60
    ],
-   "face": "e"
+   "face": "w"
   },
   {
    "actor": "grease_monkey",
@@ -9052,8 +9059,8 @@
   {
    "actor": "heavy",
    "at": [
-    35,
-    25
+    34,
+    30
    ]
   },
   {
@@ -9093,13 +9100,6 @@
     13
    ],
    "face": "e"
-  },
-  {
-   "actor": "ch_larva",
-   "at": [
-    64,
-    85
-   ]
   },
   {
    "actor": "doomdash",
@@ -10642,6 +10642,15 @@
    "blocks": false
   },
   {
+   "prop": "af_rubble_heap",
+   "at": [
+    29,
+    119
+   ],
+   "blocks": true,
+   "face": "e"
+  },
+  {
    "sign": "ROBOTS STILL RENOVATING",
    "face": "n",
    "color": [
@@ -11706,7 +11715,7 @@
    "blocks": false
   },
   {
-   "prop": "aw_light",
+   "prop": "aw_lever",
    "at": [
     6,
     136
@@ -11714,7 +11723,7 @@
    "face": "s"
   },
   {
-   "prop": "aw_message",
+   "prop": "aw_light",
    "at": [
     23,
     136
@@ -11722,7 +11731,7 @@
    "face": "s"
   },
   {
-   "prop": "aw_port",
+   "prop": "aw_message",
    "at": [
     8,
     136
@@ -11730,9 +11739,17 @@
    "face": "s"
   },
   {
-   "prop": "aw_requisition",
+   "prop": "aw_port",
    "at": [
     25,
+    136
+   ],
+   "face": "s"
+  },
+  {
+   "prop": "aw_requisition",
+   "at": [
+    10,
     136
    ],
    "face": "s",
@@ -11746,7 +11763,7 @@
   {
    "prop": "aw_scanner",
    "at": [
-    10,
+    27,
     136
    ],
    "face": "s"
@@ -11754,7 +11771,7 @@
   {
    "prop": "aw_security",
    "at": [
-    27,
+    12,
     136
    ],
    "face": "s"

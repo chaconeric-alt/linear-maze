@@ -14,6 +14,7 @@ from carbon_kit import House, KICK, BASE, META
 import carbon_s12
 import carbon_s34
 import carbon_s567
+import carbon_sectors
 
 STARTS = {1: 'active', 2: 'active', 3: 'active', 4: 'off', 5: 'off', 6: 'off', 7: 'active'}
 NAMES = {1: 'Sector 1 defenses', 2: 'Sector 2 defenses', 3: 'Sector 3 defenses', 4: 'Sector 4 defenses',
@@ -92,6 +93,7 @@ def build():
     carbon_s567.operations(C)
     carbon_s567.garden(C)
     carbon_s567.control(C)
+    carbon_sectors.mark(C)                            # last: the boundary signs keep off walls already hung
     return C
 
 

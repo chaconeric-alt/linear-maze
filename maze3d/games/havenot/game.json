@@ -471,6 +471,9 @@
  },
  "carrying": {"slots": 2, "pack": 12},
  "words": {
+  "carry_title": "WHAT YOU CARRY", "carry_button": "What you carry   (I)", "carry_hand": "IN HAND", "carry_worn": "WORN",
+  "carry_pack": "PACK", "carry_keys": "KEYS AND PASSES", "carry_card": "%s key card (this place)", "carry_back": "Back   (I or Esc)",
+  "carry_note": "Treasure is sold when you get home, and trophies go to the case; weapons go to the rack, gear to the store. Keys and passes stay on your keyring for good.",
   "too_much": "Too much to carry: %s. Your pack is full.",
   "stowed": "%s: your hands are full, so it goes in the pack.",
   "worn": "%s: you put it on.",

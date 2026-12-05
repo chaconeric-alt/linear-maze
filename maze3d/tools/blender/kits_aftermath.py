@@ -64,6 +64,28 @@ def rubble():
     return G.P(m, 'Rubble', (1.3, 0.9, 1.1))
 
 
+def rubble_heap():
+    """A doorway filled to the lintel: the ceiling over it came down in slabs, the lintel on top of them, rebar and
+    chunks heaped up either side, wall to wall. Nothing gets past it but a blast (the Carbon House's blocked ways:
+    Eric's playtesters, 5 Dec, walked round the small heap of rubble into the Armory)."""
+    m = Mesh('af_rubble_heap')
+    slabs = ((0, 0.1, 3.6, 2.2, 25, 0, 0, 1.0), (-0.9, -0.35, 2.0, 1.6, -30, 10, 15, 0.8), (1.0, 0.3, 1.8, 1.4, 35, -12, -10, 0.9),
+             (-1.2, 0.4, 1.4, 1.2, 40, 20, -25, 0.7), (1.3, -0.4, 1.3, 1.1, -38, -15, 20, 0.6))
+    for (x, y, w, h, rx, ry, rz, z) in slabs:
+        m.box((w, 0.22, h), at=(x, y, z), rot=(rx, ry, rz), mat='af_concrete', bevel=0.03)
+    m.box((3.9, 0.32, 0.34), at=(0, 0.25, 2.12), rot=(25, 8, 0), mat='af_concrete', bevel=0.03)                     # the lintel, on the slab
+    for k in range(6):
+        x = -1.6 + k * 0.64
+        m.tube([(x, 0.0, 1.2 + 0.2 * (k % 2)), (x + 0.25 * math.sin(k * 2.3), -0.5 - 0.1 * k % 0.3, 1.9 + 0.15 * (k % 3))],
+               0.02, mat='af_rebar', seg=5)
+    for k in range(22):
+        a = k * 0.83
+        x = -1.85 + (k * 0.47) % 3.7
+        m.box((0.32, 0.28, 0.22), at=(x, 0.75 * math.sin(a), 0.11 + 0.35 * ((k * 7) % 4)), rot=(k * 23, k * 11, k * 41),
+              mat='af_concrete')
+    return G.P(m, 'Collapsed Doorway', (3.9, 2.6, 1.6))
+
+
 # ---------------------------------------------------------------- overgrown
 def vines():
     """Creepers down a wall: stems from the top of the wall, leaves along them, thicker near the foot."""
@@ -259,7 +281,7 @@ def offering():
     return MARK(m, 'Offerings', light=dict(G.LAMP((0, 0, 0.3), 0.35, 3.5, WARM), pulse=0.3))
 
 
-PROPS = {'af_rubble': rubble,
+PROPS = {'af_rubble': rubble, 'af_rubble_heap': rubble_heap,
          'af_vines': vines, 'af_weeds': weeds, 'af_sapling': sapling,
          'af_tent': tent, 'af_bedroll': bedroll, 'af_fire_barrel': fire_barrel, 'af_junk': junk,
          'af_scaffold': scaffold, 'af_barrier': barrier, 'af_sheeting': sheeting,

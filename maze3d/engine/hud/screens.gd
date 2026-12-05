@@ -196,6 +196,7 @@ func pause() -> void:
 	overlay.visible = true
 	box.add_child(style.label("PAUSED", 56, style.accent))
 	box.add_child(style.button("Resume", hud.begin_play, true))
+	box.add_child(style.button(str(LM.game.get("words", {}).get("carry_button", "What you carry   (I)")), hud.show_inventory))
 	var sv := style.button("Save", func(): pass)
 	sv.pressed.connect(func():
 		hud.save_requested.emit()
@@ -206,6 +207,52 @@ func pause() -> void:
 	box.add_child(style.button("Quit (saves first)", func():
 		hud.get_tree().root.propagate_notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)      # Main saves, as when the window is closed
 		hud.get_tree().quit()))
+
+
+## What the player carries (I, or from the pause screen; Eric's playtesters, 5 Dec, could not find it): in hand, worn,
+## in the pack, the keys and passes on the keyring and this place's key cards, each with what becomes of it at home.
+func inventory() -> void:
+	clear()
+	overlay.color = Color(0, 0, 0, 0.8)
+	overlay.visible = true
+	var pl: Player = Game.player
+	var w: Dictionary = LM.game.get("words", {})
+	box.add_child(style.label(str(w.get("carry_title", "WHAT YOU CARRY")), 44, style.accent))
+	var hand: Array = []
+	for wid in pl.weapons:
+		var wd := LM.get_def("weapons", wid)
+		var am: Variant = wd.get("ammo")
+		hand.append(str(wd.get("name", wid)) + ("" if am == null else "   %d %s" % [int(pl.ammo.get(am, 0)), am]))
+	_carry_part(str(w.get("carry_hand", "IN HAND")), hand)
+	_carry_part(str(w.get("carry_worn", "WORN")), pl.gear.map(func(id: Variant) -> String: return _item_name(str(id))))
+	var pack: Array = []
+	for id in Game.haul:
+		var it := LM.get_def("items", str(id))
+		var worth := int(it.get("value", 0)) * int(Game.haul[id])
+		pack.append("%s%s%s" % [_item_name(str(id)), "  ×%d" % int(Game.haul[id]) if int(Game.haul[id]) > 1 else "",
+			("   %d cr" % worth if worth > 0 else "") + ("   trophy" if it.get("trophy", false) else "")])
+	var room := "   %d / %d" % [Carrying.used(), Carrying.capacity(pl.gear)] if Carrying.limited() else ""
+	_carry_part(str(w.get("carry_pack", "PACK")) + room, pack)
+	var keys: Array = Profile.keyring().map(func(id: Variant) -> String: return _item_name(str(id)))
+	for k in Game.keys:
+		keys.append(str(w.get("carry_card", "%s key card (this place)")) % str(k).capitalize())
+	_carry_part(str(w.get("carry_keys", "KEYS AND PASSES")), keys)
+	var note := style.label(str(w.get("carry_note", "Treasure is sold when you get home and trophies go to the case; "
+		+ "weapons go to the rack, gear to the store. Keys and passes stay on your keyring for good.")), 16, Color(0.75, 0.8, 0.8))
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(note)
+	box.add_child(style.button(str(w.get("carry_back", "Back   (I or Esc)")), hud.begin_play, true))
+
+
+func _carry_part(head: String, lines: Array) -> void:
+	box.add_child(style.label(head, 20, style.accent))
+	var t := style.label("\n".join(lines) if not lines.is_empty() else "—", 18, Color.WHITE)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(t)
+
+
+func _item_name(id: String) -> String:
+	return str(LM.get_def("items", id).get("name", id))
 
 
 ## The end of a level: dead, or out with the level's own title and text; the stats; home, the last save (dead), again,

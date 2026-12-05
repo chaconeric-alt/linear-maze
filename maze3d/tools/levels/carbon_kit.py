@@ -5,6 +5,7 @@ doc claude/carbon-house-spec.md (4 Dec).
 import levelkit as lk
 from asylum_kit import msg, flag, fx, opt, panel, read          # the same panel and effect shapes as the Asylum's
 import carbon_plan as P
+from carbon_sectors import dress
 
 META = lk.models('hightech', 'robots', 'loot', 'fittings', 'bunker', 'warbunker', 'clinic', 'executive', 'drowned',
                  'aftermath', 'grand', 'curios', 'anomalous', 'arms')
@@ -32,6 +33,7 @@ class House:
             lk.carve(self.g, x, y, w, h)
             r = lk.room(name, x, y, w, h, style, threat=threat)
             r['lights'] = lk.lights_for(x, y, w, h, None, 3 if sec != 7 else 2)
+            dress(r, sec)                             # the sector's colour: its bands and its lamps
             self.rooms.append(r)
             self.sector[name] = sec
         for (x, y) in P.OPEN:
@@ -41,6 +43,7 @@ class House:
         lk.carve(self.g1, x, y, w, h)
         r = lk.room(name, x, y, w, h, style, threat=threat)
         r['lights'] = lk.lights_for(x, y, w, h, None, 3)
+        dress(r, 6)                                   # under Sector 6, and part of it
         self.rooms1.append(r)
 
     def names(self, *sectors):

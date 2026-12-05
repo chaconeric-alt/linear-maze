@@ -26,6 +26,7 @@ var f_min := 0
 var f_max := 0
 var tags: Dictionary = {}        # tag -> Array of Vector2i
 var rooms: Array = []
+var _trims: Dictionary = {}       # room name -> its "trim" (trim_of)
 var start_cell := Vector2i.ZERO
 var start_level := 0
 var start_yaw := 0.0
@@ -320,6 +321,17 @@ func pick(list: Variant) -> String:
 
 
 ## A room can have a ceiling of its own over its style's: "ceiling": [tile, ...] (a glass ceiling, SPEC 6.4).
+## A room's "trim" (its coloured bands, LevelTrim): {} if it has none. Looked up by name once (the map asks for every
+## cell it draws, every frame).
+func trim_of(room: String) -> Dictionary:
+	if _trims.is_empty():
+		_trims[""] = {}
+		for rm in rooms:
+			if rm.get("trim") is Dictionary and not _trims.has(rm.get("name", "")):
+				_trims[rm.get("name", "")] = rm["trim"]
+	return _trims.get(room, {})
+
+
 func ceiling_for(st: Dictionary, room: String) -> Variant:
 	for rm in rooms:
 		if rm.get("name", "") == room and rm.has("ceiling"):

@@ -48,11 +48,13 @@ def command(C):
     C.cache('md_dispenser', (30, 18), 'n', 'Open the dispenser', 'Medical packs, and vials of amber preservative.',
             ['health', 'health', 'ch_serum', 'ch_serum'])
     C.cache('md_dispenser', (32, 21), 's', 'Open the dispenser', 'More of the same.', ['health', 'health', 'ch_serum'])
-    # the Staff Egress: its lever on this side; the door down at the bottom opens only from here
-    C.put('trap_plate', (23, 26), None, tag='egress_lever', use=panel('Pull the release', 'STAFF EGRESS RELEASE',
-          'A red lever behind a glass flap: EMERGENCY EGRESS. Pulling it opens the double doors at the bottom of the '
-          'stairs, into the Garrison.', [opt('Pull it', [flag('ch_egress_open'), msg('Far below, double doors clank '
-                                             'open.', 'good')], once=True)], kicker=KICK))
+    # the Staff Egress: its lever on the wall, on this side; the door down at the bottom opens only from here (a
+    # lever, not the floor plate it was: Eric's playtesters, 5 Dec, read the words and looked for one on the wall)
+    C.put('aw_lever', (23, 26), 'e', tag='egress_lever', use=panel('Pull the release', 'STAFF EGRESS RELEASE',
+          'A red lever on the wall under a dead lamp: EMERGENCY EGRESS. Pulling it opens the double doors at the '
+          'bottom of the stairs, into the Garrison.', [opt('Pull it', [flag('ch_egress_open'), msg('The lever '
+                                             'clanks down. Far below, double doors clank open.', 'good')],
+                                             once=True, call='open_up')], kicker=KICK))
     C.sign('NO ENTRY\nSTAFF EGRESS ONLY', (22, 30), 's', size=30, plain=True, color=RED)
     _security(C)
 
@@ -127,7 +129,8 @@ def armory(C):
     C.put('lt_shelf_bk', (41, 18), 'e', holds=['find:armor', 'cells'], tag='armory_suit')
     C.put('aw_light', (38, 19), None)
     # the back door: the split crate in the Ordnance Store against the Armory's cracked wall
-    C.put('af_rubble', (42, 19), None, hp=25, blocks=True, breaks='explosive', tag='armory_rubble')
+    C.put('af_rubble_heap', (42, 19), None, face='e', hp=25, blocks=True, breaks='explosive', tag='armory_rubble')   # wall to wall: a
+    # heap the player could walk round was a way into the Armory without the requisition (Eric's playtesters, 5 Dec)
     C.put('aw_crates', (43, 19), None, hp=10, explode=dict(radius=6.0, damage=90), tag='split_crate',
           use=read('Look at the split crate', 'ORDNANCE', 'A crate of old shells, split along one side and weeping '
                    'something oily. It is up against a cracked wall.', KICK))
