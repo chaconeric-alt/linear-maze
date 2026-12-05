@@ -15,10 +15,11 @@ def command(C):
         C.put('md_bed', (x, y), 'n' if y == 18 else 's')
     C.base('ch_alpha_brawler', (18, 19), tag='ward_sleeper')
     C.base('ch_alpha', (21, 20), tag='ward_sleeper')
-    for (x, y) in ((18, 21), (21, 18)):
-        C.put('dead_scavenger', (x, y), None, use=dict(type='cache', prompt='Pull its fuel cell',
-              text='An Alpha Soldier strapped to its bed, the straps burned through, still dead.',
-              loot=[dict(item='ch_alpha_cell')]))
+    for (x, y) in ((18, 21), (21, 18)):            # on their beds (the Fallen Alpha Soldier; the mattress is 0.9 m up)
+        C.lay_on('aw_fallen_alpha', (x, y), 'md_bed', 'n' if y == 18 else 's', 0.91,
+                 use=dict(type='cache', prompt='Pull its fuel cell',
+                          text='An Alpha Soldier strapped to its bed, the straps burned through, still dead.',
+                          loot=[dict(item='ch_alpha_cell')]))
     C.put('md_regen', (20, 18), 'n')
     C.put('md_regen', (19, 21), 's')
     for (x, y) in ((19, 19), (20, 20)):

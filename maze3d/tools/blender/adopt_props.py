@@ -19,6 +19,10 @@ PROPS = [
         meta={'screen': {'at': [0, 1.36, 0.8], 'size': [0.55, 0.42], 'tilt': 20}})),
     ('hightech', 'terminal_wall_b', 'terminal_tall.glb',  'Tall Wall Terminal', dict(height=2.1, yaw=-90, tris=12000, tex=1024, wall=True,
         meta={'screen': {'at': [0.02, 1.53, 0.6], 'size': [0.3, 0.28], 'tilt': 10}})),
+    # a dead Alpha Soldier on its back (Tripo, 5 Dec; Eric's replacement for the sitting dead scavenger in the Carbon
+    # House's alcoves, where its fuel cell is pulled): 1.9 m long like a standing one, its feet to the front (-Y);
+    # delivered at 19,400 triangles and 2K maps, kept to 6,000 and 1K: five lie in one room
+    ('warbunker', 'aw_fallen_alpha', 'Fallen_Alpha_Soldier.glb', 'Fallen Alpha Soldier', dict(fit=(1.4, 1.9, 0.6), tris=6000, tex=1024)),
 ]
 
 if __name__ == '__main__':

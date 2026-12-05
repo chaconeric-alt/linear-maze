@@ -2639,12 +2639,13 @@
    "blocks": true
   },
   {
-   "prop": "dead_scavenger",
+   "prop": "aw_fallen_alpha",
    "at": [
     22,
     31
    ],
    "blocks": false,
+   "face": "e",
    "use": {
     "type": "cache",
     "prompt": "Search the dead soldier",
@@ -2657,12 +2658,13 @@
    }
   },
   {
-   "prop": "dead_scavenger",
+   "prop": "aw_fallen_alpha",
    "at": [
     28,
     33
    ],
    "blocks": false,
+   "face": "n",
    "use": {
     "type": "cache",
     "prompt": "Search the dead soldier",
@@ -2671,12 +2673,13 @@
    }
   },
   {
-   "prop": "dead_scavenger",
+   "prop": "aw_fallen_alpha",
    "at": [
     24,
     34
    ],
    "blocks": false,
+   "face": "w",
    "use": {
     "type": "cache",
     "prompt": "Search the dead soldier",
@@ -4457,12 +4460,13 @@
    }
   },
   {
-   "prop": "dead_scavenger",
+   "prop": "aw_fallen_alpha",
    "at": [
     1,
     13
    ],
    "blocks": false,
+   "face": "s",
    "tag": "cell_body",
    "use": {
     "type": "cache",
@@ -4476,12 +4480,13 @@
    }
   },
   {
-   "prop": "dead_scavenger",
+   "prop": "aw_fallen_alpha",
    "at": [
     4,
     13
    ],
    "blocks": false,
+   "face": "e",
    "tag": "cell_body",
    "use": {
     "type": "cache",
@@ -4495,12 +4500,13 @@
    }
   },
   {
-   "prop": "dead_scavenger",
+   "prop": "aw_fallen_alpha",
    "at": [
     2,
     18
    ],
    "blocks": false,
+   "face": "s",
    "tag": "cell_body",
    "use": {
     "type": "cache",
@@ -4514,12 +4520,13 @@
    }
   },
   {
-   "prop": "dead_scavenger",
+   "prop": "aw_fallen_alpha",
    "at": [
     6,
     18
    ],
    "blocks": false,
+   "face": "w",
    "tag": "cell_body",
    "use": {
     "type": "cache",
@@ -4533,12 +4540,13 @@
    }
   },
   {
-   "prop": "dead_scavenger",
+   "prop": "aw_fallen_alpha",
    "at": [
     6,
     13
    ],
    "blocks": false,
+   "face": "s",
    "tag": "cell_body",
    "use": {
     "type": "cache",
@@ -5045,12 +5053,18 @@
    }
   },
   {
-   "prop": "dead_scavenger",
+   "prop": "aw_fallen_alpha",
    "at": [
     18,
     21
    ],
    "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0.91,
+    0.6
+   ],
    "use": {
     "type": "cache",
     "prompt": "Pull its fuel cell",
@@ -5063,12 +5077,18 @@
    }
   },
   {
-   "prop": "dead_scavenger",
+   "prop": "aw_fallen_alpha",
    "at": [
     21,
     18
    ],
    "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0.91,
+    -0.6
+   ],
    "use": {
     "type": "cache",
     "prompt": "Pull its fuel cell",

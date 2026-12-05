@@ -7,6 +7,9 @@ extends RefCounted
 ## nearest with a clear shot within its range and stays there firing; one hurt lately that cannot shoot back goes to the
 ## nearest out of its target's sight; any other goes to the place nearest its target (under the balcony, at the foot of
 ## the lift) and waits there, facing it.
+## Straight at it only when the walk there is clear too, not just the sight (a body or a desk between: ActorSteer, Eric
+## 5 Dec), and not while it is going round after getting stuck; along a route it goes on past a point it can walk
+## beyond straight, so it is not drawn into the middle of every cell, where furniture stands.
 ## One whose level entry has "keep_to" (a tag of cells: the Artilect Asylum's guardian on its transfer lanes) never
 ## leaves those cells: hunting somebody off them, it goes to the cell of them nearest its target and waits there, and
 ## does not charge at them (ActorAttacks asks off_lanes).
@@ -68,7 +71,8 @@ func want(dt: float, pl: Node3D, flat: Vector3, dist: float) -> Vector3:
 		return Vector3.ZERO if _deck_ahead(flat, pl) else flat.normalized()
 	# Close, in a clear line and on its level: straight at them. Above or below them (a balcony over their head), or
 	# behind a railing or glass, straight at them is nowhere: it takes the route down (or up) like anything out of sight.
-	if clear and dist < 7.0 and absf(pl.global_position.y - a.global_position.y) < ActorLocomotion.LEVEL_GAP:
+	if clear and dist < 7.0 and absf(pl.global_position.y - a.global_position.y) < ActorLocomotion.LEVEL_GAP \
+			and not mv.steer.detouring() and mv.steer.walk_clear(pl.global_position):
 		return flat.normalized() if dist > d.get("radius", 0.5) + 0.9 else Vector3.ZERO
 	mv.path_t -= dt
 	if mv.path_t <= 0.0:
@@ -77,6 +81,7 @@ func want(dt: float, pl: Node3D, flat: Vector3, dist: float) -> Vector3:
 		_cut_off = mv.path.size() < 2
 		if not _cut_off:
 			_t = 0.0                                 # cut off again later: it looks round afresh
+			mv.path = _shorten(mv.path)
 	if mv.path.size() > 1:
 		return _along(mv.path)
 	return _no_route(dt, pl, flat)
@@ -147,6 +152,21 @@ func _deck_ahead(flat: Vector3, pl: Node3D) -> bool:
 	var ahead: Vector3 = a.global_position + flat.normalized() * (d.get("radius", 0.5) + 0.8)
 	var theirs: float = a.level.floor_y(pl.global_position + Vector3(0, 0.2, 0))
 	return a.level.floor_y(Vector3(ahead.x, theirs + 0.2, ahead.z)) > theirs - 0.5
+
+
+## A route straightened where it can be: while the point after next is on the same floor and walking straight to it
+## is clear, the next one is dropped (at most two), so it goes past a cell's middle instead of through it.
+func _shorten(route: PackedVector3Array) -> PackedVector3Array:
+	var st: ActorSteer = a.move.steer
+	for i in 2:
+		if route.size() < 3 or absf(route[2].y - route[1].y) > 0.5 or absf(route[2].y - a.global_position.y) > 0.8:
+			break
+		st.clear_cache()
+		if not st.walk_clear(route[2], 0.0):
+			break
+		route.remove_at(1)
+	st.clear_cache()
+	return route
 
 
 ## The way along a route: to its next point, dropping those it has reached.

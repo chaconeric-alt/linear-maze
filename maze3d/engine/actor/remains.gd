@@ -171,7 +171,7 @@ func leave(info: Dictionary) -> void:
 		if a.rng.randf() < dr.get("chance", 1.0):
 			var p := Pickup.new()
 			a.level.add_child(p)
-			p.global_position = Vector3(pos.x + a.rng.randf_range(-0.4, 0.4), a.level.floor_y(pos) + 1.0, pos.z + a.rng.randf_range(-0.4, 0.4))      # on whatever floor it died on
+			p.global_position = _drop_spot(pos)
 			p.setup(a.level, dr, a.level.kit_id)
 			a.level.spawner.keep(p)
 	Game.run_effects(a.e.get("on_death"), {"at": a.global_position})    # where it fell: a spawn or cloud "here" is there
@@ -183,6 +183,40 @@ func leave(info: Dictionary) -> void:
 	Events.emit("actor.died", {"key": a.level.key_of(a), "kind": str(LM.defs["actors"].find_key(d)), "robot": a.is_robot(), "by": killer, "how": str(info.get("type", ""))})
 	if info.get("type", "") == "blast" and d.get("gib", true):
 		Fx.sparks(a.level, a.eye(), LM.col(d.get("blood"), Color(1, 0.5, 0.2)), 30, 8.0, 0.8, 0.12)
+
+
+## Where a drop hovers: within 0.4 m of where it fell, 1 m over the floor, ramp or balcony under it, on whatever floor
+## it died on. Not over the walking graph's height for the cell: one dying at a ramp's edge left its drop in the air
+## beside the ramp, 4 m over the floor there (gen:rooms:basilica, 5 Dec); and not under a ramp. Not in a wall or a piece of furniture, where
+## it cannot be reached (a monster dying against a machine): then where its body was, which stood clear of them; and
+## if that was over furniture too (a flyer over a desk), over the furniture's top.
+func _drop_spot(pos: Vector3) -> Vector3:
+	var off := Vector3(a.rng.randf_range(-0.4, 0.4), 0, a.rng.randf_range(-0.4, 0.4))
+	for at: Vector3 in [pos + off, pos]:
+		var y := _floor_under(at, false)
+		if not is_nan(y):
+			return Vector3(at.x, y + 1.0, at.z)
+	var top := _floor_under(pos, true)
+	return Vector3(pos.x, (a.level.floor_y(pos) if is_nan(top) else top) + 1.0, pos.z)
+
+
+## How high the floor, ramp or balcony straight under `at` is (from half a metre over it), or NAN where `at` is inside
+## a wall or a piece of furniture, there is nothing under it, or (unless `furniture`) what is under it is furniture. In
+## a ramp's cell it is the ramp, from over its top end: under the ramp (where a small monster can go) is out of reach.
+func _floor_under(at: Vector3, furniture: bool) -> float:
+	var from := at.y + 0.5
+	var ramp: Dictionary = a.level.cell_at(at).get("ramp", {})
+	if not ramp.is_empty():
+		from = maxf(from, a.level.floor_of(at) * a.level.H + float(ramp.get("to", 0)) + 0.5)
+	var q := PhysicsRayQueryParameters3D.create(Vector3(at.x, from, at.z), at - Vector3(0, 30.0, 0), 1, [a.get_rid()])
+	q.hit_from_inside = true
+	var hit := a.get_world_3d().direct_space_state.intersect_ray(q)
+	if hit.is_empty() or (hit["normal"] as Vector3).y < 0.6:
+		return NAN
+	var c: Object = hit["collider"]
+	if not furniture and (c is Prop or (c is Node and (c as Node).get_parent() is Prop)):
+		return NAN
+	return (hit["position"] as Vector3).y
 
 
 ## Done falling, and its death pose has been laid on the floor (for the self-test).

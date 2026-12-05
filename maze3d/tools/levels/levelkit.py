@@ -21,10 +21,14 @@ def load(*parts):
 
 
 def models(*kits):
-    """The models of these kits (their generated.json), later kits winning: id -> meta (solid, mount, ...)."""
+    """The models of these kits, later kits winning: id -> meta (solid, mount, ...). A kit's generated.json, then its
+    hand-written kit.json's "models" over it (outside furniture, tools/blender/adopt_props.py), as the engine reads them."""
     meta = {}
     for k in kits:
         meta.update(load(ROOT, 'kits', k, 'generated.json')['models'])
+        kj = os.path.join(ROOT, 'kits', k, 'kit.json')
+        if os.path.exists(kj):
+            meta.update(json.load(open(kj)).get('models', {}))
     return meta
 
 

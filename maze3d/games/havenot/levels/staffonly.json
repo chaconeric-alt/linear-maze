@@ -11665,6 +11665,14 @@
    ]
   },
   {
+   "prop": "aw_fallen_alpha",
+   "at": [
+    3,
+    138
+   ],
+   "blocks": true
+  },
+  {
    "prop": "aw_crates",
    "at": [
     2,

@@ -5,12 +5,15 @@ extends SelfTestPart
 ## the gallery behind its railing; a shot through the railing; gunfire heard across the hall, from the doorway above it
 ## and through the Store's shut door; the route to a player standing by a crate that blocks its cell; a player on the
 ## gallery only the lift reaches (a monster that shoots finds a shot, one that does not waits under them, one hurt there
-## hides); a flyer under the gallery; where a monster goes when the player vanishes; how one startles; a call.
+## hides); a flyer under the gallery; where a monster goes when the player vanishes; how one startles; a call; going
+## round a dead body or a desk with the player just behind it (`perception_furniture.gd`).
 
 const NORTH := Vector2i(3, 4)        # a cell of the north gallery (storey 1)
 const SOUTH := Vector2i(3, 9)        # a cell of the south gallery, which only the lift reaches
 const CRATE := Vector2i(5, 7)        # the crate that blocks its cell
 const OFFICE := Vector2i(2, 1)       # the Office, on storey 1 over the Store
+
+const Furniture := preload("res://games/havenot/levels/perception_furniture.gd")   # going round a body or a desk
 
 
 func replaces_standard() -> bool:
@@ -30,6 +33,7 @@ func run() -> void:
 	await _vanish()
 	await _startle()
 	await _calls()
+	await Furniture.new(self).run()
 
 
 # ------------------------------------------------------------------ helpers

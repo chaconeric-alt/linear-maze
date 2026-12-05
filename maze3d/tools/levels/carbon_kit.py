@@ -70,6 +70,12 @@ class House:
     def put(self, model, at, wall=None, along=0.0, out=0.0, **kw):
         return self.T.put(model, at, wall, along, out, **kw)
 
+    def lay_on(self, model, at, under, wall, top, **kw):
+        """`model` lying on `under`, a piece put in `at` against `wall`: in the same place, facing the same way, `top`
+        metres up (its upper surface: a bed's mattress)."""
+        off = lk.wall_offset(self.T.meta[under], wall, gap=self.T.gap) or [0, 0, 0]
+        return self.T.put(model, at, face=lk.FACE[wall], offset=[off[0], top, off[2]], **kw)
+
     def actor(self, kind, at, **kw):
         return self.T.actor(kind, at, **kw)
 

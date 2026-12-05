@@ -3,7 +3,7 @@ extends Node
 ## skirmish, follow a path, the way down or up when it is on another level, somewhere useful with no way), wandering
 ## near home, dancing, walking a route (off duty), flying ("fly", "bob", keeping over the floor under it), swimming
 ## ("swim"), scuttling ("gait"). Every actor has it; walls and ceilings are ActorClimb; what is left when it dies is
-## ActorRemains.
+## ActorRemains. Round furniture in its way, and out of being stuck: ActorSteer.
 ##   "speed": 4, "accel": 30, "walk_rate": 1, "behavior": "chaser" | "skirmisher" | "turret", "keep": [6, 12],
 ##   "flee_below": 0.3, "flee_text": "...", "turn": 4 (a turret), "mass": 1
 class_name ActorLocomotion
@@ -20,6 +20,7 @@ var path: PackedVector3Array = PackedVector3Array()      # hunting: the way to t
 var path_t := 0.0
 var roam: PackedVector3Array = PackedVector3Array()      # a route it is walking (off duty)
 var way: ActorWay                 # which way it wants to go, hunting
+var steer: ActorSteer             # round what is in its way, and out of being stuck
 var _wander_t := 0.0
 var _wander := Vector3.ZERO
 var _vis_bot := 0.0               # how far the model's underside is below its origin (negative)
@@ -37,6 +38,7 @@ func setup(actor: Actor) -> void:
 	d = actor.d
 	fly = d.get("fly", false)
 	way = ActorWay.new(actor)
+	steer = ActorSteer.new(actor)
 
 
 func fall(dt: float) -> void:
@@ -136,7 +138,7 @@ func hunt(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 	var want := way.want(dt, pl, flat, dist)
 	if fleeing():
 		speed *= 1.4
-	want = _out_of_station(want).normalized()
+	want = steer.steer(_out_of_station(want).normalized(), dt)
 	if wet:
 		speed = d["swim"].get("speed", speed) if d.has("swim") else speed * 0.6
 	if d.has("gait"):
@@ -152,6 +154,7 @@ func hunt(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 	if fly:
 		a.velocity.y = _hover_vy(way.air_height(pl))
 	a.move_and_slide()
+	steer.track(dt, 0.0 if a.attacking() else want.length() * speed)
 	var hv := Vector3(a.velocity.x, 0, a.velocity.z)
 	if a.senses.see and (d.get("behavior", "") == "skirmisher" or dist < 5.0):
 		turn_to(flat, dt, 8.0)
@@ -325,7 +328,7 @@ func follow(dt: float, pace: float) -> bool:
 			return true
 		roam.remove_at(1)
 		next = roam[1]
-	var want := Vector3(next.x - a.global_position.x, 0, next.z - a.global_position.z).normalized()
+	var want := steer.steer(Vector3(next.x - a.global_position.x, 0, next.z - a.global_position.z).normalized(), dt)
 	var speed: float = d.get("speed", 4.0) * pace
 	if wet:
 		speed = d["swim"].get("speed", speed) * pace if d.has("swim") else speed * 0.6
@@ -335,6 +338,7 @@ func follow(dt: float, pace: float) -> bool:
 	if fly:
 		a.velocity.y = _hover_vy()
 	a.move_and_slide()
+	steer.track(dt, speed)
 	var hv := Vector3(a.velocity.x, 0, a.velocity.z)
 	if hv.length() > 0.3:
 		turn_to(hv, dt, 6.0)

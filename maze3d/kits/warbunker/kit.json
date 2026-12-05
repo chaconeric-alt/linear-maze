@@ -205,5 +205,18 @@
    },
    "wall_plain": "wall_aw_plate"
   }
+ },
+ "models": {
+  "aw_fallen_alpha": {
+   "model": "models/ext/aw_fallen_alpha.glb",
+   "type": "prop",
+   "solid": [
+    1.14,
+    0.45,
+    1.71
+   ],
+   "source": "Fallen_Alpha_Soldier.glb",
+   "name": "Fallen Alpha Soldier"
+  }
  }
 }

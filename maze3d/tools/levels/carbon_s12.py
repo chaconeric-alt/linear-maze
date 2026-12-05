@@ -19,8 +19,8 @@ def garrison(C):
     C.sign('CENTRAL COMMAND →', (25, 29), 's', size=40, color=RED)
     for (x, y) in ((25, 29), (26, 29)):
         C.put('af_rubble', (x, y), None, blocks=True)
-    for (x, y, i) in ((22, 31, 'chips'), (28, 33, None), (24, 34, 'cells')):
-        C.put('dead_scavenger', (x, y), None, use=dict(type='cache', prompt='Search the dead soldier',
+    for (x, y, i, face) in ((22, 31, 'chips', 'e'), (28, 33, None, 'n'), (24, 34, 'cells', 'w')):   # where they fell
+        C.put('aw_fallen_alpha', (x, y), face=face, use=dict(type='cache', prompt='Search the dead soldier',
               text='An Alpha Soldier, long dead and long looted: a steel skull under burned skin, the chest torn open '
                    'and empty where its fuel cell was.', loot=[dict(item=i)] if i else []))
     for (x, y) in ((23, 32), (29, 31), (27, 34)):
@@ -139,8 +139,10 @@ def quarters(C):
     sleepers = [('ch_alpha', (3, 13)), ('ch_alpha', (5, 18)), ('ch_alpha_brawler', (1, 14))]
     for kind, at in sleepers:
         C.base(kind, at, tag='sleeper')
-    for (x, y) in ((1, 12), (4, 12), (2, 17), (6, 17), (6, 12)):
-        C.put('dead_scavenger', (x, y + 1), None, tag='cell_body', use=dict(type='cache', prompt='Pull its fuel cell',
+    # the dead in front of their alcoves (Eric's Fallen Alpha Soldier, 5 Dec): on their backs, feet the way they face,
+    # turned this way and that so the five do not look stamped out
+    for (x, y), face in (((1, 12), 's'), ((4, 12), 'e'), ((2, 17), 's'), ((6, 17), 'w'), ((6, 12), 's')):
+        C.put('aw_fallen_alpha', (x, y + 1), face=face, tag='cell_body', use=dict(type='cache', prompt='Pull its fuel cell',
               text='An Alpha Soldier, dead in its alcove. The cell in its chest still glows. It comes out with a wet '
                    'click, loud in the dark.', loot=[dict(item='ch_alpha_cell')]))
     C.trigger(dict(type='event', name='item.taken', item='ch_alpha_cell'),
