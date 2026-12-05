@@ -4804,15 +4804,15 @@
   },
   "ch_slorn": {
    "name": "Slorn",
-   "model": "actors/ch_slorn.glb",
-   "scale": 1.0,
+   "model": "actors/slorn_tripo.glb",
+   "scale": 2.4,
    "hp": 150,
    "armor": 0.2,
    "speed": 4.0,
    "accel": 10,
    "radius": 0.7,
    "height": 2.6,
-   "eye": 2.0,
+   "eye": 1.9,
    "fly": true,
    "sight": 24,
    "hearing": 18,
@@ -4874,7 +4874,9 @@
      }
     ]
    },
-   "center": 1.8
+   "center": 1.8,
+   "own_materials": true,
+   "model_y": 0.45
   },
   "ch_slorn_red": {
    "name": "Red-Bellied Slorn",

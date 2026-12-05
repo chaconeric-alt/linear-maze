@@ -214,3 +214,40 @@ def plain_jpegs(path, quality=90):
         f.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(data)))
         f.write(struct.pack('<II', len(js), 0x4E4F534A) + js)
         f.write(struct.pack('<II', len(data), 0x004E4942) + data)
+
+
+def paint(a, path, views=((0, -3.0, 0.6), (3.0, 0, 0.6), (-2.2, -2.2, 1.4), (0, 3.0, 0.6)), look_at=(0, 0, 0.5), res=(420, 480)):
+    """Pictures of the model from each of views, side by side in one file, each bone's vertices in a colour of their
+    own (the colour of the bone it follows most), to see what a new skeleton holds."""
+    import colorsys, os
+    from PIL import Image
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    m = a.meshes[0]
+    names = [g.name for g in m.vertex_groups]
+    col = {n: colorsys.hsv_to_rgb((i * 0.618) % 1, 0.55 + 0.45 * (i % 2), 1.0 - 0.35 * (i % 3 == 2)) for i, n in enumerate(sorted(names))}
+    ca = m.data.color_attributes.new('bone', 'FLOAT_COLOR', 'POINT')
+    for v in m.data.vertices:
+        g = max(v.groups, key=lambda g: g.weight) if v.groups else None
+        c = col[names[g.group]] if g else (0, 0, 0)
+        ca.data[v.index].color = (c[0], c[1], c[2], 1)
+    keep = list(m.data.materials)
+    mat = bpy.data.materials.new('bones')
+    mat.use_nodes = True
+    attr = mat.node_tree.nodes.new('ShaderNodeAttribute')
+    attr.attribute_name = 'bone'
+    mat.node_tree.links.new(attr.outputs['Color'], mat.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
+    m.data.materials.clear()
+    m.data.materials.append(mat)
+    shots = []
+    for i, frm in enumerate(views):
+        shots.append(path.replace('.png', '_%d.png' % i))
+        mz.preview(shots[-1], frm, look_at, res, 16)
+    sheet = Image.new('RGB', (res[0] * len(shots), res[1]))
+    for i, s in enumerate(shots):
+        sheet.paste(Image.open(s).convert('RGB'), (i * res[0], 0))
+        os.remove(s)
+    sheet.save(path)
+    m.data.materials.clear()
+    for k in keep:
+        m.data.materials.append(k)
+    m.data.color_attributes.remove(ca)
