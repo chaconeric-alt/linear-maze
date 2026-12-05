@@ -318,6 +318,14 @@ func show_pause() -> void:
 	_screens.pause()
 
 
+## The keys and buttons (HudScreens.controls), from the pause screen; Esc goes back to it.
+func show_controls() -> void:
+	_state = "controls"
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_screens.controls()
+
+
 ## What the player carries (HudScreens.inventory): the game waits while it is up.
 func show_inventory() -> void:
 	_state = "inventory"
@@ -350,6 +358,13 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 	if not (ev is InputEventKey) or not ev.pressed or ev.echo:
 		return
 	var used := false        # only swallow keys the HUD acted on; the rest belong to the player (E, F, 1-9)
+	if ev.is_action("mute"):                         # M, wherever the player is
+		Game.set_muted(not Game.muted)
+		Game.say("Sound off   (M)" if Game.muted else "Sound on   (M)")
+		if _state == "pause":
+			_screens.pause()                         # its Sound button says which
+		get_viewport().set_input_as_handled()
+		return
 	match _state:
 		"play":
 			if ev.keycode == KEY_ESCAPE:
@@ -364,6 +379,10 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		"pause", "inventory":
 			if ev.keycode == KEY_ESCAPE or (_state == "inventory" and ev.is_action("inventory")):
 				begin_play()
+				used = true
+		"controls":
+			if ev.keycode == KEY_ESCAPE:
+				show_pause()
 				used = true
 		"panel":
 			used = true

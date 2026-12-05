@@ -1,7 +1,8 @@
 extends Node
 ## CommandLine - the switches for looking at things that act while the game runs, given on the command line (the
 ## rest are set once, in Main._debug_switches): --lights, --god, --at, --alert, --up, --yaw, --pitch and --nohud on
-## the second frame, --use (a thing used on the fifth, to look at its panel), --trace (what each actor is doing, as it
+## the second frame, --use (a thing used on the fifth, to look at its panel) and --screen (the pause, controls or
+## inventory screen opened on the fifth), --trace (what each actor is doing, as it
 ## changes), --shot (a screenshot, then quit) and --frames (run that many frames, then quit). Main adds it only when there are switches and it is not the self-test.
 class_name CommandLine
 
@@ -14,8 +15,8 @@ func _init(m: Node, a: Dictionary) -> void:
 	main = m
 	args = a
 	name = "CommandLine"
-	if a.has("use"):
-		process_mode = Node.PROCESS_MODE_ALWAYS      # a panel pauses the game; the screenshot is still to be taken
+	if a.has("use") or a.has("screen"):
+		process_mode = Node.PROCESS_MODE_ALWAYS      # a panel or a screen pauses the game; the screenshot is still to be taken
 
 
 func _process(_dt: float) -> void:
@@ -62,6 +63,11 @@ func _process(_dt: float) -> void:
 					print("[%.1fs] %s at (%.1f %.1f %.1f)" % [Game.stats["time"], a.d.get("name", "?"), a.position.x, a.position.y, a.position.z])
 	if _frame == 5 and args.has("use"):
 		_use(str(args["use"]))
+	if _frame == 5 and args.has("screen"):
+		match str(args["screen"]):
+			"pause": Game.hud.show_pause()
+			"controls": Game.hud.show_controls()
+			"inventory": Game.hud.show_inventory()
 	if args.has("shot") and _frame == int(args.get("frames", "40")):
 		var img := get_viewport().get_texture().get_image()
 		img.save_png(args["shot"])

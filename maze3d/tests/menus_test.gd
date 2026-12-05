@@ -1,5 +1,6 @@
 extends SelfTestPart
-## Menus: the title, pause and end screens and a panel with many options, shown on the shortest screen the game has.
+## Menus: the title, pause, inventory, controls and end screens and a panel with many options, shown on the shortest
+## screen the game has. Then the Controls screen names every action's key, and M turns the sound off and on.
 ## Each must sit inside the window, and every button must be reachable: on screen as it is, or scrolled to (HudFit). A
 ## menu that runs off the bottom of the window with no way to scroll fails here.
 ##
@@ -19,7 +20,7 @@ func run() -> void:
 	var many: Array = []
 	for i in OPTIONS:
 		many.append({"label": "Option %d" % (i + 1), "do": func(): pass})
-	for what in ["title", "pause", "inventory", "end", "panel"]:
+	for what in ["title", "pause", "inventory", "controls", "end", "panel"]:
 		match what:
 			"title":
 				hud.show_title()
@@ -27,6 +28,8 @@ func run() -> void:
 				hud.show_pause()
 			"inventory":
 				hud.show_inventory()
+			"controls":
+				hud.show_controls()
 			"end":
 				hud.show_end({"title": "Out", "text": "How it went."})
 			"panel":
@@ -36,9 +39,56 @@ func run() -> void:
 		await _check(hud.menu_fit(), what, win)
 		if what == "panel":
 			hud.close_panel()
+	await _keys_and_sound(hud)
 	hud.begin_play()
 	win.size = was
 	await frames(2)
+
+
+## The Controls screen names the keys of every action the game defines (easy mode's only when it is on); M, pressed,
+## turns the sound off in play and on again from the pause screen, whose Sound button says which.
+func _keys_and_sound(hud: Hud) -> void:
+	hud.show_controls()
+	await frames(2)
+	var text := " ".join(_texts(hud.menu_fit().scroll, []))
+	var missing: Array = []
+	for a in MainKeys.KEYS:
+		for k in MainKeys.names(a):
+			var word := RegEx.create_from_string("\\b%s\\b" % k)
+			if (a != "image_prompt" or Game.easy) and word.search(text) == null and not missing.has(a):
+				missing.append(a)
+	say(missing.is_empty(), "the Controls screen names the keys of every action%s" % ("" if missing.is_empty() else ": not %s" % [missing]))
+	var was := Game.muted
+	hud.begin_play()
+	await _press(KEY_M)
+	var off := Game.muted != was and AudioServer.is_bus_mute(0) == Game.muted
+	hud.show_pause()
+	await _press(KEY_M)
+	var says: Array = []
+	_buttons(hud.menu_fit().scroll.get_child(0), says)
+	says = says.filter(func(b: Button) -> bool: return b.text.begins_with("Sound:"))
+	say(off and Game.muted == was and AudioServer.is_bus_mute(0) == was and says.size() == 1
+		and says[0].text.begins_with("Sound: off" if was else "Sound: on"),
+		"M turns the sound off in play and on again from the pause screen, and its Sound button says which")
+	Game.set_muted(was)
+
+
+func _press(key: Key) -> void:
+	for down in [true, false]:
+		var ev := InputEventKey.new()
+		ev.keycode = key
+		ev.physical_keycode = key
+		ev.pressed = down
+		Input.parse_input_event(ev)
+		await frames(2)
+
+
+func _texts(n: Node, into: Array) -> Array:
+	if n is Label:
+		into.append(n.text)
+	for c in n.get_children():
+		_texts(c, into)
+	return into
 
 
 ## Is the frame inside the window, and can every button in it be brought into view?

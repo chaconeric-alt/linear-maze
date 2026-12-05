@@ -13,6 +13,7 @@ signal travel_requested(level_id: String, arrive: String)    # the travel effect
 
 var shadows := "balanced"    # which lights cast shadows: "full", "balanced" (as designed) or "low" (LevelShadows; title screen)
 var looks: Array = []        # the game's alternative looks turned on, by id (LevelLooks; title screen, or --looks=a,b)
+var muted := false           # sound off (M, or the pause screen); remembered between sessions
 var easy := false            # easy mode: the player's weapons hit harder and the player takes less (game.json "easy"; title screen, or --easy)
 var calm := false            # --calm: nothing notices the player (for looking at things)
 var player: Node3D = null
@@ -47,13 +48,28 @@ func _init() -> void:
 	_register_effects()
 
 
-## Easy mode, the Shadows setting and the looks turned on are remembered between sessions (user://maze3d.cfg).
+## Easy mode, the Shadows setting, the looks turned on and the sound on or off are remembered between sessions
+## (user://maze3d.cfg).
 func load_settings() -> void:
 	var cf := ConfigFile.new()
 	if cf.load("user://maze3d.cfg") == OK:
 		easy = cf.get_value("play", "easy", false)
 		shadows = cf.get_value("display", "shadows", "balanced")
 		looks = cf.get_value("display", "looks", [])
+		muted = cf.get_value("sound", "muted", false)
+		AudioServer.set_bus_mute(0, muted)
+
+
+## Sound off or on (M, or the pause screen): every sound goes through the master bus, which is muted; remembered.
+func set_muted(on: bool) -> void:
+	muted = on
+	AudioServer.set_bus_mute(0, on)
+	if not Debug.fixed_settings:                     # the self-test tries the key; the player's own setting stays
+		var cf := ConfigFile.new()
+		cf.load("user://maze3d.cfg")
+		cf.set_value("sound", "muted", on)
+		cf.save("user://maze3d.cfg")
+	changed.emit()
 
 
 func set_easy(on: bool) -> void:
