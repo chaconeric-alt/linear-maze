@@ -4610,14 +4610,14 @@
   },
   "ch_cricket": {
    "name": "Turbo Cricket",
-   "model": "actors/ch_cricket.glb",
-   "scale": 1.0,
+   "model": "actors/cricket_tripo.glb",
+   "scale": 0.45,
    "hp": 10,
    "speed": 9.0,
    "accel": 80,
    "radius": 0.3,
-   "height": 0.35,
-   "eye": 0.2,
+   "height": 0.32,
+   "eye": 0.24,
    "sight": 18,
    "hearing": 16,
    "relentless": true,
@@ -4705,7 +4705,8 @@
       ]
      }
     ]
-   }
+   },
+   "own_materials": true
   },
   "ch_snorg_leader": {
    "name": "Snorg Pack Leader",

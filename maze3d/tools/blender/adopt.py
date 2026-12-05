@@ -181,3 +181,36 @@ class Adopted:
         for tr in ad.nla_tracks:
             tr.mute = False
         bpy.context.scene.frame_set(0)
+
+
+def plain_jpegs(path, quality=90):
+    """Write a .glb's JPEG maps again as plain baseline JPEGs. A map Blender has changed (made smaller) and written
+    carries an ICC profile that Godot 4.7's JPEG reader refuses ("Couldn't load image"), and the model then imports
+    with no colour (the Turbo Cricket, 4 Dec). The buffer is laid out again with the new sizes; nothing else changes."""
+    import json, struct, io
+    from PIL import Image
+    b = open(path, 'rb').read()
+    n = struct.unpack('<I', b[12:16])[0]
+    doc = json.loads(b[20:20 + n])
+    at = 20 + n + 8
+    views = doc['bufferViews']
+    blobs = [b[at + v.get('byteOffset', 0):at + v.get('byteOffset', 0) + v['byteLength']] for v in views]
+    for im in doc.get('images', []):
+        if im.get('mimeType') == 'image/jpeg' and 'bufferView' in im:
+            out = io.BytesIO()
+            Image.open(io.BytesIO(blobs[im['bufferView']])).convert('RGB').save(out, 'JPEG', quality=quality)
+            blobs[im['bufferView']] = out.getvalue()
+    data = b''
+    for v, blob in zip(views, blobs):
+        data += b'\0' * (-len(data) % 4)
+        v['byteOffset'] = len(data)
+        v['byteLength'] = len(blob)
+        data += blob
+    data += b'\0' * (-len(data) % 4)
+    doc['buffers'][0]['byteLength'] = len(data)
+    js = json.dumps(doc, separators=(',', ':')).encode()
+    js += b' ' * (-len(js) % 4)
+    with open(path, 'wb') as f:
+        f.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(data)))
+        f.write(struct.pack('<II', len(js), 0x4E4F534A) + js)
+        f.write(struct.pack('<II', len(data), 0x004E4942) + data)
