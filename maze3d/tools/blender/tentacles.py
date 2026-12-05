@@ -20,6 +20,23 @@ import bmesh
 from mathutils import Vector
 
 
+def pieces(adj, ids):
+    """The separate pieces among the vertices ids, joined by the edges in adj (each vertex's neighbours)."""
+    out, left = [], set(ids)
+    while left:
+        s = left.pop()
+        seen, todo = {s}, [s]
+        while todo:
+            x = todo.pop()
+            for o in adj[x]:
+                if o in left:
+                    left.discard(o)
+                    seen.add(o)
+                    todo.append(o)
+        out.append(seen)
+    return out
+
+
 class Strand:
     def __init__(self, label, parent_bone):
         self.label = label
@@ -35,10 +52,16 @@ class Strand:
 
 
 class Tentacles:
-    def __init__(self, mesh, inside, step=0.1, least=8, body=('body', None, None)):
-        """mesh: the joined mesh object; inside(p) -> True for the body's vertices; body: (name, head, tail)."""
+    def __init__(self, mesh, inside, step=0.1, least=8, body=('body', None, None), extra=(), attach=None, core_weights=None):
+        """mesh: the joined mesh object; inside(p) -> True for the body's vertices; body: (name, head, tail).
+        For a body that is more than one bone (a head on it, a jaw): extra, more bones [(name, parent, head, tail)];
+        attach(p) -> the bone a chain starting at p grows from (the body if not given); core_weights(p) -> {bone:
+        weight} for a vertex of the body (all the body's if not given)."""
         self.step, self.least = step, least
         self.body, self.body_head, self.body_tail = body
+        self.extra = list(extra)
+        self.attach = attach or (lambda p: self.body)
+        self.core_weights = core_weights or (lambda p: {self.body: 1.0})
         wm = mesh.matrix_world
         bm = bmesh.new()
         bm.from_mesh(mesh.data)
@@ -57,19 +80,7 @@ class Tentacles:
 
     # ------------------------------------------------------------------ the surface
     def _pieces(self, ids):
-        out, left = [], set(ids)
-        while left:
-            s = left.pop()
-            seen, todo = {s}, [s]
-            while todo:
-                x = todo.pop()
-                for o in self.adj[x]:
-                    if o in left:
-                        left.discard(o)
-                        seen.add(o)
-                        todo.append(o)
-            out.append(seen)
-        return out
+        return pieces(self.adj, ids)
 
     def _distances(self):
         """How far each vertex is from the core over the surface, and the vertex it was reached from."""
@@ -149,7 +160,7 @@ class Tentacles:
         todo = [(n, None) for n in roots]
         while todo:
             n, parent_bone = todo.pop(0)
-            st = Strand(len(self.strands), parent_bone or self.body)
+            st = Strand(len(self.strands), parent_bone or self.attach(self._attach(n)))
             self.strands.append(st)
             while n is not None:
                 nd = self.nodes[n]
@@ -181,14 +192,16 @@ class Tentacles:
 
     def all_bones(self):
         h, t = self.body_head, self.body_tail
-        return [(self.body, None, tuple(h), tuple(t))] + self.bones
+        return [(self.body, None, tuple(h), tuple(t))] + [(n, p, tuple(a), tuple(b)) for n, p, a, b in self.extra] + self.bones
 
     # ------------------------------------------------------------------ weights
-    def weights(self, rounds=6):
-        """{vertex index: {bone: weight}}: each vertex follows the bone of its stretch, then smoothed over the surface."""
+    def weights(self, rounds=6, loose=None):
+        """{vertex index: {bone: weight}}: each vertex follows the bone of its stretch, then smoothed over the surface.
+        loose(middle) -> {bone: weight} or None, for a loose piece (by where its middle is); None, or no loose given:
+        each of its vertices as the nearest vertex of the main surface."""
         w = {}
         for i in self.core:
-            w[i] = {self.body: 1.0}
+            w[i] = dict(self.core_weights(self.P[i]))
         for i, n in self.node_of.items():
             nd = self.nodes[n]
             near = [n] + nd['kids']
@@ -210,7 +223,12 @@ class Tentacles:
             s = sum(wi.values())
             w[i] = {b: x / s for b, x in wi.items()}
         for piece in self.loose:                       # eyes, teeth: as the nearest vertex of the body does
+            mid = sum((self.P[i] for i in piece), Vector()) / len(piece)
+            own = loose(mid) if loose else None
             for i in piece:
+                if own:
+                    w[i] = own
+                    continue
                 j = min(w, key=lambda m: (self.P[m] - self.P[i]).length_squared)
                 w[i] = w[j]
         return w

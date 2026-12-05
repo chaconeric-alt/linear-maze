@@ -16,6 +16,7 @@ import math, random
 from mathutils import Vector, Quaternion, Euler
 
 Z = Vector((0, 0, 1))
+Z3 = (0, 0, 0)
 X = Vector((1, 0, 0))
 
 
@@ -196,7 +197,76 @@ SHOTS = [('idle-loop', 0.0, (1.3, -1.6, 0.9)), ('idle-loop', 1.6, (1.3, -1.6, 0.
          ('hurt', 0.1, (1.3, -1.6, 0.9)), ('die', 1.6, (1.3, -1.6, 1.4)), ('die', 1.55, (2.0, -0.2, 0.3))]
 
 
+# ------------------------------------------------------------------ the Red-Bellied Slorn's head, beak and belly-sac
+# A Slorn with a head, a lower beak and a belly-sac of its own ('head', 'jaw', 'sac': adopt_slorn_red.py) gets these
+# keys too. About X, + opens the beak (the jaw's tip goes down), dips the head, swings the hanging sac back. The beak
+# hangs open a little at rest; -16 shuts it.
+SHUT = -16
+
+
+def sway(L, n, pitch, roll, back=0.0, times=1):
+    """The belly-sac swinging under it."""
+    return [(L * i / n, (back + pitch * sn(times * i / n), roll * sn(times * i / n + 0.25), 0)) for i in range(n + 1)]
+
+
+def beak_idle(L):
+    """Now and then a clack; the head turns to look about."""
+    clack = [(0, (-6, 0, 0)), (0.30 * L, (-6, 0, 0)), (0.33 * L, (12, 0, 0)), (0.36 * L, (SHUT, 0, 0)), (0.42 * L, (-6, 0, 0)),
+             (0.70 * L, (-6, 0, 0)), (0.73 * L, (10, 0, 0)), (0.76 * L, (SHUT, 0, 0)), (0.82 * L, (-6, 0, 0)), (L, (-6, 0, 0))]
+    return {'jaw': clack, 'head': [(L * i / 8, (4 * sn(i / 8 + 0.2), 0, 10 * sn(i / 8))) for i in range(9)],
+            'sac': sway(L, 8, 4, 3)}
+
+
+def beak_walk(L):
+    return {'jaw': [(L * i / 8, (-8 + 3 * sn(2 * i / 8), 0, 0)) for i in range(9)],
+            'head': [(L * i / 8, (-6 - 2 * sn(2 * i / 8), 0, -3 * sn(i / 8))) for i in range(9)],      # looking ahead
+            'sac': sway(L, 16, 6, 3, back=14, times=2)}
+
+
+def beak_attack(L):
+    """Head drawn back, beak gaping (0.28 s), then thrust down and snapped shut as the hit lands (0.36 s)."""
+    return {'head': [(0, Z3), (0.28, (-18, 0, 0)), (0.36, (22, 0, 0)), (0.6, (8, 0, 0)), (L, Z3)],
+            'jaw': [(0, Z3), (0.24, (28, 0, 0)), (0.33, (28, 0, 0)), (0.37, (SHUT, 0, 0)), (0.55, (SHUT, 0, 0)), (L, Z3)],
+            'sac': [(0, Z3), (0.28, (-10, 0, 0)), (0.4, (22, 0, 0)), (0.6, (-8, 0, 0)), (L, Z3)]}
+
+
+def beak_hurt(L):
+    return {'head': [(0, Z3), (0.1, (-10, 0, 8)), (L, Z3)], 'jaw': [(0, Z3), (0.08, (16, 0, 0)), (L, Z3)],
+            'sac': [(0, Z3), (0.08, (-12, 8, 0)), (0.2, (6, -4, 0)), (L, Z3)]}
+
+
+def beak_die(L):
+    return {'head': [(0, Z3), (0.3, (-25, 0, 0)), (1.1, (25, 0, 10)), (L, (28, 0, 12))],
+            'jaw': [(0, Z3), (0.3, (30, 0, 0)), (1.1, (18, 0, 0)), (L, (20, 0, 0))],
+            'sac': [(0, Z3), (0.3, (12, 0, 0)), (1.1, (-70, 0, 0)), (L, (-75, 0, 0))]}         # laid forward under the beak
+
+
+def spit(a):
+    """The ranged attack (its windup 0.8 s): it rears back, beak shut, swelling (to 0.6 s); thrusts forward, beak wide,
+    and spits (0.8 s); shuts its beak (1.1 s)."""
+    L = 1.3
+    dice = random.Random(13)
+    keys = {'body': [(0, Z3, Z3), (0.6, (-10, 0, 0), (0, 0.03, 0.02)), (0.8, (8, 0, 0), (0, -0.04, 0)), (1.05, (4, 0, 0), (0, -0.02, 0)), (L, Z3, Z3)],
+            'head': [(0, Z3), (0.6, (-22, 0, 0)), (0.8, (12, 0, 0)), (1.05, (6, 0, 0)), (L, Z3)],
+            'jaw': [(0, Z3), (0.55, (SHUT, 0, 0)), (0.72, (34, 0, 0)), (0.95, (34, 0, 0)), (1.1, (SHUT, 0, 0)), (L, Z3)],
+            'sac': [(0, Z3), (0.6, (-14, 0, 0)), (0.8, (16, 0, 0)), (1.05, (-6, 0, 0)), (L, Z3)]}
+    for st in kinds(a, 'arm'):
+        keys.update(wave(a, st, L, 12, 1, 6, 5, 0.12, dice.random()))
+    for st in kinds(a, 'crown'):
+        keys.update(posed(a, st, (0, 0.6, 0.8, L), lambda j, k, rad, tan: [(tan, (0, -20, -12, 0)[k])]))
+    return L, keys
+
+
+RED = {'idle-loop': beak_idle, 'walk-loop': beak_walk, 'attack': beak_attack, 'hurt': beak_hurt, 'die': beak_die}
+RED_SHOTS = [('attack', 0.28, (1.2, -1.1, 0.7)), ('attack', 0.4, (1.2, -1.1, 0.7)), ('spit', 0.6, (1.6, -0.9, 0.7)),
+              ('spit', 0.85, (1.6, -0.9, 0.7)), ('idle-loop', 1.06, (1.2, -1.1, 0.7))]
+
+
 def write(a):
-    for name, make in (('idle-loop', idle), ('walk-loop', walk), ('attack', attack), ('hurt', hurt), ('die', die)):
+    red = getattr(a, 'red', False)
+    clips = [('idle-loop', idle), ('walk-loop', walk), ('attack', attack), ('hurt', hurt), ('die', die)]
+    for name, make in clips + ([('spit', spit)] if red else []):
         L, keys = make(a)
+        if red and name in RED:
+            keys.update(RED[name](L))
         a.clip(name, L, keys)
