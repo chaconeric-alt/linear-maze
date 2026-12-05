@@ -31,6 +31,7 @@ func run() -> void:
 	await _operations()
 	await _stand_down()
 	await _vault()
+	await _camera()
 
 
 ## Pickups of this item lying in the level now.
@@ -210,3 +211,30 @@ func _vault() -> void:
 	await frames(3)
 	say(got == 1 and State.is_safe() and Game.has_flag("ch_vault_opened"),
 		"  taking the Alpha Program's master record from its shelf makes the House safe: its nests and its bay stop for good")
+
+
+## Security Control's status console wears Garrison 7's crest, and its camera option shows the Ordnance Store's still
+## under its answer (a panel's pictures, SPEC 4.12).
+func _camera() -> void:
+	var c: Node3D = thing("console_b")
+	var hud: Hud = Game.hud
+	if hud.in_panel():
+		hud.close_panel()
+	pl.global_position = c.global_position + c.global_transform.basis.z * 1.6
+	c.use(pl)
+	await frames(2)
+	var before: Array = hud.panel_pictures().map(func(r): return r.texture)      # read now: a redraw frees the controls
+	var opts: Array = Game.interaction.spec.get("options", [])
+	var i := -1
+	for j in opts.size():
+		if str(opts[j].get("label", "")).begins_with("Camera 14"):
+			i = j
+	if i >= 0:
+		await Game.interaction.choose(i)
+		await frames(2)
+	var after: Array = hud.panel_pictures().map(func(r): return r.texture)
+	var crest := PanelPicture.texture("pictures/carbon_house_crest.png")
+	say(before == [crest] and after == [crest, PanelPicture.texture("pictures/cam_ordnance.jpg")],
+		"Security Control's status console wears Garrison 7's crest, and its Camera 14 shows the Ordnance Store's rubble under it")
+	if hud.in_panel():
+		hud.close_panel()

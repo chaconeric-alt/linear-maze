@@ -10,6 +10,8 @@ from carbon_sectors import dress
 META = lk.models('hightech', 'robots', 'loot', 'fittings', 'bunker', 'warbunker', 'clinic', 'executive', 'drowned',
                  'aftermath', 'grand', 'curios', 'anomalous', 'arms')
 KICK = 'The Carbon House'
+CREST = dict(file='pictures/carbon_house_crest.png', height=96)         # Garrison 7's letterhead (tools/pictures/)
+SEAL = dict(file='pictures/citadel_seal.png', at='side', width=190)    # the Citadel's seal
 STENCIL = (0.95, 0.92, 0.82)
 RED = (1.0, 0.25, 0.15)
 AMBER = (1.0, 0.7, 0.25)

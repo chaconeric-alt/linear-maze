@@ -1,0 +1,95 @@
+extends RefCounted
+## HudPanels - draws the open panel (a terminal, a sign, a conversation, a piece of bunker furniture): its frame, a
+## picture if it has one (PanelPicture), the kicker and title, the text, and the options as numbered buttons ending in
+## Esc. What a panel offers and what choosing does is Interaction (engine/interaction.gd); when one is up, and what
+## the world does meanwhile, is Hud's. The first part of the panel host of the "Rich panel UI" spec (5 Dec).
+class_name HudPanels
+
+const BODY_WIDTH := 620.0
+const SIDE_GAP := 16
+
+var fit: HudFit              # the panel in the middle of the window, scrolled when it has more than the window holds
+var _body: VBoxContainer
+var _style: HudStyle
+var _close: Callable
+
+
+func _init(style: HudStyle, close: Callable) -> void:
+	_style = style
+	_close = close
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(680, 0)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.02, 0.05, 0.055, 0.95)
+	sb.border_color = Color(0.2, 0.9, 0.8)
+	sb.set_border_width_all(2)
+	sb.set_content_margin_all(26)
+	panel.add_theme_stylebox_override("panel", sb)
+	_body = VBoxContainer.new()
+	_body.add_theme_constant_override("separation", 12)
+	panel.add_child(_body)
+	fit = HudFit.new(panel)
+	fit.visible = false
+
+
+## Draw the open panel: `text` as its body, then what it offers (or `working` while a hack runs; `final`: that was an
+## answer, so only what may follow it).
+func fill(text: String, working := "", final := false) -> void:
+	for c in _body.get_children():
+		_body.remove_child(c)
+		c.queue_free()
+	var ia: Interaction = Game.interaction
+	var pics := {}
+	var asked := PanelPicture.by_place(ia.spec.get("picture"), ia.answer_picture)
+	for at in asked:
+		var c := PanelPicture.make(asked[at], _style)
+		if c != null:
+			pics[at] = c
+	if pics.has("top"):
+		_body.add_child(pics["top"])
+	_body.add_child(_style.label(str(ia.spec.get("kicker", "TERMINAL")).to_upper(), 13, Color(0.2, 0.9, 0.8)))
+	_body.add_child(_style.label(ia.spec.get("title", ""), 28, Color.WHITE))
+	_add_text(text, pics.get("side"))
+	if pics.has("bottom"):
+		_body.add_child(pics["bottom"])
+	if working != "":
+		_body.add_child(_style.label(working, 18, _style.accent))
+		return
+	var n := 0
+	for it in ia.offered(final):
+		n += 1
+		var b := _style.button("%d   %s" % [n, it[1]], ia.choose.bind(it[0]), n == 1)
+		b.tooltip_text = it[2]                   # an option's "hint": a place's line on the lift, say
+		_body.add_child(b)
+	_body.add_child(_style.button("Esc   Step away", _close))
+
+
+## The body text; with a picture at its side, the two in a row.
+func _add_text(text: String, side: Control) -> void:
+	var body := _style.label(text, 18, Color(0.75, 0.95, 0.9))
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if side == null:
+		body.custom_minimum_size = Vector2(BODY_WIDTH, 0)
+		_body.add_child(body)
+		return
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", SIDE_GAP)
+	side.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(side)
+	body.custom_minimum_size = Vector2(BODY_WIDTH - side.get_combined_minimum_size().x - SIDE_GAP, 0)
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(body)
+	_body.add_child(row)
+
+
+## The number key `n` (1 to 9): the option with that number, as if its button were pressed.
+func press(n: int) -> void:
+	for c in _body.get_children():
+		if c is Button and c.text.begins_with("%d " % n):
+			c.pressed.emit()
+			return
+
+
+## The pictures showing now, top to bottom (the self-test asks).
+func pictures() -> Array:
+	return _body.find_children("Picture_*", "TextureRect", true, false)

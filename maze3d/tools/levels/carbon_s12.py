@@ -1,7 +1,7 @@
 """carbon_s12.py - the Carbon House's Sector 1 (the Garrison) and Sector 2 (Alpha Quarters): what is in them (the spec's
 sections "Sector 1" and "Sector 2"). Called by carbon_house.py with the House being built.
 """
-from carbon_kit import msg, flag, fx, opt, panel, read, KICK, STENCIL, RED, BASE, LOCK
+from carbon_kit import msg, flag, fx, opt, panel, read, KICK, STENCIL, RED, BASE, LOCK, CREST, SEAL
 
 CRICKET_HOLE = dict(restock=dict(every=[1, 3], max=4, makes=['ch_cricket']), hp=30)
 
@@ -13,7 +13,7 @@ def garrison(C):
              text='Out past the blast door into the grey daylight. Behind you the House ticks as it cools, as it has '
                   'for three hundred years.')], close=True)]
     C.put('shutter_blast', (25, 38), 's', along=2.0, tag='exit', use=panel('Leave the Carbon House', 'The way out',
-          'The outer blast door, hanging off one hinge. Daylight, and the long walk home.', leave, kicker=KICK))
+          'The outer blast door, hanging off one hinge. Daylight, and the long walk home.', leave, kicker=KICK, picture=CREST))
     C.sign('THE CARBON HOUSE\nGARRISON 7 · SECTOR 1', (27, 38), 'n', size=34, plain=True)
     # the Muster Hall: daylight, the looted dead, the placard that points at a wall of concrete
     C.sign('CENTRAL COMMAND →', (25, 29), 's', size=40, color=RED)
@@ -175,7 +175,7 @@ def quarters(C):
                    result='DISLOYALTY DETECTED. CORRECTIVE MEASURE APPLIED. The chair bites.')]
     C.put('restraint_chair', (15, 19), 'n', use=panel('Sit in the evaluation chair', 'LOYALTY EVALUATION',
           'A screen comes on in front of the chair: three questions. The answers are on every wall of this sector.',
-          loyalty, kicker=KICK))
+          loyalty, kicker=KICK, picture=SEAL))
     C.put('aw_message', (16, 18), 'n')
     C.sign('THE CITADEL FEEDS YOU · THE CITADEL KEEPS YOU', (8, 15), 'e', size=26, plain=True, color=STENCIL)
     C.trap('laser', (17, 16), damage=20, ignore=[BASE], pulse=True, needs={'def_2': 'active'}, tag='quarters_laser')

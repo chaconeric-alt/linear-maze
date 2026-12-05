@@ -1,8 +1,8 @@
 extends Node
 ## CommandLine - the switches for looking at things that act while the game runs, given on the command line (the
 ## rest are set once, in Main._debug_switches): --lights, --god, --at, --alert, --up, --yaw, --pitch and --nohud on
-## the second frame, --trace (what each actor is doing, as it changes), --shot (a screenshot, then quit) and --frames
-## (run that many frames, then quit). Main adds it only when there are switches and it is not the self-test.
+## the second frame, --use (a thing used on the fifth, to look at its panel), --trace (what each actor is doing, as it
+## changes), --shot (a screenshot, then quit) and --frames (run that many frames, then quit). Main adds it only when there are switches and it is not the self-test.
 class_name CommandLine
 
 var main: Node                   # Main: its level, player and HUD
@@ -14,6 +14,8 @@ func _init(m: Node, a: Dictionary) -> void:
 	main = m
 	args = a
 	name = "CommandLine"
+	if a.has("use"):
+		process_mode = Node.PROCESS_MODE_ALWAYS      # a panel pauses the game; the screenshot is still to be taken
 
 
 func _process(_dt: float) -> void:
@@ -58,6 +60,8 @@ func _process(_dt: float) -> void:
 					print("[%.2fs] %s#%d %s at (%.1f %.1f %.1f) player hp=%d" % [Game.stats["time"], a.d.get("name", "?"), a.get_index(), st, a.position.x, a.position.y, a.position.z, main.player.hp])
 				if args.get("trace", "") == a.d.get("name", "") and _frame % 300 == 0:      # --trace=Name: where that one is, every so often
 					print("[%.1fs] %s at (%.1f %.1f %.1f)" % [Game.stats["time"], a.d.get("name", "?"), a.position.x, a.position.y, a.position.z])
+	if _frame == 5 and args.has("use"):
+		_use(str(args["use"]))
 	if args.has("shot") and _frame == int(args.get("frames", "40")):
 		var img := get_viewport().get_texture().get_image()
 		img.save_png(args["shot"])
@@ -66,3 +70,27 @@ func _process(_dt: float) -> void:
 	elif not args.has("shot") and args.has("frames") and _frame >= int(args["frames"]):
 		print("ran ", _frame, " frames; actors=", main.level.actors.size(), " hp=", main.player.hp)
 		get_tree().quit()
+
+
+## --use=<tag or model>[,<label>]: the player uses the first thing with that tag, or the nearest piece of furniture of
+## that model (its panel opens), and chooses the option whose label starts so, if one is given.
+func _use(what: String) -> void:
+	var p := what.split(",", true, 1)
+	var found: Array = main.level.things_by_tag.get(p[0], []).duplicate()
+	if found.is_empty():
+		var best := INF
+		for c in main.level.get_children():
+			if c is Prop and str((c as Prop).e.get("prop", "")) == p[0] and c.global_position.distance_to(main.player.global_position) < best:
+				best = c.global_position.distance_to(main.player.global_position)
+				found = [c]
+	if found.is_empty() or not found[0].has_method("use"):
+		print("nothing to use called ", p[0])
+		return
+	found[0].use(main.player)
+	if p.size() < 2 or not Game.hud.in_panel():
+		return
+	var opts: Array = Game.interaction.spec.get("options", [])
+	for i in opts.size():
+		if str(opts[i].get("label", "")).begins_with(p[1]):
+			Game.interaction.choose(i)
+			return

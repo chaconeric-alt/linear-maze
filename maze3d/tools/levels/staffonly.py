@@ -71,6 +71,14 @@ USES = {
     'ag_kiosk': {"type": "read", "prompt": "Read the kiosk", "kicker": "Anomalous Structure", "title": "This season: WANT", "text": "WANT MORE. WORK MORE. BE MORE.\n\nStaff are reminded that wanting is for customers."},
     'ag_pedestal': {"type": "cache", "prompt": "Lift the dome", "loot": [{"item": "statuette"}]},
     'cr_coffin': {"type": "locker", "prompt": "Push the lid", "loot": [{"item": "crystal"}]},
+    # a panel's pictures (SPEC 4.12): the letterhead at the top; an option's beside the text, and one under it
+    'aw_message': {"type": "terminal", "prompt": "Read the garrison notice", "kicker": "The Carbon House", "title": "GARRISON NOTICE",
+                   "picture": {"file": "pictures/carbon_house_crest.png", "height": 110},
+                   "text": "All personnel will report for loyalty evaluation. Camera coverage is total.",
+                   "options": [{"label": "The evaluation", "result": "Three questions. The answers are on every wall.",
+                                "picture": {"file": "pictures/citadel_seal.png", "at": "side", "width": 180}},
+                               {"label": "Camera 14", "result": "CAM 14: the Ordnance Store.",
+                                "picture": {"file": "pictures/cam_ordnance.jpg", "at": "bottom", "height": 280}}]},
     'cr_plinth': {"type": "cache", "prompt": "Take what is on the plinth", "loot": [{"item": "chips"}]},
 }
 SEATS = {'terminal_desk': 'ht_chair_ops', 'holo_table': 'ht_chair_throne'}       # a chair that goes with a work station

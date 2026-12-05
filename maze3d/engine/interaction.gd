@@ -11,7 +11,8 @@ class_name Interaction
 
 var view: Object = null          # what draws the panel (the HUD): draw_panel(text, working, final), close_panel(), in_panel()
 var thing: Node = null           # what the open panel belongs to
-var spec: Dictionary = {}        # what it says and offers: {"kicker", "title", "text", "options": [...]}
+var spec: Dictionary = {}        # what it says and offers: {"kicker", "title", "text", "picture", "options": [...]}
+var answer_picture: Variant = null      # the chosen option's own picture, shown with its answer (PanelPicture)
 var _choosing := -1              # the option being worked through
 var _used: Dictionary:          # thing key -> {option index (as a string, as JSON keeps it): true}; in the level's memory
 	get:
@@ -34,12 +35,14 @@ func key_of(t: Object) -> String:
 func reset() -> void:
 	thing = null
 	spec = {}
+	answer_picture = null
 
 
 ## A panel is up for `t`, saying and offering what `s` says (the HUD calls this from open_panel and repanel).
 func open(t: Node, s: Dictionary) -> void:
 	thing = t
 	spec = s
+	answer_picture = null
 
 
 # ------------------------------------------------------------------ marks
@@ -123,6 +126,7 @@ func choose(i: int) -> void:
 	var result: String = o.get("result", spec.get("text", ""))
 	if o.has("results"):                             # one of several things it might say
 		result = Dice.pick(OptionGates.rolls(), o["results"])
+	answer_picture = o.get("picture")                # what it shows with what it says: a camera still, a schematic
 	if o.get("close", false):
 		close_panel()
 	else:

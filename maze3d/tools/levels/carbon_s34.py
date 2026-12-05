@@ -1,7 +1,7 @@
 """carbon_s34.py - the Carbon House's Sector 4 (Central Command: Medical and Security Control) and Sector 3 (the Armory):
 what is in them (the spec's sections "Sector 4" and "Sector 3"). Called by carbon_house.py with the House being built.
 """
-from carbon_kit import msg, flag, fx, opt, panel, read, sector_off, KICK, STENCIL, RED, BASE, LOCK
+from carbon_kit import msg, flag, fx, opt, panel, read, sector_off, KICK, STENCIL, RED, BASE, LOCK, CREST
 
 SECTORS = [(1, 'GARRISON'), (2, 'ALPHA QUARTERS'), (3, 'ARMORY'), (4, 'CENTRAL COMMAND'), (5, 'OFFICERS AND RECORDS'),
            (6, 'OPERATIONS'), (7, 'COMMAND AND CONTROL')]
@@ -78,17 +78,21 @@ def _security(C):
                 once=True, unless=TAKEN, result='The board comes alive under your hands. Somewhere above, a door '
                 'to the Inner Ring unlocks.')]
     C.put('terminal_desk', (23, 12), 'n', screen='SECTORS', tag='console_a', use=panel('Use the sector console',
-          'SECTOR DEFENSES', lines + '\n\nAIR: {sys:air}    ALERT: {sys:security}', take + switch + klaxon, kicker=KICK))
+          'SECTOR DEFENSES', lines + '\n\nAIR: {sys:air}    ALERT: {sys:security}', take + switch + klaxon, kicker=KICK,
+          picture=CREST))
     code = [opt('Enter the Stand Down code', [fx('system', system='lockdown', to='stood_down'), flag('ch_stood_down')],
                 when='ch_code_heard', once=True, result='You read it back from memory: {code:standdown}. '
                 'STAND DOWN ACKNOWLEDGED. THANK YOU FOR YOUR SERVICE.'),
             opt('Hack the stand down', [fx('system', system='lockdown', to='stood_down'), flag('ch_stood_down')],
                 hack=True, hard=0.3, once=True, unless='ch_code_heard', fail=[fx('system', system='security', to='alert'),
-                fx('alarm')], fail_result='AUTHENTICATION FAILURE. INTRUDER PROTOCOL.')]
+                fx('alarm')], fail_result='AUTHENTICATION FAILURE. INTRUDER PROTOCOL.'),
+            opt('Camera 14: the Ordnance Store', result='CAM 14 · ORDNANCE STORE. Where the Armory\'s side door was, '
+                'rubble from floor to ceiling. Whatever brought it down could bring it down again.',
+                picture=dict(file='pictures/cam_ordnance.jpg', at='bottom', height=300))]
     C.put('aw_security', (26, 12), 'n', screen='STATUS', tag='console_b', use=panel('Use the status console', 'BASE STATUS',
           'LOCKDOWN: {sys:lockdown}\n\nARACHNO 1, 2: STANDBY, SECTOR 3\nARACHNO 3, 4: STANDBY, SECTOR 6\n'
           'ARACHNO 5: STANDBY, SECTOR 7\nHEAVY SECURITY DRONE: STANDBY, SECTOR 7\nALPHA COMPLEMENT: 7 OF 412 RESPONDING',
-          code, kicker=KICK))
+          code, kicker=KICK, picture=CREST))
     C.sign('SECURITY CONTROL', (24, 14), 'n', size=30, plain=True)
 
 

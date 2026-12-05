@@ -61,6 +61,7 @@ func _check_schema() -> void:
 	var problems := Schema.check_defs(defs)
 	for id in levels:
 		problems += Schema.check_level(levels[id])
+		problems += PanelPicture.missing(levels[id])        # a panel's picture that is not in the game's files
 	for w in problems:
 		push_warning("Schema: " + w)
 

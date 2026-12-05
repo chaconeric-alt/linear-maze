@@ -2651,7 +2651,11 @@
       ],
       "close": true
      }
-    ]
+    ],
+    "picture": {
+     "file": "pictures/carbon_house_crest.png",
+     "height": 96
+    }
    }
   },
   {
@@ -4962,7 +4966,12 @@
       "result": "DISLOYALTY DETECTED. CORRECTIVE MEASURE APPLIED. The chair bites.",
       "once": true
      }
-    ]
+    ],
+    "picture": {
+     "file": "pictures/citadel_seal.png",
+     "at": "side",
+     "width": 190
+    }
    }
   },
   {
@@ -5830,7 +5839,11 @@
       ],
       "result": "Somewhere in Sector 7 a klaxon starts and stops."
      }
-    ]
+    ],
+    "picture": {
+     "file": "pictures/carbon_house_crest.png",
+     "height": 96
+    }
    }
   },
   {
@@ -5895,8 +5908,21 @@
        }
       ],
       "fail_result": "AUTHENTICATION FAILURE. INTRUDER PROTOCOL."
+     },
+     {
+      "label": "Camera 14: the Ordnance Store",
+      "result": "CAM 14 \u00b7 ORDNANCE STORE. Where the Armory's side door was, rubble from floor to ceiling. Whatever brought it down could bring it down again.",
+      "picture": {
+       "file": "pictures/cam_ordnance.jpg",
+       "at": "bottom",
+       "height": 300
+      }
      }
-    ]
+    ],
+    "picture": {
+     "file": "pictures/carbon_house_crest.png",
+     "height": 96
+    }
    }
   },
   {

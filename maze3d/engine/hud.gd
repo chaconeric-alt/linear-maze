@@ -1,7 +1,8 @@
 extends CanvasLayer
 ## Hud - everything drawn over the world: status, messages, the map, panels (terminals), and the title, pause, death
 ## and end screens. Built in code; colours come from the game's theme. Its parts are in engine/hud/: HudStyle (how
-## words, bars and buttons look), HudCrosshair, HudMap and HudScreens (the full-screen overlays). It keeps the state
+## words, bars and buttons look), HudCrosshair, HudMap, HudPanels (the open panel) and HudScreens (the full-screen
+## overlays). It keeps the state
 ## (title, play, panel, pause, end) and what goes with each.
 class_name Hud
 
@@ -31,9 +32,7 @@ var _toasts: VBoxContainer
 var _vignette: ColorRect
 var _cross: HudCrosshair
 var _map: HudMap
-var _panel: PanelContainer
-var _panel_fit: HudFit       # the panel in the middle of the window, scrolled when it has more than the window holds
-var _panel_body: VBoxContainer
+var _panels: HudPanels      # draws the open panel (engine/hud/panels.gd)
 var _screens: HudScreens
 var _style: HudStyle
 var _state := "title"
@@ -60,7 +59,8 @@ func _ready() -> void:
 	root.add_child(_cross)
 	_build_status()
 	_build_messages()
-	_build_panel()
+	_panels = HudPanels.new(_style, close_panel)    # the terminal panel, hidden until one opens
+	add_child(_panels.fit)
 	_screens = HudScreens.new(self, _style)          # full-screen overlays, over everything else
 	add_child(_screens.overlay)
 	Game.toast.connect(_on_toast)
@@ -147,24 +147,6 @@ func _build_messages() -> void:
 	_ident.add_child(_ident_detail)
 	root.add_child(_ident)
 	Game.identified.connect(_on_identified)
-
-
-## The terminal panel (hidden until a panel opens).
-func _build_panel() -> void:
-	_panel = PanelContainer.new()
-	_panel.custom_minimum_size = Vector2(680, 0)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.02, 0.05, 0.055, 0.95)
-	sb.border_color = Color(0.2, 0.9, 0.8)
-	sb.set_border_width_all(2)
-	sb.set_content_margin_all(26)
-	_panel.add_theme_stylebox_override("panel", sb)
-	_panel_body = VBoxContainer.new()
-	_panel_body.add_theme_constant_override("separation", 12)
-	_panel.add_child(_panel_body)
-	_panel_fit = HudFit.new(_panel)
-	_panel_fit.visible = false
-	add_child(_panel_fit)
 
 
 func _label(text: String, size: int, c: Color) -> Label:
@@ -254,9 +236,9 @@ func open_panel(prop: Node, spec: Dictionary) -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	LM.sound("terminal")
-	_fill_panel(spec.get("text", ""))
-	_panel_fit.to_top()
-	_panel_fit.visible = true
+	_panels.fill(spec.get("text", ""))
+	_panels.fit.to_top()
+	_panels.fit.visible = true
 
 
 ## A panel whose options carry "do": a Callable. Opens it, or swaps what an open panel shows (engine/home.gd).
@@ -266,9 +248,9 @@ func repanel(prop: Node, spec: Dictionary) -> void:
 		return
 	var same: bool = Game.interaction.spec.get("title", "") == spec.get("title", "")
 	Game.interaction.open(prop, spec)
-	_fill_panel(spec.get("text", ""))
+	_panels.fill(spec.get("text", ""))
 	if not same:                                    # a new page starts at the top; the same page (after buying) stays put
-		_panel_fit.to_top()
+		_panels.fit.to_top()
 
 
 ## The objective line as it reads now.
@@ -296,36 +278,18 @@ func paused() -> bool:
 
 ## Draw the open panel again: `text` as its body, then what it offers (or `working` while a hack runs).
 func draw_panel(text: String, working := "", final := false) -> void:
-	_fill_panel(text, working, final)
+	_panels.fill(text, working, final)
 
 
-func _fill_panel(text: String, working := "", final := false) -> void:
-	for c in _panel_body.get_children():
-		_panel_body.remove_child(c)
-		c.queue_free()
-	var spec: Dictionary = Game.interaction.spec
-	_panel_body.add_child(_label(str(spec.get("kicker", "TERMINAL")).to_upper(), 13, Color(0.2, 0.9, 0.8)))
-	_panel_body.add_child(_label(spec.get("title", ""), 28, Color.WHITE))
-	var body := _label(text, 18, Color(0.75, 0.95, 0.9))
-	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.custom_minimum_size = Vector2(620, 0)
-	_panel_body.add_child(body)
-	if working != "":
-		_panel_body.add_child(_label(working, 18, accent))
-		return
-	var n := 0
-	for it in Game.interaction.offered(final):
-		n += 1
-		var b := _style.button("%d   %s" % [n, it[1]], Game.interaction.choose.bind(it[0]), n == 1)
-		b.tooltip_text = it[2]                   # an option's "hint": a place's line on the lift, say
-		_panel_body.add_child(b)
-	_panel_body.add_child(_style.button("Esc   Step away", close_panel))
+## The pictures the open panel shows, top to bottom (PanelPicture; the self-test asks).
+func panel_pictures() -> Array:
+	return _panels.pictures() if _state == "panel" else []
 
 
 func close_panel() -> void:
 	if _state != "panel":
 		return
-	_panel_fit.visible = false
+	_panels.fit.visible = false
 	_state = "play"
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -378,7 +342,7 @@ func show_end(info: Dictionary) -> void:
 ## The frame of the menu showing now (the open panel, or the title, pause or end screen); null in play.
 func menu_fit() -> HudFit:
 	if _state == "panel":
-		return _panel_fit
+		return _panels.fit
 	return _screens.fit if _screens.overlay.visible else null
 
 
@@ -406,10 +370,6 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 			if ev.keycode == KEY_ESCAPE:
 				close_panel()
 			elif ev.keycode >= KEY_1 and ev.keycode <= KEY_9:
-				var want: int = ev.keycode - KEY_1 + 1
-				for c in _panel_body.get_children():
-					if c is Button and c.text.begins_with("%d " % want):
-						c.pressed.emit()
-						break
+				_panels.press(ev.keycode - KEY_1 + 1)
 	if used:
 		get_viewport().set_input_as_handled()

@@ -52,6 +52,8 @@ func use() -> void:
 	var t: Dictionary = talk()                       # the level may give this one its own conversation
 	var opens: Array = t.get("open", ["It looks at you. It does not seem to mind."])
 	var spec := {"kicker": t.get("kicker", "OFF DUTY"), "title": d.get("name", ""), "text": opens[a.rng.randi() % opens.size()], "options": []}
+	if t.has("picture"):                            # a badge, a face on its screen (PanelPicture)
+		spec["picture"] = t["picture"]
 	Game.interaction.forget_used(a)                 # a new conversation: every option is on offer again
 	if t.has("riddles"):
 		_riddle(t, spec)
