@@ -4512,16 +4512,16 @@
   "ch_alpha": {
    "name": "Alpha Soldier",
    "robot": true,
-   "model": "actors/ch_alpha.glb",
-   "scale": 1.0,
+   "model": "actors/alpha_tripo.glb",
+   "scale": 1.9,
    "hp": 180,
    "armor": 0.35,
    "speed": 3.8,
    "accel": 8,
    "mass": 5,
    "radius": 0.45,
-   "height": 2.0,
-   "eye": 1.85,
+   "height": 1.9,
+   "eye": 1.75,
    "sight": 26,
    "wake_sight": 4,
    "hearing": 10,
@@ -4606,7 +4606,8 @@
       ]
      }
     ]
-   }
+   },
+   "own_materials": true
   },
   "ch_cricket": {
    "name": "Turbo Cricket",
@@ -5048,16 +5049,16 @@
   "ch_alpha_brawler": {
    "name": "Alpha Soldier (Brawler)",
    "robot": true,
-   "model": "actors/ch_alpha_brawler.glb",
-   "scale": 1.0,
+   "model": "actors/alpha_brawler_tripo.glb",
+   "scale": 1.9,
    "hp": 220,
    "armor": 0.35,
    "speed": 3.4,
    "accel": 8,
    "mass": 5,
    "radius": 0.45,
-   "height": 2.0,
-   "eye": 1.85,
+   "height": 1.9,
+   "eye": 1.75,
    "sight": 26,
    "wake_sight": 4,
    "hearing": 10,
@@ -5133,21 +5134,22 @@
       ]
      }
     ]
-   }
+   },
+   "own_materials": true
   },
   "ch_alpha_crawler": {
    "name": "Alpha Soldier (Crawler)",
    "robot": true,
-   "model": "actors/ch_alpha_crawler.glb",
-   "scale": 1.0,
+   "model": "actors/alpha_crawler_tripo.glb",
+   "scale": 1.12,
    "hp": 90,
    "armor": 0.2,
    "speed": 1.5,
    "accel": 8,
    "mass": 5,
    "radius": 0.5,
-   "height": 0.6,
-   "eye": 0.45,
+   "height": 1.1,
+   "eye": 1.0,
    "sight": 26,
    "wake_sight": 3,
    "hearing": 10,
@@ -5225,7 +5227,8 @@
       ]
      }
     ]
-   }
+   },
+   "own_materials": true
   },
   "ch_arachno": {
    "name": "Light Arachno Sentry",
