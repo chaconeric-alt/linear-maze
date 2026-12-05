@@ -11,7 +11,7 @@ var generators: Dictionary = {}  # id -> script with generate(seed, params) -> l
 var prompts: Dictionary = {}     # the game's prompts.json: wording for easy mode's image prompts (engine/imageprompt.gd)
 var _mat_cache: Dictionary = {}
 var _mesh_cache: Dictionary = {}
-var _sounds: Dictionary = {}
+var sounds: SoundBank = null       # the game's sounds: recordings where it has them, the rest synthesised
 
 
 func read_json(path: String) -> Variant:
@@ -52,7 +52,7 @@ func boot(game_id: String) -> void:
 			generators[g] = s.new()
 	var pr: Variant = read_json(root + "prompts.json")
 	prompts = pr if pr is Dictionary else {}
-	_build_sounds()
+	sounds = SoundBank.new(defs.get("sounds", {}), root)
 	_check_schema()
 
 
@@ -62,6 +62,7 @@ func _check_schema() -> void:
 	for id in levels:
 		problems += Schema.check_level(levels[id])
 		problems += PanelPicture.missing(levels[id])        # a panel's picture that is not in the game's files
+	problems += sounds.problems                              # a recording a sound's def names that is not there
 	for w in problems:
 		push_warning("Schema: " + w)
 
@@ -282,74 +283,27 @@ func find_type(root: Node, type: String) -> Node:
 	return null
 
 
-# ------------------------------------------------------------------ sound: all synthesised, no files
-func _build_sounds() -> void:
-	var table: Dictionary = defs.get("sounds", {})
-	for id in table:
-		_sounds[id] = _synth(table[id])
-
-
-func _synth(d: Dictionary) -> AudioStreamWAV:
-	var rate := 22050
-	var dur: float = d.get("dur", 0.2)
-	var n := int(rate * dur)
-	var data := PackedByteArray()
-	data.resize(n * 2)
-	var f0: float = d.get("freq", 440.0)
-	var f1: float = d.get("to", f0)
-	var noise_amt: float = d.get("noise", 0.0)
-	var decay: float = d.get("decay", 6.0)
-	var wave: String = d.get("wave", "sine")
-	var vib: float = d.get("vibrato", 0.0)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(str(d))
-	var ph := 0.0
-	var lp := 0.0
-	var cutoff: float = d.get("lowpass", 1.0)
-	var looped: bool = d.get("loop", false)          # a hum or running water: played round and round, no fade
-	for i in n:
-		var t := float(i) / n
-		var f: float = lerp(f0, f1, t) * (1.0 + vib * sin(t * dur * 40.0))
-		ph += f / rate
-		var s := 0.0
-		match wave:
-			"square": s = 1.0 if fmod(ph, 1.0) < 0.5 else -1.0
-			"saw": s = fmod(ph, 1.0) * 2.0 - 1.0
-			_: s = sin(ph * TAU)
-		s = s * (1.0 - noise_amt) + rng.randf_range(-1.0, 1.0) * noise_amt
-		lp += (s - lp) * cutoff
-		var env: float = 1.0 if looped else exp(-decay * t) * minf(1.0, t * n / 60.0)
-		var v := int(clamp(lp * env * d.get("gain", 0.6), -1.0, 1.0) * 32000.0)
-		data.encode_s16(i * 2, v)
-	var w := AudioStreamWAV.new()
-	w.format = AudioStreamWAV.FORMAT_16_BITS
-	w.mix_rate = rate
-	w.data = data
-	if looped:
-		w.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		w.loop_end = n
-	return w
-
-
+# ------------------------------------------------------------------ sound (SoundBank: a recording, or synthesised)
 ## A player for a looping sound (one whose def says "loop"), to put on what makes it and play; null headless or if
 ## there is no such sound.
 func loop(id: String, volume_db := 0.0) -> AudioStreamPlayer3D:
-	if not _sounds.has(id) or DisplayServer.get_name() == "headless":
+	if sounds == null or not sounds.has(id) or DisplayServer.get_name() == "headless":
 		return null
 	var p := AudioStreamPlayer3D.new()
-	p.stream = _sounds[id]
-	p.volume_db = volume_db
+	p.stream = sounds.stream(id)
+	p.volume_db = volume_db + sounds.volume(id)
 	p.unit_size = 6.0
 	p.max_distance = 40.0
 	return p
 
 
 func sound(id: String, at: Variant = null, volume_db := 0.0, pitch := 1.0) -> void:
-	if not _sounds.has(id) or DisplayServer.get_name() == "headless":
+	if sounds == null or not sounds.has(id) or DisplayServer.get_name() == "headless":
 		return
+	volume_db += sounds.volume(id)
 	if at is Vector3:
 		var p := AudioStreamPlayer3D.new()
-		p.stream = _sounds[id]
+		p.stream = sounds.stream(id)
 		p.volume_db = volume_db
 		p.pitch_scale = pitch * randf_range(0.95, 1.05)
 		p.unit_size = 6.0
@@ -360,7 +314,7 @@ func sound(id: String, at: Variant = null, volume_db := 0.0, pitch := 1.0) -> vo
 		p.play()
 	else:
 		var p2 := AudioStreamPlayer.new()
-		p2.stream = _sounds[id]
+		p2.stream = sounds.stream(id)
 		p2.volume_db = volume_db
 		p2.pitch_scale = pitch
 		add_child(p2)

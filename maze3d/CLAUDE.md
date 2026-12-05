@@ -6,7 +6,7 @@ maze3d is a data-driven first-person engine in Godot 4 (GDScript; built and test
 
 | Subsystem | Where | What it does |
 |---|---|---|
-| Registry | `engine/lm.gd` (autoload `LM`) | Boots a game: reads `game.json`, kits, defs, levels, generators; checks the schema. Model and def lookups, sounds. |
+| Registry | `engine/lm.gd` (autoload `LM`) | Boots a game: reads `game.json`, kits, defs, levels, generators; checks the schema. Model and def lookups, sounds (`SoundBank`, `engine/sound_bank.gd`: a recording from the game's `sounds/` folder where there is one, otherwise synthesised from its def). |
 | Run state | `engine/game.gd` (autoload `Game`) | One run: player, level, flags; keys, credits, haul, stats (kept in `State.run()`); `run_effects`; `Game.interaction`. |
 | Saved state | `engine/state.gd` (autoload `State`, class `WorldState`) + `engine/state/` | The one record of the world, and the one thing saved (`user://saves/<world>.json`, `.tmp` then rename, `.bak`): world (home = the bunker), characters, run, levels; versioned, migrated as read (`StateMigrations`). `SavePoint`: where a save comes back to (`run.where`); `Main.save_game` / `restore_game` (F9, F10, Save, Restore from save). |
 | Bunker record | `engine/profile.gd` (autoload `Profile`) | A front over `State.home()`: banked credits, weapons, armour, salvage, trophies, furnishings, the robot; `record()` = the character's runs, deaths, best. |
