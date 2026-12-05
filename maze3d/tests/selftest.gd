@@ -12,7 +12,7 @@ extends Node
 ## of the game and of this runner.
 class_name SelfTest
 
-const STANDARD := ["shadows", "looks", "movement", "reach", "traps", "identify", "arches", "actors", "balcony", "trap_victims", "remains", "use_key", "containers", "carrying", "pickups", "doors", "menus", "pictures", "sounds", "memory", "restock", "save", "unstick", "finish"]
+const STANDARD := ["shadows", "looks", "movement", "reach", "traps", "identify", "arches", "actors", "balcony", "trap_victims", "remains", "use_key", "containers", "carrying", "pickups", "doors", "menus", "pictures", "panels", "sounds", "memory", "restock", "save", "unstick", "finish"]
 
 var main: Node
 var level: Level
@@ -190,6 +190,12 @@ func pick(n: Node, label: String) -> bool:
 		return false
 	var opts: Array = Game.interaction.spec.get("options", [])
 	var found := false
+	var mod: PanelModule = Game.hud.panel_module()
+	if mod != null:                                  # a module (the sector map): its buttons, by the actions' words
+		for o in opts:
+			o.erase("risk")
+		found = await mod.choose_label(label)
+		opts = []
 	for i in opts.size():
 		var o: Dictionary = opts[i]
 		if not str(o.get("label", "")).begins_with(label):

@@ -2,14 +2,15 @@ extends RefCounted
 ## LevelTrim - a room's "trim" (SPEC 4.1): a coloured band along the foot of its walls and another under its ceiling,
 ## so one part of a big place can be told from the next at a glance, and where one part ends (the Carbon House's
 ## sectors: Eric's playtesters, 5 Dec, could not tell which sector they were in or where it began). The bands follow
-## every wall of the room, a thin wall's face too, and stop at its doorways, windows and openings. They glow a little,
-## so they read in a dark room. Boxes, batched one draw per colour; no collision, no shadows.
+## every wall of the room, a thin wall's face too, and stop at its doorways, windows and openings. Plain paint by
+## default (Eric, 5 Dec: visible enough without glowing); a trim's `glow` makes them glow. Boxes, batched one draw per
+## colour; no collision, no shadows.
 class_name LevelTrim
 
 const DEPTH := 0.12             # how far a band stands out from the wall's face
 const BASE := 0.3               # the band along the foot of the walls, metres high
 const TOP := 0.2                # the band under the ceiling
-const GLOW := 0.6
+const GLOW := 0.0               # plain, unless the trim asks to glow
 
 var ld: LevelData
 

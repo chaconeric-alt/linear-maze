@@ -13,8 +13,8 @@ var view: Object = null          # what draws the panel (the HUD): draw_panel(te
 var thing: Node = null           # what the open panel belongs to
 var spec: Dictionary = {}        # what it says and offers: {"kicker", "title", "text", "picture", "options": [...]}
 var answer_picture: Variant = null      # the chosen option's own picture, shown with its answer (PanelPicture)
-var _choosing := -1              # the option being worked through
-var _used: Dictionary:          # thing key -> {option index (as a string, as JSON keeps it): true}; in the level's memory
+var _choosing := ""              # the option being worked through: its key (a list's index, a module's action id)
+var _used: Dictionary:          # thing key -> {option key (a list's index as a string, a module's action id): true}; in the level's memory
 	get:
 		return State.memory()["used"]
 var _marks: Dictionary:         # thing key -> {name: true}: anything else a thing has done once ("prize": a riddle was paid)
@@ -46,7 +46,7 @@ func open(t: Node, s: Dictionary) -> void:
 
 
 # ------------------------------------------------------------------ marks
-func is_used(t: Object, i: int) -> bool:
+func is_used(t: Object, i: Variant) -> bool:
 	return _used.get(key_of(t), {}).has(str(i))
 
 
@@ -94,56 +94,68 @@ func offered(final := false) -> Array:
 
 
 # ------------------------------------------------------------------ choosing
-## The player picked option i of the open panel.
+## The player picked option i of the open panel: it runs (run), then its answer is shown, or the panel closes.
 func choose(i: int) -> void:
 	var o: Dictionary = spec["options"][i]
-	_choosing = i
+	var who: Node = thing
+	var r := await run(o, str(i))
+	if not r["done"]:
+		return
+	answer_picture = o.get("picture")                # what it shows with what it says: a camera still, a schematic
+	if o.get("close", false):
+		close_panel()
+	else:
+		view.draw_panel(r["text"], "", o.get("final", false))
+	if o.has("call") and who != null and is_instance_valid(who) and who.has_method(o["call"]):      # something the thing itself does
+		who.call(o["call"])
+
+
+## An option, or a module's action (the Rich panel UI spec: every change a panel makes goes this way), run for the
+## open panel's thing: its gates first (conditions, tools, skill, cost, a hack, a risk), then its used mark, its effects
+## at the thing and its "do". `key` is what its used mark is kept under: a list's index, a module's action id.
+## Returns {"done": false} when a gate stopped it or the panel went; else {"done": true, "text": what it says}.
+func run(o: Dictionary, key: String) -> Dictionary:
+	_choosing = key
 	var reg: EffectRegistry = Game.effects
-	for key in reg.gates():                          # "carrying", "skill", "cost", "hack": what has to be got past first (engine/option_gates.gd)
-		var check: Callable = reg.gate(key)["check"]
-		if o.has(key) and check.is_valid():
+	for k in reg.gates():                            # "carrying", "skill", "cost", "hack": what has to be got past first (engine/option_gates.gd)
+		var check: Callable = reg.gate(k)["check"]
+		if o.has(k) and check.is_valid():
 			var ok: bool = await check.call(o, self)
 			if not ok:
-				return
+				return {"done": false}
 	if _live():
-		_mark_used(i)
-		Events.emit("thing.used", {"key": key_of(thing), "prop": str(thing.e.get("prop", "")) if thing is Prop else "", "use": "option", "option": i})
+		_mark_used(key)
+		Events.emit("thing.used", {"key": key_of(thing), "prop": str(thing.e.get("prop", "")) if thing is Prop else "", "use": "option",
+			"option": key.to_int() if key.is_valid_int() else key})
 		if o.has("screen"):
 			thing.set_screen(o["screen"])
 	var ctx := panel_ctx()
-	for key in reg.gates():                          # ... and what is settled once it goes ahead ("cost" is paid; "risk" can still undo it)
-		var settle: Callable = reg.gate(key)["settle"]
-		if o.has(key) and settle.is_valid() and not settle.call(o, self):
-			return
+	for k in reg.gates():                            # ... and what is settled once it goes ahead ("cost" is paid; "risk" can still undo it)
+		var settle: Callable = reg.gate(k)["settle"]
+		if o.has(k) and settle.is_valid() and not settle.call(o, self):
+			return {"done": false}
 	LM.sound("confirm")
 	Game.run_effects(o.get("effects"), ctx)
 	if o.has("do"):                                  # the panel's owner does something, and may put up another panel or close this one
 		var was := spec
 		(o["do"] as Callable).call()
 		if not in_panel() or not is_same(was, spec):
-			return
-	var who: Node = thing
+			return {"done": false}
 	var result: String = o.get("result", spec.get("text", ""))
 	if o.has("results"):                             # one of several things it might say
 		result = Dice.pick(OptionGates.rolls(), o["results"])
-	answer_picture = o.get("picture")                # what it shows with what it says: a camera still, a schematic
-	if o.get("close", false):
-		close_panel()
-	else:
-		view.draw_panel(result, "", o.get("final", false))
-	if o.has("call") and who != null and is_instance_valid(who) and who.has_method(o["call"]):      # something the thing itself does
-		who.call(o["call"])
+	return {"done": true, "text": result}
 
 
 func _live() -> bool:
 	return thing != null and is_instance_valid(thing)
 
 
-func _mark_used(i: int) -> void:
+func _mark_used(key: String) -> void:
 	var k := key_of(thing)
 	if not _used.has(k):
 		_used[k] = {}
-	_used[k][str(i)] = true
+	_used[k][key] = true
 
 
 # ------------------------------------------------------------------ the session, as the option gates see it
@@ -173,4 +185,4 @@ func panel_ctx() -> Dictionary:
 ## The option being chosen went wrong: it can be chosen again.
 func unmark_used() -> void:
 	if _live():
-		_used.get(key_of(thing), {}).erase(str(_choosing))
+		_used.get(key_of(thing), {}).erase(_choosing)

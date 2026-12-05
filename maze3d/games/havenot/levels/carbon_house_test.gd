@@ -32,6 +32,7 @@ func run() -> void:
 	await _stand_down()
 	await _vault()
 	await _camera()
+	await _board()
 
 
 ## Pickups of this item lying in the level now.
@@ -236,5 +237,47 @@ func _camera() -> void:
 	var crest := PanelPicture.texture("pictures/carbon_house_crest.png")
 	say(before == [crest] and after == [crest, PanelPicture.texture("pictures/cam_ordnance.jpg")],
 		"Security Control's status console wears Garrison 7's crest, and its Camera 14 shows the Ordnance Store's rubble under it")
+	if hud.in_panel():
+		hud.close_panel()
+
+
+## Security Control's sector console is the sector map (Eric, 5 Dec): the world runs behind it; a sector switched reads
+## its new state at once, without stepping away (the playtest's stale console); a klaxon greys for its cooldown; and
+## the monsters on the map are only those in sectors whose defenses are on.
+func _board() -> void:
+	var c: Node3D = thing("console_a")
+	var hud: Hud = Game.hud
+	if hud.in_panel():
+		hud.close_panel()
+	pl.global_position = c.global_position + c.global_transform.basis.z * 1.6
+	c.use(pl)
+	await frames(3)
+	var m := hud.panel_module() as PanelMapBoard
+	if m == null:
+		say(false, "Security Control's sector console opens as the sector map")
+		return
+	var was := m.shows("def_2.state")
+	m.press("def_2.switch")
+	await frames(2)
+	var now := m.shows("def_2.state")
+	m.press("def_7.klaxon")
+	await frames(2)
+	var cool := m.shows("def_7.klaxon")
+	var off: Array = []
+	for n in 7:
+		var sys := "def_%d" % (n + 1)
+		if (Game.level as Level).systems.state.get(sys, "") == "active":
+			off.append(sys)
+			m.press(sys + ".switch")
+			await frames(1)
+	m.refresh()
+	var none := m.count("monster")
+	for sys in off:
+		m.press(sys + ".switch")
+		await frames(1)
+	m.refresh()
+	var some := m.count("monster")
+	say(not get_tree().paused and was != now and cool.begins_with("Klaxon  ") and none == 0,
+		"the sector console is the sector map: the world runs on, Sector 2 reads %s at once (was %s), a klaxon cools down (%s), no monsters show with every sector off (%d with them back on)" % [now, was, cool, some])
 	if hud.in_panel():
 		hud.close_panel()

@@ -1,23 +1,34 @@
 extends RefCounted
 ## HudPanels - draws the open panel (a terminal, a sign, a conversation, a piece of bunker furniture): its frame, a
 ## picture if it has one (PanelPicture), the kicker and title, the text, and the options as numbered buttons ending in
-## Esc. What a panel offers and what choosing does is Interaction (engine/interaction.gd); when one is up, and what
-## the world does meanwhile, is Hud's. The first part of the panel host of the "Rich panel UI" spec (5 Dec).
+## Esc. What a panel offers and what choosing does is Interaction (engine/interaction.gd); when one is up is Hud's.
+## The panel host of the "Rich panel UI" spec (5 Dec): a panel whose `panel` names a module (PanelKinds: the sector
+## map, "map_board") is drawn by that module inside the same frame. `"world": "runs"` lets the level go on behind a
+## panel (the player held where they stand), and a hit then closes it unless `"hurt": "stay"`.
 class_name HudPanels
 
 const BODY_WIDTH := 620.0
 const SIDE_GAP := 16
+const WIDE := 1120.0         # a panel with "size": "wide" (a module's map), in canvas pixels
 
 var fit: HudFit              # the panel in the middle of the window, scrolled when it has more than the window holds
+var module: PanelModule = null   # the open panel's module, or null for the list
+var _frame: PanelContainer
 var _body: VBoxContainer
 var _style: HudStyle
 var _close: Callable
+var _bridge: PanelBridge
+var _hp := 0.0               # the player's health when the panel opened, or after the last tick: a drop is a hit
+var _ticks := 0
+var _held := false           # the player frozen by this panel (the world running behind it)
 
 
 func _init(style: HudStyle, close: Callable) -> void:
 	_style = style
 	_close = close
 	var panel := PanelContainer.new()
+	_frame = panel
+	_bridge = PanelBridge.new(style, self)
 	panel.custom_minimum_size = Vector2(680, 0)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.02, 0.05, 0.055, 0.95)
@@ -32,12 +43,83 @@ func _init(style: HudStyle, close: Callable) -> void:
 	fit.visible = false
 
 
-## Draw the open panel: `text` as its body, then what it offers (or `working` while a hack runs; `final`: that was an
-## answer, so only what may follow it).
-func fill(text: String, working := "", final := false) -> void:
+## Does this panel let the world run behind it ("world": "runs"), or pause it (the default)?
+static func world_runs(spec: Dictionary) -> bool:
+	return str(spec.get("world", "paused")) == "runs"
+
+
+## Show the panel Interaction has just opened: its module, or the list.
+func open(spec: Dictionary) -> void:
+	_drop_module()
+	var kind := str(spec.get("panel", "list"))
+	_frame.custom_minimum_size = Vector2(WIDE if str(spec.get("size", "")) == "wide" else 680.0, 0)
+	var pl: Node = Game.player
+	if world_runs(spec) and pl != null and not _held:
+		_held = true
+		pl.frozen = true
+	_hp = float(pl.hp) if pl != null else 0.0
+	if not PanelKinds.is_module(kind):
+		fill(str(spec.get("text", "")))
+		return
+	_clear()
+	_body.add_child(_style.label(str(spec.get("kicker", "TERMINAL")).to_upper(), 13, Color(0.2, 0.9, 0.8)))
+	_body.add_child(_style.label(str(spec.get("title", "")), 28, Color.WHITE))
+	module = PanelKinds.make(kind)
+	module.custom_minimum_size = Vector2(_frame.custom_minimum_size.x - 52.0, 0)
+	_body.add_child(module)
+	module.open(spec, _bridge)
+	var esc := _style.button("Esc   Step away", _close)
+	if not module.take_close(esc):
+		_body.add_child(esc)
+
+
+## The panel is going: its module told, and the player let go.
+func close() -> void:
+	_drop_module()
+	if _held and Game.player != null and is_instance_valid(Game.player):
+		Game.player.frozen = false
+	_held = false
+
+
+func _drop_module() -> void:
+	if module != null and is_instance_valid(module):
+		module.close()
+	module = null
+
+
+## Every frame while a panel is open (Hud._process): a module's tick ten times a second; with the world running, a hit
+## on the player closes the panel (unless "hurt": "stay").
+func tick() -> void:
+	_ticks += 1
+	if module != null and _ticks % 6 == 0:
+		module.tick()
+	var pl: Node = Game.player
+	if pl == null or not is_instance_valid(pl) or not world_runs(Game.interaction.spec):
+		return
+	if float(pl.hp) < _hp - 0.01 and str(Game.interaction.spec.get("hurt", "close")) != "stay":
+		_close.call()
+		return
+	_hp = float(pl.hp)
+
+
+## A module asks for the panel to close (an action with "close").
+func close_requested() -> void:
+	_close.call()
+
+
+func _clear() -> void:
 	for c in _body.get_children():
 		_body.remove_child(c)
 		c.queue_free()
+
+
+## Draw the open panel: `text` as its body, then what it offers (or `working` while a hack runs; `final`: that was an
+## answer, so only what may follow it). With a module open, the module shows it (a refusal, a result).
+func fill(text: String, working := "", final := false) -> void:
+	if module != null:
+		module.say(text, working)
+		return
+	_clear()
 	var ia: Interaction = Game.interaction
 	var pics := {}
 	var asked := PanelPicture.by_place(ia.spec.get("picture"), ia.answer_picture)

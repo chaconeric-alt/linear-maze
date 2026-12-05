@@ -190,6 +190,8 @@ func _process(_dt: float) -> void:
 	var pl: Node = Game.player
 	var playing: bool = _state == "play" and pl != null and is_instance_valid(pl)
 	root.visible = _state == "play" or _state == "panel"
+	if _state == "panel":
+		_panels.tick()                               # a module's live redraw; a hit closing a panel the world runs behind
 	if not playing:
 		return
 	_vignette.color.a = clamp(pl.hurt_flash * 0.45, 0.0, 0.3) + (0.1 if pl.hp < pl.max_hp * 0.25 else 0.0)
@@ -233,10 +235,10 @@ func open_panel(prop: Node, spec: Dictionary) -> void:
 		return
 	Game.interaction.open(prop, spec)
 	_state = "panel"
-	get_tree().paused = true
+	get_tree().paused = not HudPanels.world_runs(spec)       # the default pauses; "world": "runs" lets it go on
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	LM.sound("terminal")
-	_panels.fill(spec.get("text", ""))
+	_panels.open(spec)
 	_panels.fit.to_top()
 	_panels.fit.visible = true
 
@@ -248,7 +250,7 @@ func repanel(prop: Node, spec: Dictionary) -> void:
 		return
 	var same: bool = Game.interaction.spec.get("title", "") == spec.get("title", "")
 	Game.interaction.open(prop, spec)
-	_panels.fill(spec.get("text", ""))
+	_panels.open(spec)
 	if not same:                                    # a new page starts at the top; the same page (after buying) stays put
 		_panels.fit.to_top()
 
@@ -281,6 +283,11 @@ func draw_panel(text: String, working := "", final := false) -> void:
 	_panels.fill(text, working, final)
 
 
+## The open panel's module (the sector map), or null (the self-test drives it).
+func panel_module() -> PanelModule:
+	return _panels.module if _state == "panel" else null
+
+
 ## The pictures the open panel shows, top to bottom (PanelPicture; the self-test asks).
 func panel_pictures() -> Array:
 	return _panels.pictures() if _state == "panel" else []
@@ -290,6 +297,7 @@ func close_panel() -> void:
 	if _state != "panel":
 		return
 	_panels.fit.visible = false
+	_panels.close()
 	_state = "play"
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

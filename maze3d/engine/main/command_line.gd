@@ -95,6 +95,9 @@ func _use(what: String) -> void:
 	found[0].use(main.player)
 	if p.size() < 2 or not Game.hud.in_panel():
 		return
+	if Game.hud.panel_module() != null:              # a module (the sector map): its buttons, by the actions' words
+		Game.hud.panel_module().choose_label(p[1])
+		return
 	var opts: Array = Game.interaction.spec.get("options", [])
 	for i in opts.size():
 		if str(opts[i].get("label", "")).begins_with(p[1]):

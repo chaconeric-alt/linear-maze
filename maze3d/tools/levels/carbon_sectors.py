@@ -21,7 +21,7 @@ BACK = {'n': 's', 's': 'n', 'e': 'w', 'w': 'e'}
 def dress(room, sector):
     """A room in its sector's colour: its bands and its lamps."""
     c = list(COLORS[sector])
-    room['trim'] = dict(color=c, base=0.3, top=0.2, glow=0.7)
+    room['trim'] = dict(color=c, base=0.3, top=0.2)          # plain paint, not lit (Eric, 5 Dec)
     room.setdefault('lights', {})['tint'] = c + [0.3]
 
 

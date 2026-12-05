@@ -70,16 +70,23 @@ def _security(C):
     for (x, y) in ((22, 12), (25, 14), (27, 12)):
         C.base('ch_alpha', (x, y), tag='console_guard')
     C.base('turret', (24, 13), tag='console_turret')
-    lines = '\n'.join('SECTOR %d · %s: {sys:def_%d}' % (n, name, n) for n, name in SECTORS)
-    switch = [opt('Sector %d: switch the defenses' % n, [fx('system', system='def_%d' % n, next=True)]) for n, _ in SECTORS]
-    klaxon = [opt('Sector %d: sound the klaxon' % n, [fx('alarm', tag='hub_%d' % n, radius=60)],
-                  result='Somewhere in Sector %d a klaxon starts and stops.' % n) for n, _ in SECTORS]
+    rows = [dict(label='SECTOR %d · %s' % (n, name), name=str(n), sub=name, system='def_%d' % n, on='active',
+                 hub='hub_%d' % n, actions=[
+                     dict(opt('Sector %d: switch the defenses' % n, [fx('system', system='def_%d' % n, next=True)]),
+                          id='def_%d.switch' % n, button='Switch'),
+                     dict(opt('Sector %d: sound the klaxon' % n, [fx('alarm', tag='hub_%d' % n, radius=60)],
+                              result='Somewhere in Sector %d a klaxon starts and stops.' % n),
+                          id='def_%d.klaxon' % n, button='Klaxon', cooldown=5, ring=True)]) for n, name in SECTORS]
+    layers = [dict(show='traps', symbol='device', label='security device'),
+              dict(show='actors', faction=BASE, symbol='robot', label='robot or soldier'),
+              dict(show='actors', not_faction=BASE, sensed=True, symbol='monster', label='monster (where the sensors see)')]
     take = [opt('Take control of the base', [flag(TAKEN), sector_off(4), msg('SECURITY CONTROL: OPERATOR LOGGED IN.', 'good')],
                 once=True, unless=TAKEN, result='The board comes alive under your hands. Somewhere above, a door '
                 'to the Inner Ring unlocks.')]
+    # the sector map (a panel module, map_board): the House drawn whole, a row per sector; the world goes on behind it
     C.put('terminal_desk', (23, 12), 'n', screen='SECTORS', tag='console_a', use=panel('Use the sector console',
-          'SECTOR DEFENSES', lines + '\n\nAIR: {sys:air}    ALERT: {sys:security}', take + switch + klaxon, kicker=KICK,
-          picture=CREST))
+          'SECTOR DEFENSES', '', take, kicker=KICK, panel='map_board', world='runs', size='wide',
+          map=dict(storey=0, layers=layers), rows=rows, status='AIR: {sys:air}      ALERT: {sys:security}'))
     code = [opt('Enter the Stand Down code', [fx('system', system='lockdown', to='stood_down'), flag('ch_stood_down')],
                 when='ch_code_heard', once=True, result='You read it back from memory: {code:standdown}. '
                 'STAND DOWN ACKNOWLEDGED. THANK YOU FOR YOUR SERVICE.'),
