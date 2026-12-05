@@ -183,10 +183,11 @@ class Adopted:
         bpy.context.scene.frame_set(0)
 
 
-def plain_jpegs(path, quality=90):
+def plain_jpegs(path, quality=90, change=None):
     """Write a .glb's JPEG maps again as plain baseline JPEGs. A map Blender has changed (made smaller) and written
     carries an ICC profile that Godot 4.7's JPEG reader refuses ("Couldn't load image"), and the model then imports
-    with no colour (the Turbo Cricket, 4 Dec). The buffer is laid out again with the new sizes; nothing else changes."""
+    with no colour (the Turbo Cricket, 4 Dec). The buffer is laid out again with the new sizes; nothing else changes.
+    change(PIL image) -> PIL image, if given, alters each map on the way (another colour for a second kind)."""
     import json, struct, io
     from PIL import Image
     b = open(path, 'rb').read()
@@ -198,7 +199,8 @@ def plain_jpegs(path, quality=90):
     for im in doc.get('images', []):
         if im.get('mimeType') == 'image/jpeg' and 'bufferView' in im:
             out = io.BytesIO()
-            Image.open(io.BytesIO(blobs[im['bufferView']])).convert('RGB').save(out, 'JPEG', quality=quality)
+            pic = Image.open(io.BytesIO(blobs[im['bufferView']])).convert('RGB')
+            (change(pic) if change else pic).save(out, 'JPEG', quality=quality)
             blobs[im['bufferView']] = out.getvalue()
     data = b''
     for v, blob in zip(views, blobs):

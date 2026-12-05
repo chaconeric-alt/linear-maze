@@ -4416,8 +4416,8 @@
   },
   "ch_snorg": {
    "name": "Stripped Hunting Snorg",
-   "model": "actors/ch_snorg.glb",
-   "scale": 1.0,
+   "model": "actors/snorg_tripo.glb",
+   "scale": 2.4,
    "hp": 160,
    "speed": 9.0,
    "accel": 40,
@@ -4452,7 +4452,8 @@
      "recover": 0.2,
      "cooldown": 0.5,
      "knock": 1.0,
-     "sound": "swing"
+     "sound": "swing",
+     "clip": "swipe"
     },
     {
      "type": "pounce",
@@ -4507,7 +4508,8 @@
      }
     ]
    },
-   "center": 1.0
+   "center": 1.0,
+   "own_materials": true
   },
   "ch_alpha": {
    "name": "Alpha Soldier",
@@ -4711,8 +4713,8 @@
   },
   "ch_snorg_leader": {
    "name": "Snorg Pack Leader",
-   "model": "actors/ch_snorg_leader.glb",
-   "scale": 1.2,
+   "model": "actors/snorg_leader_tripo.glb",
+   "scale": 2.88,
    "hp": 260,
    "speed": 9.0,
    "accel": 40,
@@ -4747,7 +4749,8 @@
      "recover": 0.2,
      "cooldown": 0.5,
      "knock": 1.0,
-     "sound": "swing"
+     "sound": "swing",
+     "clip": "swipe"
     },
     {
      "type": "pounce",
@@ -4800,7 +4803,8 @@
      }
     ]
    },
-   "center": 1.0
+   "center": 1.0,
+   "own_materials": true
   },
   "ch_slorn": {
    "name": "Slorn",
