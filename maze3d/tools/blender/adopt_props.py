@@ -23,6 +23,12 @@ PROPS = [
     # House's alcoves, where its fuel cell is pulled): 1.9 m long like a standing one, its feet to the front (-Y);
     # delivered at 19,400 triangles and 2K maps, kept to 6,000 and 1K: five lie in one room
     ('warbunker', 'aw_fallen_alpha', 'Fallen_Alpha_Soldier.glb', 'Fallen Alpha Soldier', dict(fit=(1.4, 1.9, 0.6), tris=6000, tex=1024)),
+    # the Nest (Tripo, 5 Dec; Eric's replacement for the code-built one: the Carbon House's cricket nests, Deepworks'
+    # and the Anomalous Structure's, a danger zone's alarm): a round mound of egg sacs in veined flesh ringed with hooked
+    # spines, made standing up, so laid on its back (pitch). 1.5 m across, 0.45 tall: under the 1.4 m of solid that
+    # would shut its cell to walking. Its green glow kept. Tripo's 4,944 triangles kept, its map 1K.
+    ('hightech', 'nest', 'Nest.glb', 'Nest', dict(fit=(1.5, 1.5, 1.0), pitch=-90, tris=6000, tex=1024,
+        meta={'light': {'color': [0.3, 0.9, 0.15], 'energy': 0.7, 'range': 4, 'at': [0, 0.6, 0]}})),
 ]
 
 if __name__ == '__main__':

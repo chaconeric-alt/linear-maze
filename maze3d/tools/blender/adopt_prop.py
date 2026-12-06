@@ -22,7 +22,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 
 
 def adopt(src, kit, pid, height=None, width=None, fit=None, yaw=0.0, tris=9000, tex=2048, preview=None, views=None,
-          wall=False):
+          wall=False, pitch=0.0):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=src)
     meshes = [o for o in bpy.data.objects if o.type == 'MESH']
@@ -47,8 +47,9 @@ def adopt(src, kit, pid, height=None, width=None, fit=None, yaw=0.0, tris=9000, 
         mod = ob.modifiers.new('thin', 'DECIMATE')
         mod.ratio = tris / count
         bpy.ops.object.modifier_apply(modifier='thin')
-    # turn, stand on the ground at its middle, scale
-    ob.matrix_world = Matrix.Rotation(math.radians(yaw), 4, 'Z')
+    # turn (pitch first: -90 lays a model made standing up, its front to -Y, down on its back, its front up), stand on
+    # the ground at its middle, scale
+    ob.matrix_world = Matrix.Rotation(math.radians(yaw), 4, 'Z') @ Matrix.Rotation(math.radians(pitch), 4, 'X')
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     co = [v.co.copy() for v in ob.data.vertices]
     lo = Vector((min(c.x for c in co), min(c.y for c in co), min(c.z for c in co)))
