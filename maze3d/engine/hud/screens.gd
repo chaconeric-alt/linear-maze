@@ -223,7 +223,8 @@ const CONTROLS := [
 	["FIGHTING", [["Fire", "fire"], ["Aim (zoom in)", "=Hold the right mouse button"],
 		["Change weapon", "=1 to 9, or the mouse wheel"]]],
 	["USING THINGS", [["Use, open, talk, pick up", "use"], ["Lamp on or off", "flashlight"], ["Map: small or large", "map"],
-		["What you carry", "inventory"], ["Choose in a panel", "=1 to 9, or click"], ["Step away from a panel", "=Esc"]]],
+		["What you carry", "inventory"], ["Key ring: every key and pass, by place", "keyring"], ["Choose in a panel", "=1 to 9, or click"],
+		["Step away from a panel", "=Esc"]]],
 	["THE GAME", [["Pause, and this menu", "=Esc"], ["Sound off or on", "mute"], ["Save", "=F9"],
 		["Back to your last save", "=F10"], ["Frame rate and timings", "=F4"]]],
 ]
@@ -283,7 +284,8 @@ func _keys_for(what: String) -> String:
 
 
 ## What the player carries (I, or from the pause screen; Eric's playtesters, 5 Dec, could not find it): in hand, worn,
-## in the pack, the keys and passes on the keyring and this place's key cards, each with what becomes of it at home.
+## in the pack, and the keys, passes and cards for this place (Keyring.here), each with what becomes of it at home;
+## the rest of the key ring is counted, and the key ring screen (K) shows it all.
 func inventory() -> void:
 	clear()
 	overlay.color = Color(0, 0, 0, 0.8)
@@ -306,15 +308,38 @@ func inventory() -> void:
 			("   %d cr" % worth if worth > 0 else "") + ("   trophy" if it.get("trophy", false) else "")])
 	var room := "   %d / %d" % [Carrying.used(), Carrying.capacity(pl.gear)] if Carrying.limited() else ""
 	_carry_part(str(w.get("carry_pack", "PACK")) + room, pack)
-	var keys: Array = Profile.keyring().map(func(id: Variant) -> String: return _item_name(str(id)))
-	for k in Game.keys:
-		keys.append(str(w.get("carry_card", "%s key card (this place)")) % str(k).capitalize())
-	_carry_part(str(w.get("carry_keys", "KEYS AND PASSES")), keys)
+	_carry_part(str(w.get("carry_keys", "KEYS AND PASSES FOR HERE")), Keyring.here())
+	var others: Array = Keyring.by_place().filter(func(p: Dictionary) -> bool: return p["place"] != Keyring.here_place())
+	var more: int = others.reduce(func(n: int, p: Dictionary) -> int: return n + p["lines"].size(), 0)
 	var note := style.label(str(w.get("carry_note", "Treasure is sold when you get home and trophies go to the case; "
-		+ "weapons go to the rack, gear to the store. Keys and passes stay on your keyring for good.")), 16, Color(0.75, 0.8, 0.8))
+		+ "weapons go to the rack, gear to the store. Keys and passes stay on your key ring for good.")) + "\n"
+		+ (str(w.get("carry_more", "On your key ring as well: %d from %d other places.")) % [more, others.size()] if more > 0 else ""), 16, Color(0.75, 0.8, 0.8))
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(note)
 	box.add_child(style.button(str(w.get("carry_back", "Back   (I or Esc)")), hud.begin_play, true))
+	box.add_child(style.button(str(w.get("carry_keyring", "Key ring   (K)")), hud.show_keyring))
+
+
+## The key ring (K, or from the inventory): every key, pass and ID the character holds, place by place, each named with
+## where it came from (Keyring; Eric's playtesters, 5 Dec).
+func keyring() -> void:
+	clear()
+	overlay.color = Color(0, 0, 0, 0.8)
+	overlay.visible = true
+	var w: Dictionary = LM.game.get("words", {})
+	box.add_child(style.label(str(w.get("keyring_title", "KEY RING")), 44, style.accent))
+	var places := Keyring.by_place()
+	for p in places:
+		_carry_part(str(p["name"]).to_upper() if str(p["name"]) != "" else str(w.get("keyring_somewhere", "FOUND SOMEWHERE")),
+			p["lines"].map(func(e: Dictionary) -> String: return e["short"]))
+	if places.is_empty():
+		box.add_child(style.label(str(w.get("keyring_none", "Nothing yet: no keys, no passes, no cards.")), 18, Color.WHITE))
+	var note := style.label(str(w.get("keyring_note", "Passes and IDs open what asks for them, wherever it is, for good. "
+		+ "A key card opens its own level's doors of its colour, and is still there when you go back.")), 16, Color(0.75, 0.8, 0.8))
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(note)
+	box.add_child(style.button(str(w.get("keyring_back", "Back   (K or Esc)")), hud.begin_play, true))
+	box.add_child(style.button(str(w.get("keyring_carry", "What you carry   (I)")), hud.show_inventory))
 
 
 func _carry_part(head: String, lines: Array) -> void:

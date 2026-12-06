@@ -472,7 +472,9 @@
  "carrying": {"slots": 2, "pack": 12},
  "words": {
   "carry_title": "WHAT YOU CARRY", "carry_button": "What you carry   (I)", "carry_hand": "IN HAND", "carry_worn": "WORN",
-  "carry_pack": "PACK", "carry_keys": "KEYS AND PASSES", "carry_card": "%s key card (this place)", "carry_back": "Back   (I or Esc)",
+  "carry_pack": "PACK", "carry_keys": "KEYS AND PASSES FOR HERE", "carry_back": "Back   (I or Esc)",
+  "carry_more": "On your key ring as well: %d from %d other places.", "carry_keyring": "Key ring   (K)",
+  "keyring_title": "KEY RING", "keyring_card": "%s key card", "keyring_none": "Nothing yet: no keys, no passes, no cards.",
   "carry_note": "Treasure is sold when you get home, and trophies go to the case; weapons go to the rack, gear to the store. Keys and passes stay on your keyring for good.",
   "too_much": "Too much to carry: %s. Your pack is full.",
   "stowed": "%s: your hands are full, so it goes in the pack.",
@@ -1815,6 +1817,7 @@
   "deal": 3,
   "take": 3
  },
+ "regrow": {"chance": 0.1},
  "threat": {
   "levels": 5,
   "start": 1,

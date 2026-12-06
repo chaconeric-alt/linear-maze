@@ -66,7 +66,7 @@
   "aa_guardian_governor": {"bulk": 3, "name": "Intact Transfer Governor", "kind": "treasure", "model": "aa_item_governor", "kit": "asylum", "value": 75, "scale": 1.8, "glow": [1.0, 0.25, 0.2]},
   "aa_lbs1": {"bulk": 0, "trophy": true, "name": "Little Buddy System, Mark 1", "kind": "treasure", "model": "aa_item_lbs", "kit": "asylum", "value": 0, "scale": 2.0, "glow": [1.0, 0.85, 0.45], "flag": "world:aa_lbs1", "text": "LBS1, the Little Buddy System, Mark 1: a friendly auxiliary intelligence. It would like to know what the weather is."},
   "ch_alpha_cell": {"name": "Alpha fuel cell", "kind": "treasure", "model": "item_fuel_cell", "value": 90, "bulk": 1, "glow": [1.0, 0.55, 0.1]},
-  "gas_mask": {"name": "Gas mask", "kind": "gear", "wear": "face", "bulk": 1, "resist": {"poison": 0}, "model": "item_backpack", "glow": [0.5, 0.9, 0.6]},
+  "gas_mask": {"name": "Gas mask", "kind": "gear", "wear": "face", "bulk": 1, "resist": {"poison": 0}, "model": "item_gasmask", "glow": [0.5, 0.9, 0.6]},
   "ch_pay_envelope": {"name": "Garrison pay envelope", "kind": "treasure", "model": "item_recipe", "kit": "curios", "value": 25, "bulk": 1, "glow": [1.0, 0.8, 0.4]},
   "ch_garrison_pass": {"name": "Garrison Pass", "kind": "treasure", "model": "aa_item_credential", "kit": "asylum", "value": 40, "bulk": 1, "trophy": true, "scale": 1.6, "glow": [1.0, 0.8, 0.4]},
   "ch_radio_kit": {"name": "Field radio kit", "kind": "treasure", "model": "aa_item_spool", "kit": "asylum", "value": 120, "bulk": 2, "scale": 1.4, "glow": [1.0, 0.8, 0.4]},

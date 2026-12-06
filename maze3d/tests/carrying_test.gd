@@ -80,7 +80,9 @@ func _keyring() -> void:
 		say(true, "this game has no keys or passes")
 		return
 	var ring_was: Array = Profile.keyring().duplicate()
+	var from_was: Dictionary = Profile.keyring_from().duplicate(true)
 	Profile.keyring().erase(q)
+	Profile.keyring_from().erase(q)
 	Game.haul.clear()
 	var n := _drop(q)
 	await frames(40)
@@ -94,8 +96,34 @@ func _keyring() -> void:
 	Game.hud.begin_play()
 	say(not is_instance_valid(n) and Profile.keyring().has(q) and Game.haul.is_empty() and Carrying.carries(pl, q) and listed,
 		"a key or pass (%s) goes on the keyring, not the pack; it counts as carried, the inventory screen (I) lists it, and it is kept after coming home" % _name(q))
+	await _where_from(q)
 	Profile.keyring().clear()
 	Profile.keyring().append_array(ring_was)
+	Profile.keyring_from().clear()
+	Profile.keyring_from().merge(from_was)
+
+
+## The key ring says where things came from (Keyring; Eric's playtesters, 5 Dec): the pass just found is noted with
+## this level and named with its place; a key card of this level is named with it too; the inventory lists both as
+## this place's; the key ring screen (K) has them under this place's name.
+func _where_from(q: String) -> void:
+	var lid := str(level.data.get("id", ""))
+	var from: Array = Profile.keyring_from().get(q, [])
+	var place := Keyring.place_name(Keyring.place_of(lid), str(level.data.get("name", "")))
+	var had_red: bool = Game.keys.has("red")
+	Game.keys["red"] = true
+	Game.hud.show_inventory()
+	await frames(2)
+	var pass_here := _shows(Game.hud.menu_fit(), Keyring.pass_label(q))
+	var card_here := _shows(Game.hud.menu_fit(), Keyring.card_label("red", lid, str(level.data.get("name", ""))))
+	Game.hud.show_keyring()
+	await frames(2)
+	var ring := _shows(Game.hud.menu_fit(), place.to_upper()) and _shows(Game.hud.menu_fit(), _name(q))
+	Game.hud.begin_play()
+	if not had_red:
+		Game.keys.erase("red")
+	say(from.size() == 1 and from[0].get("level", "") == lid and Keyring.pass_label(q).contains(place) and pass_here and card_here and ring,
+		"  it is noted where it was found and named with it (\"%s\"), as is this level's red card; the inventory lists both here, and the key ring (K) under %s" % [Keyring.pass_label(q), place])
 
 
 func _shows(fit: HudFit, words: String) -> bool:

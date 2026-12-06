@@ -320,6 +320,7 @@ func _on_ended(info: Dictionary) -> void:
 		State.pass_days(1)                           # home alive: a day goes by, and the places left behind catch up (Restock)
 		if player:
 			Profile.bank(Game.credits, player.weapons, player.armor, Game.haul, player.gear)
+			Profile.come_home(player.hp, player.max_hp)      # wounds are kept, and the bunker asks how to heal them
 	if was_run:
 		Events.emit("run.ended", {"alive": not dead, "banked": 0 if dead else Game.credits})
 

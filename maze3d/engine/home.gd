@@ -6,7 +6,9 @@ extends Node3D
 ## Profile (engine/profile.gd): banked credits, the weapons and armour brought home, salvage, trophies, the
 ## furnishings bought and where they were put, and whether the robot has been repaired. Putting furnishings down is
 ## HomeDecorating (engine/home/decorating.gd), a child of this node; making a new scavenger at the ledger is
-## HomeCreation (engine/home/creation.gd); the lift is HomeLift (engine/home/lift.gd).
+## HomeCreation (engine/home/creation.gd); the lift is HomeLift (engine/home/lift.gd); the bed and the medical station,
+## where wounds are healed for days or credits, and the question on coming home hurt, are HomeHealing
+## (engine/home/healing.gd).
 ##
 ## What this bunker offers and says comes from the game's defs (games/<game>/defs/home.json, "home": {<level id>: {...}}):
 ##   "robot"      the actor that lies broken in the cradle until it is repaired
@@ -25,6 +27,7 @@ var decor: HomeDecorating
 var armoury: HomeArmoury                 # the rack as the loadout, and the outfitter (engine/home/armoury.gd)
 var creation: HomeCreation               # making a new scavenger (engine/home/creation.gd)
 var lift: HomeLift                       # where the lift goes, and at what threat level (engine/home/lift.gd)
+var healing: HomeHealing                 # the bed and the medical station: getting well for time or money (engine/home/healing.gd)
 var _shown: Array = []                   # what is on the rack, the stand and in the trophy case
 var decorating: bool:
 	get:
@@ -43,11 +46,20 @@ func setup(lv: Level) -> void:
 	armoury = HomeArmoury.new(self)
 	creation = HomeCreation.new(self)
 	lift = HomeLift.new(self)
+	healing = HomeHealing.new(self)
 	show_off()
 	_robot()
 	Game.changed.emit()
 	if creation.wanted():                            # a new scavenger: the ledger asks who they are
 		Game.say(word("make_say"), "info")
+	_ask_after_arriving()
+
+
+## Home from an expedition hurt: once the player is made and play has begun, the bunker asks how to heal (HomeHealing).
+func _ask_after_arriving() -> void:
+	await get_tree().create_timer(0.5, false).timeout
+	if Game.hud != null and Game.hud.playing() and Game.player != null:
+		healing.homecoming()
 
 
 ## [[model, price], ..]: what can be ordered from the ledger.
@@ -230,11 +242,12 @@ func use_prop(_prop: Node, what: String) -> void:
 			armoury.rack()
 		"armor":
 			say_panel("armor", (word("armor_text") % int(p["armor"])) if int(p["armor"]) > 0 else word("armor_bare"))
-		"locker", "medic", "security":
+		"locker", "security":
 			say_panel(what, word(what + "_text"))
+		"medic":
+			healing.medic()
 		"bed":
-			Game.say(word("bed_say"), "good")
-			LM.sound("heal")
+			healing.bed()
 		"sofa":
 			var progs: Array = cfg.get("programmes", [])
 			if not progs.is_empty():

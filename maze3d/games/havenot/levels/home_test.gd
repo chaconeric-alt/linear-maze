@@ -4,8 +4,12 @@ extends SelfTestPart
 ## put down, taken back, and are there after a reload, the vault door opens, the lift has somewhere to go, and the rack
 ## is the loadout: the lift takes what the character chose, as far as two hands hold it, and a sling from the outfitter
 ## makes three; a new scavenger is made at the ledger (an origin, the mutations rolled and rolled again, skill points)
-## and is that character from then on. (Profile is memory-only in a self-test; the carrying limits, lifted for the rest
+## and is that character from then on; healing costs time at the bed or money at the medical station, and coming home
+## hurt the bunker asks which (home_healing.gd). (Profile is memory-only in a self-test; the carrying limits, lifted for the rest
 ## of the self-test, are on for the armoury.)
+
+
+const Healing := preload("res://games/havenot/levels/home_healing.gd")     # healing for time or money
 
 
 func replaces_standard() -> bool:
@@ -16,6 +20,7 @@ func run() -> void:
 	await _rooms()
 	await _furniture()
 	await _coming_home()
+	await Healing.new(self).run()
 	var saved: Array = await _furnishing()
 	await _vault_and_lift()
 	await _making()
@@ -49,7 +54,7 @@ func _rooms() -> void:
 	say(unreachable == 0, "every piece of furniture can be reached (%d cannot)" % unreachable)
 
 
-## Every usable thing does something (the bed and the sofa say so; the rest open a panel).
+## Every usable thing does something (the sofa says so; the rest, the bed among them, open a panel).
 func _furniture() -> void:
 	var used := 0
 	var bad := 0
@@ -62,7 +67,7 @@ func _furniture() -> void:
 		await frames(2)
 		var what: String = n.e["use"].get("what", "")
 		var panel: bool = Game.hud.in_panel()
-		if what in ["bed", "sofa"]:
+		if what == "sofa":
 			if panel:
 				bad += 1
 				print("INFO  ", what, " opened a panel")
@@ -326,10 +331,14 @@ func _making() -> void:
 
 ## And it is all still there next time.
 func _still_there(saved: Array) -> void:
+	Profile.set_wounds(0.25)                         # not healed: the wounds come in with them
 	main.start_level(level.data.get("id", "home"))
 	await frames(10)
 	level = main.level
 	pl = main.player
+	say(is_equal_approx(pl.hp, pl.max_hp * 0.75) and not Game.hud.in_panel(),
+		"wounds not healed go with the character: a quarter hurt, they come in at %d of %d (and, not home from a run, are not asked)" % [pl.hp, pl.max_hp])
+	Profile.set_wounds(0.0)
 	var hm: Home = level.home
 	say(hm != null and hm.placed_count() == saved.size() and hm.robot is Actor and hm.shown_count() == 7 and Game.credits == int(Profile.d["credits"]),
 		"after coming back in: the furnishings, the robot, the rack and the credits are as they were left")

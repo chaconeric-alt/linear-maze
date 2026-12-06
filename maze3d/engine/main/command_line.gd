@@ -68,6 +68,7 @@ func _process(_dt: float) -> void:
 			"pause": Game.hud.show_pause()
 			"controls": Game.hud.show_controls()
 			"inventory": Game.hud.show_inventory()
+			"keyring": Game.hud.show_keyring()
 	if args.has("shot") and _frame == int(args.get("frames", "40")):
 		var img := get_viewport().get_texture().get_image()
 		img.save_png(args["shot"])

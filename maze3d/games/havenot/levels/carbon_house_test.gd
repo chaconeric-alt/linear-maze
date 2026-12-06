@@ -24,6 +24,7 @@ func run() -> void:
 	pl.armor = 0.0
 	await frames(20)
 	_place()
+	_regrow()
 	await _garrison()
 	await _egress_and_console()
 	await _armory()
@@ -33,6 +34,39 @@ func run() -> void:
 	await _vault()
 	await _camera()
 	await _board()
+
+
+## While it is left (Regrow, the installation's "regrow"; Eric's playtesters, 5 Dec): on a made-up memory with every
+## Snorg and an Alpha Soldier killed, ten days bring some of the Snorgs back (a tenth a day each), one day few; the
+## Alpha Soldier stays dead; the crickets breed beside one another, up to half as many again; the same days come out
+## the same; a safe House stirs no more.
+func _regrow() -> void:
+	var plan: Array = level.spawner.plan()
+	var keys := func(kind: String) -> Array: return plan.filter(func(st: Dictionary) -> bool: return st.get("e", {}).get("actor", "") == kind).map(func(st: Dictionary) -> String: return st["key"])
+	var snorgs: Array = keys.call("ch_snorg")
+	var alpha: String = keys.call("ch_alpha")[0]
+	var made := func() -> Dictionary:
+		var m := WorldState.blank_memory()
+		m["gone"] = snorgs + [alpha]
+		return m
+	var m1: Dictionary = made.call()
+	var back1 := Regrow.catch_up(level, m1, 0, 1)
+	var m10: Dictionary = made.call()
+	var back10 := Regrow.catch_up(level, m10, 0, 10)
+	var again := Regrow.catch_up(level, made.call(), 0, 10)
+	var returned: Array = back10.filter(func(k: String) -> bool: return snorgs.has(k))
+	var bred: Array = back10.filter(func(k: String) -> bool: return k.begins_with("extra:"))
+	var crickets: int = keys.call("ch_cricket").size()
+	var young: Dictionary = m10["extra"].get(bred[0], {}) if not bred.is_empty() else {}
+	say(returned.size() > 0 and returned.size() < snorgs.size() and back1.filter(func(k: String) -> bool: return snorgs.has(k)).size() <= 4
+		and m10["gone"].has(alpha) and back10 == again,
+		"left 10 days, %d of its %d dead Snorgs come back (after a day, %d); the dead Alpha Soldier does not; the same days, the same" % [
+		returned.size(), snorgs.size(), back1.filter(func(k: String) -> bool: return snorgs.has(k)).size()])
+	say(bred.size() > 0 and crickets + bred.size() <= int(ceil(crickets * 1.5)) and young.get("e", {}).get("actor", "") == "ch_cricket"
+		and not young.get("e", {}).has("tag"), "  and its %d crickets breed %d more (at most half as many again)" % [crickets, bred.size()])
+	var safe: Dictionary = made.call()
+	safe["safe"] = true
+	say(Regrow.catch_up(level, safe, 0, 10).is_empty(), "  made safe, nothing comes back")
 
 
 ## Pickups of this item lying in the level now.

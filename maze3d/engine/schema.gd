@@ -17,8 +17,9 @@ const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale",
 const ITEM := ["name", "kind", "value", "amount", "ammo", "color", "weapon", "model", "kit", "scale", "glow", "sound",
 	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier", "resist"]
 const ITEM_ARMOR := ["points", "soak"]                            # worn armour (gear): SPEC.md 5.17
-const INSTALLATION := ["name", "text", "blurb", "levels", "entrances"]
+const INSTALLATION := ["name", "text", "blurb", "levels", "entrances", "regrow"]
 const ENTRANCE := ["name", "level", "arrive"]
+const REGROW := ["returns", "multiplies", "chance", "most"]      # a place's monsters coming back while it is left (Regrow)
 const STAT := ["name", "text", "gives"]                          # the character (SPEC.md 5.22)
 const SKILL := ["name", "text", "max", "gives"]
 const ORIGIN := ["name", "text", "stats", "mutations", "rerolls"]
@@ -87,6 +88,9 @@ static func check_defs(defs: Dictionary) -> Array:
 			for k in e:
 				if not k in ENTRANCE:
 					out.append("installation '%s', an entrance: %s" % [id, unknown(k, ENTRANCE)])
+		for k in (defs["installations"][id]["regrow"] if defs["installations"][id].get("regrow") is Dictionary else {}):
+			if not k in REGROW:
+				out.append("installation '%s', its regrow: %s" % [id, unknown(k, REGROW)])
 	for id in defs.get("purposes", {}):
 		for list_key in ["wall", "floor", "centre"]:
 			for pc in defs["purposes"][id].get(list_key, []):
@@ -197,7 +201,7 @@ static func undocumented(spec_text: String) -> Array:
 	for m in fence.search_all(spec_text):
 		for w in re.search_all(m.get_string(1)):
 			said[w.get_string()] = true
-	var all: Array = WEAPON + ACTOR + ITEM + INSTALLATION + ENTRANCE + THING + PIT + COLLAPSE + STAT + SKILL + ORIGIN + MUTATION + GIVES \
+	var all: Array = WEAPON + ACTOR + ITEM + INSTALLATION + ENTRANCE + REGROW + THING + PIT + COLLAPSE + STAT + SKILL + ORIGIN + MUTATION + GIVES \
 		+ PROGRAMME + PROG_SPINE + PROG_ROOM + PROG_WING + PROG_LOCK + PURPOSE + PIECE + PROG_LIFTS + DANGER + LEVEL_SYSTEM + SYSTEM + SYSTEM_STATE \
 		+ PROG_LINK + PROG_RELEASE + LEVEL_THREAT + LEVEL_WEAR + ITEM_ARMOR + SchemaSettings.KEYS
 	for kind in THING_KINDS:

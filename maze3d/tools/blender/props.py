@@ -572,6 +572,31 @@ def p_sling():
     return dict(objects=[m.to_object()], meta=dict(type='item'))
 
 
+def p_gasmask():
+    """Gear: a gas mask (poison does nothing to its wearer; the Carbon House's Gas Hall). A black rubber face with two
+    round eyepieces in brass rims, a snout with an olive filter canister screwed on and a grille at its end, a speaking
+    valve under it, and the webbing head harness behind. Its front faces -Y."""
+    m = Mesh('gasmask')
+    m.ball(0.13, at=(0, 0, 0.21), mat='rubber', seg=16, scale=(1.0, 0.72, 1.22))        # the face piece
+    m.ball(0.12, at=(0, 0.035, 0.2), mat='rubber', seg=12, scale=(1.04, 0.6, 1.1))       # its skirt, round the back
+    for s in (-1, 1):
+        m.ring(0.036, 0.009, at=(s * 0.056, -0.083, 0.255), rot=(90, 0, s * 14), mat='brass', seg=18, tseg=6)
+        m.cyl(0.031, 0.012, at=(s * 0.056, -0.084, 0.255), rot=(90, 0, s * 14), mat='glass', seg=16)
+    m.cyl(0.042, 0.06, at=(0, -0.105, 0.155), rot=(80, 0, 0), mat='rubber', seg=14)       # the snout
+    m.cyl(0.056, 0.1, at=(0, -0.178, 0.135), rot=(80, 0, 0), mat='canvas', seg=16)        # the filter canister
+    for d in (0.13, 0.205):
+        m.ring(0.057, 0.006, at=(0, -d - 0.005, 0.14 - (d - 0.13) * 0.17), rot=(80, 0, 0), mat='trim', seg=18, tseg=4)
+    m.cyl(0.046, 0.006, at=(0, -0.229, 0.126), rot=(80, 0, 0), mat='hull_dark', seg=14)   # its grille
+    m.cyl(0.022, 0.03, at=(0, -0.11, 0.085), rot=(30, 0, 0), mat='trim', seg=10)          # the speaking valve
+    for path in ([(0, -0.02, 0.36), (0, 0.06, 0.38), (0, 0.13, 0.32)],                     # the head harness
+                 [(-0.12, 0.0, 0.27), (-0.1, 0.1, 0.27), (-0.03, 0.15, 0.27)],
+                 [(0.12, 0.0, 0.27), (0.1, 0.1, 0.27), (0.03, 0.15, 0.27)],
+                 [(-0.11, 0.0, 0.12), (-0.09, 0.1, 0.13), (0.0, 0.14, 0.15), (0.09, 0.1, 0.13), (0.11, 0.0, 0.12)]):
+        m.tube(path, 0.011, mat='webbing', seg=6)
+    m.box((0.05, 0.02, 0.035), at=(0, 0.14, 0.27), mat='brass', bevel=0.004)             # where the straps meet
+    return dict(objects=[m.to_object()], meta=dict(type='item'))
+
+
 def p_ammo(kind):
     m = Mesh('ammo_' + kind)
     if kind == 'bullets':
@@ -753,7 +778,7 @@ PROPS = {'window_obs': window_obs,
     'item_chips': t_chips, 'item_cookies': t_cookies, 'item_health': p_health, 'item_armor': p_armor,
     'item_ammo_bullets': lambda: p_ammo('bullets'), 'item_ammo_shells': lambda: p_ammo('shells'), 'item_ammo_cells': lambda: p_ammo('cells'), 'item_keycard': p_keycard,
     'item_ammo_rockets': lambda: p_ammo('rockets'),
-    'item_backpack': p_backpack, 'item_hauler': p_hauler, 'item_sling': p_sling,
+    'item_backpack': p_backpack, 'item_hauler': p_hauler, 'item_sling': p_sling, 'item_gasmask': p_gasmask,
     'trap_laser': trap_laser, 'trap_laser_post': trap_laser_post, 'trap_shock': trap_shock, 'trap_vent': trap_vent,
     'weapon_handgun': w_handgun, 'weapon_scattergun': w_scattergun, 'weapon_plasma': w_plasma, 'weapon_launcher': w_launcher,
 }

@@ -1,9 +1,9 @@
 extends CanvasLayer
 ## Hud - everything drawn over the world: status, messages, the map, panels (terminals), and the title, pause, death
 ## and end screens. Built in code; colours come from the game's theme. Its parts are in engine/hud/: HudStyle (how
-## words, bars and buttons look), HudCrosshair, HudMap, HudPanels (the open panel) and HudScreens (the full-screen
-## overlays). It keeps the state
-## (title, play, panel, pause, end) and what goes with each.
+## words, bars and buttons look), HudCrosshair, HudMap, HudMessages (the words over play), HudPanels (the open panel)
+## and HudScreens (the full-screen overlays). It keeps the state (title, play, panel, pause, controls, inventory,
+## keyring, end) and what goes with each.
 class_name Hud
 
 signal start_requested(level_id: String)
@@ -23,13 +23,8 @@ var _ammo: Label
 var _credits: Label
 var _keys: HBoxContainer
 var _objective: Label
-var _prompt: Label
-var _ident: VBoxContainer
-var _ident_title: Label
-var _ident_detail: Label
-var _ident_tw: Tween
-var _toasts: VBoxContainer
 var _vignette: ColorRect
+var _messages: HudMessages   # messages, the use prompt, easy mode's "what is that" (engine/hud/messages.gd)
 var _cross: HudCrosshair
 var _map: HudMap
 var _panels: HudPanels      # draws the open panel (engine/hud/panels.gd)
@@ -58,12 +53,13 @@ func _ready() -> void:
 	_cross.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_cross)
 	_build_status()
-	_build_messages()
+	_messages = HudMessages.new(root, _style)
+	Game.identified.connect(_messages.identified)
 	_panels = HudPanels.new(_style, close_panel)    # the terminal panel, hidden until one opens
 	add_child(_panels.fit)
 	_screens = HudScreens.new(self, _style)          # full-screen overlays, over everything else
 	add_child(_screens.overlay)
-	Game.toast.connect(_on_toast)
+	Game.toast.connect(_messages.toast)
 	Game.changed.connect(refresh)
 	Game.ended.connect(_on_end)
 	Game.interaction.view = self                    # the rules of panels are there; this only draws them
@@ -118,37 +114,6 @@ func _build_status() -> void:
 	tr.add_child(_map)
 
 
-## Messages along the top, the use prompt under the cross hairs, and easy mode's "what is that" at the bottom.
-func _build_messages() -> void:
-	_toasts = VBoxContainer.new()
-	_toasts.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_toasts.position = Vector2(-360, 70)
-	_toasts.custom_minimum_size = Vector2(720, 0)
-	_toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(_toasts)
-	_prompt = _label("", 20, Color.WHITE)
-	_prompt.set_anchors_preset(Control.PRESET_CENTER)
-	_prompt.position = Vector2(-300, 70)
-	_prompt.custom_minimum_size = Vector2(600, 0)
-	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	root.add_child(_prompt)
-	_ident = VBoxContainer.new()
-	_ident.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_ident.position = Vector2(-460, -190)
-	_ident.custom_minimum_size = Vector2(920, 0)
-	_ident.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ident.visible = false
-	_ident_title = _label("", 24, accent)
-	_ident_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_ident.add_child(_ident_title)
-	_ident_detail = _label("", 15, Color(0.92, 0.92, 0.88))
-	_ident_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_ident_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_ident.add_child(_ident_detail)
-	root.add_child(_ident)
-	Game.identified.connect(_on_identified)
-
-
 func _label(text: String, size: int, c: Color) -> Label:
 	return _style.label(text, size, c)
 
@@ -196,36 +161,9 @@ func _process(_dt: float) -> void:
 		return
 	_vignette.color.a = clamp(pl.hurt_flash * 0.45, 0.0, 0.3) + (0.1 if pl.hp < pl.max_hp * 0.25 else 0.0)
 	var f: Node = pl.focus
-	_prompt.text = ("[E]  " + f.prompt()) if f and is_instance_valid(f) else ""
+	_messages.prompt.text = ("[E]  " + f.prompt()) if f and is_instance_valid(f) else ""
 	_cross.queue_redraw()
 	_map.queue_redraw()
-
-
-func _on_identified(title: String, detail: String) -> void:
-	_ident_title.text = title
-	_ident_detail.text = detail
-	_ident.visible = true
-	_ident.modulate.a = 1.0
-	if _ident_tw:
-		_ident_tw.kill()
-	_ident_tw = create_tween()
-	_ident_tw.tween_interval(9.0)
-	_ident_tw.tween_property(_ident, "modulate:a", 0.0, 0.8)
-	_ident_tw.tween_callback(func(): _ident.visible = false)
-
-
-func _on_toast(text: String, kind: String) -> void:
-	var colors := {"warn": Color(1.0, 0.45, 0.3), "good": Color(0.5, 1.0, 0.6), "loot": accent, "key": Color(1.0, 0.9, 0.4), "room": Color(0.75, 0.9, 1.0)}
-	var l := _label(text.to_upper() if kind == "room" else text, 26 if kind == "room" else 19, colors.get(kind, Color.WHITE))
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_toasts.add_child(l)
-	if _toasts.get_child_count() > 5:
-		_toasts.get_child(0).queue_free()
-	var tw := l.create_tween()
-	tw.tween_interval(2.6 + text.length() * 0.035)
-	tw.tween_property(l, "modulate:a", 0.0, 0.6)
-	tw.tween_callback(l.queue_free)
 
 
 # ------------------------------------------------------------------ panels (terminals, things to read)
@@ -293,6 +231,11 @@ func panel_pictures() -> Array:
 	return _panels.pictures() if _state == "panel" else []
 
 
+## What draws the open panel: its number box and tick box (PanelInputs) are read and set through it.
+func panel_host() -> HudPanels:
+	return _panels
+
+
 func close_panel() -> void:
 	if _state != "panel":
 		return
@@ -320,26 +263,29 @@ func begin_play() -> void:
 
 
 func show_pause() -> void:
-	_state = "pause"
-	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_screens.pause()
+	_overlay("pause", _screens.pause)
 
 
 ## The keys and buttons (HudScreens.controls), from the pause screen; Esc goes back to it.
 func show_controls() -> void:
-	_state = "controls"
-	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_screens.controls()
+	_overlay("controls", _screens.controls)
 
 
-## What the player carries (HudScreens.inventory): the game waits while it is up.
+## What the player carries (HudScreens.inventory), and the key ring (every key and pass, by place: HudKeyring), K or
+## from the inventory: the game waits while either is up.
 func show_inventory() -> void:
-	_state = "inventory"
+	_overlay("inventory", _screens.inventory)
+
+
+func show_keyring() -> void:
+	_overlay("keyring", _screens.keyring)
+
+
+func _overlay(state: String, draw: Callable) -> void:
+	_state = state
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_screens.inventory()
+	draw.call()
 
 
 func _on_end(info: Dictionary) -> void:
@@ -384,9 +330,15 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 			elif ev.is_action("inventory"):
 				show_inventory()
 				used = true
-		"pause", "inventory":
-			if ev.keycode == KEY_ESCAPE or (_state == "inventory" and ev.is_action("inventory")):
+			elif ev.is_action("keyring"):
+				show_keyring()
+				used = true
+		"pause", "inventory", "keyring":
+			if ev.keycode == KEY_ESCAPE or (_state == "inventory" and ev.is_action("inventory")) or (_state == "keyring" and ev.is_action("keyring")):
 				begin_play()
+				used = true
+			elif _state == "inventory" and ev.is_action("keyring"):
+				show_keyring()
 				used = true
 		"controls":
 			if ev.keycode == KEY_ESCAPE:

@@ -10,7 +10,8 @@ extends RefCounted
 ## switched off; a monster's health, where it stood, and being angered (it comes back calm). The level's triggers say
 ## which have gone off, what of the map was explored and which rooms were named. The memory also holds the level's
 ## flags, key cards and used panel options, which are kept in it as they happen (State, Interaction), and the day it
-## was left: on the next visit its makers catch up on the days since (Restock).
+## was left: on the next visit its makers catch up on the days since (Restock), and the monsters its place's rules say
+## come back or breed do so (Regrow).
 ##
 ## A memory carries the signature of the level it was taken from (Spawner.signature): if the level's data has changed
 ## shape since (an edited level file), the memory is thrown away and the level starts afresh. SPEC.md 5.14.
@@ -68,6 +69,7 @@ static func prepare(level: Level, mem: Dictionary) -> Array:
 	var back: Array = []
 	if mem.has("left") and not level.data.get("home", false):
 		back = Restock.catch_up(mem, level.spawner.plan(), State.day() - int(mem["left"]), State.flags_for("world:"))
+		back += Regrow.catch_up(level, mem, int(mem["left"]), State.day())      # and the place's own monsters (its rules)
 	for k in mem.get("gone", []):
 		level.spawner.gone[k] = true
 	return back

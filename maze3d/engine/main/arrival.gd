@@ -5,6 +5,8 @@ extends RefCounted
 ##                           of this one (the travel effect; SPEC.md 5.19)
 ##   by the bunker's lift    with the armoury's outfit (Profile.outfit)
 ##   otherwise               with the game's and the level's settings, at the level's start
+## Arriving afresh (by the lift, at the bunker, from the title), the character is as hurt as they are (Profile.wounds):
+## wounds not healed at home go out with them.
 ## `arrive` names the way in ({"start": "<name>"} in the level's data); "" or a name the level does not have is its start.
 class_name Arrival
 
@@ -30,6 +32,8 @@ static func make(level: Level, data: Dictionary, back: Dictionary, carry: Dictio
 		SavePoint.put_back(pl, back["player"])
 	elif not carry.is_empty():
 		SavePoint.put_back(pl, carry, false)         # as they were (health, the weapon in hand), but here
+	else:
+		pl.hp = maxf(1.0, pl.max_hp * (1.0 - Profile.wounds()))      # the wounds not healed come too (HomeHealing)
 	return pl
 
 

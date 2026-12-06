@@ -696,6 +696,10 @@
    "model": "models/item_fuel_cell_big.glb",
    "type": "item"
   },
+  "item_gasmask": {
+   "model": "models/item_gasmask.glb",
+   "type": "item"
+  },
   "item_hauler": {
    "model": "models/item_hauler.glb",
    "type": "item"

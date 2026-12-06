@@ -10,7 +10,11 @@ extends Node
 ##   trophies  item ids for the trophy case, in the order they were found
 ##   owned     catalogue model -> how many bought;  decor: what has been put down, and where
 ##   robot     the robot in the robot room has been repaired
-##   keyring   the keys and passes found (items of kind "quest"): kept for good, never sold, never lost (Carrying.carries)
+##   keyring   the keys and passes found (items of kind "quest"): kept for good, never sold, never lost (Carrying.carries);
+##             keyring_from: where each was found (Keyring, engine/keyring.gd)
+##   auto_heal the player's choice to have the bunker heal every wound with money as they come home (HomeHealing)
+## The character's own record (record()) also keeps "wounds": the share of their health they came home without and have
+## not healed, which goes out with them (wounds(); Arrival).
 
 var d: Dictionary:
 	get:
@@ -42,10 +46,62 @@ func keyring() -> Array:
 
 
 ## A key or pass found (a "quest" item picked up): on the keyring from now on, whatever happens on the way home. The
-## Carbon House's officer's card and keys were lost on the way home before (Eric's playtesters, 5 Dec).
+## Carbon House's officer's card and keys were lost on the way home before (Eric's playtesters, 5 Dec). Where it was
+## found is noted with it: the level being played, and the day (Keyring names and sorts by it).
 func add_to_keyring(id: String) -> void:
-	if id != "" and not keyring().has(id):
+	if id == "":
+		return
+	if not keyring().has(id):
 		keyring().append(id)
+	var lv: String = str(Game.level.data.get("id", "")) if Game.level != null and is_instance_valid(Game.level) else ""
+	if lv == "":
+		return
+	var from: Array = keyring_from().get(id, [])
+	if not from.any(func(f: Dictionary) -> bool: return f.get("level", "") == lv):
+		from.append({"level": lv, "key": State.level_key, "day": State.day(), "name": str(Game.level.data.get("name", ""))})
+	keyring_from()[id] = from
+
+
+## Where each key and pass on the keyring was found: id -> [{"level", "key", "day", "name"}] (none for one found before this
+## was kept: Keyring works it out from the levels).
+func keyring_from() -> Dictionary:
+	if not d.get("keyring_from") is Dictionary:
+		d["keyring_from"] = {}
+	return d["keyring_from"]
+
+
+# ------------------------------------------------------------------ wounds (HomeHealing; Eric's playtesters, 5 Dec)
+## How hurt the character being played is: the share of their health they came home without and have not healed yet
+## (0: unhurt, 1: none left). It goes out with them: a level they enter afresh (from the bunker, or the title screen)
+## starts them that hurt. A share, not points, so a body made stronger or weaker since keeps the same wounds.
+func wounds() -> float:
+	return clampf(float(record().get("wounds", 0.0)), 0.0, 1.0)
+
+
+func set_wounds(share: float) -> void:
+	record()["wounds"] = clampf(snappedf(share, 0.0001), 0.0, 1.0)
+
+
+## Home alive from an expedition with `hp` of `most`: the wounds are kept, and the bunker asks how to heal them.
+func come_home(hp: float, most: float) -> void:
+	set_wounds(1.0 - hp / maxf(most, 1.0))
+	record()["home_hurt"] = wounds() > 0.0
+
+
+## Did they come home hurt, and has the bunker not asked yet? Asking clears it.
+func take_homecoming() -> bool:
+	var was: bool = bool(record().get("home_hurt", false))
+	record().erase("home_hurt")
+	return was
+
+
+## The player's choice to heal every wound with money as they come home ("auto_heal", the bunker's).
+func auto_heal() -> bool:
+	return bool(d.get("auto_heal", false))
+
+
+func set_auto_heal(on: bool) -> void:
+	d["auto_heal"] = on
 
 
 func count(id: String) -> int:
