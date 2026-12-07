@@ -535,6 +535,430 @@
    "avoids": [
     "wet_floor"
    ]
+  },
+  "rt_hfm_stylish": {
+   "name": "High Fashion Monoid",
+   "robot": true,
+   "model": "actors/rt_hfm_stylish.glb",
+   "own_materials": true,
+   "scale": 2.3,
+   "hp": 60,
+   "speed": 3.2,
+   "accel": 14,
+   "radius": 0.35,
+   "height": 2.3,
+   "eye": 2.05,
+   "sight": 18,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    11
+   ],
+   "blood": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "takes": {
+    "energy": 1.2
+   },
+   "walk_rate": 2.0,
+   "run": {
+    "above": 2.4,
+    "rate": 0.85
+   },
+   "aloof": {
+    "near": 3.5,
+    "patience": 2.5,
+    "run": 1.6,
+    "off": 9,
+    "pace": 0.42,
+    "run_pace": 1.0
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "rt_glare",
+     "damage": 6,
+     "windup": 0.5,
+     "recover": 0.5,
+     "cooldown": 2.6,
+     "range": 22,
+     "muzzle": 1.85,
+     "spread": 2.0,
+     "sound": "zap"
+    }
+   ],
+   "flee_below": 0.5,
+   "flee_text": "@rt.hfm.flee",
+   "startle_time": 0.7,
+   "startle_text": "@rt.hfm.startle",
+   "barks": "@rt.hfm.barks",
+   "bark_color": [
+    1.0,
+    0.45,
+    0.75
+   ],
+   "faction": "fashion",
+   "sounds": {
+    "alert": "ping",
+    "die": "crash"
+   },
+   "drops": [
+    {
+     "item": "fuel_cell_big",
+     "chance": 0.5
+    }
+   ],
+   "talk": {
+    "kicker": "@rt.hfm.kicker",
+    "prompt": "@rt.hfm.prompt",
+    "eye": "@rt.hfm.eye",
+    "shoo": "@rt.hfm.shoo",
+    "hurt": "@rt.hfm.hurt",
+    "open": "@rt.hfm.open",
+    "options": [
+     {
+      "label": "@rt.hfm.ask_work",
+      "results": "@rt.hfm.ask_work_r"
+     },
+     {
+      "label": "@rt.hfm.ask_body",
+      "result": "@rt.hfm.ask_body_r"
+     },
+     {
+      "label": "@rt.hfm.ask_hat",
+      "result": "@rt.hfm.ask_hat_r"
+     },
+     {
+      "label": "@rt.hfm.ask_help",
+      "result": "@rt.hfm.ask_help_r"
+     }
+    ],
+    "color": [
+     1.0,
+     0.45,
+     0.75
+    ]
+   }
+  },
+  "rt_hfm_pink": {
+   "name": "High Fashion Monoid",
+   "robot": true,
+   "model": "actors/rt_hfm_pink.glb",
+   "own_materials": true,
+   "scale": 2.3,
+   "hp": 60,
+   "speed": 3.2,
+   "accel": 14,
+   "radius": 0.35,
+   "height": 2.3,
+   "eye": 2.05,
+   "sight": 18,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    11
+   ],
+   "blood": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "takes": {
+    "energy": 1.2
+   },
+   "walk_rate": 2.0,
+   "run": {
+    "above": 2.4,
+    "rate": 0.85
+   },
+   "aloof": {
+    "near": 3.5,
+    "patience": 2.5,
+    "run": 1.6,
+    "off": 9,
+    "pace": 0.42,
+    "run_pace": 1.0
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "rt_glare",
+     "damage": 6,
+     "windup": 0.5,
+     "recover": 0.5,
+     "cooldown": 2.6,
+     "range": 22,
+     "muzzle": 1.85,
+     "spread": 2.0,
+     "sound": "zap"
+    }
+   ],
+   "flee_below": 0.5,
+   "flee_text": "@rt.hfm.flee",
+   "startle_time": 0.7,
+   "startle_text": "@rt.hfm.startle",
+   "barks": "@rt.hfm.barks",
+   "bark_color": [
+    1.0,
+    0.45,
+    0.75
+   ],
+   "faction": "fashion",
+   "sounds": {
+    "alert": "ping",
+    "die": "crash"
+   },
+   "drops": [
+    {
+     "item": "fuel_cell_big",
+     "chance": 0.5
+    }
+   ],
+   "talk": {
+    "kicker": "@rt.hfm.kicker",
+    "prompt": "@rt.hfm.prompt",
+    "eye": "@rt.hfm.eye",
+    "shoo": "@rt.hfm.shoo",
+    "hurt": "@rt.hfm.hurt",
+    "open": "@rt.hfm.open",
+    "options": [
+     {
+      "label": "@rt.hfm.ask_work",
+      "results": "@rt.hfm.ask_work_r"
+     },
+     {
+      "label": "@rt.hfm.ask_body",
+      "result": "@rt.hfm.ask_body_r"
+     },
+     {
+      "label": "@rt.hfm.ask_hat",
+      "result": "@rt.hfm.ask_hat_r"
+     },
+     {
+      "label": "@rt.hfm.ask_help",
+      "result": "@rt.hfm.ask_help_r"
+     }
+    ],
+    "color": [
+     1.0,
+     0.45,
+     0.75
+    ]
+   }
+  },
+  "rt_hfm_yellow": {
+   "name": "High Fashion Monoid",
+   "robot": true,
+   "model": "actors/rt_hfm_yellow.glb",
+   "own_materials": true,
+   "scale": 2.3,
+   "hp": 60,
+   "speed": 3.2,
+   "accel": 14,
+   "radius": 0.35,
+   "height": 2.3,
+   "eye": 2.05,
+   "sight": 18,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    11
+   ],
+   "blood": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "takes": {
+    "energy": 1.2
+   },
+   "walk_rate": 2.0,
+   "run": {
+    "above": 2.4,
+    "rate": 0.85
+   },
+   "aloof": {
+    "near": 3.5,
+    "patience": 2.5,
+    "run": 1.6,
+    "off": 9,
+    "pace": 0.42,
+    "run_pace": 1.0
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "rt_glare",
+     "damage": 6,
+     "windup": 0.5,
+     "recover": 0.5,
+     "cooldown": 2.6,
+     "range": 22,
+     "muzzle": 1.85,
+     "spread": 2.0,
+     "sound": "zap"
+    }
+   ],
+   "flee_below": 0.5,
+   "flee_text": "@rt.hfm.flee",
+   "startle_time": 0.7,
+   "startle_text": "@rt.hfm.startle",
+   "barks": "@rt.hfm.barks",
+   "bark_color": [
+    1.0,
+    0.45,
+    0.75
+   ],
+   "faction": "fashion",
+   "sounds": {
+    "alert": "ping",
+    "die": "crash"
+   },
+   "drops": [
+    {
+     "item": "fuel_cell_big",
+     "chance": 0.5
+    }
+   ],
+   "talk": {
+    "kicker": "@rt.hfm.kicker",
+    "prompt": "@rt.hfm.prompt",
+    "eye": "@rt.hfm.eye",
+    "shoo": "@rt.hfm.shoo",
+    "hurt": "@rt.hfm.hurt",
+    "open": "@rt.hfm.open",
+    "options": [
+     {
+      "label": "@rt.hfm.ask_work",
+      "results": "@rt.hfm.ask_work_r"
+     },
+     {
+      "label": "@rt.hfm.ask_body",
+      "result": "@rt.hfm.ask_body_r"
+     },
+     {
+      "label": "@rt.hfm.ask_hat",
+      "result": "@rt.hfm.ask_hat_r"
+     },
+     {
+      "label": "@rt.hfm.ask_help",
+      "result": "@rt.hfm.ask_help_r"
+     }
+    ],
+    "color": [
+     1.0,
+     0.45,
+     0.75
+    ]
+   }
+  },
+  "rt_hfm_blue": {
+   "name": "High Fashion Monoid",
+   "robot": true,
+   "model": "actors/rt_hfm_blue.glb",
+   "own_materials": true,
+   "scale": 2.3,
+   "hp": 60,
+   "speed": 3.2,
+   "accel": 14,
+   "radius": 0.35,
+   "height": 2.3,
+   "eye": 2.05,
+   "sight": 18,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    11
+   ],
+   "blood": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "takes": {
+    "energy": 1.2
+   },
+   "walk_rate": 2.0,
+   "run": {
+    "above": 2.4,
+    "rate": 0.85
+   },
+   "aloof": {
+    "near": 3.5,
+    "patience": 2.5,
+    "run": 1.6,
+    "off": 9,
+    "pace": 0.42,
+    "run_pace": 1.0
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "rt_glare",
+     "damage": 6,
+     "windup": 0.5,
+     "recover": 0.5,
+     "cooldown": 2.6,
+     "range": 22,
+     "muzzle": 1.85,
+     "spread": 2.0,
+     "sound": "zap"
+    }
+   ],
+   "flee_below": 0.5,
+   "flee_text": "@rt.hfm.flee",
+   "startle_time": 0.7,
+   "startle_text": "@rt.hfm.startle",
+   "barks": "@rt.hfm.barks",
+   "bark_color": [
+    1.0,
+    0.45,
+    0.75
+   ],
+   "faction": "fashion",
+   "sounds": {
+    "alert": "ping",
+    "die": "crash"
+   },
+   "drops": [
+    {
+     "item": "fuel_cell_big",
+     "chance": 0.5
+    }
+   ],
+   "talk": {
+    "kicker": "@rt.hfm.kicker",
+    "prompt": "@rt.hfm.prompt",
+    "eye": "@rt.hfm.eye",
+    "shoo": "@rt.hfm.shoo",
+    "hurt": "@rt.hfm.hurt",
+    "open": "@rt.hfm.open",
+    "options": [
+     {
+      "label": "@rt.hfm.ask_work",
+      "results": "@rt.hfm.ask_work_r"
+     },
+     {
+      "label": "@rt.hfm.ask_body",
+      "result": "@rt.hfm.ask_body_r"
+     },
+     {
+      "label": "@rt.hfm.ask_hat",
+      "result": "@rt.hfm.ask_hat_r"
+     },
+     {
+      "label": "@rt.hfm.ask_help",
+      "result": "@rt.hfm.ask_help_r"
+     }
+    ],
+    "color": [
+     1.0,
+     0.45,
+     0.75
+    ]
+   }
   }
  },
  "items": {
@@ -962,6 +1386,13 @@
   }
  },
  "projectiles": {
+  "rt_glare": {
+   "speed": 30,
+   "radius": 0.07,
+   "color": [1.0, 0.25, 0.4],
+   "light": 1.4,
+   "kind": "energy"
+  },
   "rt_stun_bolt": {
    "speed": 26,
    "radius": 0.09,

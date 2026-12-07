@@ -39,3 +39,5 @@ static func add_all(a: ActorCore) -> void:
 		a.mending = a.add_part(ActorMending.new())
 	if a.d.get("steals") is Dictionary:
 		a.steal = a.add_part(ActorSteal.new())
+	if a.d.get("aloof") is Dictionary:
+		a.aloof = a.add_part(ActorAloof.new())

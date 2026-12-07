@@ -7,7 +7,8 @@ vapor-wave style images / logos"), drawn with Pillow (vapor_kit.py) into games/h
     rt_brand_<brand>_shop.png      512 x 384, its CRT when it takes Reward Points (the kiosks that sell: volt, palm)
 
 The brands: VOLT COLA (taste the current), CHROMA GLOSS (polish for the discerning chassis), NEON NIBBLES (snack bytes),
-PALM CIRCUIT (power cells from paradise) and ROBO RECORDS (hits on every frequency). Drawn from fixed numbers and
+PALM CIRCUIT (power cells from paradise) and ROBO RECORDS (hits on every frequency); and SVELTE (haute chassis), the
+body booth in Landing Zone 1 where a regular Monoid sits down and gets up a High Fashion one (Eric, 7 Dec). Drawn from fixed numbers and
 seeds, so a rebuild draws the same pictures.
 
     python3 tools/pictures/robotorium_brands.py
@@ -73,6 +74,21 @@ def tape(im, x, y, s):
 
 
 # ---------------------------------------------------------------- the brands
+def chassis(im, x, y, s):
+    """A High Fashion Monoid, posed: the wide disc of its head cocked, its red lamp lit, a stick of a body, a hand on its
+    hip (the SVELTE booth's wares)."""
+    d = ImageDraw.Draw(im)
+    ink = (255, 215, 240)
+    d.line([(x, y - s * 1.05), (x - s * 0.04, y - s * 0.15), (x + s * 0.02, y + s * 0.45)], fill=ink, width=max(2, int(s * 0.07)))
+    d.line([(x - s * 0.04, y - s * 0.15), (x - s * 0.18, y + s * 0.95)], fill=ink, width=max(2, int(s * 0.05)))
+    d.line([(x + s * 0.02, y + s * 0.45), (x + s * 0.12, y + s * 0.95)], fill=ink, width=max(2, int(s * 0.05)))
+    d.line([(x, y - s * 0.8), (x + s * 0.28, y - s * 0.45), (x + s * 0.04, y - s * 0.12)], fill=ink, width=max(2, int(s * 0.045)))
+    d.line([(x, y - s * 0.8), (x - s * 0.18, y - s * 0.3), (x - s * 0.24, y + s * 0.15)], fill=ink, width=max(2, int(s * 0.045)))
+    d.polygon([(x - s * 0.62, y - s * 1.0), (x + s * 0.55, y - s * 1.28), (x + s * 0.6, y - s * 1.2), (x - s * 0.58, y - s * 0.92)],
+              fill=(150, 110, 130), outline=ink)
+    d.ellipse([x - s * 0.06, y - s * 1.2, x + s * 0.08, y - s * 1.12], fill=(255, 40, 60))
+
+
 BRANDS = {
     'volt': dict(name='Volt', sub='COLA', line='TASTE THE CURRENT!', script=True, sky=DUSK, ink=CYAN,
                  draw=can, wares=['VOLT COLA', 'GOOD JOB COOKIES'], seed=1),
@@ -87,6 +103,9 @@ BRANDS = {
     'records': dict(name='Robo', sub='RECORDS', line='HITS ON EVERY FREQUENCY', script=True,
                     sky=[(0.0, NIGHT), (0.55, (30, 60, 160)), (1.0, PINK)], ink=PINK,
                     draw=tape, size=0.55, wares=[], seed=5),
+    'svelte': dict(name='Svelte', sub='HAUTE CHASSIS', line='ONE SITTING. NEW BODY. NO MORE WORK, EVER.', script=True,
+                   sky=[(0.0, (6, 2, 12)), (0.55, (60, 10, 60)), (1.0, PINK)], ink=PINK, draw=chassis, size=1.1,
+                   wares=[], seed=6),
 }
 
 

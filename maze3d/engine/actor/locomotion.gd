@@ -66,8 +66,13 @@ func turn_to(dir: Vector3, dt: float, rate: float) -> void:
 	a.rotation.y = lerp_angle(a.rotation.y, atan2(dir.x, dir.z), clamp(rate * dt, 0.0, 1.0))
 
 
-## Walking: the walk clip at the pace it is going, and its feet if they are heavy.
+## Walking: the walk clip at the pace it is going, and its feet if they are heavy; going faster than its "run"'s
+## `above` (m/s), its run clip, at `rate` (SPEC 3.2).
 func _walk_anim(hv: Vector3) -> void:
+	var rn: Dictionary = d.get("run", {})
+	if not rn.is_empty() and hv.length() > float(rn.get("above", 3.0)) \
+			and a.play("run", hv.length() / max(0.1, d.get("speed", 4.0)) * float(rn.get("rate", 1.0))):
+		return
 	a.play("walk", clamp(hv.length() / max(0.1, d.get("speed", 4.0)), 0.5, 1.5) * d.get("walk_rate", 1.0))
 	if a.looks:
 		a.looks.footfall()
@@ -211,6 +216,8 @@ func gait_factor(dt: float) -> float:
 # ------------------------------------------------------------------ not awake
 ## Not awake: lounging, standing (a turret, on a wall, told to keep still), dancing, or wandering near home.
 func idle_tick(dt: float) -> void:
+	if a.aloof and a.aloof.holds(dt):               # keeping its distance from the player (ActorAloof)
+		return
 	if a.lounge and a.lounge.active():
 		a.lounge.tick(dt)
 		return

@@ -55,10 +55,12 @@ class Adopted:
     def bones(self):
         return [b.name for b in self.ob.data.bones]
 
-    def rerig(self, bones, assign):
+    def rerig(self, bones, assign, normals=False):
         """Throw the skeleton away and build a new one. For machines, where every part is rigid.
         bones: [(name, parent or None, head, tail)] in world space. assign(world position, set of old bone names the
-        vertex followed) -> the new bone it follows wholly, or {bone: weight} to share it between bones (for soft things). The mesh is baked to world space, so afterwards the
+        vertex followed) -> the new bone it follows wholly, or {bone: weight} to share it between bones (for soft things);
+        with normals, assign(position, followed, the vertex's normal in world space): which way a surface faces tells
+        a sleeve from the coat beside it. The mesh is baked to world space, so afterwards the
         model's axes are the world's and clips need no world_axes."""
         import bmesh
         old = self.ob
@@ -66,9 +68,13 @@ class Adopted:
             names = [g.name for g in m.vertex_groups]
             wm = m.matrix_world.copy()
             pick = []
+            nm = wm.to_3x3().inverted().transposed()
             for v in m.data.vertices:
                 followed = {names[g.group] for g in v.groups if g.weight > 0.25}
-                pick.append(assign(wm @ v.co, followed))
+                if normals:
+                    pick.append(assign(wm @ v.co, followed, (nm @ v.normal).normalized()))
+                else:
+                    pick.append(assign(wm @ v.co, followed))
             for mod in list(m.modifiers):
                 if mod.type == 'ARMATURE':
                     m.modifiers.remove(mod)

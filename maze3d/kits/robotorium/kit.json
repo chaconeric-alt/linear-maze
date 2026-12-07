@@ -478,6 +478,39 @@
     ]
    ],
    "wall_plain": "wall_bk_concrete"
+  },
+  "rt_boutique": {
+   "floor": [
+    [
+     "floor_ex_marble",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_ex_panel",
+     3
+    ],
+    [
+     "wall_ex_sconce",
+     2
+    ],
+    [
+     "wall_ex_art",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_ex_coffer",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_ex_light",
+    "every": 2,
+    "flicker": 0.0
+   }
   }
  }
 }

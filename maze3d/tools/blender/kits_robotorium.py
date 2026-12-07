@@ -16,6 +16,7 @@ import palette
 import kits_grand as G
 from kits_curios2 import ITEM, W
 import kits_robotorium_kiosk as KIOSK
+import kits_robotorium_atelier as ATELIER
 
 MATS = {k: palette.MATERIALS[k] for k in ('hull', 'hull_dark', 'trim', 'accent', 'accent2', 'hazard', 'rubber', 'copper',
                                           'gold', 'chrome', 'glass', 'screen', 'glow_cyan', 'glow_amber', 'glow_red',
@@ -356,5 +357,7 @@ PROPS = {
     'rt_capsule': small('rt_capsule', ((0.12, 0.12, 0.3), (0, 0, 0), 'chrome'), ((0.13, 0.13, 0.08), (0, 0, 0.12), 'rt_teal')),
     'rt_coins': coins, 'rt_locket': locket, 'rt_stunner': stunner,
 }
+
+PROPS.update(ATELIER.PROPS)                     # SVELTE's body booth and the High Fashion Monoids' mannequins
 
 KITS = {'robotorium': dict(mats=MATS, tiles={}, meta={}, props=PROPS)}

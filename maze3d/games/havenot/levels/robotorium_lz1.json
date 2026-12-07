@@ -11,7 +11,11 @@
    "text": "@rt.lz1.objective"
   }
  ],
- "legend": {},
+ "legend": {
+  "A": {
+   "window": true
+  }
+ },
  "map": [
   "##########",
   "##########",
@@ -20,7 +24,11 @@
   "##......##",
   "##......##",
   "##......##",
-  "##########",
+  "###A.A####",
+  "##......##",
+  "##......##",
+  "##......##",
+  "##......##",
   "##########"
  ],
  "rooms": [
@@ -39,9 +47,100 @@
     "ox": 0,
     "oy": 0
    }
+  },
+  {
+   "name": "SVELTE",
+   "rect": [
+    2,
+    8,
+    6,
+    4
+   ],
+   "style": "rt_boutique",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
   }
  ],
- "tags": {},
+ "tags": {
+  "svelte_line": [
+   [
+    3,
+    10
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    2,
+    9
+   ]
+  ],
+  "catwalk": [
+   [
+    5,
+    9
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    5,
+    10
+   ]
+  ],
+  "promenade": [
+   [
+    4,
+    8
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    6,
+    10
+   ]
+  ]
+ },
  "things": [
   {
    "start": true,
@@ -193,7 +292,7 @@
   {
    "sign": "@rt.ground.sign.ad",
    "at": [
-    4,
+    6,
     6
    ],
    "face": "n",
@@ -208,21 +307,222 @@
   {
    "prop": "rt_mall_kiosk",
    "at": [
-    3,
-    6
+    2,
+    2
    ],
    "blocks": false,
-   "face": "n",
+   "face": "s",
    "offset": [
     0.0,
     0,
-    1.25
+    -1.25
    ],
    "pictures": {
     "top": "pictures/rt_brand_chroma_top.png",
     "base": "pictures/rt_brand_chroma_base.png",
     "screen": "pictures/rt_brand_chroma_screen.png"
    }
+  },
+  {
+   "sign": "@rt.lz1.svelte.sign",
+   "at": [
+    2,
+    6
+   ],
+   "face": "n",
+   "size": 34,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "prop": "rt_svelte_booth",
+   "at": [
+    3,
+    11
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    0.85
+   ],
+   "tag": "svelte_booth",
+   "pictures": {
+    "top": "pictures/rt_brand_svelte_top.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.lz1.svelte.prompt",
+    "kicker": "@rt.lz1.svelte.sign",
+    "title": "@rt.lz1.svelte.title",
+    "text": "@rt.lz1.svelte.text"
+   },
+   "remake": {
+    "takes": [
+     "monoid"
+    ],
+    "makes": [
+     "rt_hfm_stylish",
+     "rt_hfm_pink",
+     "rt_hfm_yellow",
+     "rt_hfm_blue"
+    ],
+    "queue": "svelte_line",
+    "space": 1.6,
+    "first": 8,
+    "every": 20,
+    "secs": 4,
+    "sound": "machine_hum",
+    "out": {
+     "patrol": {
+      "route": "promenade",
+      "pause": 2.5
+     }
+    }
+   }
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    3,
+    10
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "talk": {
+    "greet": "@rt.lz1.queue.greet",
+    "idle": "@rt.lz1.queue.idle",
+    "open": "@rt.lz1.queue.open",
+    "prompt": "@rt.lz1.queue.prompt",
+    "options": [
+     {
+      "label": "@rt.lz1.queue.ask_in",
+      "result": "@rt.lz1.queue.ask_in_r"
+     },
+     {
+      "label": "@rt.lz1.queue.ask_why",
+      "result": "@rt.lz1.queue.ask_why_r"
+     }
+    ]
+   },
+   "tag": "svelte_queue"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    2,
+    10
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "talk": {
+    "greet": "@rt.lz1.queue.greet",
+    "idle": "@rt.lz1.queue.idle",
+    "open": "@rt.lz1.queue.open",
+    "prompt": "@rt.lz1.queue.prompt",
+    "options": [
+     {
+      "label": "@rt.lz1.queue.ask_in",
+      "result": "@rt.lz1.queue.ask_in_r"
+     },
+     {
+      "label": "@rt.lz1.queue.ask_why",
+      "result": "@rt.lz1.queue.ask_why_r"
+     }
+    ]
+   },
+   "tag": "svelte_queue"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    2,
+    9
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "talk": {
+    "greet": "@rt.lz1.queue.greet",
+    "idle": "@rt.lz1.queue.idle",
+    "open": "@rt.lz1.queue.open",
+    "prompt": "@rt.lz1.queue.prompt",
+    "options": [
+     {
+      "label": "@rt.lz1.queue.ask_in",
+      "result": "@rt.lz1.queue.ask_in_r"
+     },
+     {
+      "label": "@rt.lz1.queue.ask_why",
+      "result": "@rt.lz1.queue.ask_why_r"
+     }
+    ]
+   },
+   "tag": "svelte_queue"
+  },
+  {
+   "prop": "rt_mannequin_pink",
+   "at": [
+    3,
+    8
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "mannequin"
+  },
+  {
+   "prop": "rt_mannequin_yellow",
+   "at": [
+    5,
+    8
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "mannequin"
+  },
+  {
+   "prop": "rt_mannequin_stylish",
+   "at": [
+    7,
+    8
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "mannequin"
+  },
+  {
+   "prop": "rt_mannequin_blue",
+   "at": [
+    7,
+    11
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "mannequin"
+  },
+  {
+   "actor": "rt_hfm_pink",
+   "at": [
+    5,
+    9
+   ],
+   "patrol": {
+    "route": "catwalk",
+    "pause": 3.0
+   },
+   "tag": "hfm_catwalk"
+  },
+  {
+   "actor": "rt_hfm_yellow",
+   "at": [
+    3,
+    3
+   ],
+   "tag": "hfm_hall"
   }
  ],
  "triggers": [],

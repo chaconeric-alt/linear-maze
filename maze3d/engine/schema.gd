@@ -13,7 +13,8 @@ const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale",
 	"flee_below", "flee_text", "barks", "bark_color", "drops", "explode", "sounds", "blood", "clips", "walk_rate",
 	"footfall", "dormant_clip", "startle_time", "startle_text", "lounge", "climb", "aim", "screen", "gait", "bob", "swim",
 	"own_materials", "model_yaw", "model_y", "jelly", "touch", "equalizer", "dance", "trail", "talk", "faction",
-	"sides", "split", "fears_light", "makes", "cloak", "drain", "stolen_item", "seals_doors", "regen", "rises", "steals", "avoids"]
+	"sides", "split", "fears_light", "makes", "cloak", "drain", "stolen_item", "seals_doors", "regen", "rises", "steals", "avoids",
+	"aloof", "run"]
 const ITEM := ["name", "kind", "value", "amount", "ammo", "color", "weapon", "model", "kit", "scale", "glow", "sound",
 	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier", "resist", "points", "place", "bait"]
 const ITEM_ARMOR := ["points", "soak"]                            # worn armour (gear): SPEC.md 5.17
@@ -58,7 +59,7 @@ const THING_KINDS := {
 		"roam", "greet", "faction", "patrol", "keep_to", "hail"],
 	"prop": ["prop", "use", "hp", "loot", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
 		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip", "broken",
-		"breaks", "unstable", "glide", "pictures"],
+		"breaks", "unstable", "glide", "pictures", "remake"],
 	"item": ["item", "y", "rest", "placed"],           # and any item def key, to override it for this one
 	"rebuild": ["rebuild", "as"],
 	"trap": ["trap", "off", "phase", "ignore", "cycle", "heights", "damage", "axis", "period", "on", "color", "hear", "quiet",

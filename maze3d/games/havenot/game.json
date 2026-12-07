@@ -462,7 +462,8 @@
   "robots": {"name": "Machines", "hostile": ["player"]},
   "monsters": {"name": "Creatures", "hostile": ["player"]},
   "mallwatch": {"name": "Mall Watch", "hostile": ["player"]},
-  "cleaners": {"name": "Cleaners", "hostile": []}
+  "cleaners": {"name": "Cleaners", "hostile": []},
+  "fashion": {"name": "High Fashion", "hostile": []}
  },
  "points": {"name": "Reward Points", "short": "RP"},
  "transitions": {

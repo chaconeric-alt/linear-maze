@@ -80,6 +80,8 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 		add_to_group("usable")
 	if e.get("glide") is Dictionary:                 # it glides round a route for ever (PropGlide)
 		PropGlide.attach(self)
+	if e.get("remake") is Dictionary:                # a booth that makes one kind of robot into another (PropRemake)
+		PropRemake.attach(self)
 	if e.get("hidden", false):                       # not there until a "show" effect on its tag
 		_hide_now.call_deferred()
 	_label = PropScreen.dress(self)                  # its pictures, and its display's words (PropScreen)
@@ -337,15 +339,17 @@ func remember() -> Dictionary:
 		r["hp"] = hp
 	if not _walk.is_empty() and _walk_left != _charges0:
 		r["charges"] = _walk_left
-	if has_node("Glide"):
-		r.merge((get_node("Glide") as PropGlide).remember())
+	for c in ["Glide", "Remake"]:
+		if has_node(c):
+			r.merge(get_node(c).remember())
 	return r
 
 
 func recall(r: Dictionary) -> void:
 	used = int(r.get("used", used))
-	if has_node("Glide"):
-		(get_node("Glide") as PropGlide).recall(r)
+	for c in ["Glide", "Remake"]:
+		if has_node(c):
+			get_node(c).recall(r)
 	if r.get("open", false):
 		_open = 0.999                                # all but there: it settles open on its next frame, without a sound
 		_open_target = 1.0
@@ -360,9 +364,10 @@ func recall(r: Dictionary) -> void:
 			set_enabled(false)
 
 
-## Open its lid or door (a cache, a locker).
-func open_up() -> void:
-	_open_target = 1.0
+## Open its lid or door (a cache, a locker); 0 shuts it again (a booth's doors, PropRemake).
+func open_up(k := 1.0) -> void:
+	_open_target = k
+	set_process(true)
 
 
 func set_screen(text: String) -> void:

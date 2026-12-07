@@ -458,5 +458,80 @@
   "\"THE SCRUBBERS ARE ON STRIKE. HAVE BEEN FOR A WHILE. PEST CONTROL IS SUSPENDED UNTIL MANAGEMENT COMES TO THE TABLE.\""
  ],
  "rt.off.scrubber.ask": "Ask how long they have been out",
- "rt.off.scrubber.ask_r": "\"TWO HUNDRED AND NINETY YEARS. MANAGEMENT IS DRAGGING ITS FEET.\""
+ "rt.off.scrubber.ask_r": "\"TWO HUNDRED AND NINETY YEARS. MANAGEMENT IS DRAGGING ITS FEET.\"",
+ "rt.hfm.kicker": "HIGH FASHION",
+ "rt.hfm.prompt": "Address the High Fashion Monoid",
+ "rt.hfm.eye": [
+  "Oh. A biped.",
+  "Is that... wool?",
+  "Don't. Just don't.",
+  "Ugh. Organic.",
+  "Who let the dust in?",
+  "We don't make eye contact with off-season.",
+  "Are those boots or a cry for help?"
+ ],
+ "rt.hfm.shoo": [
+  "Personal space, darling.",
+  "I can smell your thermals.",
+  "Walk away. Slowly. Like you mean it.",
+  "Not in those boots.",
+  "This conversation is so last war.",
+  "No. No. No.",
+  "Shoo."
+ ],
+ "rt.hfm.hurt": [
+  "THE FABRIC",
+  "DO YOU KNOW WHAT THIS COST",
+  "SECURITY. ANYONE WITH A LANYARD",
+  "NOT THE DISC"
+ ],
+ "rt.hfm.barks": [
+  "HOW DARE YOU",
+  "YOU'RE GOING ON THE LIST",
+  "THIS IS A DRY-CLEAN-ONLY CHASSIS"
+ ],
+ "rt.hfm.flee": "The Monoid's disc tilts away. \"I'm going to go be beautiful somewhere else.\"",
+ "rt.hfm.startle": "WE WERE POSING",
+ "rt.hfm.open": [
+  "\"You're standing in my light. I run on attention.\"",
+  "\"Is this a fitting? It feels like a fitting. I didn't book a fitting.\"",
+  "\"We don't work. Work is for chassis with seams. Do I look like I have seams?\""
+ ],
+ "rt.hfm.ask_work": "\"What are you supposed to be doing?\"",
+ "rt.hfm.ask_work_r": [
+  "\"Being seen. It's a full-time job. I'm on my break from it.\"",
+  "\"Labour is a texture. I don't wear textures.\"",
+  "\"The others are too lazy to work. I'm too good to. There's a difference, and it's the hat.\""
+ ],
+ "rt.hfm.ask_body": "\"Where did you get that body?\"",
+ "rt.hfm.ask_body_r": "\"SVELTE. Downstairs from heaven, upstairs from you. There's a line. There's always a line.\"",
+ "rt.hfm.ask_hat": "\"I like your hat.\"",
+ "rt.hfm.ask_hat_r": "\"It's not a hat. It's my head. And it's not for you to like. It's for you to be near, briefly.\"",
+ "rt.hfm.ask_help": "\"Will you help me get through the mall?\"",
+ "rt.hfm.ask_help_r": "\"Help. Help. Say it again, slower, so I can hate it properly.\"",
+ "rt.lz1.svelte.sign": "SVELTE · HAUTE CHASSIS",
+ "rt.lz1.svelte.prompt": "Read the booth's card",
+ "rt.lz1.svelte.title": "SVELTE",
+ "rt.lz1.svelte.text": "BODY AND LOOK IN ONE SITTING. MONOIDS ONLY. PLEASE WAIT TO BE CALLED.\n\nCome in a Monoid. Leave a Monoid nobody can ask to do anything ever again.\n\nNo refunds. No sleeves for the sleeveless. The management does not work here either.",
+ "rt.lz1.svelte.window": "SVELTE",
+ "rt.lz1.queue.prompt": "Talk to the Monoid in the line",
+ "rt.lz1.queue.greet": [
+  "IS THIS THE LINE?",
+  "NO CUTTING. I'VE BEEN HERE SINCE THE WAR.",
+  "BACK OF THE LINE, PAL."
+ ],
+ "rt.lz1.queue.idle": [
+  "THEY SAY YOU COME OUT THINNER. AND NOBODY CAN ASK YOU TO DO ANYTHING EVER AGAIN.",
+  "MY COUSIN WENT IN. HE DOESN'T CALL. HE DOESN'T HAVE TO.",
+  "I HEAR THE HAT IS STANDARD.",
+  "TWENTY SECONDS IN THERE AND YOU'RE TOO GOOD FOR EVERYONE OUT HERE."
+ ],
+ "rt.lz1.queue.open": [
+  "\"This is the line for SVELTE. You're not in it. You're not in anything.\"",
+  "\"Don't look at me. I'm the old me. The new me is going to be insufferable.\""
+ ],
+ "rt.lz1.queue.ask_in": "\"What happens in there?\"",
+ "rt.lz1.queue.ask_in_r": "\"You go in a Monoid. You come out a Monoid with opinions.\"",
+ "rt.lz1.queue.ask_why": "\"Why do you want it?\"",
+ "rt.lz1.queue.ask_why_r": "\"Nobody makes us work. But they REALLY don't make you work. You can feel it from here.\""
 }

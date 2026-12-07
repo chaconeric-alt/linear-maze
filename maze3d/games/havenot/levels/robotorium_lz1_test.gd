@@ -3,6 +3,7 @@ extends SelfTestPart
 ## standard parts, which are made for whole levels (a part stood on its lift would be carried off mid-check).
 ##   The placard reads in the words file's words, not its keys.
 ##   The turnstiles are chained across the hall, glass behind them: walking at them gets nobody past.
+##   SVELTE, its line, its booth, its mannequins and the High Fashion Monoids (robotorium_lz1_more.gd).
 ##   The standard movement part, in the hall.
 ##   The lift back down: to the Ground Floor's Lobby 1, behind the "lift_down" show, at the floor's way in "lift".
 
@@ -15,6 +16,7 @@ func run() -> void:
 	await frames(20)
 	await _placard()
 	await _turnstiles()
+	await load("res://games/havenot/levels/robotorium_lz1_more.gd").new(runner).run()      # SVELTE and its Monoids
 	pl.global_position = level.center(Vector2i(4, 4), 0.05)
 	look_at(level.center(Vector2i(4, 6)))
 	await frames(5)

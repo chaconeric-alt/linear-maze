@@ -38,13 +38,15 @@ def lay(S):
 
 
 def _things(S, rooms_of, ids):
-    """`ids` on the floor of the wing's rooms: the row under the north wall, inside the side walls, three to a cell."""
+    """`ids` on the floor of the wing's rooms: the row under the north wall, inside the side walls, three to a cell
+    (four, 0.9 m apart, once the Robotorium's wing had a room more and so narrower ones: SVELTE's, 7 Dec)."""
     cells = []
     for st in rooms_of:
         x, y, w, h = S.home_of[st]
         cells += [(cx, y + 1) for cx in range(x + 1, x + w - 1)]
-    if len(ids) > 3 * len(cells):
+    per, gap = (3, 1.2) if len(ids) <= 3 * len(cells) else (4, 0.9)
+    if len(ids) > per * len(cells):
         raise SystemExit("staffonly_late.py: more things than the wing's rooms have floor for")
     for j, n in enumerate(ids):
-        cx, cy = cells[j // 3]
-        S.item(n, cx, cy, offset=[(j % 3 - 1) * 1.2, 0, 0])
+        cx, cy = cells[j // per]
+        S.item(n, cx, cy, offset=[round((j % per - (per - 1) / 2) * gap, 2), 0, 0])
