@@ -106,6 +106,8 @@ L["systems"] = {
                 "do": {"resumed": [flag('rt_pest_resumed'), fx('war', side='cleaners', on=['monsters']),
                                    msg(W('scrubbers.go'), 'good'),
                                    fx('message', text=W('pa.pest'), kind='warn', delay=4.0)]}},
+    "gf_conveyor": {"kind": "bus", "name": "BELT", "start": "on", "rooms": [],       # Receiving's belt, on the dock's circuit
+                    "names": {"on": W('belt.running'), "off": W('belt.stopped')}},
     "gf_guard": {"kind": "post", "name": "GUARD POST", "start": "on_duty", "rooms": [],
                  "do": {"stand_by": [msg(W('post.done'), 'good'), flag('rt_post_done')]}},
 }

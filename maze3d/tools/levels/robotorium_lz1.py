@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """robotorium_lz1.py - writes games/havenot/levels/robotorium_lz1.json: the Robotorium's Landing Zone 1, a stub until
 it is built (Eric, 6 Dec: "Build a stub"). Lift 1's arrival hall at the top of the pyramid's south-west edge: the
-car's landing, a row of chained turnstiles before glass and a CLOSED FOR REFIT placard, a dead greeter, and the lift
-back down.
+car's landing, a row of chained turnstiles before glass and a CLOSED FOR REFIT placard, a dead greeter, a Chroma Gloss
+kiosk still lit (robotorium_g_kiosks.py has the rest), and the lift back down.
 The ride up from the Ground Floor plays the "lift_ride" show; the ride down, "lift_down".
 
     python3 tools/levels/robotorium_lz1.py
@@ -28,6 +28,9 @@ F.put('ag_kiosk', (5, 2), 'n', tag='placard', use=dict(type='read', prompt=W('pr
 F.put('dead_scavenger', (5, 6), None, face='n')
 F.put('mp_bench', (4, 2), 'n')
 F.T.sign(W('sign.ad'), [4, 6], 'n', 30, 3.0, list(PINK))
+F.put('rt_mall_kiosk', (3, 6), 's', pictures={                  # still lit for customers who stopped coming
+    "top": "pictures/rt_brand_chroma_top.png", "base": "pictures/rt_brand_chroma_base.png",
+    "screen": "pictures/rt_brand_chroma_screen.png"})
 L["legend"] = dict(F.legend)
 L["map"] = K.lk.rows(F.g)
 L["rooms"] = F.rooms

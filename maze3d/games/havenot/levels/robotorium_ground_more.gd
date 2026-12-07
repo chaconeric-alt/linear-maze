@@ -3,12 +3,14 @@ extends SelfTestPart
 ## robotorium_ground_test.gd, which is near its budget):
 ##   The ring (E13): stepping into the Balance Engine's well costs 30 and throws the player out past the rail.
 ##   The roar (E14): a noise made in the Gyro Hall carries a quarter as far.
-##   The crate (E15): it rides the belt, stops when the belt is stopped at the clerk's switch, and remembers stopping.
+##   The crate (E15): it rides the belt, stops when BELT is thrown off at the clerk's switch (the floor remembers),
+##     rides on when it is thrown on again, and its loop keeps out of the caved-in drop-off (Eric, 7 Dec).
 ##   The footfall (E16): the screen's number climbs while it is watched, and not otherwise.
 ##   The live water (E17): no plates drawn, and with SECURITY on it hurts.
 ##   The master valve: hauled shut, the steam stops and its wheel turns (Eric, 7 Dec: the lever it was never moved),
 ##     and the coolant status screen changes.
 ##   The signs: statuses on screens that follow the systems (Lift 1's), words made to last on plates or paint.
+##   The kiosks (Eric, 7 Dec): the COD till in its brand; Volt Cola dark without LIGHTS, and selling for points.
 ##   The Wet Floor sign (E10): set down (G), the Scrubbers' routes keep out of its cell; taken up again with E.
 ##   The cookies (E11): thrown into a room of roaches, they go to them and feed, leaving the player alone, until eaten.
 ##   The rat (E12): something dropped near a rat is taken home to its nest; killed carrying another, it drops it.
@@ -24,6 +26,7 @@ func run() -> void:
 	await _valve()
 	await _signs()
 	_approach()
+	await _kiosks()
 	await _wet_floor()
 	await _cookies()
 	await _rat()
@@ -66,17 +69,28 @@ func _crate() -> void:
 	var a := crate.global_position
 	await frames(60)
 	var moved := crate.global_position.distance_to(a)
-	await pick(thing("belt_switch"), w("belt.stop"))
-	if Game.hud.in_panel():
-		Game.hud.close_panel()
+	await pick(thing("belt_switch"), w("belt.toggle"))
 	Game.hud.begin_play()
 	await frames(5)
 	var b := crate.global_position
 	await frames(60)
 	var still := crate.global_position.distance_to(b)
-	var mem: Dictionary = crate.remember()
-	say(moved > 1.0 and moved < 2.6 and still < 0.01 and mem.get("glide_stopped", false),
-		"the crate rides the belt (%.1f m in a second), stops with it (%.2f m since), and that is remembered" % [moved, still])
+	var off := str(level.systems.remember().get("gf_conveyor", ""))
+	var belts_off: bool = level.belts.values().all(func(bt: Belt) -> bool: return not bt.running)
+	await pick(thing("belt_switch"), w("belt.toggle"))
+	Game.hud.begin_play()
+	await frames(5)
+	var c := crate.global_position
+	await frames(60)
+	var again := crate.global_position.distance_to(c)
+	say(moved > 1.0 and moved < 2.6 and still < 0.01 and off == "off" and belts_off and again > 1.0,
+		"the crate rides the belt (%.1f m in a second), stops with it at the clerk's switch (%.2f m since; BELT %s, every belt still), and rides on when it is thrown again (%.1f m)"
+		% [moved, still, off, again])
+	var rubble: Node3D = level.get_children().filter(func(n: Node) -> bool: return n is Prop and n.e.get("prop", "") == "rt_collapse")[0]
+	var loop: Array = level.tags.get("belt_loop", [])
+	var near := loop.filter(func(cl: Vector2i) -> bool: return absf(level.center(cl).x - rubble.global_position.x) < 3.0)
+	say(loop.size() > 8 and near.is_empty() and level.belts.has(Vector3i(level.cell_of(rubble.global_position).x, 30, 0)),
+		"the crate's loop (%d cells) keeps out of the caved-in drop-off (%d of them in it), and a feed belt comes out from under it" % [loop.size(), near.size()])
 
 
 # ---------------------------------------------------------------- the footfall screen
@@ -168,6 +182,41 @@ func _approach() -> void:
 	say(show == "rt_approach" and other == ride and tex != null and tex.get_width() >= 1600 and Words.text(spec.get("title", "")) != "",
 		"the bunker's lift shows the approach to the Robotorium (%s, %s, %dx%d); other places keep its ride (%s)"
 		% [show, pic, tex.get_width() if tex else 0, tex.get_height() if tex else 0, other])
+
+# ---------------------------------------------------------------- the kiosks
+func _kiosks() -> void:
+	var till := thing("cod") as Prop
+	var volt := thing("volt") as Prop
+	var shown := ["top", "base", "screen"].all(func(sl: String) -> bool: return _picture(till, sl) != null)
+	say(till.e.get("prop", "") == "rt_mall_kiosk" and shown, "the COD till is a mall kiosk in its brand: its top bar, its advert and its screen show their pictures")
+	level.systems.set_state("gf_lights", "off")
+	await frames(2)
+	var dark := _picture(volt, "screen").get_active_material(0).resource_name != PropScreen.LIT and volt.prompt().contains("[")
+	level.systems.set_state("gf_lights", "on")
+	await frames(2)
+	var lit := _picture(volt, "screen").get_active_material(0).resource_name == PropScreen.LIT
+	say(dark and lit, "Volt Cola's kiosk is dark and will not serve without LIGHTS, and lit with them")
+	var had := Points.held()
+	Points.add(12 - had, true)
+	var cans := _loose("rt_volt_cola")
+	await pick(volt, w("volt.cola"))
+	var bought := _loose("rt_volt_cola") - cans
+	var left := Points.held()
+	var boxes := _loose("cookies")
+	await pick(volt, w("volt.cookies"))
+	say(bought == 1 and left == 2 and _loose("cookies") == boxes and Points.held() == 2,
+		"its console sells a Volt Cola for 10 points (%d in its tray, %d points left) and no cookies for 15 with 2" % [bought, left])
+	Game.hud.begin_play()
+	Points.add(had - Points.held(), true)
+
+
+func _picture(p: Prop, slot: String) -> MeshInstance3D:
+	return p.inst.get_node_or_null("Picture_" + slot) as MeshInstance3D
+
+
+func _loose(kind: String) -> int:
+	return level.get_children().filter(func(n: Node) -> bool: return n is Pickup and not n.is_queued_for_deletion() and n.d.get("item", "") == kind).size()
+
 
 # ---------------------------------------------------------------- the Wet Floor sign
 func _wet_floor() -> void:

@@ -12163,7 +12163,7 @@
    "face": "s"
   },
   {
-   "prop": "rt_signup_kiosk",
+   "prop": "rt_mall_kiosk",
    "at": [
     67,
     136
@@ -12172,14 +12172,28 @@
    "offset": [
     0.0,
     0,
-    -1.58
+    -1.43
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "rt_signup_kiosk",
+   "at": [
+    37,
+    138
+   ],
+   "face": "e",
+   "offset": [
+    -1.58,
+    0,
+    0.0
    ],
    "blocks": false
   },
   {
    "prop": "rt_valve",
    "at": [
-    37,
+    42,
     138
    ],
    "face": "e"
@@ -12583,13 +12597,25 @@
    ]
   },
   {
-   "item": "rt_wet_floor_sign",
+   "item": "rt_volt_cola",
    "at": [
     59,
     137
    ],
    "offset": [
     -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_wet_floor_sign",
+   "at": [
+    59,
+    137
+   ],
+   "offset": [
+    0.0,
     0,
     0
    ]

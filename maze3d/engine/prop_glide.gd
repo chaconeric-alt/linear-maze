@@ -1,7 +1,9 @@
 extends Node
 ## PropGlide - a prop that glides round a route for ever (a prop's "glide", E15 of the Robotorium's program spec: the
 ## crate riding Receiving's belt): {"route": a level tag whose cells, in the order written, make the loop; "speed" in
-## metres a second (1.8); "off": a flag, or a list of them, that stops it where it is}. It goes from the middle of one
+## metres a second (1.8); "off": a flag, or a list of them, that stops it where it is; "needs": the level's systems
+## it runs on, as a thing's "needs" reads ({"gf_conveyor": "on"}): it stops while they are not so, and goes on when
+## they are again}. It goes from the middle of one
 ## cell to the middle of the next and from the last back to the first, starting from the route's cell nearest where
 ## the prop was put. Where it has got to and whether it has stopped are remembered (Prop.remember). Added by Prop when
 ## its entry has "glide". SPEC.md 4.5.
@@ -9,7 +11,8 @@ class_name PropGlide
 
 var prop: Node3D
 var speed := 1.8
-var stopped := false
+var stopped := false               # stopped for good, by an "off" flag
+var powered := true                # its systems as its "needs" asks (LevelSystems tells it, set_enabled)
 var s := -1.0                      # metres round the loop; below 0 until it has found its place on the route
 var _points: Array = []            # the route's cell middles, at the prop's height
 var _length := 0.0
@@ -35,6 +38,13 @@ func setup(p: Node3D) -> void:
 		if Game.has_flag(str(f)):
 			stopped = true
 	Game.flag_set.connect(_on_flag)
+	if g.get("needs") is Dictionary:
+		(p.get("level") as Level).systems.watch(self, g["needs"])
+
+
+## Told by the level's systems whether what it runs on is as its "needs" asks.
+func set_enabled(on: bool) -> void:
+	powered = on
 
 
 func _on_flag(n: String) -> void:
@@ -89,7 +99,7 @@ func _physics_process(dt: float) -> void:
 			set_physics_process(false)
 			return
 		prop.global_position = at(s)
-	if stopped:
+	if stopped or not powered:
 		return
 	s = fposmod(s + speed * dt, _length)
 	prop.global_position = at(s)

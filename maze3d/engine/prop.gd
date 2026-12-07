@@ -82,8 +82,7 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 		PropGlide.attach(self)
 	if e.get("hidden", false):                       # not there until a "show" effect on its tag
 		_hide_now.call_deferred()
-	if e.has("screen") and meta.has("screen"):
-		_label = PropScreen.make(self, meta["screen"], Words.text(e["screen"]))
+	_label = PropScreen.dress(self)                  # its pictures, and its display's words (PropScreen)
 	set_process(not _spin.is_empty() or not _parts.is_empty() or not _walk.is_empty())
 
 

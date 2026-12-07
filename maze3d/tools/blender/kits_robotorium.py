@@ -1,7 +1,7 @@
 """kits_robotorium.py - the Robotorium kit's own pieces (the Ground Floor program spec, "Content: code-built now";
 Eric, 6 Dec): the Balance Engine under the pyramid's point (its ring turns), the inclined lift car (in a lobby, and in
 the ride's show), the bunker door bent half open, the caved-in drop-off, the Cooling Plant's master valve, the breaker
-board, the Stockroom Returns hopper, the Rewards sign-up kiosk, and the things to pick up: the Reward Card, the Bus
+board, the Stockroom Returns hopper, the Rewards sign-up kiosk, the mall kiosk (kits_robotorium_kiosk.py), and the things to pick up: the Reward Card, the Bus
 Jumper, the hard hat, the Wet Floor sign, the Mall Watch Stunner and the floor's treasures. Every other look of the floor is borrowed
 (kits/robotorium/kit.json "uses").
 
@@ -15,6 +15,7 @@ from mz import Mesh
 import palette
 import kits_grand as G
 from kits_curios2 import ITEM, W
+import kits_robotorium_kiosk as KIOSK
 
 MATS = {k: palette.MATERIALS[k] for k in ('hull', 'hull_dark', 'trim', 'accent', 'accent2', 'hazard', 'rubber', 'copper',
                                           'gold', 'chrome', 'glass', 'screen', 'glow_cyan', 'glow_amber', 'glow_red',
@@ -108,8 +109,8 @@ def collapse():
     west wall. Where the mall's deliveries once came down a chute from above, the ceiling has come in: a mound of
     concrete, highest against the wall, sloping to the belts; the drop chute broken off and driven into it at a slant,
     DROP ZONE banding at its mouth; two slabs of the ceiling hanging by their rebar; crushed parcels in the rubble; and
-    the two belts running in under it at either end, their last rollers showing. A dusty light where the roof opened.
-    The belts' own cells under it carry the crate round (E15), out of sight."""
+    the feed belt running out from under it below the chute, its last rollers showing, into the loop round Receiving
+    (Eric, 7 Dec: the loop stays out of the rubble, the feed comes from it). A dusty light where the roof opened."""
     import random
     rnd = random.Random(31)
     m = Mesh('rt_collapse')
@@ -125,7 +126,7 @@ def collapse():
         x, y = rnd.uniform(-0.4, 1.6), rnd.uniform(-5.0, 5.0)
         m.box((0.6, 0.45, rnd.uniform(0.2, 0.45)), at=(x, y, rnd.uniform(0.3, 1.6) * (1.6 - x) / 2.0 + 0.2),
               rot=(rnd.uniform(-30, 30), rnd.uniform(-25, 25), rnd.uniform(0, 90)), mat='rt_kraft')
-    for y in (-4.0, 4.0):                                                        # the belts, running in under it
+    for y in (0.0,):                                                             # the feed, running out from under it
         m.box((1.6, 1.3, 0.12), at=(1.2, y, 0.35), rot=(0, 8, 0), mat='rubber')
         for k in range(4):
             m.cyl(0.07, 1.34, at=(0.6 + k * 0.4, y, 0.28), rot=(90, 0, 0), mat='rt_steel', seg=8)
@@ -338,7 +339,7 @@ def stunner():
 PROPS = {
     'rt_balance_engine': balance_engine, 'rt_lift_car': lift_car, 'rt_breakers': breakers, 'rt_hopper': hopper,
     'rt_door_broken': broken_door, 'rt_valve': valve, 'rt_collapse': collapse,
-    'rt_signup_kiosk': signup_kiosk,
+    'rt_signup_kiosk': signup_kiosk, 'rt_mall_kiosk': KIOSK.mall_kiosk, 'rt_volt_cola': KIOSK.can,
     'rt_reward_card': card, 'rt_bus_jumper': jumper, 'rt_hard_hat': hard_hat, 'rt_wet_floor_sign': wet_floor_sign,
     'rt_boombox': small('rt_boombox', ((0.5, 0.16, 0.26), (0, 0, 0), 'hull_dark'), ((0.14, 0.17, 0.14), (-0.15, 0, 0), 'chrome'),
                         ((0.14, 0.17, 0.14), (0.15, 0, 0), 'chrome'), ((0.4, 0.04, 0.03), (0, 0, 0.16), 'trim')),

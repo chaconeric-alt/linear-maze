@@ -52,6 +52,8 @@ def conv_meta(meta):
             out[key] = d
         elif key in out:
             del out[key]
+    if 'pictures' in out:        # where a placement's pictures go (Prop: PropScreen.dress)
+        out['pictures'] = {k: dict(v, at=g(v['at']), size=list(v['size'])) for k, v in out['pictures'].items()}
     if 'muzzle' in out:
         out['muzzle'] = g(out['muzzle'])
     if 'solid' in out:

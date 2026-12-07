@@ -182,6 +182,16 @@
     ]
    }
   },
+  "gf_conveyor": {
+   "kind": "bus",
+   "name": "BELT",
+   "start": "on",
+   "rooms": [],
+   "names": {
+    "on": "@rt.ground.belt.running",
+    "off": "@rt.ground.belt.stopped"
+   }
+  },
   "gf_guard": {
    "kind": "post",
    "name": "GUARD POST",
@@ -865,16 +875,8 @@
     29
    ],
    [
-    15,
-    29
-   ],
-   [
-    15,
+    16,
     30
-   ],
-   [
-    15,
-    31
    ],
    [
     16,
@@ -1046,29 +1048,13 @@
   {
    "belt": "E",
    "at": [
-    15,
-    31
-   ],
-   "tag": "belt",
-   "off": "rt_belt_off"
-  },
-  {
-   "belt": "W",
-   "at": [
-    16,
-    29
-   ],
-   "tag": "belt",
-   "off": "rt_belt_off"
-  },
-  {
-   "belt": "E",
-   "at": [
     16,
     31
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "W",
@@ -1077,7 +1063,9 @@
     29
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "E",
@@ -1086,7 +1074,9 @@
     31
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "W",
@@ -1095,7 +1085,9 @@
     29
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "E",
@@ -1104,7 +1096,9 @@
     31
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "W",
@@ -1113,7 +1107,9 @@
     29
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "E",
@@ -1122,7 +1118,9 @@
     31
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "W",
@@ -1131,7 +1129,9 @@
     29
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "E",
@@ -1140,7 +1140,9 @@
     31
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "W",
@@ -1149,7 +1151,9 @@
     29
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "E",
@@ -1158,7 +1162,9 @@
     31
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "W",
@@ -1167,7 +1173,9 @@
     29
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "N",
@@ -1176,7 +1184,9 @@
     31
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "N",
@@ -1185,25 +1195,42 @@
     30
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "S",
    "at": [
-    15,
+    16,
     29
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "belt": "S",
+   "at": [
+    16,
+    30
+   ],
+   "tag": "belt",
+   "needs": {
+    "gf_conveyor": "on"
+   }
+  },
+  {
+   "belt": "E",
    "at": [
     15,
     30
    ],
    "tag": "belt",
-   "off": "rt_belt_off"
+   "needs": {
+    "gf_conveyor": "on"
+   }
   },
   {
    "prop": "arch_toll",
@@ -1263,7 +1290,9 @@
    "glide": {
     "route": "belt_loop",
     "speed": 1.8,
-    "off": "rt_belt_off"
+    "needs": {
+     "gf_conveyor": "on"
+    }
    },
    "use": {
     "type": "read",
@@ -1364,25 +1393,21 @@
     "text": "@rt.ground.belt.text",
     "options": [
      {
-      "label": "@rt.ground.belt.stop",
+      "label": "@rt.ground.belt.toggle",
       "effects": [
        {
-        "type": "flag",
-        "name": "rt_belt_off"
-       },
-       {
-        "type": "disable",
-        "tag": "belt"
+        "type": "system",
+        "system": "gf_conveyor",
+        "next": true
        }
       ],
-      "result": "@rt.ground.belt.stop_r",
-      "once": true
+      "result": "@rt.ground.belt.thrown"
      }
     ]
    }
   },
   {
-   "prop": "cu_kiosk_shop",
+   "prop": "rt_mall_kiosk",
    "at": [
     23,
     31
@@ -1390,12 +1415,17 @@
    "blocks": false,
    "face": "w",
    "offset": [
-    1.3,
+    1.25,
     0,
     0.0
    ],
    "hp": 60,
    "tag": "cod",
+   "pictures": {
+    "top": "pictures/rt_brand_nibbles_top.png",
+    "base": "pictures/rt_brand_nibbles_base.png",
+    "screen": "pictures/rt_brand_nibbles_screen.png"
+   },
    "use": {
     "type": "cache",
     "prompt": "@rt.ground.prompt.cod",
@@ -1428,6 +1458,143 @@
     0.5,
     0.85
    ]
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    16,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.25
+   ],
+   "tag": "volt",
+   "needs": {
+    "gf_lights": "on"
+   },
+   "pictures": {
+    "top": "pictures/rt_brand_volt_top.png",
+    "base": "pictures/rt_brand_volt_base.png",
+    "screen": "pictures/rt_brand_volt_shop.png"
+   },
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.ground.prompt.volt",
+    "kicker": "@rt.ground.volt.kicker",
+    "title": "@rt.ground.volt.title",
+    "text": "@rt.ground.volt.text",
+    "options": [
+     {
+      "label": "@rt.ground.volt.cola",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "rt_volt_cola"
+        ]
+       }
+      ],
+      "result": "@rt.ground.volt.cola_r",
+      "points": 10
+     },
+     {
+      "label": "@rt.ground.volt.cookies",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "cookies"
+        ]
+       }
+      ],
+      "result": "@rt.ground.volt.cookies_r",
+      "points": 15
+     }
+    ],
+    "picture": {
+     "file": "pictures/rt_brand_volt_top.png",
+     "height": 72
+    }
+   }
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    37,
+    28
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.25,
+    0,
+    0.0
+   ],
+   "tag": "palm",
+   "needs": {
+    "gf_lights": "on"
+   },
+   "pictures": {
+    "top": "pictures/rt_brand_palm_top.png",
+    "base": "pictures/rt_brand_palm_base.png",
+    "screen": "pictures/rt_brand_palm_shop.png"
+   },
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.ground.prompt.palm",
+    "kicker": "@rt.ground.palm.kicker",
+    "title": "@rt.ground.palm.title",
+    "text": "@rt.ground.palm.text",
+    "options": [
+     {
+      "label": "@rt.ground.palm.cells",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "cells"
+        ]
+       }
+      ],
+      "result": "@rt.ground.palm.cells_r",
+      "points": 15
+     },
+     {
+      "label": "@rt.ground.palm.bullets",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "bullets"
+        ]
+       }
+      ],
+      "result": "@rt.ground.palm.bullets_r",
+      "points": 15
+     },
+     {
+      "label": "@rt.ground.palm.shells",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "shells"
+        ]
+       }
+      ],
+      "result": "@rt.ground.palm.shells_r",
+      "points": 20
+     }
+    ],
+    "picture": {
+     "file": "pictures/rt_brand_palm_top.png",
+     "height": 72
+    }
+   }
   },
   {
    "actor": "rt_worm",
@@ -3178,14 +3345,14 @@
    "prop": "footlocker",
    "at": [
     12,
-    25
+    23
    ],
    "blocks": false,
-   "face": "n",
+   "face": "s",
    "offset": [
     0.0,
     0,
-    1.46
+    -1.46
    ],
    "use": {
     "type": "cache",
@@ -3723,20 +3890,6 @@
     0.82
    ],
    "painted": true
-  },
-  {
-   "prop": "mp_vendor",
-   "at": [
-    37,
-    28
-   ],
-   "blocks": false,
-   "face": "w",
-   "offset": [
-    1.3,
-    0,
-    0.0
-   ]
   },
   {
    "prop": "lt_trophy_mp",

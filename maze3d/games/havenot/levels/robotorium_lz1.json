@@ -204,6 +204,25 @@
     0.5,
     0.85
    ]
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    3,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.25
+   ],
+   "pictures": {
+    "top": "pictures/rt_brand_chroma_top.png",
+    "base": "pictures/rt_brand_chroma_base.png",
+    "screen": "pictures/rt_brand_chroma_screen.png"
+   }
   }
  ],
  "triggers": [],

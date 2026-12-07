@@ -1,16 +1,19 @@
 """robotorium_g_things.py - what stands, waits and lies on the Robotorium's Ground Floor (robotorium_ground.py lays out
 the rooms; this puts things in them), wing by wing: the dock and Receiving; the Depot, the lockers and Dispatch; the
 core (Maintenance Control, the Server Hall, the Gyro Hall, the Cooling Plant, Security Control, Holding and the Guard
-Lockers); the Returns Cage and the lobbies. Every line of text is a key into words/robotorium.json (W).
+Lockers); the Returns Cage and the lobbies; the mall kiosks are robotorium_g_kiosks.py. Every line of text is a key
+into words/robotorium.json (W).
 """
 from robotorium_kit import W, msg, flag, fx, opt, panel, KICK, CYAN, RED, PINK, STENCIL, DARK
 from robotorium_kit import NAVY_PLATE, RED_PLATE, YELLOW_PLATE
+import robotorium_g_kiosks as kiosks
 LOGO = {"file": "pictures/rt_rewards_logo.png", "height": 100}          # Rewards' letterhead (tools/pictures/robotorium_pictures.py)
 CARD = {"file": "pictures/rt_reward_card.png", "at": "side", "width": 200}      # the card, as a new member is shown it
 
 MONSTERS = 'monsters'          # the bugs' side here: the Scrubbers go to war with it when pest control resumes
 LP = {"gf_security": "on"}
 POST = {"gf_guard": "on_duty"}
+BELT = {"gf_conveyor": "on"}
 
 
 def place(F):
@@ -36,35 +39,30 @@ def dock(F):
     F.item('fuel_cell', (15, 35))
     F.actor('rt_cicadas', (17, 33), tag='cicadas', still=True)            # in the ceiling speaker
     F.put('cu_speaker', (16, 33), 'n')                                     # (on the wall beside the open front, not across it)
-    # Receiving: the conveyor loop round the middle row, through the scanner arch, its west end under the caved-in
-    # drop-off where the deliveries came down (Eric's testers, 7 Dec)
-    for x in range(15, 22):
-        F.T.add({"belt": "E", "at": [x, 31], "tag": "belt", "off": "rt_belt_off"})
-        F.T.add({"belt": "W", "at": [x + 1, 29], "tag": "belt", "off": "rt_belt_off"})
-    F.T.add({"belt": "N", "at": [22, 31], "tag": "belt", "off": "rt_belt_off"})
-    F.T.add({"belt": "N", "at": [22, 30], "tag": "belt", "off": "rt_belt_off"})
-    F.T.add({"belt": "S", "at": [15, 29], "tag": "belt", "off": "rt_belt_off"})
-    F.T.add({"belt": "S", "at": [15, 30], "tag": "belt", "off": "rt_belt_off"})
+    # Receiving: the conveyor loop round the middle row, clear of the caved-in drop-off at its west end; a feed belt
+    # comes out from under the rubble into the loop, where the deliveries came down (Eric, 7 Dec). It runs on its own
+    # system, BELT, which the clerk's switch turns off and on.
+    for x in range(16, 22):
+        F.T.add({"belt": "E", "at": [x, 31], "tag": "belt", "needs": BELT})
+        F.T.add({"belt": "W", "at": [x + 1, 29], "tag": "belt", "needs": BELT})
+    for at, way in (((22, 31), "N"), ((22, 30), "N"), ((16, 29), "S"), ((16, 30), "S"), ((15, 30), "E")):
+        F.T.add({"belt": way, "at": list(at), "tag": "belt", "needs": BELT})
     F.put('arch_toll', (19, 31), None, face='e', tag='arch',
           walk={"cost": 0, "cooldown": 1.0, "sound": "rt_unpaid", "color": [1.0, 0.25, 0.15],
                 "effects": [fx('hurt', amount=5, kind='shock'), msg(W('arch.unpaid'), 'warn')]})
     F.sign('sign.scanned', (20, 29), 's', size=26, color=CYAN, y=2.8)
-    loop = [(x, 31) for x in range(17, 22)] + [(22, 31), (22, 30)] + [(x, 29) for x in range(22, 14, -1)] + [(15, 30), (15, 31), (16, 31)]
+    loop = [(x, 31) for x in range(17, 22)] + [(22, 31), (22, 30)] + [(x, 29) for x in range(22, 15, -1)] + [(16, 30), (16, 31)]
     F.tag('belt_loop', *loop)                                             # the belt's loop, the way it runs (E15)
-    F.put('crate', (17, 31), None, tag='belt_crate', glide={"route": "belt_loop", "speed": 1.8, "off": "rt_belt_off"},
+    F.put('crate', (17, 31), None, tag='belt_crate', glide={"route": "belt_loop", "speed": 1.8, "needs": BELT},
           use=dict(type='read', prompt=W('prompt.crate'), kicker=KICK, title=W('title.crate'), text=W('story.crate')))
     F.cache('dead_scavenger', (20, 30), None, 'courier', 'courier', ['rt_reward_card', 'rt_float', 'rt_scanner'], face='w', tag='courier')
-    F.put('rt_collapse', (15, 29), None, blocks=True)                     # the old drop-off, caved in: the belts run under it
+    F.put('rt_collapse', (15, 29), None, blocks=True)                     # the old drop-off, caved in: the feed runs out of it
     F.put('lt_shelf_bk', (14, 35), 'w', holds=['ch_watch'])
     F.put('lt_shelf_bk', (23, 33), 'e', holds=['fuel_cell', 'rt_bolts'])
     F.put('typewriter_desk', (23, 29), 'e', tag='belt_switch', use=panel(
-        W('prompt.belt'), W('belt.title'), W('belt.text').replace('{sys:gf_conveyor}', 'RUNNING'), [
-            opt(W('belt.stop'), [flag('rt_belt_off'), fx('disable', tag='belt')], W('belt.stop_r'), once=True)],
-        kicker=W('belt.kicker')))
-    F.put('cu_kiosk_shop', (23, 31), 'e', hp=60, tag='cod',
-          use=dict(type='cache', prompt=W('prompt.cod'), text=W('text.cod'), loot=[dict(item='rt_cod')]),
-          restock={"every": 1, "max": 3, "makes": ["rt_worm"]})
-    F.sign('sign.cod', (23, 30), 'w', size=24, color=PINK)
+        W('prompt.belt'), W('belt.title'), W('belt.text'),
+        [opt(W('belt.toggle'), [fx('system', system='gf_conveyor', next=True)], W('belt.thrown'))], kicker=W('belt.kicker')))
+    kiosks.place(F)                                                       # the COD till and the kiosks that sell
     for at in ((22, 30), (21, 30), (22, 31)):
         F.actor('rt_worm', at, lounge='none')
     for at in ((16, 29), (21, 29)):
@@ -208,7 +206,7 @@ def security(F):
             opt(W('security.cameras'), result=W('security.cameras_r'))], kicker=W('security.kicker')))
     F.sign('sign.footfall', (13, 23), 's', size=26, color=RED, y=3.0, count={"from": 41227918, "per_sec": 3})     # (E16)
     F.put('signals_desk', (11, 25), 's')
-    F.cache('footlocker', (12, 25), 's', 'drawer', 'drawer', ['rt_drawer'])
+    F.cache('footlocker', (12, 23), 'n', 'drawer', 'drawer', ['rt_drawer'])     # (clear of the way to the door: two Arachnos jammed there)
     F.reading('pin_board', (14, 25), 's', 'clipboard', 'clipboard', W('story.shift'))
     F.sign('sign.smile', (9, 22), 'w', size=24, color=CYAN, y=2.4, plate=NAVY_PLATE)          # beside the windows, not across them
     # Holding: the release kiosk
@@ -260,7 +258,6 @@ def lobbies(F):
     F.sign('sign.lift2', (31, 27), 's', size=24)
     F.sign('sign.lean', (19, 14), 'n', size=22, color=STENCIL, painted=True)
     # Lobby 2 and Lobby 3, behind their shutters (later visits)
-    F.put('mp_vendor', (37, 28), 'e')
     F.put('lt_trophy_mp', (36, 30), 's', holds=['find:armor'])
     F.sign('sign.valet', (36, 30), 'n', size=22, y=2.6, plate=NAVY_PLATE)
     F.sign('sign.closed', (32, 27), 's', size=18, y=2.6)

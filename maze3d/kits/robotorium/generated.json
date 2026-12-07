@@ -176,6 +176,77 @@
    "model": "models/rt_locket.glb",
    "type": "item"
   },
+  "rt_mall_kiosk": {
+   "dark": [
+    "screen",
+    "glow_amber",
+    "glow_red",
+    "picture_lit"
+   ],
+   "light": {
+    "at": [
+     0,
+     1.45,
+     0.75
+    ],
+    "color": [
+     0.45,
+     1.0,
+     0.85
+    ],
+    "energy": 0.35,
+    "range": 2.8
+   },
+   "model": "models/rt_mall_kiosk.glb",
+   "name": "Mall Kiosk",
+   "pictures": {
+    "base": {
+     "at": [
+      0,
+      0.665,
+      0.43
+     ],
+     "glow": 0.75,
+     "size": [
+      0.76,
+      0.38
+     ],
+     "tilt": 0
+    },
+    "screen": {
+     "at": [
+      -0.12,
+      1.4971,
+      -0.108
+     ],
+     "glow": 1.0,
+     "size": [
+      0.42,
+      0.315
+     ],
+     "tilt": -10.0
+    },
+    "top": {
+     "at": [
+      0,
+      2.02,
+      0.53
+     ],
+     "glow": 0.9,
+     "size": [
+      1.16,
+      0.2
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    1.3,
+    2.2,
+    0.9
+   ],
+   "type": "prop"
+  },
   "rt_multitool": {
    "model": "models/rt_multitool.glb",
    "type": "item"
@@ -255,6 +326,10 @@
    ],
    "time": 3.0,
    "type": "prop"
+  },
+  "rt_volt_cola": {
+   "model": "models/rt_volt_cola.glb",
+   "type": "item"
   },
   "rt_wet_floor_sign": {
    "model": "models/rt_wet_floor_sign.glb",

@@ -591,6 +591,15 @@
     0.8
    ]
   },
+  "rt_volt_cola": {
+   "name": "Volt Cola",
+   "kind": "health",
+   "amount": 20,
+   "model": "rt_volt_cola",
+   "kit": "robotorium",
+   "glow": [1.0, 0.35, 0.75],
+   "sound": "heal"
+  },
   "rt_spine": {
    "name": "Novelty spine",
    "kind": "treasure",
