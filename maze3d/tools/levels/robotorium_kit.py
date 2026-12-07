@@ -52,7 +52,8 @@ class Floor:
         self.tags = {}
         self.legend = lk.Legend()
         self.triggers = []
-        self.faces = {}
+        self.faces = []                     # the level's faces, once triangle() has laid them
+        self.on_faces = set()               # (the ids of) the things stood against one (put_on_face)
 
     def room(self, name, x, y, w, h, style, height=1, lamps=3, **kw):
         lk.carve(self.g, x, y, w, h)
@@ -89,7 +90,29 @@ class Floor:
         top = (cx, base_y - half * math.sqrt(3))
         cut = lk.face(level, self.g, (cx - half, base_y), top, open='right', things=self.T)
         cut |= lk.face(level, self.g, (cx + half, base_y), top, open='left', things=self.T)
+        self.faces = level['faces']
         return cut
+
+    def put_on_face(self, model, at, gap=0.15, **kw):
+        """Stand `model` in cell `at` with its back against the face that runs across the cell, square to it
+        (lk.on_face): furniture along the pyramid's slanted walls (Eric, 7 Dec: a shelf put against the cell's own
+        wall stood through the face)."""
+        f = lk.face_at({'faces': self.faces}, at, kw.get('floor', 0))
+        assert f, 'no face runs across %s' % (at,)
+        way, off, turn = lk.on_face(f, META[stand_in(model)], at, gap)
+        e = self.T.put(stand_in(model), at, None, face=way, offset=off, turn=turn, **kw)
+        self.on_faces.add(id(e))
+        return e
+
+    def check(self, level):
+        """Stop before writing a level with anything hanging in the air (a sign or a wall-mounted piece with no wall
+        behind it, lk.unhung) or standing across a face, other than what was put against one."""
+        bad = ['NO WALL behind %s at %s (its %s side)' % h for h in lk.unhung(level, META)]
+        for t in self.T:
+            if ('prop' in t or 'sign' in t) and id(t) not in self.on_faces and lk.face_at(level, t['at'], t.get('level', 0)):
+                bad.append('%s at %s stands where a face runs across it' % (t.get('prop', 'sign'), t['at']))
+        if bad:
+            raise SystemExit('\n'.join(bad) + '\nnot written: put those against a wall')
 
     def put(self, model, at, wall=None, along=0.0, out=0.0, **kw):
         return self.T.put(stand_in(model), at, wall, along, out, **kw)

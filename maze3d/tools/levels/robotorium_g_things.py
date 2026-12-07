@@ -23,7 +23,7 @@ def place(F):
 # ---------------------------------------------------------------- the Loading Dock and Receiving
 def dock(F):
     F.T.add({"start": True, "face": "n", "at": [18, 35]})
-    F.put('shutter_blast', (18, 35), 's', tip=[0, 8], solid=False, tag='way_out',     # the bunker door, bent half open
+    F.put('rt_door_broken', (18, 35), 's', solid=False, tag='way_out',               # the bunker door, bent half open
           use=dict(type='effects', prompt=W('prompt.leave'), effects=[fx('end', title=W('leave.title'), text=W('leave.text'))]))
     F.sign('sign.bunker_door', (19, 35), 'n', size=30, y=3.3)
     F.sign('sign.deliveries', (14, 34), 'e', size=40, color=STENCIL, plain=True)
@@ -34,7 +34,7 @@ def dock(F):
     F.item('fuel_cell', (20, 34))
     F.item('fuel_cell', (15, 35))
     F.actor('rt_cicadas', (17, 33), tag='cicadas', still=True)            # in the ceiling speaker
-    F.put('cu_speaker', (17, 33), 'n')
+    F.put('cu_speaker', (16, 33), 'n')                                     # (on the wall beside the open front, not across it)
     # Receiving: the conveyor loop round the middle row, through the scanner arch
     for x in range(15, 22):
         F.T.add({"belt": "E", "at": [x, 31], "tag": "belt", "off": "rt_belt_off"})
@@ -46,7 +46,7 @@ def dock(F):
     F.put('arch_toll', (19, 31), None, face='e', tag='arch',
           walk={"cost": 0, "cooldown": 1.0, "sound": "rt_unpaid", "color": [1.0, 0.25, 0.15],
                 "effects": [fx('hurt', amount=5, kind='shock'), msg(W('arch.unpaid'), 'warn')]})
-    F.sign('sign.scanned', (20, 29), 'n', size=26, color=CYAN, y=2.8)
+    F.sign('sign.scanned', (20, 29), 's', size=26, color=CYAN, y=2.8)
     loop = [(x, 31) for x in range(17, 22)] + [(22, 31), (22, 30)] + [(x, 29) for x in range(22, 14, -1)] + [(15, 30), (15, 31), (16, 31)]
     F.tag('belt_loop', *loop)                                             # the belt's loop, the way it runs (E15)
     F.put('crate', (17, 31), None, tag='belt_crate', glide={"route": "belt_loop", "speed": 1.8, "off": "rt_belt_off"},
@@ -72,8 +72,8 @@ def dock(F):
 # ---------------------------------------------------------------- the Custodial Depot, the Staff Lockers, Dispatch
 def depot_and_north(F):
     F.cache('locker', (5, 19), 'n', 'tool_cage', 'tool_cage', ['rt_bus_jumper', 'rt_toolbox', 'rt_sanitizer'], tag='tool_cage')
-    F.put('lt_shelf_wk', (4, 20), 'w')
-    F.sign('sign.tool_cage', (4, 19), 's', size=24, y=2.6)
+    F.put_on_face('lt_shelf_wk', (4, 20))                                 # along the pyramid's face
+    F.sign('sign.tool_cage', (6, 19), 's', size=24, y=2.6)
     F.put('nest', (5, 21), None)
     F.put('aw_fallen_alpha', (4, 21), None, turn=70, solid=False)                    # MOP-3, split open
     for at, perch in (((5, 22), 'floor'), ((6, 21), 'floor'), ((4, 22), 'wall'), ((6, 22), 'wall')):
@@ -147,7 +147,7 @@ def core(F):
     # the Gyro Hall: the Balance Engine under the point, Brace by the door
     F.put('rt_balance_engine', (18, 23), None, blocks=True, tag='engine')
     F.trap('ring', (18, 23), radius=2.2, height=1.2, damage=30, knock=12, tag='ring')          # inside the rail (E13)
-    F.sign('sign.engine', (18, 24), 'n', size=22, y=1.6)
+    F.sign('sign.engine', (18, 25), 'n', size=22, y=2.2)                   # on the hall's south wall, facing it
     F.sign('sign.hard_hat', (19, 20), 's', size=40, color=(1.0, 0.85, 0.2), y=3.4)
     F.sign('sign.incidents', (20, 21), 'w', size=22, y=3.0, color=RED)
     F.put('pin_board', (20, 22), 'e', use=dict(type='read', prompt=W('prompt.incidents'), kicker=KICK,
@@ -166,8 +166,9 @@ def core(F):
     # the Cooling Plant: three steam jets and the valve
     for y in (23, 24, 25):
         F.trap('flame', (24, y), period=5.0, on=2.0, damage=12, off='rt_steam_off', phase=(y - 23) * 0.4)
-    F.put('aw_lever', (27, 24), 'e', tag='valve', use=panel(W('prompt.valve'), W('valve.title'), W('valve.text'),
-          [opt(W('valve.shut'), [flag('rt_steam_off')], W('valve.shut_r'), once=True)], kicker=W('valve.kicker')))
+    F.put('rt_valve', (27, 25), 'e', tag='valve', use=panel(W('prompt.valve'), W('valve.title'), W('valve.text'),
+          [opt(W('valve.shut'), [flag('rt_steam_off')], W('valve.shut_r'), once=True, call='open_up')],   # (its wheel turns)
+          kicker=W('valve.kicker')))
     F.sign('sign.coolant', (27, 23), 'w', size=20, color=RED)
     F.put('dead_scavenger', (25, 24), None, face='w')
     F.put('lt_box_wk', (25, 25), 's', holds=['find:weapon', 'fuel_cell'])
@@ -205,7 +206,7 @@ def security(F):
     F.put('signals_desk', (11, 25), 's')
     F.cache('footlocker', (12, 25), 's', 'drawer', 'drawer', ['rt_drawer'])
     F.reading('pin_board', (14, 25), 's', 'clipboard', 'clipboard', W('story.shift'))
-    F.sign('sign.smile', (9, 24), 'w', size=24, color=CYAN, y=2.4)
+    F.sign('sign.smile', (9, 22), 'w', size=24, color=CYAN, y=2.4)          # beside the windows, not across them
     # Holding: the release kiosk
     kiosk = [opt(W('holding.pay'), [fx('open', tag='holding_door')], W('holding.pay_r'), points=25,
                  missing=W('holding.poor'), close=True),
@@ -231,7 +232,7 @@ def lobbies(F):
           [opt(W('cage.reader'), [flag('rt_cage_open')], W('cage.reader_r'), carrying='rt_reward_card', missing=W('no_card'),
                once=True)], kicker=W('cage.kicker')))
     F.sign('sign.returns', (29, 18), 'w', size=24)
-    F.put('lt_shelf_bk', (33, 19), 'e', holds=['rt_boombox', 'rt_spine', 'health'])
+    F.put_on_face('lt_shelf_bk', (33, 19), holds=['rt_boombox', 'rt_spine', 'health'])     # along the pyramid's face
     F.put('lt_shelf_bk', (32, 20), 's', use=dict(type='read', prompt=W('prompt.parcels'), kicker=KICK,
           title=W('cage.kicker'), text=W('cage.tags')))
     # Lobby 1: Lift 1, its call panel, the sign-up kiosk

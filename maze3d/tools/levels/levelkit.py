@@ -189,6 +189,48 @@ def face(level, g, frm, to, open='right', storey=0, things=None):
     return cut
 
 
+YAW = {'s': 0.0, 'e': 90.0, 'n': 180.0, 'w': -90.0}     # the engine's turn for each way a thing faces (LevelData.face_yaw)
+
+
+def _normal(f):
+    """A face's line and the way its open side lies: (start, direction, length, normal)."""
+    import math
+    (x0, y0), (x1, y1) = f['from'], f['to']
+    dx, dy = x1 - x0, y1 - y0
+    ln = math.hypot(dx, dy)
+    n = (-dy / ln, dx / ln) if f.get('open', 'right') == 'right' else (dy / ln, -dx / ln)
+    return (x0, y0), (dx, dy), ln, n
+
+
+def face_at(level, at, storey=0):
+    """The face (a wall at an angle, face()) that runs across cell `at` on that storey, or None. A face that only
+    touches a corner of the cell does not count."""
+    for f in level.get('faces', []):
+        if f.get('level', 0) != storey:
+            continue
+        p0, (dx, dy), ln, n = _normal(f)
+        t = ((at[0] + 0.5 - p0[0]) * dx + (at[1] + 0.5 - p0[1]) * dy) / (ln * ln)
+        area, crossed = _cut(at[0], at[1], p0, n)
+        if -0.05 <= t <= 1.05 and crossed and area < 0.98:
+            return f
+    return None
+
+
+def on_face(f, meta, at, gap=0.15, cell=4.0):
+    """Where a piece in cell `at` stands with its back against face `f`, `gap` metres off it and square to it, as the
+    entry's (face, offset, turn): the engine stands a piece at its cell's middle plus its offset, turned the way it
+    faces plus its turn. Its back goes against the point of the face nearest the cell's middle."""
+    import math
+    p0, (dx, dy), ln, n = _normal(f)
+    cx, cy = at[0] + 0.5, at[1] + 0.5
+    t = ((cx - p0[0]) * dx + (cy - p0[1]) * dy) / (ln * ln)
+    k = (meta.get('solid', [1, 1, 1])[2] / 2 + gap) / cell
+    off = [round((p0[0] + t * dx + n[0] * k - cx) * cell, 2), 0, round((p0[1] + t * dy + n[1] * k - cy) * cell, 2)]
+    yaw = math.degrees(math.atan2(n[0], n[1]))
+    way = min(YAW, key=lambda w: abs((yaw - YAW[w] + 180) % 360 - 180))
+    return way, off, round((yaw - YAW[way] + 180) % 360 - 180, 1)
+
+
 def unhung(level, meta):
     """What would hang in the air: every sign, wall charge and wall-mounted model ("mount": "wall") whose wall, the
     cell behind it as it faces, is not solid rock (an opening, a door, a window). A list of (what, cell, side)."""
@@ -204,7 +246,9 @@ def unhung(level, meta):
         wall = FACE[t['face']]                       # the side opposite the way it faces
         x, y = t['at']
         dx, dy = step[wall]
-        if maps[t.get('level', 0)][y + dy][x + dx] != '#':
+        m = maps[t.get('level', 0)]
+        inside = 0 <= y + dy < len(m) and 0 <= x + dx < len(m[0])       # beyond the map's edge is rock
+        if inside and m[y + dy][x + dx] != '#':
             out.append((what, (x, y), wall))
     return out
 

@@ -36,5 +36,6 @@ L["things"] = F.T
 L["triggers"] = []
 # behind the turnstiles, glass (a wall at each end): the refit area seen and not reached
 L["walls"] = [{"at": [6, y], "side": "e", "kind": "window" if 3 <= y <= 5 else "wall"} for y in range(2, 7)]
+F.check(L)                                     # nothing hanging in the air
 K.lk.write(L, ensure_ascii=False)
 print('\n'.join(L["map"]))

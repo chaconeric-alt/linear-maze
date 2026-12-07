@@ -81,6 +81,31 @@
    "model": "models/rt_coins.glb",
    "type": "item"
   },
+  "rt_door_broken": {
+   "light": {
+    "at": [
+     -2.13,
+     3.2,
+     0.9
+    ],
+    "color": [
+     1.0,
+     0.2,
+     0.15
+    ],
+    "energy": 0.7,
+    "range": 6.0
+   },
+   "model": "models/rt_door_broken.glb",
+   "mount": "wall",
+   "name": "Broken Blast Door",
+   "solid": [
+    4.6,
+    3.75,
+    0.55
+   ],
+   "type": "prop"
+  },
   "rt_drive": {
    "model": "models/rt_drive.glb",
    "type": "item"
@@ -183,6 +208,29 @@
   "rt_toolbox": {
    "model": "models/rt_toolbox.glb",
    "type": "item"
+  },
+  "rt_valve": {
+   "blocks": false,
+   "model": "models/rt_valve.glb",
+   "mount": "wall",
+   "name": "Master Valve",
+   "parts": {
+    "wheel": {
+     "rot_axis": [
+      0,
+      0,
+      -1
+     ],
+     "rot_deg": 510
+    }
+   },
+   "solid": [
+    0.9,
+    2.6,
+    0.8
+   ],
+   "time": 3.0,
+   "type": "prop"
   },
   "rt_wet_floor_sign": {
    "model": "models/rt_wet_floor_sign.glb",

@@ -130,6 +130,7 @@ L["rooms"] = F.rooms
 L["tags"] = F.tags
 L["things"] = F.T
 L["triggers"] = F.triggers
+F.check(L)                                     # nothing hanging in the air, nothing standing across a face
 K.lk.write(L, ensure_ascii=False)
 print('\n'.join(L["map"]))
 print('wrote robotorium_ground: %d things, %d cells cut by the faces' % (len(F.T), len(cut)))

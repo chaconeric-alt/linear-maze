@@ -6,6 +6,7 @@ extends SelfTestPart
 ##   The crate (E15): it rides the belt, stops when the belt is stopped at the clerk's switch, and remembers stopping.
 ##   The footfall (E16): the screen's number climbs while it is watched, and not otherwise.
 ##   The live water (E17): no plates drawn, and with SECURITY on it hurts.
+##   The master valve: hauled shut, the steam stops and its wheel turns (Eric, 7 Dec: the lever it was never moved).
 ##   The Wet Floor sign (E10): set down (G), the Scrubbers' routes keep out of its cell; taken up again with E.
 ##   The cookies (E11): thrown into a room of roaches, they go to them and feed, leaving the player alone, until eaten.
 ##   The rat (E12): something dropped near a rat is taken home to its nest; killed carrying another, it drops it.
@@ -18,6 +19,7 @@ func run() -> void:
 	await _crate()
 	await _footfall()
 	await _water()
+	await _valve()
 	await _wet_floor()
 	await _cookies()
 	await _rat()
@@ -106,6 +108,26 @@ func _water() -> void:
 		"the Server Hall's live water draws no plates (%d bare) and, with SECURITY on, hurts (%d)" % [traps.size(), hp0 - pl.hp])
 	go(Vector2i(24, 18))
 	_tough()
+
+
+# ---------------------------------------------------------------- the master valve
+func _valve() -> void:
+	var valve := thing("valve")
+	var wheel: Node3D = valve.find_child("wheel", true, false) if valve else null
+	var rest: Quaternion = wheel.quaternion if wheel else Quaternion()
+	go(Vector2i(26, 25))
+	await frames(3)
+	valve.use(pl)
+	await frames(2)
+	for it in Game.interaction.offered():
+		if str(it[1]).begins_with(w("valve.shut")):
+			await Game.interaction.choose(it[0])
+	if Game.hud.in_panel():
+		Game.hud.close_panel()
+	await frames(200)                                # (it takes three seconds)
+	var turned := rad_to_deg(rest.angle_to(wheel.quaternion)) if wheel else 0.0
+	say(Game.has_flag("rt_steam_off") and turned > 90.0,
+		"the Cooling Plant's master valve, hauled shut, stops the steam and its wheel turns (%.0f degrees on from where it stood)" % turned)
 
 
 # ---------------------------------------------------------------- the Wet Floor sign

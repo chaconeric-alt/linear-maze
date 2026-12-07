@@ -1,8 +1,9 @@
 """kits_robotorium.py - the Robotorium kit's own pieces (the Ground Floor program spec, "Content: code-built now";
 Eric, 6 Dec): the Balance Engine under the pyramid's point (its ring turns), the inclined lift car (in a lobby, and in
-the ride's show), the breaker board, the Stockroom Returns hopper, the Rewards sign-up kiosk, and the things to pick
-up: the Reward Card, the Bus Jumper, the hard hat, the Wet Floor sign, the Mall Watch Stunner and the floor's
-treasures. Every other look of the floor is borrowed (kits/robotorium/kit.json "uses").
+the ride's show), the bunker door bent half open, the Cooling Plant's master valve, the breaker board, the Stockroom
+Returns hopper, the Rewards sign-up kiosk, and the things to pick up: the Reward Card, the Bus Jumper, the hard hat,
+the Wet Floor sign, the Mall Watch Stunner and the floor's treasures. Every other look of the floor is borrowed
+(kits/robotorium/kit.json "uses").
 
 A piece stands on the floor (z = 0) centred on its cell and faces -Y; one that stands against a wall has its back at
 +Y. Its shapes come from fixed numbers, so a rebuild makes the same model. Built with build_all.py
@@ -94,6 +95,78 @@ def lift_car():
     m.box((0.6, 0.04, 0.9), at=(1.25, 0.6, 1.4), rot=(0, 0, 90), mat='glass')     # the cracked panel
     m.box((0.3, 0.05, 0.2), at=(-1.24, 0.9, 1.4), rot=(0, 0, 90), mat='screen')
     return P(m, 'Lift 1', (2.6, 2.7, 2.4), light=LAMP((0, 0, 2.3), 0.8, 5.0, WARM))
+
+
+def broken_door():
+    """The bunker door, bent half open (Eric, 7 Dec: a broken door of its own, not the blast door tipped over): an
+    upright frame, chevrons up its posts, one red lamp still lit and the other smashed on its wire; the roller curtain
+    has dropped out of its housing on one side and hangs crooked in its guides, its slats fanning from the roller to a
+    bottom edge that sits on the floor at the right and a man's height up at the left, the dark outside under it. A
+    slat and the locking wheel lie torn off in front."""
+    m = Mesh('rt_door_broken')
+    half, top = 1.96, 2.95                                                       # the opening's half width; the roller
+    m.box((4.6, 0.42, 0.5), at=(0, -0.21, 3.5), mat='hull_dark', bevel=0.05)     # the lintel
+    m.box((2.4, 0.01, 0.26), at=(0, -0.43, 3.5), mat='hazard')                   # its BLAST DOOR plate
+    for k in range(10):
+        m.box((0.15, 0.012, 0.15), at=(-0.95 + k * 0.21, -0.44, 3.5), mat='hull_dark')
+    m.box((2 * half, 0.5, 0.35), at=(0, -0.3, 3.08), mat='hull_dark', bevel=0.03)   # the roller's housing
+    m.box((2 * half, 0.04, 3.25), at=(0, -0.02, 1.62), mat='rubber')             # the dark beyond it
+    m.box((1.1, 0.05, 0.03), at=(-1.2, -0.05, 0.02), mat='glow_amber')           # a line of the day outside
+    for s in (-1, 1):
+        m.box((0.34, 0.42, 3.75), at=(s * 2.13, -0.21, 1.87), mat='hull_dark', bevel=0.05)  # the posts
+        m.box((0.08, 0.14, 3.25), at=(s * 1.99, -0.16, 1.62), mat='rt_steel')    # the curtain's guides
+        for k in range(6):
+            m.prism([(-0.13, 0.0), (0.13, 0.0), (0.0, 0.22)], 0.02, at=(s * 2.13, -0.43, 0.35 + k * 0.55), rot=(90, 0, 0),
+                    mat='hazard')
+    m.cyl(0.14, 0.12, at=(-2.13, -0.5, 3.25), rot=(90, 0, 0), mat='glow_red', seg=12)    # the lamp still lit
+    m.cyl(0.14, 0.12, at=(2.13, -0.5, 3.25), rot=(90, 0, 0), mat='hull_dark', seg=12)    # the one smashed
+    m.tube([(2.13, -0.52, 3.15), (2.1, -0.56, 2.9), (2.02, -0.55, 2.62)], 0.012, mat='rubber', seg=5)
+    m.box((0.16, 0.1, 0.1), at=(2.02, -0.55, 2.56), mat='hull_dark')
+    left, right, n = 1.35, 0.04, 11                                              # the curtain's bottom edge, each end
+    for k in range(n):
+        hl, hr = (top - left) / n, (top - right) / n
+        lo_l, lo_r = left + k * hl, right + k * hr
+        m.prism([(-half, lo_l), (half, lo_r), (half, lo_r + 0.9 * hr), (-half, lo_l + 0.9 * hl)], 0.06,
+                at=(0, -0.11 - (0.025 if k % 2 else 0.0), 0), rot=(90, 0, 0), mat='rt_steel' if k % 3 else 'hull')
+    m.prism([(1.2, 0.04), (half, 0.04), (half, 0.55)], 0.22, at=(0, -0.16, 0), rot=(90, 0, 0), mat='rt_steel')  # buckled
+    m.box((1.6, 0.26, 0.05), at=(0.7, -0.95, 0.04), rot=(0, 0, 24), mat='rt_steel')     # a slat, torn off
+    m.box((1.0, 0.26, 0.05), at=(-0.4, -1.35, 0.1), rot=(8, 6, -38), mat='hull')
+    m.ring(0.45, 0.06, at=(-1.0, -1.15, 0.07), mat='rt_steel', seg=24, tseg=6)  # the locking wheel, on the floor
+    for k in range(4):
+        m.box((0.86, 0.05, 0.05), at=(-1.0, -1.15, 0.07), rot=(0, 0, k * 45), mat='rt_steel')
+    m.cyl(0.1, 0.1, at=(-1.0, -1.15, 0.08), mat='hull_dark', seg=10)
+    return P(m, 'Broken Blast Door', (4.6, 3.75, 0.55), mount='wall',
+             light=LAMP((-2.13, -0.9, 3.2), 0.7, 6.0, (1.0, 0.2, 0.15)))
+
+
+def valve():
+    """The Cooling Plant's master valve (Eric, 7 Dec: the lever standing in for it floated and never moved): a fat
+    coolant pipe down the wall through a valve body on a hazard-striped plate, a gauge reading high, and a red handwheel
+    on its spindle. Hauled shut, the wheel turns nearly a turn and a half, slowly (meta "parts", "time")."""
+    m = Mesh('rt_valve')
+    z = 1.25                                                                     # the wheel's middle, at chest height
+    m.box((0.9, 0.06, 2.0), at=(0, -0.03, 1.2), mat='hull_dark', bevel=0.02)     # the plate
+    m.box((0.86, 0.065, 0.12), at=(0, -0.035, 0.32), mat='hazard')
+    m.cyl(0.13, 2.6, at=(0, -0.24, 1.3), mat='rt_steel', seg=14)                 # the pipe, floor to head height
+    m.cyl(0.13, 0.26, at=(0, -0.12, 2.48), rot=(90, 0, 0), mat='rt_steel', seg=14)   # ... and into the wall
+    for dz in (-0.3, 0.3):
+        m.cyl(0.19, 0.06, at=(0, -0.24, z + dz), mat='hull_dark', seg=14)       # flanges
+    m.ball(0.24, at=(0, -0.24, z), mat='rt_red', seg=14)                         # the valve body
+    m.cyl(0.035, 0.34, at=(0, -0.5, z), rot=(90, 0, 0), mat='chrome', seg=8)    # the spindle
+    m.cyl(0.1, 0.05, at=(0.34, -0.1, 1.85), rot=(90, 0, 0), mat='hull_dark', seg=14)     # the gauge
+    m.cyl(0.085, 0.052, at=(0.34, -0.1, 1.85), rot=(90, 0, 0), mat='rt_cream', seg=14)
+    m.box((0.012, 0.01, 0.07), at=(0.37, -0.13, 1.87), rot=(0, 40, 0), mat='rt_red')  # its needle, in the red
+    m.ball(0.04, at=(-0.3, -0.08, 1.95), mat='glow_red', seg=8)                 # the lamp
+    m.box((0.36, 0.01, 0.12), at=(0, -0.065, 0.62), mat='rt_card')               # MASTER plate
+    w = Mesh('wheel')
+    w.ring(0.32, 0.035, at=(0, -0.68, z), rot=(90, 0, 0), mat='rt_red', seg=24, tseg=6)
+    for k in range(3):
+        w.box((0.62, 0.03, 0.03), at=(0, -0.68, z), rot=(0, k * 60, 0), mat='rt_red')
+    w.cyl(0.06, 0.08, at=(0, -0.68, z), rot=(90, 0, 0), mat='hull_dark', seg=10)
+    w.cyl(0.025, 0.1, at=(0.32, -0.74, z), rot=(90, 0, 0), mat='chrome', seg=6)  # the knob on its rim
+    return dict(objects=[m.to_object(), w.to_object(origin=(0, -0.68, z))],
+                meta=dict(type='prop', name='Master Valve', mount='wall', solid=(0.9, 2.6, 0.8), blocks=False, time=3.0,
+                          parts={'wheel': dict(rot_axis=(0, 1, 0), rot_deg=510)}))
 
 
 def breakers():
@@ -210,6 +283,7 @@ def stunner():
 
 PROPS = {
     'rt_balance_engine': balance_engine, 'rt_lift_car': lift_car, 'rt_breakers': breakers, 'rt_hopper': hopper,
+    'rt_door_broken': broken_door, 'rt_valve': valve,
     'rt_signup_kiosk': signup_kiosk,
     'rt_reward_card': card, 'rt_bus_jumper': jumper, 'rt_hard_hat': hard_hat, 'rt_wet_floor_sign': wet_floor_sign,
     'rt_boombox': small('rt_boombox', ((0.5, 0.16, 0.26), (0, 0, 0), 'hull_dark'), ((0.14, 0.17, 0.14), (-0.15, 0, 0), 'chrome'),

@@ -884,17 +884,13 @@
    ]
   },
   {
-   "prop": "shutter_blast",
+   "prop": "rt_door_broken",
    "at": [
     18,
     35
    ],
    "blocks": false,
    "face": "n",
-   "tip": [
-    0,
-    8
-   ],
    "solid": false,
    "tag": "way_out",
    "use": {
@@ -1023,7 +1019,7 @@
   {
    "prop": "cu_speaker",
    "at": [
-    17,
+    16,
     33
    ],
    "blocks": false,
@@ -1229,7 +1225,7 @@
     20,
     29
    ],
-   "face": "n",
+   "face": "s",
    "size": 26,
    "y": 2.8,
    "color": [
@@ -1492,15 +1488,16 @@
    "blocks": false,
    "face": "e",
    "offset": [
-    -1.4,
+    -0.69,
     0,
-    0.0
-   ]
+    -0.4
+   ],
+   "turn": -30.0
   },
   {
    "sign": "@rt.ground.sign.tool_cage",
    "at": [
-    4,
+    6,
     19
    ],
    "face": "s",
@@ -2426,11 +2423,11 @@
    "sign": "@rt.ground.sign.engine",
    "at": [
     18,
-    24
+    25
    ],
    "face": "n",
    "size": 22,
-   "y": 1.6,
+   "y": 2.2,
    "color": [
     1.0,
     0.8,
@@ -2627,10 +2624,10 @@
    "phase": 0.8
   },
   {
-   "prop": "aw_lever",
+   "prop": "rt_valve",
    "at": [
     27,
-    24
+    25
    ],
    "blocks": false,
    "face": "w",
@@ -2651,7 +2648,8 @@
        }
       ],
       "result": "@rt.ground.valve.shut_r",
-      "once": true
+      "once": true,
+      "call": "open_up"
      }
     ]
    }
@@ -3157,7 +3155,7 @@
    "sign": "@rt.ground.sign.smile",
    "at": [
     9,
-    24
+    22
    ],
    "face": "w",
    "size": 24,
@@ -3404,10 +3402,11 @@
    "blocks": false,
    "face": "w",
    "offset": [
-    1.4,
+    -1.04,
     0,
-    0.0
+    0.6
    ],
+   "turn": 30.0,
    "holds": [
     "rt_boombox",
     "rt_spine",
