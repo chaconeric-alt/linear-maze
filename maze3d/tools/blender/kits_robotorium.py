@@ -17,6 +17,7 @@ import kits_grand as G
 from kits_curios2 import ITEM, W
 import kits_robotorium_kiosk as KIOSK
 import kits_robotorium_atelier as ATELIER
+import kits_robotorium_lz1 as LZ1
 
 MATS = {k: palette.MATERIALS[k] for k in ('hull', 'hull_dark', 'trim', 'accent', 'accent2', 'hazard', 'rubber', 'copper',
                                           'gold', 'chrome', 'glass', 'screen', 'glow_cyan', 'glow_amber', 'glow_red',
@@ -359,5 +360,7 @@ PROPS = {
 }
 
 PROPS.update(ATELIER.PROPS)                     # SVELTE's body booth and the High Fashion Monoids' mannequins
+PROPS.update(LZ1.PROPS)                         # Landing Zone 1's fountain, totem, Greeter, monitors, plan, dragged body
+MATS.update(LZ1.MATS)
 
 KITS = {'robotorium': dict(mats=MATS, tiles={}, meta={}, props=PROPS)}

@@ -73,6 +73,109 @@
    "model": "models/rt_capsule.glb",
    "type": "item"
   },
+  "rt_captcha": {
+   "light": {
+    "at": [
+     0,
+     1.45,
+     0.6
+    ],
+    "color": [
+     0.5,
+     0.9,
+     1.0
+    ],
+    "energy": 0.35,
+    "range": 3.0
+   },
+   "model": "models/rt_captcha.glb",
+   "name": "Verification Kiosk",
+   "solid": [
+    0.7,
+    1.95,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "rt_cctv_bank": {
+   "light": {
+    "at": [
+     0,
+     1.7,
+     1.24
+    ],
+    "color": [
+     0.55,
+     0.8,
+     1.0
+    ],
+    "energy": 0.45,
+    "range": 4.0
+   },
+   "model": "models/rt_cctv_bank.glb",
+   "mount": "wall",
+   "name": "Security Monitors",
+   "pictures": {
+    "cam1": {
+     "at": [
+      -0.47,
+      1.98,
+      0.305
+     ],
+     "glow": 1.0,
+     "size": [
+      0.86,
+      0.58
+     ],
+     "tilt": 0
+    },
+    "cam2": {
+     "at": [
+      0.47,
+      1.98,
+      0.305
+     ],
+     "glow": 1.0,
+     "size": [
+      0.86,
+      0.58
+     ],
+     "tilt": 0
+    },
+    "cam3": {
+     "at": [
+      -0.47,
+      1.32,
+      0.305
+     ],
+     "glow": 1.0,
+     "size": [
+      0.86,
+      0.58
+     ],
+     "tilt": 0
+    },
+    "cam4": {
+     "at": [
+      0.47,
+      1.32,
+      0.305
+     ],
+     "glow": 1.0,
+     "size": [
+      0.86,
+      0.58
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    2.2,
+    2.4,
+    0.84
+   ],
+   "type": "prop"
+  },
   "rt_chit": {
    "model": "models/rt_chit.glb",
    "type": "item"
@@ -130,9 +233,68 @@
    ],
    "type": "prop"
   },
+  "rt_dragged": {
+   "blocks": false,
+   "model": "models/rt_dragged.glb",
+   "name": "Dead Scavenger",
+   "solid": [
+    0.9,
+    0.6,
+    2.2
+   ],
+   "type": "prop"
+  },
   "rt_drive": {
    "model": "models/rt_drive.glb",
    "type": "item"
+  },
+  "rt_fountain": {
+   "light": {
+    "at": [
+     0,
+     5.98,
+     2.34
+    ],
+    "color": [
+     1.0,
+     0.85,
+     0.6
+    ],
+    "energy": 1.1,
+    "range": 8.0
+   },
+   "model": "models/rt_fountain.glb",
+   "name": "The Welcome Fountain",
+   "solid": [
+    4.680000000000001,
+    5.720000000000001,
+    4.680000000000001
+   ],
+   "type": "prop"
+  },
+  "rt_greeter": {
+   "light": {
+    "at": [
+     0,
+     2.3,
+     0.7
+    ],
+    "color": [
+     1.0,
+     0.5,
+     0.8
+    ],
+    "energy": 0.45,
+    "range": 3.5
+   },
+   "model": "models/rt_greeter.glb",
+   "name": "The Greeter",
+   "solid": [
+    1.3,
+    2.8,
+    1.3
+   ],
+   "type": "prop"
   },
   "rt_hard_hat": {
    "model": "models/rt_hard_hat.glb",
@@ -401,6 +563,84 @@
    "model": "models/rt_toolbox.glb",
    "type": "item"
   },
+  "rt_totem": {
+   "light": {
+    "at": [
+     0,
+     2.2,
+     0.9
+    ],
+    "color": [
+     0.6,
+     0.8,
+     1.0
+    ],
+    "energy": 0.55,
+    "range": 4.5
+   },
+   "model": "models/rt_totem.glb",
+   "name": "Directory",
+   "pictures": {
+    "a": {
+     "at": [
+      0,
+      2.66,
+      0.255
+     ],
+     "glow": 0.9,
+     "size": [
+      1.3599999999999999,
+      0.92
+     ],
+     "tilt": 0
+    },
+    "b": {
+     "at": [
+      0,
+      1.68,
+      0.255
+     ],
+     "glow": 0.9,
+     "size": [
+      1.3599999999999999,
+      0.92
+     ],
+     "tilt": 0
+    },
+    "c": {
+     "at": [
+      0,
+      0.78,
+      0.255
+     ],
+     "glow": 0.9,
+     "size": [
+      1.3599999999999999,
+      0.76
+     ],
+     "tilt": 0
+    },
+    "head": {
+     "at": [
+      0,
+      3.37,
+      0.255
+     ],
+     "glow": 0.9,
+     "size": [
+      1.3599999999999999,
+      0.38
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    1.74,
+    4.3,
+    0.65
+   ],
+   "type": "prop"
+  },
   "rt_valve": {
    "blocks": false,
    "model": "models/rt_valve.glb",
@@ -427,6 +667,33 @@
   "rt_volt_cola": {
    "model": "models/rt_volt_cola.glb",
    "type": "item"
+  },
+  "rt_wall_map": {
+   "blocks": false,
+   "model": "models/rt_wall_map.glb",
+   "mount": "wall",
+   "name": "Plan of the Plate",
+   "pictures": {
+    "map": {
+     "at": [
+      0,
+      1.85,
+      0.115
+     ],
+     "glow": 0.7,
+     "size": [
+      2.44,
+      1.6099999999999999
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    2.6,
+    2.8,
+    0.12
+   ],
+   "type": "prop"
   },
   "rt_wet_floor_sign": {
    "model": "models/rt_wet_floor_sign.glb",

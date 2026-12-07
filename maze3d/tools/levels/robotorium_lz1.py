@@ -1,77 +1,99 @@
 #!/usr/bin/env python3
-"""robotorium_lz1.py - writes games/havenot/levels/robotorium_lz1.json: the Robotorium's Landing Zone 1, a stub until
-it is built (Eric, 6 Dec: "Build a stub"). Lift 1's arrival hall at the top of the pyramid's south-west edge: the
-car's landing, a row of chained turnstiles before glass and a CLOSED FOR REFIT placard, a dead greeter, a Chroma Gloss
-kiosk still lit (robotorium_g_kiosks.py has the rest), and the lift back down.
-Off the hall, through an open archway between two shop windows, the one shop still trading: SVELTE, haute chassis
-(Eric, 7 Dec: "a place in the mall where regular Monoids can upgrade to a High Fashion body"; it goes here for now).
-High Fashion Monoids stand as mannequins in its windows and about the floor; regular Monoids wait in line for its body
-booth, which takes them in one at a time and sends out High Fashion ones (the booth's "remake"), who go strutting
-round the hall; two more are there already, one on the shop's catwalk, one about the hall. Too cool to fight, they
-keep their distance (their def's "aloof").
+"""robotorium_lz1.py - writes games/havenot/levels/robotorium_lz1.json: the Robotorium's Landing Zone 1, the mall's
+front door at the top of the pyramid's south-west edge (the "2. Landing Zone 1" part of the Robotorium design, and its
+signage; Eric, 7 Dec: "build out landing zone 1!"). Threat 1, for a Level 1 character.
+
+The plan: Lift 1's arrival hall at the south, its turnstiles (the reverse CAPTCHA: prove you are not human) into the
+two-storey Welcome Atrium, the dry fountain and Management's gilt statue, mid-wink, at its middle, the Greeter by it,
+the directory totem before it. A promenade runs out of the atrium either way: west to the Concourse C gate, standing
+open on the dark (something long in there drags the dead away), east to the Concourse A shutter (half a concourse of
+fallen kiosks behind it: Concourse A is not built yet, and Eric's call, 7 Dec, is a short stub). On the visitor side,
+south of the promenades: Guest Services (its terminal raises the A shutter), Lost & Found behind it, SVELTE (Eric,
+7 Dec: it stays, one of the few shops still trading) and the Security Office (its monitors cycle Concourse C, Area X,
+the Platinum Lounge and the dark; the plan of the plate on its wall). Across the hall, the staff wing: the Break Room
+(four Monoids at cards, who deal you in for coolant sticks), the Staff Lockers behind it, the Charging Bay (two Knife
+Fighters docked, woken by the Greeter's jingle; Eric, 7 Dec) and the supervisor's office. Lost & Found has a pack of
+coolant sticks until Concourse A is built (Eric, 7 Dec). Things and talk are robotorium_lz1_things.py and
+robotorium_lz1_talk.py; every line of text is a key into games/havenot/words/robotorium.json.
+
 The ride up from the Ground Floor plays the "lift_ride" show; the ride down, "lift_down".
 
     python3 tools/levels/robotorium_lz1.py
 """
 import robotorium_kit as K
-from robotorium_kit import W, KICK, ENAMEL, PINK
-from asylum_kit import read
+from robotorium_kit import W, msg, flag, fx
+import robotorium_lz1_things as things
 
-F = K.Floor(10, 13)
-F.room('Landing Zone 1', 2, 2, 6, 5, 'rt_lobby', lamps=2)
-F.room('SVELTE', 2, 8, 6, 4, 'rt_boutique', lamps=2)
-F.open((4, 7))                                            # the archway into the shop,
-F.window((3, 7), (5, 7))                                  # ... between its two windows
-L = {"id": "robotorium_lz1", "name": "The Robotorium: Landing Zone 1 (closed for refit)", "kit": "robotorium",
-     "style": "rt_lobby", "intro": W('intro', 'lz1'), "ambient_energy": 0.45, "threat": 1,
-     "objectives": [{"text": W('objective', 'lz1')}]}
-F.T.add({"start": True, "at": [3, 4], "face": "e"})
-F.T.add({"start": "lift", "at": [3, 4], "face": "e"})
-F.T.add({"lift": [0], "at": [2, 4], "color": [1.0, 0.75, 0.35],
-         "travel": {"level": "robotorium_ground", "arrive": "lift", "way": "down", "show": "lift_down", "text": W('d1', 'lift')}})
-for y in (3, 4, 5):                                       # the turnstiles, chained shut
-    F.put('arch_security', (6, y), None, face='e', walk={"cooldown": 2.0, "effects": [], "when": "rt_lz1_never"},
-          blocks=True, tag='turnstile')
-F.T.sign(W('sign', 'lz1'), [7, 4], 'w', 40, 3.0, list(ENAMEL), plate=K.NAVY_PLATE)      # a placard, made to last
-F.put('ag_kiosk', (5, 2), 'n', tag='placard', use=dict(type='read', prompt=W('prompt.lift_panel'), kicker=KICK, title=W('sign', 'lz1'),
-      text=W('turnstile', 'lz1')))
-F.put('dead_scavenger', (5, 6), None, face='n')
-F.put('mp_bench', (4, 2), 'n')
-F.T.sign(W('sign.ad'), [6, 6], 'n', 30, 3.0, list(PINK))
-F.put('rt_mall_kiosk', (2, 2), 'n', pictures={                  # still lit for customers who stopped coming
-    "top": "pictures/rt_brand_chroma_top.png", "base": "pictures/rt_brand_chroma_base.png",
-    "screen": "pictures/rt_brand_chroma_screen.png"})
+F = K.Floor(36, 21)
+DARK = dict(every=50, ox=0, oy=0)                       # (no ceiling lamps: the engine lights none of its cells)
 
-# ---- SVELTE
-F.T.sign(W('svelte.sign', 'lz1'), [2, 6], 'n', 34, 3.0, list(PINK))             # beside its window, on the hall side
-F.tag('svelte_line', (3, 10), (2, 10), (2, 9))           # the line for the booth, front first
-F.tag('catwalk', (5, 9), (6, 9), (6, 10), (5, 10))
-F.tag('promenade', (4, 8), (4, 6), (5, 5), (4, 3), (3, 3), (3, 5), (4, 6), (4, 8), (6, 9), (6, 10))
-F.put('rt_svelte_booth', (3, 11), 's', tag='svelte_booth', pictures={"top": "pictures/rt_brand_svelte_top.png"},
-      use=read(W('svelte.prompt', 'lz1'), W('svelte.title', 'lz1'), W('svelte.text', 'lz1'), kicker=W('svelte.sign', 'lz1')),
-      remake={"takes": ["monoid"], "makes": ["rt_hfm_stylish", "rt_hfm_pink", "rt_hfm_yellow", "rt_hfm_blue"],
-              "queue": "svelte_line", "space": 1.6, "first": 8, "every": 20, "secs": 4, "sound": "machine_hum",
-              "out": {"patrol": {"route": "promenade", "pause": 2.5}}})
-QUEUE = {"greet": W('queue.greet', 'lz1'), "idle": W('queue.idle', 'lz1'), "open": W('queue.open', 'lz1'),
-         "prompt": W('queue.prompt', 'lz1'),
-         "options": [{"label": W('queue.ask_in', 'lz1'), "result": W('queue.ask_in_r', 'lz1')},
-                     {"label": W('queue.ask_why', 'lz1'), "result": W('queue.ask_why_r', 'lz1')}]}
-for at in ((3, 10), (2, 10), (2, 9)):                     # regular Monoids, waiting their turn
-    F.actor('monoid', at, off_duty=True, lounge='none', talk=QUEUE, tag='svelte_queue')
-for model, at, face in (('rt_mannequin_pink', (3, 8), 'n'), ('rt_mannequin_yellow', (5, 8), 'n'),
-                        ('rt_mannequin_stylish', (7, 8), 'w'), ('rt_mannequin_blue', (7, 11), 'w')):
-    F.put(model, at, None, face=face, tag='mannequin')     # in the windows, and about the floor
-F.actor('rt_hfm_pink', (5, 9), patrol={"route": "catwalk", "pause": 3.0}, tag='hfm_catwalk')
-F.actor('rt_hfm_yellow', (3, 3), tag='hfm_hall')
+# ---------------------------------------------------------------- rooms (name, x, y, w, h, style)
+F.room('Lift 1 Arrival Hall', 12, 14, 7, 4, 'rt_lobby', lamps=2)
+F.room('The Welcome Atrium', 12, 6, 7, 7, 'rt_atrium', height=2, lamps=2)
+F.room('The West Promenade', 5, 8, 6, 3, 'rt_lobby', lamps=2)
+F.room('The East Promenade', 20, 8, 12, 3, 'rt_lobby', lamps=2)
+F.room('The Concourse C Gate', 1, 8, 3, 3, 'rt_ring')['lights'] = DARK
+F.room('The Concourse A Shutter', 33, 8, 2, 3, 'rt_ring', lamps=3)
+F.room('Guest Services', 5, 12, 6, 4, 'rt_boutique', lamps=2)
+F.room('Lost & Found', 5, 17, 3, 2, 'rt_service', lamps=2)
+F.room('SVELTE', 20, 12, 6, 4, 'rt_boutique', lamps=2)
+F.room('The Security Office', 27, 12, 5, 4, 'rt_core', lamps=2)
+F.room('The Break Room', 5, 2, 6, 5, 'rt_service', lamps=2)
+F.room('The Staff Lockers', 1, 2, 3, 5, 'rt_service', lamps=2)
+F.room('The Charging Bay', 21, 4, 4, 3, 'rt_core', lamps=2)
+F.room("The Supervisor's Office", 26, 2, 5, 5, 'rt_core', lamps=2)
+
+# ---------------------------------------------------------------- doors and openings
+F.open((11, 8), (11, 9), (11, 10), (19, 8), (19, 9), (19, 10))          # the atrium opens on both promenades
+F.door(4, 9, door='door_bk_blast', tag='c_gate')                       # the C gate: held open (a trigger, below)
+F.door(32, 9, door='door_wk_shutter', flag='rt_lz1_a_open', need=W('a.need', 'lz1'), tag='a_shutter')
+for x in (14, 15, 16):                                                 # the turnstiles' glass gates
+    F.door(x, 13, door='door_mp_glass', flag='rt_lz1_verified', need=W('captcha.need', 'lz1'), tag='turnstile')
+F.window((12, 13), (18, 13))                                           # the atrium seen from the arrival hall
+F.door(6, 7)                                                           # the Break Room (STAFF ONLY)
+F.door(4, 5)                                                           # ... and through it, the Staff Lockers
+F.open((8, 11))                                                        # Guest Services: a shop front,
+F.window((7, 11), (9, 11))                                             # ... glass either side
+F.door(6, 16)                                                          # Lost & Found, behind it
+F.open((22, 11))                                                       # SVELTE: the archway,
+F.window((21, 11), (23, 11))                                           # ... between its two windows
+F.door(29, 11)                                                         # the Security Office
+F.door(22, 7)                                                          # the Charging Bay (STAFF ONLY)
+F.door(28, 7)                                                          # the supervisor's office
+
+L = {"id": "robotorium_lz1", "name": "The Robotorium: Landing Zone 1", "kit": "robotorium", "style": "rt_lobby",
+     "intro": W('intro', 'lz1'), "ambient_energy": 0.45, "threat": 1,
+     "objectives": [{"text": W('objective.turnstiles', 'lz1'), "done": "rt_lz1_verified"},
+                    {"text": W('objective.look', 'lz1'), "done": "rt_lz1_a_open"},
+                    {"text": W('objective.down', 'lz1')}]}
+L["factions"] = {"neutral": {"name": "Neutral", "hostile": []}}
+
+# ---------------------------------------------------------------- tags
+F.tag_rect('c_dark', 1, 8, 3, 3)                                       # the C gate's dark: the thing in it keeps to it
+F.tag('c_watch', (6, 8), (6, 9), (6, 10), (7, 9))                      # where the drag is seen from
+F.tag('drag', (5, 9), (4, 9), (3, 9), (2, 9), (1, 9))                  # where the body goes
+F.tag('jingle', (17, 10))                                              # the Greeter: its jingle calls from here
+F.tag('break_door', (6, 8))                                            # HUMAN ON PREMISES: heard at the Break Room
+F.tag('pa', (15, 9))
+things.place(F)
+
+# ---------------------------------------------------------------- triggers
+F.trigger({"type": "every", "secs": 0.5}, [fx('open', tag='c_gate')], once=True)        # the C gate stands open
+F.trigger({"type": "every", "secs": 2.0}, [fx('message', text=W('pa.welcome', 'lz1'), kind='broadcast', sound='rt_chime')],
+          once=True)                                                                     # Management's welcome
+F.trigger({"type": "every", "secs": [150, 210]}, [fx('message', pick=W('pa', 'lz1'), kind='info', sound='rt_chime')])
+F.trigger({"type": "enter", "name": "c_watch"}, [flag('rt_lz1_dragged'), fx('sound', id='rt_rustle'),
+          msg(W('c.drag', 'lz1'), 'warn')], once=True)
+F.trigger({"type": "flag", "name": "rt_lz1_a_open"}, [fx('sound', id='rt_rumble'),
+          fx('message', text=W('pa.a_open', 'lz1'), kind='broadcast', sound='rt_chime', delay=2.5)], once=True)
 
 L["legend"] = dict(F.legend)
 L["map"] = K.lk.rows(F.g)
 L["rooms"] = F.rooms
 L["tags"] = F.tags
 L["things"] = F.T
-L["triggers"] = []
-# behind the turnstiles, glass (a wall at each end): the refit area seen and not reached
-L["walls"] = [{"at": [6, y], "side": "e", "kind": "window" if 3 <= y <= 5 else "wall"} for y in range(2, 7)]
+L["triggers"] = F.triggers
 F.check(L)                                     # nothing hanging in the air
 K.lk.write(L, ensure_ascii=False)
 print('\n'.join(L["map"]))
+print('wrote robotorium_lz1: %d things' % len(F.T))

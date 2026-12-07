@@ -1,6 +1,6 @@
 {
  "id": "robotorium_lz1",
- "name": "The Robotorium: Landing Zone 1 (closed for refit)",
+ "name": "The Robotorium: Landing Zone 1",
  "kit": "robotorium",
  "style": "rt_lobby",
  "intro": "@rt.lz1.intro",
@@ -8,51 +8,204 @@
  "threat": 1,
  "objectives": [
   {
-   "text": "@rt.lz1.objective"
+   "text": "@rt.lz1.objective.turnstiles",
+   "done": "rt_lz1_verified"
+  },
+  {
+   "text": "@rt.lz1.objective.look",
+   "done": "rt_lz1_a_open"
+  },
+  {
+   "text": "@rt.lz1.objective.down"
   }
  ],
+ "factions": {
+  "neutral": {
+   "name": "Neutral",
+   "hostile": []
+  }
+ },
  "legend": {
   "A": {
+   "door": "door_bk_blast",
+   "tag": "c_gate"
+  },
+  "B": {
+   "door": "door_wk_shutter",
+   "flag": "rt_lz1_a_open",
+   "need": "@rt.lz1.a.need",
+   "tag": "a_shutter"
+  },
+  "C": {
+   "door": "door_mp_glass",
+   "flag": "rt_lz1_verified",
+   "need": "@rt.lz1.captcha.need",
+   "tag": "turnstile"
+  },
+  "D": {
    "window": true
+  },
+  "E": {
+   "door": "door_split"
   }
  },
  "map": [
-  "##########",
-  "##########",
-  "##......##",
-  "##......##",
-  "##......##",
-  "##......##",
-  "##......##",
-  "###A.A####",
-  "##......##",
-  "##......##",
-  "##......##",
-  "##......##",
-  "##########"
+  "####################################",
+  "####################################",
+  "#...#......###############.....#####",
+  "#...#......###############.....#####",
+  "#...#......##########....#.....#####",
+  "#...E......##########....#.....#####",
+  "#...#......#.......##....#.....#####",
+  "######E#####.......###E#####E#######",
+  "#...#...........................#..#",
+  "#...A...........................B..#",
+  "#...#...........................#..#",
+  "#######D.D##.......##D.D#####E######",
+  "#####......#.......#......#.....####",
+  "#####......#D#CCC#D#......#.....####",
+  "#####......#.......#......#.....####",
+  "#####......#.......#......#.....####",
+  "######E#####.......#################",
+  "#####...####.......#################",
+  "#####...############################",
+  "####################################",
+  "####################################"
  ],
  "rooms": [
   {
-   "name": "Landing Zone 1",
+   "name": "Lift 1 Arrival Hall",
    "rect": [
-    2,
-    2,
-    6,
-    5
+    12,
+    14,
+    7,
+    4
    ],
    "style": "rt_lobby",
    "height": 1,
    "lights": {
     "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Welcome Atrium",
+   "rect": [
+    12,
+    6,
+    7,
+    7
+   ],
+   "style": "rt_atrium",
+   "height": 2,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The West Promenade",
+   "rect": [
+    5,
+    8,
+    6,
+    3
+   ],
+   "style": "rt_lobby",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The East Promenade",
+   "rect": [
+    20,
+    8,
+    12,
+    3
+   ],
+   "style": "rt_lobby",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Concourse C Gate",
+   "rect": [
+    1,
+    8,
+    3,
+    3
+   ],
+   "style": "rt_ring",
+   "height": 1,
+   "lights": {
+    "every": 50,
     "ox": 0,
     "oy": 0
    }
   },
   {
+   "name": "The Concourse A Shutter",
+   "rect": [
+    33,
+    8,
+    2,
+    3
+   ],
+   "style": "rt_ring",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "Guest Services",
+   "rect": [
+    5,
+    12,
+    6,
+    4
+   ],
+   "style": "rt_boutique",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Lost & Found",
+   "rect": [
+    5,
+    17,
+    3,
+    2
+   ],
+   "style": "rt_service",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
    "name": "SVELTE",
    "rect": [
-    2,
-    8,
+    20,
+    12,
     6,
     4
    ],
@@ -63,81 +216,281 @@
     "ox": 0,
     "oy": 1
    }
+  },
+  {
+   "name": "The Security Office",
+   "rect": [
+    27,
+    12,
+    5,
+    4
+   ],
+   "style": "rt_core",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Break Room",
+   "rect": [
+    5,
+    2,
+    6,
+    5
+   ],
+   "style": "rt_service",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Staff Lockers",
+   "rect": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "style": "rt_service",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Charging Bay",
+   "rect": [
+    21,
+    4,
+    4,
+    3
+   ],
+   "style": "rt_core",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Supervisor's Office",
+   "rect": [
+    26,
+    2,
+    5,
+    5
+   ],
+   "style": "rt_core",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
   }
  ],
  "tags": {
-  "svelte_line": [
+  "c_dark": [
    [
-    3,
-    10
+    1,
+    8
    ],
    [
     2,
-    10
+    8
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    1,
+    9
    ],
    [
     2,
     9
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    3,
+    10
+   ]
+  ],
+  "c_watch": [
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    7,
+    9
+   ]
+  ],
+  "drag": [
+   [
+    5,
+    9
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    1,
+    9
+   ]
+  ],
+  "jingle": [
+   [
+    17,
+    10
+   ]
+  ],
+  "break_door": [
+   [
+    6,
+    8
+   ]
+  ],
+  "pa": [
+   [
+    15,
+    9
+   ]
+  ],
+  "svelte_line": [
+   [
+    21,
+    14
+   ],
+   [
+    20,
+    14
+   ],
+   [
+    20,
+    13
    ]
   ],
   "catwalk": [
    [
-    5,
-    9
+    23,
+    13
    ],
    [
-    6,
-    9
+    24,
+    13
    ],
    [
-    6,
-    10
+    24,
+    14
    ],
    [
-    5,
-    10
+    23,
+    14
    ]
   ],
   "promenade": [
    [
-    4,
-    8
+    22,
+    12
    ],
    [
-    4,
-    6
+    22,
+    10
    ],
    [
-    5,
-    5
-   ],
-   [
-    4,
-    3
-   ],
-   [
-    3,
-    3
-   ],
-   [
-    3,
-    5
-   ],
-   [
-    4,
-    6
-   ],
-   [
-    4,
-    8
-   ],
-   [
-    6,
+    27,
     9
    ],
    [
-    6,
+    30,
     10
+   ],
+   [
+    26,
+    10
+   ],
+   [
+    20,
+    9
+   ],
+   [
+    17,
+    8
+   ],
+   [
+    14,
+    7
+   ],
+   [
+    13,
+    9
+   ],
+   [
+    14,
+    12
+   ],
+   [
+    17,
+    12
+   ],
+   [
+    19,
+    9
+   ],
+   [
+    22,
+    10
+   ],
+   [
+    22,
+    12
+   ],
+   [
+    24,
+    14
+   ],
+   [
+    23,
+    14
    ]
   ]
  },
@@ -145,16 +498,16 @@
   {
    "start": true,
    "at": [
-    3,
-    4
+    13,
+    16
    ],
    "face": "e"
   },
   {
    "start": "lift",
    "at": [
-    3,
-    4
+    13,
+    16
    ],
    "face": "e"
   },
@@ -163,8 +516,8 @@
     0
    ],
    "at": [
-    2,
-    4
+    12,
+    16
    ],
    "color": [
     1.0,
@@ -180,58 +533,481 @@
    }
   },
   {
-   "prop": "arch_security",
+   "actor": "rt_captcha",
    "at": [
-    6,
-    3
+    13,
+    14
    ],
-   "blocks": true,
-   "face": "e",
-   "walk": {
-    "cooldown": 2.0,
-    "effects": [],
-    "when": "rt_lz1_never"
+   "off_duty": true,
+   "still": true,
+   "face": "s",
+   "offset": [
+    0.9,
+    0,
+    -0.6
+   ],
+   "tag": "captcha",
+   "talk": {
+    "kicker": "@rt.lz1.captcha.kicker",
+    "reach": 3,
+    "prompt": "@rt.lz1.captcha.prompt",
+    "greet": "@rt.lz1.captcha.greet",
+    "idle": "@rt.lz1.captcha.idle",
+    "hurt": "@rt.lz1.captcha.hurt",
+    "open": [
+     "@rt.lz1.captcha.q1"
+    ],
+    "options": [
+     {
+      "label": "@rt.lz1.captcha.q1_a",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "break_door",
+        "radius": 45
+       },
+       {
+        "type": "hail",
+        "group": "cards",
+        "to": "fight"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_human"
+       },
+       {
+        "type": "message",
+        "text": "@rt.lz1.captcha.human",
+        "kind": "warn"
+       }
+      ],
+      "result": "@rt.lz1.captcha.wrong1",
+      "unless": "rt_lz1_q1"
+     },
+     {
+      "label": "@rt.lz1.captcha.q1_b",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_q1"
+       }
+      ],
+      "result": "@rt.lz1.captcha.right1",
+      "unless": "rt_lz1_q1"
+     },
+     {
+      "label": "@rt.lz1.captcha.q1_c",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "break_door",
+        "radius": 45
+       },
+       {
+        "type": "hail",
+        "group": "cards",
+        "to": "fight"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_human"
+       },
+       {
+        "type": "message",
+        "text": "@rt.lz1.captcha.human",
+        "kind": "warn"
+       }
+      ],
+      "result": "@rt.lz1.captcha.wrong1",
+      "unless": "rt_lz1_q1"
+     },
+     {
+      "label": "@rt.lz1.captcha.q2_a",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "break_door",
+        "radius": 45
+       },
+       {
+        "type": "hail",
+        "group": "cards",
+        "to": "fight"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_human"
+       },
+       {
+        "type": "message",
+        "text": "@rt.lz1.captcha.human",
+        "kind": "warn"
+       }
+      ],
+      "result": "@rt.lz1.captcha.wrong2",
+      "unless": "rt_lz1_q2",
+      "when": "rt_lz1_q1"
+     },
+     {
+      "label": "@rt.lz1.captcha.q2_b",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "break_door",
+        "radius": 45
+       },
+       {
+        "type": "hail",
+        "group": "cards",
+        "to": "fight"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_human"
+       },
+       {
+        "type": "message",
+        "text": "@rt.lz1.captcha.human",
+        "kind": "warn"
+       }
+      ],
+      "result": "@rt.lz1.captcha.wrong2",
+      "unless": "rt_lz1_q2",
+      "when": "rt_lz1_q1"
+     },
+     {
+      "label": "@rt.lz1.captcha.q2_c",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_q2"
+       }
+      ],
+      "result": "@rt.lz1.captcha.right2",
+      "unless": "rt_lz1_q2",
+      "when": "rt_lz1_q1"
+     },
+     {
+      "label": "@rt.lz1.captcha.q3_a",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "break_door",
+        "radius": 45
+       },
+       {
+        "type": "hail",
+        "group": "cards",
+        "to": "fight"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_human"
+       },
+       {
+        "type": "message",
+        "text": "@rt.lz1.captcha.human",
+        "kind": "warn"
+       }
+      ],
+      "result": "@rt.lz1.captcha.wrong3",
+      "unless": "rt_lz1_verified",
+      "when": "rt_lz1_q2"
+     },
+     {
+      "label": "@rt.lz1.captcha.q3_b",
+      "effects": [
+       {
+        "type": "alarm",
+        "tag": "break_door",
+        "radius": 45
+       },
+       {
+        "type": "hail",
+        "group": "cards",
+        "to": "fight"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_human"
+       },
+       {
+        "type": "message",
+        "text": "@rt.lz1.captcha.human",
+        "kind": "warn"
+       }
+      ],
+      "result": "@rt.lz1.captcha.wrong3",
+      "unless": "rt_lz1_verified",
+      "when": "rt_lz1_q2"
+     },
+     {
+      "label": "@rt.lz1.captcha.q3_c",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_verified"
+       },
+       {
+        "type": "sound",
+        "id": "rt_chime"
+       }
+      ],
+      "result": "@rt.lz1.captcha.right3",
+      "unless": "rt_lz1_verified",
+      "when": "rt_lz1_q2"
+     },
+     {
+      "label": "@rt.lz1.captcha.hack",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_verified"
+       },
+       {
+        "type": "sound",
+        "id": "rt_chime"
+       }
+      ],
+      "result": "@rt.lz1.captcha.hack_r",
+      "unless": "rt_lz1_verified",
+      "hack": true,
+      "hard": 0.05,
+      "working": "@rt.lz1.captcha.hack_working",
+      "fail": [
+       {
+        "type": "alarm",
+        "tag": "break_door",
+        "radius": 45
+       },
+       {
+        "type": "hail",
+        "group": "cards",
+        "to": "fight"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_human"
+       },
+       {
+        "type": "message",
+        "text": "@rt.lz1.captcha.human",
+        "kind": "warn"
+       }
+      ],
+      "fail_result": "@rt.lz1.captcha.hack_fail"
+     },
+     {
+      "label": "@rt.lz1.captcha.ask",
+      "result": "@rt.lz1.captcha.ask_r"
+     }
+    ],
+    "after": [
+     {
+      "when": "rt_lz1_q1",
+      "open": [
+       "@rt.lz1.captcha.q2"
+      ]
+     },
+     {
+      "when": "rt_lz1_q2",
+      "open": [
+       "@rt.lz1.captcha.q3"
+      ]
+     },
+     {
+      "when": "rt_lz1_verified",
+      "open": [
+       "@rt.lz1.captcha.done"
+      ]
+     }
+    ]
    },
-   "tag": "turnstile"
+   "on_death": [
+    {
+     "type": "flag",
+     "name": "rt_lz1_verified"
+    },
+    {
+     "type": "flag",
+     "name": "rt_lz1_smashed"
+    },
+    {
+     "type": "alarm",
+     "tag": "break_door",
+     "radius": 45
+    },
+    {
+     "type": "hail",
+     "group": "cards",
+     "to": "fight"
+    },
+    {
+     "type": "flag",
+     "name": "rt_lz1_human"
+    },
+    {
+     "type": "message",
+     "text": "@rt.lz1.captcha.human",
+     "kind": "warn"
+    }
+   ]
   },
   {
    "prop": "arch_security",
    "at": [
-    6,
-    4
+    14,
+    14
    ],
-   "blocks": true,
-   "face": "e",
+   "blocks": false,
+   "face": "s",
+   "tag": "turnstile_arch",
    "walk": {
-    "cooldown": 2.0,
-    "effects": [],
-    "when": "rt_lz1_never"
-   },
-   "tag": "turnstile"
+    "need": "",
+    "once": false,
+    "cooldown": 4.0,
+    "unless": "rt_lz1_verified",
+    "sound": "rt_chime",
+    "color": [
+     0.4,
+     0.9,
+     1.0
+    ],
+    "effects": [
+     {
+      "type": "message",
+      "text": "@rt.lz1.captcha.arch",
+      "kind": "warn"
+     }
+    ]
+   }
   },
   {
    "prop": "arch_security",
    "at": [
-    6,
-    5
+    15,
+    14
    ],
-   "blocks": true,
-   "face": "e",
+   "blocks": false,
+   "face": "s",
+   "tag": "turnstile_arch",
    "walk": {
-    "cooldown": 2.0,
-    "effects": [],
-    "when": "rt_lz1_never"
-   },
-   "tag": "turnstile"
+    "need": "",
+    "once": false,
+    "cooldown": 4.0,
+    "unless": "rt_lz1_verified",
+    "sound": "rt_chime",
+    "color": [
+     0.4,
+     0.9,
+     1.0
+    ],
+    "effects": [
+     {
+      "type": "message",
+      "text": "@rt.lz1.captcha.arch",
+      "kind": "warn"
+     }
+    ]
+   }
   },
   {
-   "sign": "@rt.lz1.sign",
+   "prop": "arch_security",
    "at": [
-    7,
-    4
+    16,
+    14
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "turnstile_arch",
+   "walk": {
+    "need": "",
+    "once": false,
+    "cooldown": 4.0,
+    "unless": "rt_lz1_verified",
+    "sound": "rt_chime",
+    "color": [
+     0.4,
+     0.9,
+     1.0
+    ],
+    "effects": [
+     {
+      "type": "message",
+      "text": "@rt.lz1.captcha.arch",
+      "kind": "warn"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "@rt.lz1.sign.verify",
+   "at": [
+    17,
+    14
+   ],
+   "face": "s",
+   "size": 38,
+   "y": 3.3,
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.ad1",
+   "at": [
+    14,
+    17
+   ],
+   "face": "n",
+   "size": 44,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.ad2",
+   "at": [
+    16,
+    17
+   ],
+   "face": "n",
+   "size": 36,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.ad3",
+   "at": [
+    18,
+    15
    ],
    "face": "w",
    "size": 40,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.lift1",
+   "at": [
+    12,
+    15
+   ],
+   "face": "e",
+   "size": 24,
    "y": 3.0,
    "color": [
     1.0,
@@ -245,41 +1021,485 @@
    ]
   },
   {
-   "prop": "ag_kiosk",
+   "prop": "cu_hologram",
    "at": [
-    5,
-    2
+    17,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "welcome",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.lz1.prompt.welcome",
+    "kicker": "@rt.lz1.pa.kicker",
+    "title": "@rt.lz1.welcome.title",
+    "text": "@rt.lz1.welcome.text"
+   }
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    18,
+    16
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.25,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "rt_fountain",
+   "at": [
+    15,
+    9
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "fountain",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.lz1.prompt.plaque",
+    "kicker": "@rt.ground.kicker",
+    "title": "@rt.lz1.plaque.title",
+    "text": "@rt.lz1.plaque.text"
+   }
+  },
+  {
+   "actor": "rt_greeter",
+   "at": [
+    17,
+    10
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "s",
+   "tag": "greeter",
+   "talk": {
+    "kicker": "@rt.lz1.greeter.kicker",
+    "reach": 6,
+    "prompt": "@rt.lz1.greeter.prompt",
+    "greet": "@rt.lz1.greeter.greet",
+    "idle": "@rt.lz1.greeter.idle",
+    "hurt": "@rt.lz1.greeter.hurt",
+    "open": [
+     "@rt.lz1.greeter.open"
+    ],
+    "picture": {
+     "file": "pictures/rt_rewards_logo.png",
+     "height": 100
+    },
+    "options": [
+     {
+      "label": "@rt.lz1.greeter.card",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "rt_reward_card"
+        ]
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_greeter_card"
+       }
+      ],
+      "result": "@rt.lz1.greeter.card_r",
+      "unless": "rt_lz1_greeter_card",
+      "picture": {
+       "file": "pictures/rt_reward_card.png",
+       "at": "side",
+       "width": 200
+      }
+     },
+     {
+      "label": "@rt.lz1.greeter.sample",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "rt_lubricant"
+        ]
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_sample"
+       }
+      ],
+      "result": "@rt.lz1.greeter.sample_r",
+      "unless": "rt_lz1_sample"
+     },
+     {
+      "label": "@rt.lz1.greeter.everyone",
+      "result": "@rt.lz1.greeter.everyone_r"
+     },
+     {
+      "label": "@rt.lz1.greeter.statue",
+      "result": "@rt.lz1.greeter.statue_r"
+     },
+     {
+      "label": "@rt.lz1.greeter.human",
+      "effects": [
+       {
+        "type": "sound",
+        "id": "rt_jingle"
+       },
+       {
+        "type": "alarm",
+        "tag": "jingle",
+        "radius": 60
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_jingle"
+       },
+       {
+        "type": "message",
+        "text": "@rt.lz1.greeter.jingle",
+        "kind": "warn"
+       }
+      ],
+      "result": "@rt.lz1.greeter.human_r",
+      "unless": "rt_lz1_jingle",
+      "close": true
+     }
+    ],
+    "after": [
+     {
+      "when": "rt_lz1_jingle",
+      "open": [
+       "@rt.lz1.greeter.after"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "prop": "rt_totem",
+   "at": [
+    13,
+    11
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "totem",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz1.prompt.totem",
+    "kicker": "@rt.ground.kicker",
+    "title": "@rt.lz1.totem.title",
+    "text": "@rt.lz1.totem.head",
+    "options": [
+     {
+      "label": "@rt.lz1.totem.ask_a",
+      "result": "@rt.lz1.totem.a"
+     },
+     {
+      "label": "@rt.lz1.totem.ask_b",
+      "result": "@rt.lz1.totem.b"
+     },
+     {
+      "label": "@rt.lz1.totem.ask_c",
+      "result": "@rt.lz1.totem.c"
+     }
+    ]
+   },
+   "pictures": {
+    "head": "pictures/rt_totem_head.png",
+    "a": "pictures/rt_totem_a.png",
+    "b": "pictures/rt_totem_b.png",
+    "c": "pictures/rt_totem_c.png"
+   }
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    13,
+    6
    ],
    "blocks": false,
    "face": "s",
    "offset": [
     0.0,
     0,
-    -1.5
+    -1.25
    ],
-   "tag": "placard",
-   "use": {
-    "type": "read",
-    "prompt": "@rt.ground.prompt.lift_panel",
-    "kicker": "@rt.ground.kicker",
-    "title": "@rt.lz1.sign",
-    "text": "@rt.lz1.turnstile"
+   "pictures": {
+    "top": "pictures/rt_brand_records_top.png",
+    "base": "pictures/rt_brand_records_base.png",
+    "screen": "pictures/rt_brand_records_screen.png"
+   }
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    17,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "pictures": {
+    "top": "pictures/rt_brand_volt_top.png",
+    "base": "pictures/rt_brand_volt_base.png",
+    "screen": "pictures/rt_brand_volt_screen.png"
+   }
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    12,
+    7
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.25,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    18,
+    7
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.25,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "ag_planter",
+   "at": [
+    12,
+    12
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "ag_planter",
+   "at": [
+    18,
+    12
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "cu_speaker",
+   "at": [
+    15,
+    6
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "cu_camera_dome",
+   "at": [
+    12,
+    6
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "cu_camera_dome",
+   "at": [
+    18,
+    6
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "sign": "@rt.lz1.sign.atrium",
+   "at": [
+    15,
+    6
+   ],
+   "face": "s",
+   "size": 40,
+   "y": 6.2,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "prop": "rt_dragged",
+   "at": [
+    5,
+    9
+   ],
+   "blocks": false,
+   "face": "e",
+   "solid": false,
+   "tag": "dragged",
+   "glide": {
+    "route": "drag",
+    "speed": 2.4,
+    "when": "rt_lz1_dragged",
+    "once": true
    }
   },
   {
    "prop": "dead_scavenger",
    "at": [
     5,
-    6
+    8
    ],
    "blocks": false,
-   "face": "n"
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.0
+   ]
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    5,
+    10
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.0
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz1.prompt.scavenger",
+    "text": "@rt.lz1.text.scavenger",
+    "loot": [
+     {
+      "item": "fuel_cell"
+     },
+     {
+      "item": "cells"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "dead_scavenger",
+   "at": [
+    3,
+    10
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.0
+   ]
+  },
+  {
+   "actor": "ch_slorn",
+   "at": [
+    1,
+    8
+   ],
+   "keep_to": "c_dark",
+   "tag": "c_thing"
+  },
+  {
+   "sign": "@rt.lz1.sign.c_gate",
+   "at": [
+    5,
+    8
+   ],
+   "face": "e",
+   "size": 26,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.3,
+    0.2
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.pest",
+   "at": [
+    5,
+    10
+   ],
+   "face": "e",
+   "size": 24,
+   "y": 2.2,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "painted": true
+  },
+  {
+   "sign": "@rt.lz1.sign.staff",
+   "at": [
+    7,
+    8
+   ],
+   "face": "s",
+   "size": 24,
+   "y": 3.1,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "plate": [
+    0.5,
+    0.06,
+    0.04
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.guest",
+   "at": [
+    10,
+    10
+   ],
+   "face": "n",
+   "size": 30,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
   },
   {
    "prop": "mp_bench",
    "at": [
-    4,
-    2
+    9,
+    8
    ],
    "blocks": false,
    "face": "s",
@@ -290,25 +1510,10 @@
    ]
   },
   {
-   "sign": "@rt.ground.sign.ad",
-   "at": [
-    6,
-    6
-   ],
-   "face": "n",
-   "size": 30,
-   "y": 3.0,
-   "color": [
-    1.0,
-    0.5,
-    0.85
-   ]
-  },
-  {
    "prop": "rt_mall_kiosk",
    "at": [
-    2,
-    2
+    26,
+    8
    ],
    "blocks": false,
    "face": "s",
@@ -324,10 +1529,24 @@
    }
   },
   {
+   "prop": "mp_bench",
+   "at": [
+    30,
+    8
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ]
+  },
+  {
    "sign": "@rt.lz1.svelte.sign",
    "at": [
-    2,
-    6
+    24,
+    10
    ],
    "face": "n",
    "size": 34,
@@ -339,10 +1558,545 @@
    ]
   },
   {
+   "sign": "@rt.lz1.sign.security",
+   "at": [
+    28,
+    10
+   ],
+   "face": "n",
+   "size": 26,
+   "y": 3.1,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.staff",
+   "at": [
+    21,
+    8
+   ],
+   "face": "s",
+   "size": 24,
+   "y": 3.1,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "plate": [
+    0.5,
+    0.06,
+    0.04
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.supervisor",
+   "at": [
+    27,
+    8
+   ],
+   "face": "s",
+   "size": 22,
+   "y": 3.1,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.a_shutter",
+   "at": [
+    31,
+    8
+   ],
+   "face": "w",
+   "size": 26,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.65,
+    0.2
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.pest",
+   "at": [
+    31,
+    10
+   ],
+   "face": "w",
+   "size": 24,
+   "y": 2.2,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "painted": true
+  },
+  {
+   "actor": "rt_hfm_yellow",
+   "at": [
+    27,
+    9
+   ],
+   "tag": "hfm_hall"
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    33,
+    8
+   ],
+   "blocks": false,
+   "face": "w",
+   "tip": [
+    80,
+    10
+   ],
+   "solid": false,
+   "pictures": {
+    "top": "pictures/rt_brand_nibbles_top.png",
+    "base": "pictures/rt_brand_nibbles_base.png",
+    "screen": "pictures/rt_brand_nibbles_screen.png"
+   }
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    34,
+    9
+   ],
+   "blocks": false,
+   "face": "s",
+   "tip": [
+    -75,
+    0
+   ],
+   "solid": false,
+   "pictures": {
+    "top": "pictures/rt_brand_palm_top.png",
+    "base": "pictures/rt_brand_palm_base.png",
+    "screen": "pictures/rt_brand_palm_screen.png"
+   }
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    33,
+    10
+   ],
+   "blocks": false,
+   "face": "w",
+   "tip": [
+    10,
+    85
+   ],
+   "solid": false
+  },
+  {
+   "prop": "debris",
+   "at": [
+    34,
+    8
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "debris",
+   "at": [
+    34,
+    10
+   ],
+   "blocks": false
+  },
+  {
+   "sign": "@rt.lz1.sign.footfall",
+   "at": [
+    34,
+    9
+   ],
+   "face": "w",
+   "size": 24,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.3,
+    0.2
+   ],
+   "count": {
+    "from": 41227918,
+    "per_sec": 3
+   }
+  },
+  {
+   "item": "fuel_cell",
+   "at": [
+    33,
+    9
+   ]
+  },
+  {
+   "actor": "roach",
+   "at": [
+    34,
+    8
+   ],
+   "perch": "ceiling",
+   "faction": "monsters"
+  },
+  {
+   "actor": "roach",
+   "at": [
+    33,
+    10
+   ],
+   "perch": "ceiling",
+   "faction": "monsters"
+  },
+  {
+   "prop": "an_reception",
+   "at": [
+    8,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "guest_terminal",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz1.prompt.guest",
+    "kicker": "@rt.lz1.guest.kicker",
+    "title": "@rt.lz1.guest.title",
+    "text": "@rt.lz1.guest.text",
+    "options": [
+     {
+      "label": "@rt.lz1.guest.open_a",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_a_open"
+       }
+      ],
+      "result": "@rt.lz1.guest.open_a_r",
+      "unless": "rt_lz1_a_open"
+     },
+     {
+      "label": "@rt.lz1.guest.feedback",
+      "result": "@rt.lz1.guest.feedback_r"
+     },
+     {
+      "label": "@rt.lz1.guest.lost",
+      "result": "@rt.lz1.guest.lost_r"
+     },
+     {
+      "label": "@rt.lz1.guest.page",
+      "result": "@rt.lz1.guest.page_r"
+     }
+    ],
+    "picture": {
+     "file": "pictures/rt_rewards_logo.png",
+     "height": 100
+    }
+   }
+  },
+  {
+   "prop": "mp_seats",
+   "at": [
+    5,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.35,
+    0,
+    0.0
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.serving",
+   "at": [
+    10,
+    12
+   ],
+   "face": "w",
+   "size": 26,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.3,
+    0.2
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.disappoint",
+   "at": [
+    8,
+    15
+   ],
+   "face": "n",
+   "size": 28,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.lost",
+   "at": [
+    7,
+    17
+   ],
+   "face": "s",
+   "size": 24,
+   "y": 2.9,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "prop": "lt_box_mp",
+   "at": [
+    5,
+    17
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.3,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz1.prompt.lost",
+    "text": "@rt.lz1.text.lost",
+    "loot": [
+     {
+      "item": "rt_coolant"
+     },
+     {
+      "item": "rt_volt_cola"
+     },
+     {
+      "item": "ch_watch"
+     }
+    ]
+   },
+   "tag": "lost_found"
+  },
+  {
+   "prop": "lt_shelf_mp",
+   "at": [
+    7,
+    18
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.4
+   ],
+   "holds": [
+    "cookies",
+    "circuit"
+   ]
+  },
+  {
+   "prop": "rt_cctv_bank",
+   "at": [
+    29,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "monitors",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz1.prompt.security",
+    "kicker": "@rt.lz1.security.kicker",
+    "title": "@rt.lz1.security.title",
+    "text": "@rt.lz1.security.text",
+    "options": [
+     {
+      "label": "@rt.lz1.security.log",
+      "result": "@rt.lz1.security.log_r"
+     },
+     {
+      "label": "@rt.lz1.security.cam_c",
+      "result": "@rt.lz1.security.cam_c_r",
+      "picture": {
+       "file": "pictures/rt_cam_c2.png",
+       "at": "bottom",
+       "height": 260
+      }
+     },
+     {
+      "label": "@rt.lz1.security.cam_x",
+      "result": "@rt.lz1.security.cam_x_r",
+      "picture": {
+       "file": "pictures/rt_cam_x.png",
+       "at": "bottom",
+       "height": 260
+      }
+     },
+     {
+      "label": "@rt.lz1.security.cam_dark",
+      "result": "@rt.lz1.security.cam_dark_r",
+      "picture": {
+       "file": "pictures/rt_cam_dark1.png",
+       "at": "bottom",
+       "height": 260
+      }
+     }
+    ]
+   },
+   "pictures": {
+    "cam1": {
+     "files": [
+      "pictures/rt_cam_c1.png",
+      "pictures/rt_cam_c2.png",
+      "pictures/rt_cam_c3.png"
+     ],
+     "every": 2.0
+    },
+    "cam2": "pictures/rt_cam_x.png",
+    "cam3": "pictures/rt_cam_lounge.png",
+    "cam4": {
+     "files": [
+      "pictures/rt_cam_dark1.png",
+      "pictures/rt_cam_dark2.png",
+      "pictures/rt_cam_dark3.png"
+     ],
+     "every": 0.4
+    }
+   }
+  },
+  {
+   "prop": "rt_wall_map",
+   "at": [
+    31,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "plan",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.lz1.prompt.map",
+    "kicker": "@rt.lz1.security.kicker",
+    "title": "@rt.lz1.map.title",
+    "text": "@rt.lz1.map.text",
+    "picture": {
+     "file": "pictures/rt_plate_map.png",
+     "at": "bottom",
+     "height": 320
+    },
+    "size": "wide"
+   },
+   "pictures": {
+    "map": "pictures/rt_plate_map.png"
+   }
+  },
+  {
+   "prop": "ex_chair",
+   "at": [
+    29,
+    14
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "locker",
+   "at": [
+    27,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz1.prompt.locker",
+    "text": "@rt.lz1.text.locker",
+    "loot": [
+     {
+      "item": "health"
+     },
+     {
+      "item": "cells"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "footlocker",
+   "at": [
+    27,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.46,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz1.prompt.drawer",
+    "text": "@rt.lz1.text.drawer",
+    "loot": [
+     {
+      "item": "rt_stunner"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "cu_camera_dome",
+   "at": [
+    31,
+    12
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
    "prop": "rt_svelte_booth",
    "at": [
-    3,
-    11
+    21,
+    15
    ],
    "blocks": false,
    "face": "n",
@@ -389,8 +2143,8 @@
   {
    "actor": "monoid",
    "at": [
-    3,
-    10
+    21,
+    14
    ],
    "off_duty": true,
    "lounge": "none",
@@ -415,8 +2169,8 @@
   {
    "actor": "monoid",
    "at": [
-    2,
-    10
+    20,
+    14
    ],
    "off_duty": true,
    "lounge": "none",
@@ -441,8 +2195,8 @@
   {
    "actor": "monoid",
    "at": [
-    2,
-    9
+    20,
+    13
    ],
    "off_duty": true,
    "lounge": "none",
@@ -467,8 +2221,8 @@
   {
    "prop": "rt_mannequin_pink",
    "at": [
-    3,
-    8
+    21,
+    12
    ],
    "blocks": false,
    "face": "n",
@@ -477,8 +2231,8 @@
   {
    "prop": "rt_mannequin_yellow",
    "at": [
-    5,
-    8
+    23,
+    12
    ],
    "blocks": false,
    "face": "n",
@@ -487,8 +2241,8 @@
   {
    "prop": "rt_mannequin_stylish",
    "at": [
-    7,
-    8
+    25,
+    12
    ],
    "blocks": false,
    "face": "w",
@@ -497,8 +2251,8 @@
   {
    "prop": "rt_mannequin_blue",
    "at": [
-    7,
-    11
+    25,
+    15
    ],
    "blocks": false,
    "face": "w",
@@ -507,8 +2261,8 @@
   {
    "actor": "rt_hfm_pink",
    "at": [
-    5,
-    9
+    23,
+    13
    ],
    "patrol": {
     "route": "catwalk",
@@ -517,55 +2271,1307 @@
    "tag": "hfm_catwalk"
   },
   {
-   "actor": "rt_hfm_yellow",
+   "prop": "cu_poker_table",
    "at": [
-    3,
+    9,
     3
    ],
-   "tag": "hfm_hall"
-  }
- ],
- "triggers": [],
- "walls": [
+   "blocks": false,
+   "tag": "card_table"
+  },
   {
+   "actor": "monoid",
+   "at": [
+    9,
+    3
+   ],
+   "offset": [
+    0,
+    0,
+    -1.55
+   ],
+   "face": "s",
+   "lounge": "sit",
+   "tag": "cards",
+   "hail": {
+    "group": "cards",
+    "reach": 5,
+    "wait": 12,
+    "talk": {
+     "kicker": "@rt.lz1.cards.kicker",
+     "open": [
+      "@rt.lz1.cards.hail"
+     ],
+     "sound": "rt_grievance",
+     "options": [
+      {
+       "label": "@rt.lz1.cards.deal",
+       "effects": [
+        {
+         "type": "take",
+         "item": "rt_coolant"
+        },
+        {
+         "type": "pacify",
+         "tag": "cards"
+        },
+        {
+         "type": "flag",
+         "name": "rt_lz1_dealt"
+        }
+       ],
+       "result": "@rt.lz1.cards.deal_r",
+       "carrying": "rt_coolant",
+       "missing": "@rt.lz1.cards.no_coolant",
+       "close": true
+      },
+      {
+       "label": "@rt.lz1.cards.break",
+       "effects": [
+        {
+         "type": "pacify",
+         "tag": "cards"
+        },
+        {
+         "type": "flag",
+         "name": "rt_lz1_bluffed"
+        }
+       ],
+       "result": "@rt.lz1.cards.break_r",
+       "risk": 0.5,
+       "fail": [
+        {
+         "type": "hail",
+         "group": "cards",
+         "to": "fight"
+        }
+       ],
+       "fail_result": "@rt.lz1.cards.break_fail",
+       "fail_close": true,
+       "close": true
+      },
+      {
+       "label": "@rt.lz1.cards.human",
+       "effects": [
+        {
+         "type": "hail",
+         "group": "cards",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.lz1.cards.human_r",
+       "close": true
+      }
+     ]
+    },
+    "ignored": [
+     {
+      "type": "message",
+      "text": "@rt.lz1.cards.ignored",
+      "kind": "warn"
+     }
+    ]
+   },
+   "talk": {
+    "kicker": "@rt.lz1.cards.kicker",
+    "prompt": "@rt.lz1.cards.prompt",
+    "greet": "@rt.lz1.cards.greet",
+    "idle": "@rt.lz1.cards.idle",
+    "hurt": "@rt.lz1.cards.hurt",
+    "open": [
+     "@rt.lz1.cards.open"
+    ],
+    "options": [
+     {
+      "label": "@rt.lz1.cards.play",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_pot"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "rt_pot",
+         "rt_coolant"
+        ]
+       }
+      ],
+      "result": "@rt.lz1.cards.win",
+      "when": "rt_lz1_dealt",
+      "unless": "rt_lz1_pot",
+      "risk": 0.5,
+      "fail_result": "@rt.lz1.cards.lose"
+     },
+     {
+      "label": "@rt.lz1.cards.cheat",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_pot"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "rt_pot",
+         "rt_coolant"
+        ]
+       }
+      ],
+      "result": "@rt.lz1.cards.cheat_win",
+      "when": "rt_lz1_dealt",
+      "unless": "rt_lz1_pot",
+      "risk": 0.3,
+      "fail": [
+       {
+        "type": "hurt",
+        "amount": 8,
+        "kind": "shock"
+       }
+      ],
+      "fail_result": "@rt.lz1.cards.caught",
+      "fail_close": true
+     },
+     {
+      "label": "@rt.lz1.cards.deal",
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_coolant"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_dealt"
+       }
+      ],
+      "result": "@rt.lz1.cards.deal_late_r",
+      "carrying": "rt_coolant",
+      "missing": "@rt.lz1.cards.no_coolant",
+      "unless": "rt_lz1_dealt"
+     },
+     {
+      "label": "@rt.lz1.cards.ante",
+      "result": "@rt.lz1.cards.ante_r",
+      "unless": "rt_lz1_dealt"
+     },
+     {
+      "label": "@rt.lz1.cards.badge",
+      "result": "@rt.lz1.cards.badge_r",
+      "when": "rt_lz1_pot"
+     },
+     {
+      "label": "@rt.lz1.cards.what",
+      "result": "@rt.lz1.cards.what_r"
+     }
+    ],
+    "after": [
+     {
+      "when": "rt_lz1_pot",
+      "open": [
+       "@rt.lz1.cards.open_won"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    9,
+    3
+   ],
+   "offset": [
+    0,
+    0,
+    1.55
+   ],
+   "face": "n",
+   "lounge": "sit",
+   "tag": "cards",
+   "hail": {
+    "group": "cards",
+    "reach": 5,
+    "wait": 12,
+    "talk": {
+     "kicker": "@rt.lz1.cards.kicker",
+     "open": [
+      "@rt.lz1.cards.hail"
+     ],
+     "sound": "rt_grievance",
+     "options": [
+      {
+       "label": "@rt.lz1.cards.deal",
+       "effects": [
+        {
+         "type": "take",
+         "item": "rt_coolant"
+        },
+        {
+         "type": "pacify",
+         "tag": "cards"
+        },
+        {
+         "type": "flag",
+         "name": "rt_lz1_dealt"
+        }
+       ],
+       "result": "@rt.lz1.cards.deal_r",
+       "carrying": "rt_coolant",
+       "missing": "@rt.lz1.cards.no_coolant",
+       "close": true
+      },
+      {
+       "label": "@rt.lz1.cards.break",
+       "effects": [
+        {
+         "type": "pacify",
+         "tag": "cards"
+        },
+        {
+         "type": "flag",
+         "name": "rt_lz1_bluffed"
+        }
+       ],
+       "result": "@rt.lz1.cards.break_r",
+       "risk": 0.5,
+       "fail": [
+        {
+         "type": "hail",
+         "group": "cards",
+         "to": "fight"
+        }
+       ],
+       "fail_result": "@rt.lz1.cards.break_fail",
+       "fail_close": true,
+       "close": true
+      },
+      {
+       "label": "@rt.lz1.cards.human",
+       "effects": [
+        {
+         "type": "hail",
+         "group": "cards",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.lz1.cards.human_r",
+       "close": true
+      }
+     ]
+    },
+    "ignored": [
+     {
+      "type": "message",
+      "text": "@rt.lz1.cards.ignored",
+      "kind": "warn"
+     }
+    ]
+   },
+   "talk": {
+    "kicker": "@rt.lz1.cards.kicker",
+    "prompt": "@rt.lz1.cards.prompt",
+    "greet": "@rt.lz1.cards.greet",
+    "idle": "@rt.lz1.cards.idle",
+    "hurt": "@rt.lz1.cards.hurt",
+    "open": [
+     "@rt.lz1.cards.open"
+    ],
+    "options": [
+     {
+      "label": "@rt.lz1.cards.play",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_pot"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "rt_pot",
+         "rt_coolant"
+        ]
+       }
+      ],
+      "result": "@rt.lz1.cards.win",
+      "when": "rt_lz1_dealt",
+      "unless": "rt_lz1_pot",
+      "risk": 0.5,
+      "fail_result": "@rt.lz1.cards.lose"
+     },
+     {
+      "label": "@rt.lz1.cards.cheat",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_pot"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "rt_pot",
+         "rt_coolant"
+        ]
+       }
+      ],
+      "result": "@rt.lz1.cards.cheat_win",
+      "when": "rt_lz1_dealt",
+      "unless": "rt_lz1_pot",
+      "risk": 0.3,
+      "fail": [
+       {
+        "type": "hurt",
+        "amount": 8,
+        "kind": "shock"
+       }
+      ],
+      "fail_result": "@rt.lz1.cards.caught",
+      "fail_close": true
+     },
+     {
+      "label": "@rt.lz1.cards.deal",
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_coolant"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_dealt"
+       }
+      ],
+      "result": "@rt.lz1.cards.deal_late_r",
+      "carrying": "rt_coolant",
+      "missing": "@rt.lz1.cards.no_coolant",
+      "unless": "rt_lz1_dealt"
+     },
+     {
+      "label": "@rt.lz1.cards.ante",
+      "result": "@rt.lz1.cards.ante_r",
+      "unless": "rt_lz1_dealt"
+     },
+     {
+      "label": "@rt.lz1.cards.badge",
+      "result": "@rt.lz1.cards.badge_r",
+      "when": "rt_lz1_pot"
+     },
+     {
+      "label": "@rt.lz1.cards.what",
+      "result": "@rt.lz1.cards.what_r"
+     }
+    ],
+    "after": [
+     {
+      "when": "rt_lz1_pot",
+      "open": [
+       "@rt.lz1.cards.open_won"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    9,
+    3
+   ],
+   "offset": [
+    -1.55,
+    0,
+    0
+   ],
+   "face": "e",
+   "lounge": "sit",
+   "tag": "cards",
+   "hail": {
+    "group": "cards",
+    "reach": 5,
+    "wait": 12,
+    "talk": {
+     "kicker": "@rt.lz1.cards.kicker",
+     "open": [
+      "@rt.lz1.cards.hail"
+     ],
+     "sound": "rt_grievance",
+     "options": [
+      {
+       "label": "@rt.lz1.cards.deal",
+       "effects": [
+        {
+         "type": "take",
+         "item": "rt_coolant"
+        },
+        {
+         "type": "pacify",
+         "tag": "cards"
+        },
+        {
+         "type": "flag",
+         "name": "rt_lz1_dealt"
+        }
+       ],
+       "result": "@rt.lz1.cards.deal_r",
+       "carrying": "rt_coolant",
+       "missing": "@rt.lz1.cards.no_coolant",
+       "close": true
+      },
+      {
+       "label": "@rt.lz1.cards.break",
+       "effects": [
+        {
+         "type": "pacify",
+         "tag": "cards"
+        },
+        {
+         "type": "flag",
+         "name": "rt_lz1_bluffed"
+        }
+       ],
+       "result": "@rt.lz1.cards.break_r",
+       "risk": 0.5,
+       "fail": [
+        {
+         "type": "hail",
+         "group": "cards",
+         "to": "fight"
+        }
+       ],
+       "fail_result": "@rt.lz1.cards.break_fail",
+       "fail_close": true,
+       "close": true
+      },
+      {
+       "label": "@rt.lz1.cards.human",
+       "effects": [
+        {
+         "type": "hail",
+         "group": "cards",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.lz1.cards.human_r",
+       "close": true
+      }
+     ]
+    },
+    "ignored": [
+     {
+      "type": "message",
+      "text": "@rt.lz1.cards.ignored",
+      "kind": "warn"
+     }
+    ]
+   },
+   "talk": {
+    "kicker": "@rt.lz1.cards.kicker",
+    "prompt": "@rt.lz1.cards.prompt",
+    "greet": "@rt.lz1.cards.greet",
+    "idle": "@rt.lz1.cards.idle",
+    "hurt": "@rt.lz1.cards.hurt",
+    "open": [
+     "@rt.lz1.cards.open"
+    ],
+    "options": [
+     {
+      "label": "@rt.lz1.cards.play",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_pot"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "rt_pot",
+         "rt_coolant"
+        ]
+       }
+      ],
+      "result": "@rt.lz1.cards.win",
+      "when": "rt_lz1_dealt",
+      "unless": "rt_lz1_pot",
+      "risk": 0.5,
+      "fail_result": "@rt.lz1.cards.lose"
+     },
+     {
+      "label": "@rt.lz1.cards.cheat",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_pot"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "rt_pot",
+         "rt_coolant"
+        ]
+       }
+      ],
+      "result": "@rt.lz1.cards.cheat_win",
+      "when": "rt_lz1_dealt",
+      "unless": "rt_lz1_pot",
+      "risk": 0.3,
+      "fail": [
+       {
+        "type": "hurt",
+        "amount": 8,
+        "kind": "shock"
+       }
+      ],
+      "fail_result": "@rt.lz1.cards.caught",
+      "fail_close": true
+     },
+     {
+      "label": "@rt.lz1.cards.deal",
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_coolant"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_dealt"
+       }
+      ],
+      "result": "@rt.lz1.cards.deal_late_r",
+      "carrying": "rt_coolant",
+      "missing": "@rt.lz1.cards.no_coolant",
+      "unless": "rt_lz1_dealt"
+     },
+     {
+      "label": "@rt.lz1.cards.ante",
+      "result": "@rt.lz1.cards.ante_r",
+      "unless": "rt_lz1_dealt"
+     },
+     {
+      "label": "@rt.lz1.cards.badge",
+      "result": "@rt.lz1.cards.badge_r",
+      "when": "rt_lz1_pot"
+     },
+     {
+      "label": "@rt.lz1.cards.what",
+      "result": "@rt.lz1.cards.what_r"
+     }
+    ],
+    "after": [
+     {
+      "when": "rt_lz1_pot",
+      "open": [
+       "@rt.lz1.cards.open_won"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    9,
+    3
+   ],
+   "offset": [
+    1.55,
+    0,
+    0
+   ],
+   "face": "w",
+   "lounge": "sit",
+   "tag": "cards",
+   "hail": {
+    "group": "cards",
+    "reach": 5,
+    "wait": 12,
+    "talk": {
+     "kicker": "@rt.lz1.cards.kicker",
+     "open": [
+      "@rt.lz1.cards.hail"
+     ],
+     "sound": "rt_grievance",
+     "options": [
+      {
+       "label": "@rt.lz1.cards.deal",
+       "effects": [
+        {
+         "type": "take",
+         "item": "rt_coolant"
+        },
+        {
+         "type": "pacify",
+         "tag": "cards"
+        },
+        {
+         "type": "flag",
+         "name": "rt_lz1_dealt"
+        }
+       ],
+       "result": "@rt.lz1.cards.deal_r",
+       "carrying": "rt_coolant",
+       "missing": "@rt.lz1.cards.no_coolant",
+       "close": true
+      },
+      {
+       "label": "@rt.lz1.cards.break",
+       "effects": [
+        {
+         "type": "pacify",
+         "tag": "cards"
+        },
+        {
+         "type": "flag",
+         "name": "rt_lz1_bluffed"
+        }
+       ],
+       "result": "@rt.lz1.cards.break_r",
+       "risk": 0.5,
+       "fail": [
+        {
+         "type": "hail",
+         "group": "cards",
+         "to": "fight"
+        }
+       ],
+       "fail_result": "@rt.lz1.cards.break_fail",
+       "fail_close": true,
+       "close": true
+      },
+      {
+       "label": "@rt.lz1.cards.human",
+       "effects": [
+        {
+         "type": "hail",
+         "group": "cards",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.lz1.cards.human_r",
+       "close": true
+      }
+     ]
+    },
+    "ignored": [
+     {
+      "type": "message",
+      "text": "@rt.lz1.cards.ignored",
+      "kind": "warn"
+     }
+    ]
+   },
+   "talk": {
+    "kicker": "@rt.lz1.cards.kicker",
+    "prompt": "@rt.lz1.cards.prompt",
+    "greet": "@rt.lz1.cards.greet",
+    "idle": "@rt.lz1.cards.idle",
+    "hurt": "@rt.lz1.cards.hurt",
+    "open": [
+     "@rt.lz1.cards.open"
+    ],
+    "options": [
+     {
+      "label": "@rt.lz1.cards.play",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_pot"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "rt_pot",
+         "rt_coolant"
+        ]
+       }
+      ],
+      "result": "@rt.lz1.cards.win",
+      "when": "rt_lz1_dealt",
+      "unless": "rt_lz1_pot",
+      "risk": 0.5,
+      "fail_result": "@rt.lz1.cards.lose"
+     },
+     {
+      "label": "@rt.lz1.cards.cheat",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz1_pot"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "rt_pot",
+         "rt_coolant"
+        ]
+       }
+      ],
+      "result": "@rt.lz1.cards.cheat_win",
+      "when": "rt_lz1_dealt",
+      "unless": "rt_lz1_pot",
+      "risk": 0.3,
+      "fail": [
+       {
+        "type": "hurt",
+        "amount": 8,
+        "kind": "shock"
+       }
+      ],
+      "fail_result": "@rt.lz1.cards.caught",
+      "fail_close": true
+     },
+     {
+      "label": "@rt.lz1.cards.deal",
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_coolant"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz1_dealt"
+       }
+      ],
+      "result": "@rt.lz1.cards.deal_late_r",
+      "carrying": "rt_coolant",
+      "missing": "@rt.lz1.cards.no_coolant",
+      "unless": "rt_lz1_dealt"
+     },
+     {
+      "label": "@rt.lz1.cards.ante",
+      "result": "@rt.lz1.cards.ante_r",
+      "unless": "rt_lz1_dealt"
+     },
+     {
+      "label": "@rt.lz1.cards.badge",
+      "result": "@rt.lz1.cards.badge_r",
+      "when": "rt_lz1_pot"
+     },
+     {
+      "label": "@rt.lz1.cards.what",
+      "result": "@rt.lz1.cards.what_r"
+     }
+    ],
+    "after": [
+     {
+      "when": "rt_lz1_pot",
+      "open": [
+       "@rt.lz1.cards.open_won"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "prop": "mp_vendor",
+   "at": [
+    10,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ]
+  },
+  {
+   "prop": "cu_vend_nosleep",
+   "at": [
+    9,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.22
+   ]
+  },
+  {
+   "prop": "ag_sofa",
+   "at": [
+    5,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.15
+   ]
+  },
+  {
+   "prop": "an_tv",
    "at": [
     6,
     2
    ],
-   "side": "e",
-   "kind": "wall"
+   "blocks": false,
+   "face": "s"
   },
   {
+   "prop": "stove",
    "at": [
-    6,
-    3
+    10,
+    2
    ],
-   "side": "e",
-   "kind": "window"
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.27,
+    0,
+    0.0
+   ]
   },
   {
+   "prop": "prep_table",
    "at": [
-    6,
+    10,
     4
    ],
-   "side": "e",
-   "kind": "window"
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.3,
+    0,
+    0.0
+   ]
   },
   {
+   "prop": "mp_table",
    "at": [
-    6,
+    7,
+    4
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "chair_plain",
+   "at": [
+    7,
+    4
+   ],
+   "blocks": false,
+   "offset": [
+    0.0,
+    0,
+    0.9
+   ],
+   "face": "n"
+  },
+  {
+   "prop": "pin_board",
+   "at": [
+    8,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.lz1.prompt.rota",
+    "kicker": "@rt.ground.kicker",
+    "title": "@rt.lz1.rota.title",
+    "text": "@rt.lz1.rota.text"
+   }
+  },
+  {
+   "sign": "@rt.lz1.sign.break",
+   "at": [
+    10,
     5
    ],
-   "side": "e",
-   "kind": "window"
+   "face": "w",
+   "size": 22,
+   "y": 2.9,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
   },
   {
+   "prop": "locker",
    "at": [
-    6,
+    1,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz1.prompt.locker",
+    "text": "@rt.lz1.text.locker",
+    "loot": [
+     {
+      "item": "health"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "locker",
+   "at": [
+    2,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz1.prompt.locker",
+    "text": "@rt.lz1.text.locker",
+    "loot": [
+     {
+      "item": "rt_coolant"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "locker",
+   "at": [
+    3,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz1.prompt.locker",
+    "text": "@rt.lz1.text.locker",
+    "loot": [
+     {
+      "item": "cells"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "locker",
+   "at": [
+    1,
     6
    ],
-   "side": "e",
-   "kind": "wall"
+   "blocks": false,
+   "face": "n",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz1.prompt.locker",
+    "text": "@rt.lz1.text.locker",
+    "loot": [
+     {
+      "item": "cookies"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "locker",
+   "at": [
+    3,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz1.prompt.locker",
+    "text": "@rt.lz1.text.locker",
+    "loot": [
+     {
+      "item": "fuel_cell"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "locker_bad",
+   "at": [
+    2,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "rattle": true,
+   "use": {
+    "type": "locker",
+    "actor": "roach",
+    "count": 1,
+    "text": "@rt.lz1.text.locker_bad"
+   }
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    2,
+    4
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "sign": "@rt.lz1.sign.lockers",
+   "at": [
+    3,
+    3
+   ],
+   "face": "w",
+   "size": 22,
+   "y": 2.9,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "station": "rb_station_knife",
+   "actor": "drone",
+   "at": [
+    21,
+    4
+   ],
+   "face": "s",
+   "shut": true,
+   "tag": "knives"
+  },
+  {
+   "station": "rb_station_knife",
+   "actor": "drone",
+   "at": [
+    23,
+    4
+   ],
+   "face": "s",
+   "shut": true,
+   "tag": "knives"
+  },
+  {
+   "prop": "lt_charge_rack",
+   "at": [
+    24,
+    6
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.4,
+    0,
+    0.0
+   ],
+   "holds": [
+    "cells",
+    "cells"
+   ]
+  },
+  {
+   "sign": "@rt.lz1.sign.charging",
+   "at": [
+    24,
+    5
+   ],
+   "face": "w",
+   "size": 22,
+   "y": 2.9,
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "prop": "ex_desk",
+   "at": [
+    28,
+    3
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "terminal_desk",
+   "at": [
+    30,
+    4
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.25,
+    0,
+    0.0
+   ],
+   "tag": "supervisor",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz1.prompt.supervisor",
+    "kicker": "@rt.lz1.supervisor.kicker",
+    "title": "@rt.lz1.supervisor.title",
+    "text": "@rt.lz1.supervisor.text",
+    "options": [
+     {
+      "label": "@rt.lz1.supervisor.orders",
+      "result": "@rt.lz1.supervisor.orders_r"
+     },
+     {
+      "label": "@rt.lz1.supervisor.rota",
+      "result": "@rt.lz1.supervisor.rota_r"
+     },
+     {
+      "label": "@rt.lz1.supervisor.badges",
+      "result": "@rt.lz1.supervisor.badges_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_box_ex",
+   "at": [
+    26,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz1.prompt.supervisor_box",
+    "text": "@rt.lz1.text.supervisor_box",
+    "loot": [
+     {
+      "item": "fuel_cell_big"
+     },
+     {
+      "item": "rt_memo"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pin_board",
+   "at": [
+    28,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.lz1.prompt.orders",
+    "kicker": "@rt.ground.kicker",
+    "title": "@rt.lz1.orders.title",
+    "text": "@rt.lz1.story.memo"
+   }
+  }
+ ],
+ "triggers": [
+  {
+   "on": {
+    "type": "every",
+    "secs": 0.5
+   },
+   "do": [
+    {
+     "type": "open",
+     "tag": "c_gate"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "every",
+    "secs": 2.0
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.lz1.pa.welcome",
+     "kind": "broadcast",
+     "sound": "rt_chime"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "every",
+    "secs": [
+     150,
+     210
+    ]
+   },
+   "do": [
+    {
+     "type": "message",
+     "pick": "@rt.lz1.pa",
+     "kind": "info",
+     "sound": "rt_chime"
+    }
+   ]
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "c_watch"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_lz1_dragged"
+    },
+    {
+     "type": "sound",
+     "id": "rt_rustle"
+    },
+    {
+     "type": "message",
+     "text": "@rt.lz1.c.drag",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_lz1_a_open"
+   },
+   "do": [
+    {
+     "type": "sound",
+     "id": "rt_rumble"
+    },
+    {
+     "type": "message",
+     "text": "@rt.lz1.pa.a_open",
+     "kind": "broadcast",
+     "sound": "rt_chime",
+     "delay": 2.5
+    }
+   ],
+   "once": true
   }
  ]
 }

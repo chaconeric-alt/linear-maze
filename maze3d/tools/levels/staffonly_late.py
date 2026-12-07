@@ -39,12 +39,15 @@ def lay(S):
 
 def _things(S, rooms_of, ids):
     """`ids` on the floor of the wing's rooms: the row under the north wall, inside the side walls, three to a cell
-    (four, 0.9 m apart, once the Robotorium's wing had a room more and so narrower ones: SVELTE's, 7 Dec)."""
-    cells = []
+    (four, 0.9 m apart, once the Robotorium's wing had a room more and so narrower ones: SVELTE's, 7 Dec); what that
+    row has no floor for goes on the row in front of it (Landing Zone 1's things, 7 Dec)."""
+    cells, more = [], []
     for st in rooms_of:
         x, y, w, h = S.home_of[st]
         cells += [(cx, y + 1) for cx in range(x + 1, x + w - 1)]
+        more += [(cx, y + 2) for cx in range(x + 1, x + w - 1)] if h > 3 else []
     per, gap = (3, 1.2) if len(ids) <= 3 * len(cells) else (4, 0.9)
+    cells += more
     if len(ids) > per * len(cells):
         raise SystemExit("staffonly_late.py: more things than the wing's rooms have floor for")
     for j, n in enumerate(ids):

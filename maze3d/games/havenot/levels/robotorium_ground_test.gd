@@ -143,9 +143,9 @@ func _ride() -> void:
 	pl = main.player
 	_tough()
 	say(main.level_id() == "robotorium_lz1" and shows.has("lift_ride"), "Lift 1 rides up to Landing Zone 1 behind its show (%s)" % str(shows))
-	go(Vector2i(4, 4))
+	go(Vector2i(14, 16))                             # Landing Zone 1's arrival hall, and its lift at (12, 16)
 	await frames(10)
-	go(Vector2i(2, 4))
+	go(Vector2i(12, 16))
 	n = 0
 	while (main.level_id() != "robotorium_ground" or main.travelling()) and n < 900:
 		await frames(1)

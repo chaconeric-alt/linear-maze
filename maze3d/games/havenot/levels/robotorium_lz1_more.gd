@@ -33,7 +33,7 @@ func _booth() -> void:
 	if Game.hud.in_panel():
 		Game.hud.close_panel()
 	Game.hud.begin_play()
-	pl.global_position = level.center(Vector2i(4, 4), 0.05)          # out of the way, in the hall
+	pl.global_position = level.center(Vector2i(15, 16), 0.05)        # out of the way, in the arrival hall
 	await frames(5)
 
 

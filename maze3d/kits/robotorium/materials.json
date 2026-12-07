@@ -161,6 +161,17 @@
   "rough": 0.42,
   "shader": "worn"
  },
+ "rt_canvas": {
+  "color": [
+   0.45,
+   0.4,
+   0.3
+  ],
+  "grime": 0.6,
+  "metal": 0.0,
+  "rough": 0.9,
+  "shader": "worn"
+ },
  "rt_card": {
   "color": [
    0.95,
@@ -169,6 +180,26 @@
   ],
   "metal": 0.0,
   "rough": 0.5
+ },
+ "rt_chitin": {
+  "color": [
+   0.07,
+   0.06,
+   0.06
+  ],
+  "metal": 0.35,
+  "rough": 0.22,
+  "shader": "flesh"
+ },
+ "rt_chitin_hi": {
+  "color": [
+   0.22,
+   0.12,
+   0.09
+  ],
+  "metal": 0.3,
+  "rough": 0.18,
+  "shader": "flesh"
  },
  "rt_cicada": {
   "color": [
@@ -291,6 +322,17 @@
   "rough": 0.85,
   "shader": "worn"
  },
+ "rt_marble": {
+  "color": [
+   0.9,
+   0.88,
+   0.83
+  ],
+  "grime": 0.35,
+  "metal": 0.0,
+  "rough": 0.22,
+  "shader": "worn"
+ },
  "rt_navy": {
   "color": [
    0.1,
@@ -311,6 +353,17 @@
   "metal": 0.1,
   "rough": 0.6,
   "shader": "flesh"
+ },
+ "rt_olive": {
+  "color": [
+   0.3,
+   0.33,
+   0.2
+  ],
+  "grime": 0.5,
+  "metal": 0.1,
+  "rough": 0.7,
+  "shader": "worn"
  },
  "rt_paper": {
   "color": [

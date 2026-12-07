@@ -1,11 +1,16 @@
 extends SelfTestPart
-## The Robotorium's Landing Zone 1, a stub until it is built (Eric, 6 Dec: "Build a stub"). It runs instead of the
-## standard parts, which are made for whole levels (a part stood on its lift would be carried off mid-check).
-##   The placard reads in the words file's words, not its keys.
-##   The turnstiles are chained across the hall, glass behind them: walking at them gets nobody past.
-##   SVELTE, its line, its booth, its mannequins and the High Fashion Monoids (robotorium_lz1_more.gd).
-##   The standard movement part, in the hall.
-##   The lift back down: to the Ground Floor's Lobby 1, behind the "lift_down" show, at the floor's way in "lift".
+## The Robotorium's Landing Zone 1 (Eric, 7 Dec: "build out landing zone 1!"), played by script. It runs instead of
+## the standard parts, which are made for whole levels (a part stood on its lift would be carried off mid-check).
+##   SVELTE first, while its line still waits (robotorium_lz1_more.gd): the booth, the line, the remake, the
+##     mannequins, the High Fashion Monoids.
+##   Its people (robotorium_lz1_people.gd): the turnstiles shut; a wrong answer sounds HUMAN ON PREMISES and wakes
+##     the Break Room only; walked in on, the card players stand and talk, and Lost & Found's coolant sticks deal the
+##     player in; a hand won pays the pot and lets the Staff Badge slip; the kiosk answered the cold way opens the
+##     gates; the Greeter's card and free sample; its jingle for a human lets the Knife Fighters out.
+##   Its halls (robotorium_lz1_halls.gd): the directory's panels; the C gate open on the dark, the dead dragged in,
+##     the thing in there keeping to it; Guest Services raising the A shutter on its bay; the Security Office's
+##     monitors cycling, the plan of the plate.
+##   The standard movement part, in the atrium; the lift back down to the Ground Floor.
 
 
 func replaces_standard() -> bool:
@@ -14,40 +19,19 @@ func replaces_standard() -> bool:
 
 func run() -> void:
 	await frames(20)
-	await _placard()
-	await _turnstiles()
 	await load("res://games/havenot/levels/robotorium_lz1_more.gd").new(runner).run()      # SVELTE and its Monoids
-	pl.global_position = level.center(Vector2i(4, 4), 0.05)
-	look_at(level.center(Vector2i(4, 6)))
-	await frames(5)
-	await runner.part("movement").run()
-	await _down()
-
-
-func _placard() -> void:
-	var k := thing("placard")
-	pl.global_position = k.global_position + Vector3(0, 0, 1.6)
-	k.use(pl)
-	await frames(5)
-	var spec: Dictionary = Game.interaction.spec
-	var words := str(spec.get("title", "")) + " " + str(spec.get("text", ""))
-	say(Game.hud.in_panel() and str(spec.get("text", "")) != "" and not words.contains("@rt."),
-		"the placard reads in the words file's words (%s)" % str(spec.get("title", "")).replace("\n", " "))
+	await load("res://games/havenot/levels/robotorium_lz1_people.gd").new(runner).run()
+	await load("res://games/havenot/levels/robotorium_lz1_halls.gd").new(runner).run()
 	if Game.hud.in_panel():
 		Game.hud.close_panel()
 	Game.hud.begin_play()
+	pl.max_hp = 100000.0
+	pl.hp = pl.max_hp
+	go(Vector2i(14, 8))
+	look_at(level.center(Vector2i(14, 12)))
 	await frames(5)
-
-
-func _turnstiles() -> void:
-	pl.global_position = level.center(Vector2i(5, 4), 0.05)
-	look_at(level.center(Vector2i(9, 4)))
-	await frames(3)
-	Input.action_press("move_forward")
-	await frames(120)
-	Input.action_release("move_forward")
-	var c := level.cell_of(pl.global_position)
-	say(c.x <= 6, "the turnstiles are chained across the hall: walking at them gets nobody past (stopped at %s)" % c)
+	await runner.part("movement").run()
+	await _down()
 
 
 func _down() -> void:
@@ -56,7 +40,7 @@ func _down() -> void:
 	Events.on("travel.show", seen)
 	pl.max_hp = 100000.0
 	pl.hp = pl.max_hp
-	go(Vector2i(2, 4))
+	go(Vector2i(12, 16))
 	var n := 0
 	while (main.level_id() != "robotorium_ground" or main.travelling()) and n < 900:
 		await frames(1)

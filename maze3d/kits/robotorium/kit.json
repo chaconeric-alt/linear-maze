@@ -511,6 +511,67 @@
     "every": 2,
     "flicker": 0.0
    }
+  },
+  "rt_atrium": {
+   "floor": [
+    [
+     "floor_ex_marble",
+     3
+    ],
+    [
+     "floor_mp_tile",
+     2
+    ]
+   ],
+   "wall": [
+    [
+     "wall_mp_store",
+     3
+    ],
+    [
+     "wall_mp_store2",
+     3
+    ],
+    [
+     "wall_mp_ad",
+     3
+    ],
+    [
+     "wall_mp_tile",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_mp_ad",
+     2
+    ],
+    [
+     "wall_mp_tile2",
+     2
+    ],
+    [
+     "wall_mp_tile",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_mp_sky",
+     2
+    ],
+    [
+     "ceil_mp_grid",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_mp_sky",
+    "every": 2,
+    "flicker": 0.03,
+    "shadows": false
+   },
+   "wall_plain": "wall_mp_tile"
   }
  }
 }

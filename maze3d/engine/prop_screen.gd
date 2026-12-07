@@ -1,7 +1,8 @@
 extends RefCounted
 ## PropScreen - what is shown on a prop's own faces: the lettering on its display (a prop entry's "screen", where its
 ## model's "screen" says: "at", "size", "tilt") and the pictures put on it (an entry's "pictures", slot -> file, on the
-## places its model's "pictures" name: a kiosk's brand on its top bar and its advert panel, what it sells on its screen).
+## places its model's "pictures" name: a kiosk's brand on its top bar and its advert panel, what it sells on its screen;
+## a list of them on one place is shown in turn, PropCycle).
 ## A picture with "glow" lights itself (its own colours at that brightness: 1 as a screen shows them), and goes dark
 ## with the prop's power (PropPower: its material is "picture_lit", which the model lists among its "dark"). Moved
 ## out of Prop (7 Dec) to keep it in its budget. SPEC.md 2.3, 4.5.
@@ -15,7 +16,9 @@ static func dress(prop: Prop) -> Label3D:
 	var slots: Dictionary = prop.meta.get("pictures", {})
 	var given: Dictionary = prop.e.get("pictures", {}) if prop.e.get("pictures") is Dictionary else {}
 	for slot in given:
-		if slots.has(slot):
+		if slots.has(slot) and (given[slot] is Array or given[slot] is Dictionary):
+			PropCycle.attach(prop, slot, given[slot])        # a list of them, shown in turn
+		elif slots.has(slot):
 			PropScreen.picture(prop, slot, str(given[slot]))
 		else:
 			push_warning("%s has no place for a picture called %s" % [prop.e.get("prop", "?"), slot])
