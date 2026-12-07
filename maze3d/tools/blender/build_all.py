@@ -102,6 +102,7 @@ def main():
     import actors_collections, actors_overgrowth, kits_fittings2, kits_grand2, kits_aftermath, kits_arms, kits_curios3, actors_havenot
     import kits_asylum2, actors_asylum, kits_cafe, kits_clinic, actors_clinic, kits_warbunker, actors_warbunker
     import actors_carbon, actors_carbon2
+    import kits_robotorium, actors_robotorium
     later = dict(kits_works_bunker_crypt.KITS)
     later.update(kits_executive_megaplex_hospital_basilica.KITS)
     later.update(kits_robots_loot.KITS)
@@ -117,6 +118,7 @@ def main():
     later.update(kits_cafe.KITS)
     later.update(kits_clinic.KITS)
     later.update(kits_warbunker.KITS)
+    later.update(kits_robotorium.KITS)
     just = [k for k in os.environ.get('MZ_KITS', '').split(',') if k]        # MZ_KITS=hospital,basilica: only those kits, no actors
     acts = [k for k in os.environ.get('MZ_ACTORS', '').split(',') if k]     # MZ_ACTORS=heavy,emitter: only those actors, no kits
     if acts:
@@ -144,6 +146,7 @@ def main():
     actors.ACTORS.update(actors_warbunker.ACTORS_WARBUNKER)
     actors.ACTORS.update(actors_carbon.ACTORS_CARBON)
     actors.ACTORS.update(actors_carbon2.ACTORS_CARBON2)
+    actors.ACTORS.update(actors_robotorium.ACTORS_ROBOTORIUM)
     os.makedirs(os.path.join(ROOT, 'actors'), exist_ok=True)
     for name, fn in actors.ACTORS.items():
         if only and name not in only:

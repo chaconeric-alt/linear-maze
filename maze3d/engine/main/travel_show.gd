@@ -9,7 +9,8 @@ extends CanvasLayer
 ## With a "car" it is a small scene of its own (a SubViewport): the car's model, a camera at eye height in it, and a
 ## window quad whose picture strip scrolls past (window_strip.gdshader), the glimpse mixed over the stretch it names. With
 ## none, a picture of the place drifts across the screen under the place's name (the default). Its lines come up as
-## subtitles at their times; it fades in and out. It runs at least "min" seconds ("first" on the world's first time) and
+## subtitles at their times; it fades in and out. It runs at least "min" seconds ("first" on the world's first time,
+## kept in the world's "shown") and
 ## until the level is built; once built, any key ends it. Main.travel and the bunker's lift (its "lift_show") play
 ## one, the level is built in stages behind it (Level.build_staged), and the world waits, paused, until it is over.
 ## Debug.quick_shows (the self-test) ends it as soon as the level is built. SPEC.md 5.30.
@@ -38,9 +39,10 @@ static func play(main: Node, id: String, to: String) -> TravelShow:
 	ts.spec = all.get(id, all.get("default", {}))
 	var inst := Installations.of_level(to.get_slice("@", 0))
 	ts.title = Installations.name_of(inst) if inst != "" else str(LM.levels.get(to.get_slice("@", 0), {}).get("name", ""))
-	var seen_flag := "world:shown_" + (id if all.has(id) else "default")
-	ts.least = float(ts.spec.get("first", ts.spec.get("min", 2.0)) if not State.has_flag(seen_flag) else ts.spec.get("min", 2.0))
-	Game.set_flag(seen_flag)
+	var shown: Dictionary = State.world().get_or_add("shown", {})      # the shows this world has seen
+	var key := id if all.has(id) else "default"
+	ts.least = float(ts.spec.get("first", ts.spec.get("min", 2.0)) if not shown.has(key) else ts.spec.get("min", 2.0))
+	shown[key] = true
 	ts.layer = 60
 	ts.process_mode = Node.PROCESS_MODE_ALWAYS
 	main.add_child(ts)

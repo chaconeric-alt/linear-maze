@@ -29,6 +29,17 @@
     {"name": "The ventilation shaft", "level": "warlord_1", "arrive": "vent"}
    ]
   },
+  "robotorium": {
+   "name": "The Robotorium (Ground Floor)",
+   "text": "A shopping mall for robots, built as an upside-down pyramid balanced on its point. Its Ground Floor is the bunker round the point: the loading dock, the service ring, Loss Prevention, and Lift 1 up the pyramid's edge. A new character can get the lift running. The mall above is closed for refit.",
+   "blurb": "A shopping mall for robots, balanced on its point. Some of the customers are still here.",
+   "levels": ["robotorium_ground", "robotorium_lz1"],
+   "entrances": [
+    {"name": "The Loading Dock", "level": "robotorium_ground"}
+   ],
+   "points": true,
+   "regrow": {"returns": ["rt_rat"], "chance": 0.2}
+  },
   "artilect_asylum": {
    "name": "The Artilect Asylum (Threat 3)",
    "text": "A prison for dangerous artificial minds, three floors down: administration and security, core processing, interment. A pink-heart invitation on the vault door. Something inside wants a friend.",

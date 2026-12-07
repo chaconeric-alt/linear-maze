@@ -1,0 +1,193 @@
+{
+ "models": {
+  "rt_balance_engine": {
+   "light": {
+    "at": [
+     0,
+     1.0,
+     2.2
+    ],
+    "color": [
+     1.0,
+     0.7,
+     0.3
+    ],
+    "energy": 1.2,
+    "range": 8.0
+   },
+   "model": "models/rt_balance_engine.glb",
+   "name": "The Balance Engine",
+   "solid": [
+    3.8,
+    8.0,
+    3.8
+   ],
+   "spin": {
+    "ring": 90
+   },
+   "type": "prop"
+  },
+  "rt_blade": {
+   "model": "models/rt_blade.glb",
+   "type": "item"
+  },
+  "rt_boombox": {
+   "model": "models/rt_boombox.glb",
+   "type": "item"
+  },
+  "rt_breakers": {
+   "blocks": false,
+   "light": {
+    "at": [
+     0,
+     1.6,
+     0.8
+    ],
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "energy": 0.4,
+    "range": 3.0
+   },
+   "model": "models/rt_breakers.glb",
+   "mount": "wall",
+   "name": "The Breaker Board",
+   "solid": [
+    2.2,
+    2.4,
+    0.4
+   ],
+   "type": "prop"
+  },
+  "rt_bus_jumper": {
+   "model": "models/rt_bus_jumper.glb",
+   "type": "item"
+  },
+  "rt_cap": {
+   "model": "models/rt_cap.glb",
+   "type": "item"
+  },
+  "rt_capsule": {
+   "model": "models/rt_capsule.glb",
+   "type": "item"
+  },
+  "rt_chit": {
+   "model": "models/rt_chit.glb",
+   "type": "item"
+  },
+  "rt_coins": {
+   "model": "models/rt_coins.glb",
+   "type": "item"
+  },
+  "rt_drive": {
+   "model": "models/rt_drive.glb",
+   "type": "item"
+  },
+  "rt_hard_hat": {
+   "model": "models/rt_hard_hat.glb",
+   "type": "item"
+  },
+  "rt_hopper": {
+   "model": "models/rt_hopper.glb",
+   "name": "Stockroom Returns",
+   "solid": [
+    2.4,
+    3.9,
+    2.4
+   ],
+   "type": "prop"
+  },
+  "rt_lift_car": {
+   "light": {
+    "at": [
+     0,
+     2.3,
+     0
+    ],
+    "color": [
+     1.0,
+     0.72,
+     0.4
+    ],
+    "energy": 0.8,
+    "range": 5.0
+   },
+   "model": "models/rt_lift_car.glb",
+   "name": "Lift 1",
+   "solid": [
+    2.6,
+    2.7,
+    2.4
+   ],
+   "type": "prop"
+  },
+  "rt_locket": {
+   "model": "models/rt_locket.glb",
+   "type": "item"
+  },
+  "rt_multitool": {
+   "model": "models/rt_multitool.glb",
+   "type": "item"
+  },
+  "rt_plaque": {
+   "model": "models/rt_plaque.glb",
+   "type": "item"
+  },
+  "rt_reward_card": {
+   "model": "models/rt_reward_card.glb",
+   "type": "item"
+  },
+  "rt_scanner": {
+   "model": "models/rt_scanner.glb",
+   "type": "item"
+  },
+  "rt_signup_kiosk": {
+   "light": {
+    "at": [
+     0,
+     1.7,
+     0.6
+    ],
+    "color": [
+     1.0,
+     0.4,
+     0.8
+    ],
+    "energy": 0.5,
+    "range": 3.0
+   },
+   "model": "models/rt_signup_kiosk.glb",
+   "name": "Rewards Sign-Up Kiosk",
+   "solid": [
+    0.9,
+    2.5,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "rt_spine": {
+   "model": "models/rt_spine.glb",
+   "type": "item"
+  },
+  "rt_stunner": {
+   "model": "models/rt_stunner.glb",
+   "muzzle": [
+    0,
+    0.04,
+    0.29
+   ],
+   "type": "weapon"
+  },
+  "rt_toolbox": {
+   "model": "models/rt_toolbox.glb",
+   "type": "item"
+  },
+  "rt_wet_floor_sign": {
+   "model": "models/rt_wet_floor_sign.glb",
+   "type": "item"
+  }
+ },
+ "tiles": {}
+}

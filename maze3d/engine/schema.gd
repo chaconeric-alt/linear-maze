@@ -52,7 +52,7 @@ const THING_KINDS := {
 	"start": ["start"],
 	"lift": ["lift", "home", "speed", "color", "travel", "lock"],
 	"target": ["target"],
-	"station": ["station", "actor", "shut", "wake", "blocks", "robot_needs", "faction"],
+	"station": ["station", "actor", "shut", "wake", "blocks", "robot_needs", "faction", "hail", "talk", "keep_to"],
 	"maker": ["maker", "every", "zone", "when", "off", "max", "model", "say"],
 	"actor": ["actor", "still", "alert", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
 		"roam", "greet", "faction", "patrol", "keep_to", "hail"],

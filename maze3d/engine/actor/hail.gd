@@ -48,11 +48,12 @@ func _name() -> String:
 ## fights as any monster does.
 func holds(dt: float, pl: Node3D, flat: Vector3, dist: float) -> bool:
 	var g := ActorHail.group(_name())
-	if g["state"] == "fight" or a.off_duty or not a.awake or pl != Game.player:
-		return false
+	if g["state"] == "fight" or a.off_duty or not a.awake or pl != Game.player or a.stun > 0.0:
+		return false                                 # (a startled one gets its wits back as usual: it cannot attack)
 	if g["state"] == "spoken":
 		return _waiting(dt, g, flat)
-	g["t"] = float(g["t"]) + dt
+	if a.senses.see:                                 # the wait counts from when it has seen them
+		g["t"] = float(g["t"]) + dt
 	if dist <= float(h.get("reach", 8.0)) and a.level.los(a.eye(), pl.global_position + Vector3(0, 1.4, 0)):
 		_speak(g)
 		return true

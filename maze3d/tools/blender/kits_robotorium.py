@@ -1,0 +1,229 @@
+"""kits_robotorium.py - the Robotorium kit's own pieces (the Ground Floor program spec, "Content: code-built now";
+Eric, 6 Dec): the Balance Engine under the pyramid's point (its ring turns), the inclined lift car (in a lobby, and in
+the ride's show), the breaker board, the Stockroom Returns hopper, the Rewards sign-up kiosk, and the things to pick
+up: the Reward Card, the Bus Jumper, the hard hat, the Wet Floor sign, the Mall Watch Stunner and the floor's
+treasures. Every other look of the floor is borrowed (kits/robotorium/kit.json "uses").
+
+A piece stands on the floor (z = 0) centred on its cell and faces -Y; one that stands against a wall has its back at
++Y. Its shapes come from fixed numbers, so a rebuild makes the same model. Built with build_all.py
+(MZ_KITS=robotorium python3 build_all.py, with `pip install bpy`), which writes kits/robotorium/models/*.glb,
+generated.json and materials.json.
+"""
+import math
+from mz import Mesh
+import palette
+import kits_grand as G
+from kits_curios2 import ITEM, W
+
+MATS = {k: palette.MATERIALS[k] for k in ('hull', 'hull_dark', 'trim', 'accent', 'accent2', 'hazard', 'rubber', 'copper',
+                                          'gold', 'chrome', 'glass', 'screen', 'glow_cyan', 'glow_amber', 'glow_red',
+                                          'glow_green', 'brass')}
+MATS.update({
+    'rt_cream':   dict(color=(0.93, 0.88, 0.76), metal=0.1, rough=0.4, shader='worn', grime=0.4),
+    'rt_teal':    dict(color=(0.12, 0.55, 0.55), metal=0.2, rough=0.4, shader='worn', grime=0.3),
+    'rt_pink':    dict(color=(0.95, 0.42, 0.68), metal=0.1, rough=0.35),
+    'rt_navy':    dict(color=(0.1, 0.14, 0.32), metal=0.3, rough=0.45, shader='worn', grime=0.4),
+    'rt_steel':   dict(color=(0.5, 0.52, 0.55), metal=0.85, rough=0.35, shader='worn', grime=0.5),
+    'rt_yellow':  dict(color=(0.98, 0.8, 0.12), metal=0.1, rough=0.45),
+    'rt_red':     dict(color=(0.78, 0.1, 0.08), metal=0.2, rough=0.4),
+    'rt_glow_pk': dict(color=(1.0, 0.35, 0.75), emit=(1.0, 0.3, 0.7), energy=3.5, shader='glow'),
+    'rt_card':    dict(color=(0.95, 0.9, 0.8), metal=0.0, rough=0.5),
+    # the floor's living things (actors_robotorium.py)
+    'rt_fur':        dict(color=(0.28, 0.24, 0.2), metal=0.0, rough=0.85, shader='flesh'),
+    'rt_flesh_pk':   dict(color=(0.78, 0.48, 0.48), metal=0.0, rough=0.4, shader='flesh'),
+    'rt_flesh_pale': dict(color=(0.86, 0.8, 0.68), metal=0.0, rough=0.35, shader='flesh'),
+    'rt_eye_red':    dict(color=(1.0, 0.15, 0.1), emit=(1.0, 0.15, 0.08), energy=3.0, shader='glow'),
+    'rt_paper':      dict(color=(0.95, 0.93, 0.86), metal=0.0, rough=0.7),
+    'rt_ink':        dict(color=(0.35, 0.3, 0.55), metal=0.0, rough=0.6),
+    'rt_nest':       dict(color=(0.45, 0.4, 0.22), metal=0.1, rough=0.6, shader='flesh'),
+    'rt_cicada':     dict(color=(0.32, 0.36, 0.14), metal=0.45, rough=0.3, shader='flesh'),
+})
+P, LAMP = G.P, G.LAMP
+WARM = (1.0, 0.72, 0.4)
+
+
+# ---------------------------------------------------------------- big pieces
+def balance_engine():
+    """The Balance Engine: the pyramid's point, a steel spire as wide as a truck coming down through the ceiling into a
+    cradle, on a ring that turns in a well; a guard rail round it. Two storeys tall. Its ring is a part that spins."""
+    m = Mesh('rt_balance_engine')
+    m.cyl(1.7, 0.4, at=(0, 0, 0.2), mat='hull_dark', seg=32)                      # the well's lip
+    m.cyl(1.35, 0.42, at=(0, 0, 0.22), mat='rubber', seg=32)                      # the well, dark
+    for k in range(12):                                                           # the guard rail's posts
+        a = 2 * math.pi * k / 12
+        m.cyl(0.04, 1.1, at=(1.9 * math.cos(a), 1.9 * math.sin(a), 0.55), mat='hazard', seg=6)
+    m.ring(1.9, 0.035, at=(0, 0, 1.08), mat='hazard', seg=40)
+    m.cyl(0.9, 0.5, at=(0, 0, 0.65), mat='rt_steel', seg=24)                      # the cradle
+    for k in range(4):
+        a = math.pi / 4 + k * math.pi / 2
+        m.box((0.35, 0.35, 1.2), at=(0.95 * math.cos(a), 0.95 * math.sin(a), 1.2), mat='hull', bevel=0.04)
+    m.cyl(0.9, 7.2, at=(0, 0, 4.6), r2=0.08, mat='rt_steel', seg=4, smooth=False)  # the spire: the pyramid's point, inverted
+    m.cyl(0.95, 0.15, at=(0, 0, 7.9), mat='hull_dark', seg=4)
+    m.box((0.5, 0.06, 0.3), at=(0, -1.95, 0.8), mat='brass')                      # its plaque
+    ring = Mesh('ring')
+    ring.ring(1.25, 0.16, at=(0, 0, 0.5), mat='chrome', seg=36, tseg=8)
+    for k in range(8):
+        a = 2 * math.pi * k / 8
+        ring.box((0.4, 0.08, 0.12), at=(1.25 * math.cos(a), 1.25 * math.sin(a), 0.5), rot=(0, 0, math.degrees(a)), mat='glow_amber')
+    objs = [m.to_object(), ring.to_object(origin=(0, 0, 0))]
+    objs[1].name = 'ring'
+    return dict(objects=objs, meta=dict(type='prop', name='The Balance Engine', solid=(3.8, 8.0, 3.8), spin={'ring': 90},
+                                        light=LAMP((0, -2.2, 1.0), 1.2, 8.0, (1.0, 0.7, 0.3))))
+
+
+def lift_car():
+    """The inclined lift car: a cream and teal cabin with a brass rail; its doors at the front (-Y, onto the lobby), a
+    bench before them, and at the back (+Y: the way the ride's show looks, -Z in the game) the window up the pyramid's
+    edge, left open for the ride's picture, with a cracked inner panel beside it. In the ride's show."""
+    m = Mesh('rt_lift_car')
+    m.box((2.6, 2.4, 0.12), at=(0, 0, 0.06), mat='rubber')                       # the floor
+    m.box((2.6, 2.4, 0.12), at=(0, 0, 2.6), mat='rt_cream', bevel=0.03)          # the roof
+    for s in (-1, 1):
+        m.box((0.1, 2.4, 2.5), at=(s * 1.3, 0, 1.3), mat='rt_cream', bevel=0.02)  # the sides
+        m.box((0.12, 2.42, 0.25), at=(s * 1.3, 0, 0.9), mat='rt_teal')
+        m.cyl(0.025, 2.2, at=(s * 1.22, 0, 1.05), rot=(90, 0, 0), mat='brass', seg=8)
+    m.box((2.6, 0.1, 0.8), at=(0, 1.2, 0.4), mat='rt_cream')                     # below the window
+    m.box((2.6, 0.1, 0.5), at=(0, 1.2, 2.35), mat='rt_cream')                    # above it
+    m.box((0.12, 0.1, 1.5), at=(0, 1.2, 1.55), mat='rt_teal')                    # the window's mullion
+    for s in (-1, 1):                                                             # the doors, shut
+        m.box((1.28, 0.1, 2.5), at=(s * 0.65, -1.2, 1.3), mat='rt_teal')
+        m.box((0.04, 0.12, 2.3), at=(s * 0.02, -1.2, 1.3), mat='trim')
+    m.box((1.8, 0.45, 0.45), at=(0, -0.85, 0.3), mat='rt_teal', bevel=0.04)       # the bench, facing the window
+    m.box((0.6, 0.04, 0.9), at=(1.25, 0.6, 1.4), rot=(0, 0, 90), mat='glass')     # the cracked panel
+    m.box((0.3, 0.05, 0.2), at=(-1.24, 0.9, 1.4), rot=(0, 0, 90), mat='screen')
+    return P(m, 'Lift 1', (2.6, 2.7, 2.4), light=LAMP((0, 0, 2.3), 0.8, 5.0, WARM))
+
+
+def breakers():
+    """The breaker board: a steel cabinet on the wall, three big levers (LIGHTS, LIFTS, SECURITY) and a socket with a
+    red surround, a hazard band, a placard."""
+    m = Mesh('rt_breakers')
+    m.box((2.2, 0.35, 1.9), at=(0, 0.02, 1.35), mat='hull_dark', bevel=0.04)
+    m.box((2.24, 0.37, 0.12), at=(0, 0.02, 2.33), mat='hazard')
+    for k, x in enumerate((-0.7, -0.15, 0.4)):
+        m.box((0.32, 0.08, 0.5), at=(x, -0.18, 1.45), mat='trim', bevel=0.02)
+        m.box((0.08, 0.32, 0.08), at=(x, -0.36, 1.55), rot=(30, 0, 0), mat='rt_red' if k == 2 else 'rt_yellow')
+        m.box((0.24, 0.03, 0.08), at=(x, -0.23, 1.8), mat='glow_amber')
+    m.box((0.3, 0.06, 0.3), at=(0.85, -0.18, 1.3), mat='rt_red')                 # the socket
+    m.box((0.14, 0.06, 0.14), at=(0.85, -0.21, 1.3), mat='rubber')
+    m.box((0.9, 0.02, 0.25), at=(0.2, -0.17, 0.75), mat='rt_card')               # the placard
+    return W(m, 'The Breaker Board', (2.2, 2.4, 0.4), light=LAMP((0, -0.8, 1.6), 0.4, 3.0, (1.0, 0.8, 0.5)))
+
+
+def hopper():
+    """The Stockroom Returns hopper: a steel funnel on legs under a hatch sealed from above."""
+    m = Mesh('rt_hopper')
+    m.cyl(1.2, 1.2, at=(0, 0, 2.4), r2=0.45, mat='rt_steel', seg=16)
+    m.cyl(0.45, 0.6, at=(0, 0, 1.5), mat='rt_steel', seg=12)
+    for k in range(4):
+        a = math.pi / 4 + k * math.pi / 2
+        m.cyl(0.06, 2.4, at=(0.85 * math.cos(a), 0.85 * math.sin(a), 1.2), mat='hull_dark', seg=6)
+    m.box((1.6, 1.6, 0.2), at=(0, 0, 3.85), mat='hazard')                       # the hatch over it
+    m.box((1.2, 0.4, 0.5), at=(0, 0, 0.25), mat='hull_dark', bevel=0.04)        # the catch tray
+    return P(m, 'Stockroom Returns', (2.4, 3.9, 2.4))
+
+
+def signup_kiosk():
+    """The Rewards Sign-Up kiosk: chirpy and white, a pink screen with a smile, a slot for your frequency."""
+    m = Mesh('rt_signup_kiosk')
+    m.box((0.9, 0.6, 1.4), at=(0, 0, 0.7), mat='rt_cream', bevel=0.12)
+    m.box((0.8, 0.55, 0.6), at=(0, 0, 1.7), mat='rt_cream', bevel=0.1)
+    m.box((0.6, 0.04, 0.4), at=(0, -0.29, 1.72), mat='rt_glow_pk')
+    m.box((0.5, 0.05, 0.08), at=(0, -0.31, 1.0), mat='rubber')
+    m.cyl(0.04, 0.4, at=(0, 0, 2.2), mat='chrome', seg=6)
+    m.ball(0.08, at=(0, 0, 2.42), mat='rt_glow_pk', seg=10)
+    return P(m, 'Rewards Sign-Up Kiosk', (0.9, 2.5, 0.6), light=LAMP((0, -0.6, 1.7), 0.5, 3.0, (1.0, 0.4, 0.8)))
+
+
+# ---------------------------------------------------------------- things to pick up
+def card():
+    m = Mesh('rt_reward_card')
+    m.box((0.32, 0.01, 0.2), mat='rt_card', bevel=0.005)
+    m.box((0.32, 0.012, 0.03), at=(0, 0, -0.04), mat='rubber')
+    m.box((0.06, 0.013, 0.06), at=(0.1, 0, 0.05), mat='rt_pink')
+    return ITEM(m)
+
+
+def jumper():
+    m = Mesh('rt_bus_jumper')
+    m.box((0.3, 0.08, 0.1), mat='copper', bevel=0.02)
+    for s in (-1, 1):
+        m.cyl(0.02, 0.16, at=(s * 0.1, 0, -0.12), mat='chrome', seg=8)
+    m.box((0.32, 0.09, 0.03), at=(0, 0, 0.065), mat='rt_red')
+    return ITEM(m)
+
+
+def hard_hat():
+    m = Mesh('rt_hard_hat')
+    m.ball(0.17, at=(0, 0, 0), mat='rt_yellow', seg=16, scale=(1.0, 1.15, 0.8))
+    m.cyl(0.2, 0.02, at=(0, -0.02, -0.04), mat='rt_yellow', seg=20)
+    m.box((0.03, 0.3, 0.04), at=(0, 0, 0.12), mat='rt_yellow')
+    return ITEM(m)
+
+
+def wet_floor_sign():
+    m = Mesh('rt_wet_floor_sign')
+    for s in (-1, 1):
+        m.box((0.32, 0.02, 0.6), at=(0, s * 0.1, 0), rot=(s * 12, 0, 0), mat='rt_yellow')
+        m.box((0.26, 0.025, 0.12), at=(0, s * 0.11, 0.08), rot=(s * 12, 0, 0), mat='rubber')
+    return ITEM(m)
+
+
+def small(name, *parts):
+    """A small treasure from boxes: (size, at, mat)."""
+    def make():
+        m = Mesh(name)
+        for size, at, mat in parts:
+            m.box(size, at=at, mat=mat, bevel=min(size) * 0.2)
+        return ITEM(m)
+    return make
+
+
+def coins():
+    m = Mesh('rt_coins')
+    for k in range(7):
+        a = k * 2.4
+        m.cyl(0.04, 0.01, at=(0.08 * math.cos(a), 0.08 * math.sin(a), k * 0.004), mat='gold' if k % 2 else 'brass', seg=12)
+    return ITEM(m)
+
+
+def locket():
+    m = Mesh('rt_locket')
+    m.cyl(0.05, 0.015, rot=(90, 0, 0), mat='gold', seg=14)
+    m.ring(0.05, 0.004, at=(0, 0, 0.09), rot=(90, 0, 0), mat='gold', seg=12, tseg=4)
+    return ITEM(m)
+
+
+def stunner():
+    """The Mall Watch Stunner: a stubby navy pistol with twin prongs and a blue cell."""
+    m = Mesh('rt_stunner')
+    m.box((0.045, 0.1, 0.15), at=(0, 0.02, -0.07), rot=(-12, 0, 0), mat='rubber', bevel=0.012)
+    m.box((0.06, 0.26, 0.08), at=(0, -0.08, 0.03), mat='rt_navy', bevel=0.012)
+    for s in (-1, 1):
+        m.cyl(0.008, 0.08, at=(s * 0.018, -0.24, 0.04), rot=(90, 0, 0), mat='chrome', seg=6)
+    m.cyl(0.024, 0.1, at=(0, -0.05, 0.08), rot=(90, 0, 0), mat='glow_cyan', seg=10)
+    m.box((0.062, 0.05, 0.02), at=(0, -0.02, 0.075), mat='rt_cream')
+    return dict(objects=[m.to_object()], meta=dict(type='weapon', muzzle=(0, -0.29, 0.04)))
+
+
+PROPS = {
+    'rt_balance_engine': balance_engine, 'rt_lift_car': lift_car, 'rt_breakers': breakers, 'rt_hopper': hopper,
+    'rt_signup_kiosk': signup_kiosk,
+    'rt_reward_card': card, 'rt_bus_jumper': jumper, 'rt_hard_hat': hard_hat, 'rt_wet_floor_sign': wet_floor_sign,
+    'rt_boombox': small('rt_boombox', ((0.5, 0.16, 0.26), (0, 0, 0), 'hull_dark'), ((0.14, 0.17, 0.14), (-0.15, 0, 0), 'chrome'),
+                        ((0.14, 0.17, 0.14), (0.15, 0, 0), 'chrome'), ((0.4, 0.04, 0.03), (0, 0, 0.16), 'trim')),
+    'rt_spine': small('rt_spine', *[((0.12, 0.1, 0.07), (0, 0, -0.3 + k * 0.1), 'rt_cream') for k in range(7)]),
+    'rt_scanner': small('rt_scanner', ((0.12, 0.04, 0.2), (0, 0, 0), 'rt_yellow'), ((0.09, 0.045, 0.08), (0, 0, 0.04), 'screen')),
+    'rt_drive': small('rt_drive', ((0.3, 0.1, 0.06), (0, 0, 0), 'chrome'), ((0.08, 0.11, 0.02), (0.1, 0, 0.03), 'glow_cyan')),
+    'rt_plaque': small('rt_plaque', ((0.3, 0.03, 0.22), (0, 0, 0), 'copper'), ((0.22, 0.035, 0.14), (0, 0, 0), 'gold')),
+    'rt_cap': small('rt_cap', ((0.22, 0.24, 0.1), (0, 0, 0), 'rt_navy'), ((0.22, 0.12, 0.02), (0, -0.16, -0.04), 'rt_navy'),
+                    ((0.06, 0.02, 0.05), (0, -0.12, 0.02), 'gold')),
+    'rt_blade': small('rt_blade', ((0.4, 0.3, 0.04), (0, 0, 0), 'hull_dark'), ((0.36, 0.26, 0.045), (0, 0, 0), 'glow_green')),
+    'rt_chit': small('rt_chit', ((0.18, 0.01, 0.1), (0, 0, 0), 'rt_card'), ((0.05, 0.012, 0.05), (0.05, 0, 0), 'gold')),
+    'rt_multitool': small('rt_multitool', ((0.2, 0.04, 0.05), (0, 0, 0), 'rt_red'), ((0.08, 0.02, 0.02), (0.13, 0, 0.01), 'chrome')),
+    'rt_toolbox': small('rt_toolbox', ((0.5, 0.22, 0.22), (0, 0, 0), 'rt_red'), ((0.3, 0.04, 0.06), (0, 0, 0.14), 'chrome')),
+    'rt_capsule': small('rt_capsule', ((0.12, 0.12, 0.3), (0, 0, 0), 'chrome'), ((0.13, 0.13, 0.08), (0, 0, 0.12), 'rt_teal')),
+    'rt_coins': coins, 'rt_locket': locket, 'rt_stunner': stunner,
+}
+
+KITS = {'robotorium': dict(mats=MATS, tiles={}, meta={}, props=PROPS)}

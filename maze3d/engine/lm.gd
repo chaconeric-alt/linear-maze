@@ -53,7 +53,9 @@ func boot(game_id: String) -> void:
 	var pr: Variant = read_json(root + "prompts.json")
 	prompts = pr if pr is Dictionary else {}
 	sounds = SoundBank.new(defs.get("sounds", {}), root)
-	Words.load_game(root)                            # the game's lines of text, by key (SPEC 3.8)
+	Words.load_game(root)                            # the game's lines of text, by key (SPEC 3.8) ...
+	defs = Words.fill(defs)                          # ... put in place in the defs and levels at once, so every part that
+	levels = Words.fill(levels)                      # reads one (a bark, a talk block) has its words, not their key
 	_check_schema()
 
 

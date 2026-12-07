@@ -12,6 +12,18 @@ extends RefCounted
 class_name Detention
 
 
+## The `detain` effect: the player is taken in now, as a lethal hit by the level's detaining side would (a guard's last
+## warning ignored). Nothing happens on a level with no detention or no cell.
+static func detain(lv: Level) -> void:
+	var rules: Dictionary = lv.data.get("detention", {})
+	var cells: Array = lv.tags.get(str(rules.get("cell", "")), [])
+	if rules.is_empty() or cells.is_empty() or not (Game.player is Player) or Game.player.dead:
+		return
+	if Game.hud != null and Game.hud.in_panel():
+		Game.hud.close_panel()
+	Detention._hold(Game.player, lv, rules, cells[0])
+
+
 ## Does this level detain the player for that hit? If so, they are detained, and true.
 static func takes(pl: Player, info: Dictionary) -> bool:
 	var lv: Level = pl.level

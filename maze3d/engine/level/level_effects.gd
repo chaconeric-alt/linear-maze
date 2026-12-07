@@ -31,6 +31,7 @@ func register(reg: EffectRegistry) -> void:
 	reg.register("system", system)
 	reg.register("park", park)
 	reg.register("war", war)
+	reg.register("detain", func(_ef: Dictionary, _c: Dictionary) -> void: Detention.detain(level))
 	reg.register("hail", func(ef: Dictionary, _c: Dictionary) -> void: ActorHail.end(str(ef.get("group", ""))))
 	reg.register("peace", war)
 

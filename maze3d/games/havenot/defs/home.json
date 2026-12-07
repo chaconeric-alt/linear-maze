@@ -2,6 +2,7 @@
  "home": {
   "home": {
    "robot": "custodian",
+   "lift_show": "bunker_ride",
    "healing": {"rest_day": 0.1, "per_credit": 1.0},
    "repair": {
     "circuit": 3,

@@ -216,14 +216,14 @@
   "#....................................................................#",
   "#....................................................................#",
   "##################################..##################################",
-  "#................#...............#..##################################",
-  "#................#...............#..##################################",
-  "#................#...............#..##################################",
-  "#................#...............#..##################################",
-  "#................#...............#..##################################",
-  "#########T###############U########..##################################",
-  "#...................................##################################",
-  "#...................................##################################",
+  "#................#...............#..#....#....#....#....#....#...#...#",
+  "#................#...............#..#....#....#....#....#....#...#...#",
+  "#................#...............#..#....#....#....#....#....#...#...#",
+  "#................#...............#..#....#....#....#....#....#...#...#",
+  "#................#...............#..#....#....#....#....#....#...#...#",
+  "#########T###############U########..###A####B####C####E####D###G###H##",
+  "#....................................................................#",
+  "#....................................................................#",
   "######################################################################"
  ],
  "fluid": {
@@ -1707,6 +1707,94 @@
     5
    ],
    "style": "aw_barracks",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · hall",
+   "rect": [
+    36,
+    142,
+    33,
+    2
+   ],
+   "style": "rt_dock",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_service",
+   "rect": [
+    37,
+    136,
+    4,
+    5
+   ],
+   "style": "rt_service",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_ring",
+   "rect": [
+    42,
+    136,
+    4,
+    5
+   ],
+   "style": "rt_ring",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_core",
+   "rect": [
+    47,
+    136,
+    4,
+    5
+   ],
+   "style": "rt_core",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_machine",
+   "rect": [
+    52,
+    136,
+    4,
+    5
+   ],
+   "style": "rt_machine",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_cooling",
+   "rect": [
+    57,
+    136,
+    4,
+    5
+   ],
+   "style": "rt_cooling",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_lobby",
+   "rect": [
+    62,
+    136,
+    3,
+    5
+   ],
+   "style": "rt_lobby",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_ops",
+   "rect": [
+    66,
+    136,
+    3,
+    5
+   ],
+   "style": "rt_ops",
    "height": 1
   }
  ],
@@ -5218,6 +5306,72 @@
        {
         "type": "drill",
         "actor": "md_injector",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call Safety Officer Brace",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_brace",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call Mall Watch Arachno",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_mallwatch",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call Mall Rat",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_rat",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call Scrubber (on strike)",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_scrubber",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call Mall Watch Drone",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_watch_drone",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call Receipt Worm",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_worm",
         "tag": "range"
        }
       ],
@@ -11835,6 +11989,585 @@
     139
    ],
    "face": "e"
+  },
+  {
+   "sign": "THE ROBOTORIUM",
+   "face": "w",
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "size": 40,
+   "y": 3.1,
+   "at": [
+    36,
+    142
+   ]
+  },
+  {
+   "sign": "rt_service",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    39,
+    140
+   ]
+  },
+  {
+   "sign": "rt_ring",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    44,
+    140
+   ]
+  },
+  {
+   "sign": "rt_core",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    49,
+    140
+   ]
+  },
+  {
+   "sign": "rt_machine",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    54,
+    140
+   ]
+  },
+  {
+   "sign": "rt_cooling",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    59,
+    140
+   ]
+  },
+  {
+   "sign": "rt_lobby",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    63,
+    140
+   ]
+  },
+  {
+   "sign": "rt_ops",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    67,
+    140
+   ]
+  },
+  {
+   "prop": "rt_lift_car",
+   "at": [
+    38,
+    136
+   ],
+   "face": "s",
+   "blocks": true
+  },
+  {
+   "prop": "rt_hopper",
+   "at": [
+    43,
+    136
+   ],
+   "face": "s",
+   "blocks": true
+  },
+  {
+   "prop": "rt_balance_engine",
+   "at": [
+    48,
+    136
+   ],
+   "face": "s",
+   "blocks": true
+  },
+  {
+   "prop": "rt_breakers",
+   "at": [
+    53,
+    136
+   ],
+   "face": "s"
+  },
+  {
+   "prop": "rt_signup_kiosk",
+   "at": [
+    58,
+    136
+   ],
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.58
+   ],
+   "blocks": false
+  },
+  {
+   "actor": "rt_brace",
+   "at": [
+    39,
+    139
+   ]
+  },
+  {
+   "target": "spot",
+   "at": [
+    47,
+    139
+   ],
+   "face": "w"
+  },
+  {
+   "actor": "rt_cicadas",
+   "at": [
+    44,
+    139
+   ],
+   "face": "e"
+  },
+  {
+   "actor": "rt_mallwatch",
+   "at": [
+    49,
+    139
+   ]
+  },
+  {
+   "actor": "rt_rat",
+   "at": [
+    54,
+    139
+   ]
+  },
+  {
+   "actor": "rt_scrubber",
+   "at": [
+    59,
+    139
+   ]
+  },
+  {
+   "target": "spot",
+   "at": [
+    66,
+    139
+   ],
+   "face": "w"
+  },
+  {
+   "actor": "rt_signup",
+   "at": [
+    63,
+    139
+   ],
+   "face": "e"
+  },
+  {
+   "actor": "rt_watch_drone",
+   "at": [
+    67,
+    139
+   ]
+  },
+  {
+   "actor": "rt_worm",
+   "at": [
+    39,
+    139
+   ]
+  },
+  {
+   "item": "rt_blade",
+   "at": [
+    38,
+    137
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_bolts",
+   "at": [
+    38,
+    137
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_boombox",
+   "at": [
+    38,
+    137
+   ],
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_brace_toolbox",
+   "at": [
+    39,
+    137
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_bus_jumper",
+   "at": [
+    39,
+    137
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_cap",
+   "at": [
+    39,
+    137
+   ],
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_capsule_bulletin",
+   "at": [
+    43,
+    137
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_capsule_float",
+   "at": [
+    43,
+    137
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_capsule_mop3",
+   "at": [
+    43,
+    137
+   ],
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_capsule_req",
+   "at": [
+    44,
+    137
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_chit",
+   "at": [
+    44,
+    137
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_cod",
+   "at": [
+    44,
+    137
+   ],
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_coins",
+   "at": [
+    48,
+    137
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_coolant",
+   "at": [
+    48,
+    137
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_drawer",
+   "at": [
+    48,
+    137
+   ],
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_drive",
+   "at": [
+    49,
+    137
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_float",
+   "at": [
+    49,
+    137
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_hard_hat",
+   "at": [
+    49,
+    137
+   ],
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_locket",
+   "at": [
+    53,
+    137
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_multitool",
+   "at": [
+    53,
+    137
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_plaque",
+   "at": [
+    53,
+    137
+   ],
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_reward_card",
+   "at": [
+    54,
+    137
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_sanitizer",
+   "at": [
+    54,
+    137
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_scanner",
+   "at": [
+    54,
+    137
+   ],
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_spine",
+   "at": [
+    58,
+    137
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_stunner",
+   "at": [
+    58,
+    137
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_toolbox",
+   "at": [
+    58,
+    137
+   ],
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_wet_floor_sign",
+   "at": [
+    59,
+    137
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
   }
  ],
  "wear": [

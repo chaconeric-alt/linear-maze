@@ -61,7 +61,7 @@ func open(spec: Dictionary) -> void:
 		pl.frozen = true
 	_hp = float(pl.hp) if pl != null else 0.0
 	if not PanelKinds.is_module(kind):
-		fill(str(spec.get("text", "")))
+		fill(Points.fill(str(spec.get("text", ""))))     # "{points}", "{name}" as they are now, as HUD.draw_panel puts them
 		return
 	_clear()
 	_body.add_child(_style.label(str(spec.get("kicker", "TERMINAL")).to_upper(), 13, Color(0.2, 0.9, 0.8)))

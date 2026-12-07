@@ -1,0 +1,1010 @@
+{
+ "actors": {
+  "rt_mallwatch": {
+   "name": "Mall Watch Arachno",
+   "robot": true,
+   "model": "actors/ch_arachno.glb",
+   "hp": 120,
+   "armor": 0.35,
+   "speed": 3.8,
+   "accel": 8,
+   "radius": 0.8,
+   "height": 1.5,
+   "eye": 1.25,
+   "mass": 6,
+   "sight": 14,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    10
+   ],
+   "blood": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "takes": {
+    "blast": 1.4,
+    "energy": 1.2
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "rt_stun_bolt",
+     "damage": 4,
+     "burst": 3,
+     "burst_gap": 0.12,
+     "windup": 0.5,
+     "recover": 0.3,
+     "cooldown": 1.8,
+     "range": 22,
+     "muzzle": 1.25,
+     "spread": 2.0,
+     "lead": 0.4,
+     "sound": "rt_stun"
+    }
+   ],
+   "drops": [
+    {
+     "item": "circuit",
+     "chance": 0.5
+    },
+    {
+     "item": "cells",
+     "chance": 0.4
+    }
+   ],
+   "sounds": {
+    "alert": "servo",
+    "die": "crash"
+   },
+   "scale": 1.0,
+   "walk_rate": 1.0,
+   "dormant_clip": "dormant",
+   "startle_time": 1.2,
+   "wake_sight": 8,
+   "hearing": 12,
+   "barks": "@rt.mallwatch.barks",
+   "bark_color": [
+    0.55,
+    0.7,
+    1.0
+   ],
+   "faction": "mallwatch"
+  },
+  "rt_watch_drone": {
+   "name": "Mall Watch Drone",
+   "robot": true,
+   "model": "actors/heavy.glb",
+   "kit": "hightech",
+   "hp": 40,
+   "armor": 0.2,
+   "speed": 4.2,
+   "accel": 8,
+   "radius": 0.6,
+   "height": 0.8,
+   "center": 1.6,
+   "eye": 1.65,
+   "fly": true,
+   "mass": 4,
+   "sight": 24,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    12
+   ],
+   "blood": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "takes": {
+    "blast": 1.4,
+    "energy": 1.25
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "bolt",
+     "damage": 5,
+     "burst": 3,
+     "burst_gap": 0.1,
+     "windup": 0.6,
+     "recover": 0.4,
+     "cooldown": 2.2,
+     "range": 26,
+     "muzzle": 0.6,
+     "spread": 2.4,
+     "lead": 0.4,
+     "sound": "bolt"
+    }
+   ],
+   "dormant_clip": "dormant",
+   "startle_time": 1.5,
+   "wake_sight": 8,
+   "hearing": 12,
+   "bob": {
+    "height": 0.1,
+    "rate": 2.2
+   },
+   "barks": "@rt.drone.barks",
+   "bark_color": [
+    0.55,
+    0.7,
+    1.0
+   ],
+   "drops": [
+    {
+     "item": "cells",
+     "chance": 0.5
+    },
+    {
+     "item": "circuit",
+     "chance": 0.2
+    }
+   ],
+   "sounds": {
+    "alert": "alarm",
+    "die": "explode"
+   },
+   "explode": {
+    "radius": 2.2,
+    "damage": 8
+   },
+   "faction": "mallwatch",
+   "scale": 0.55
+  },
+  "rt_brace": {
+   "name": "Safety Officer Brace",
+   "robot": true,
+   "model": "actors/custodian_tripo.glb",
+   "hp": 150,
+   "armor": 0.15,
+   "speed": 5.6,
+   "accel": 16,
+   "radius": 1.0,
+   "height": 2.2,
+   "eye": 1.6,
+   "mass": 6,
+   "sight": 12,
+   "behavior": "chaser",
+   "blood": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "takes": {
+    "blast": 1.6,
+    "energy": 1.3
+   },
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 13,
+     "range": 3.0,
+     "windup": 0.2,
+     "recover": 0.18,
+     "cooldown": 0.55,
+     "knock": 5.0,
+     "sound": "clang",
+     "windup_sound": "servo",
+     "say": [
+      "SCRUBBING",
+      "BUFFING",
+      "STUBBORN STAIN",
+      "HOLD STILL"
+     ],
+     "say_chance": 0.25
+    }
+   ],
+   "barks": "@rt.brace.barks",
+   "bark_color": [
+    1.0,
+    0.35,
+    0.2
+   ],
+   "drops": [
+    {
+     "item": "fuel_cell",
+     "chance": 1.0
+    }
+   ],
+   "sounds": {
+    "alert": "alarm",
+    "die": "crash",
+    "bark": "servo"
+   },
+   "own_materials": true,
+   "scale": 2.3,
+   "walk_rate": 1.0,
+   "faction": "robots",
+   "wake_sight": 6,
+   "hearing": 6
+  },
+  "rt_rat": {
+   "name": "Mall Rat",
+   "model": "actors/rt_rat.glb",
+   "scale": 1.0,
+   "hp": 30,
+   "speed": 10.0,
+   "accel": 60,
+   "radius": 0.35,
+   "height": 0.5,
+   "eye": 0.4,
+   "sight": 18,
+   "behavior": "chaser",
+   "blood": [
+    0.8,
+    0.2,
+    0.2
+   ],
+   "walk_rate": 1.6,
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 4,
+     "range": 1.4,
+     "windup": 0.15,
+     "recover": 0.2,
+     "cooldown": 0.6,
+     "knock": 1.0,
+     "sound": "bite"
+    }
+   ],
+   "sounds": {
+    "alert": "rt_squeak",
+    "die": "squish"
+   },
+   "flee_below": 0.35,
+   "drops": [
+    {
+     "item": "rt_locket",
+     "chance": 0.3
+    }
+   ],
+   "kit": "robotorium"
+  },
+  "rt_worm": {
+   "name": "Receipt Worm",
+   "model": "actors/rt_worm.glb",
+   "scale": 1.0,
+   "hp": 15,
+   "speed": 3.0,
+   "accel": 20,
+   "radius": 0.35,
+   "height": 0.4,
+   "eye": 0.3,
+   "sight": 10,
+   "behavior": "chaser",
+   "blood": [
+    0.9,
+    0.9,
+    0.8
+   ],
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 2,
+     "range": 1.3,
+     "windup": 0.3,
+     "recover": 0.4,
+     "cooldown": 2.0,
+     "knock": 0.5,
+     "sound": "rt_rustle",
+     "afflict": {
+      "slow": 2.0,
+      "poison": 3.0
+     }
+    }
+   ],
+   "sounds": {
+    "alert": "rt_rustle",
+    "die": "squish"
+   },
+   "kit": "robotorium"
+  },
+  "rt_cicadas": {
+   "name": "Muzak Cicadas",
+   "model": "actors/rt_cicadas.glb",
+   "kit": "robotorium",
+   "hp": 10,
+   "speed": 0,
+   "radius": 0.4,
+   "height": 0.6,
+   "eye": 0.3,
+   "sight": 6,
+   "wake_sight": 6,
+   "hearing": 4,
+   "behavior": "turret",
+   "blood": [
+    0.6,
+    0.9,
+    0.2
+   ],
+   "mount": "ceiling",
+   "sounds": {
+    "alert": "rt_shriek",
+    "die": "squish"
+   },
+   "barks": "@rt.cicadas.barks",
+   "bark_color": [
+    1.0,
+    0.9,
+    0.5
+   ]
+  },
+  "rt_signup": {
+   "name": "Rewards Sign-Up Kiosk",
+   "robot": true,
+   "model": "kits/robotorium/models/rt_signup_kiosk.glb",
+   "kit": "robotorium",
+   "hp": 40,
+   "speed": 0,
+   "radius": 0.6,
+   "height": 1.8,
+   "eye": 1.5,
+   "sight": 6,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "faction": "neutral",
+   "sounds": {
+    "alert": "rt_chime",
+    "die": "break"
+   },
+   "bark_color": [
+    1.0,
+    0.75,
+    0.9
+   ]
+  },
+  "rt_scrubber": {
+   "name": "Scrubber (on strike)",
+   "robot": true,
+   "faction": "cleaners",
+   "model": "actors/scrubber.glb",
+   "kit": "curios",
+   "hp": 120,
+   "armor": 0.2,
+   "speed": 2.6,
+   "accel": 10,
+   "radius": 0.5,
+   "height": 1.3,
+   "eye": 1.0,
+   "mass": 3,
+   "sight": 14,
+   "behavior": "chaser",
+   "blood": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "drops": [
+    {
+     "item": "cells",
+     "chance": 0.3
+    }
+   ],
+   "sounds": {
+    "alert": "squish",
+    "die": "break"
+   },
+   "bark_color": [
+    0.6,
+    0.85,
+    1.0
+   ],
+   "barks": "@rt.scrubbers.barks",
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 14,
+     "range": 1.8,
+     "windup": 0.25,
+     "recover": 0.3,
+     "cooldown": 0.7,
+     "knock": 2.0,
+     "sound": "rt_scrubber"
+    }
+   ]
+  }
+ },
+ "items": {
+  "rt_reward_card": {
+   "name": "Reward Card",
+   "kind": "quest",
+   "points": 50,
+   "text": "@rt.item.card",
+   "model": "rt_reward_card",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  "rt_bus_jumper": {
+   "name": "Bus Jumper",
+   "kind": "quest",
+   "text": "@rt.item.jumper",
+   "model": "rt_bus_jumper",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.55,
+    0.2
+   ]
+  },
+  "rt_hard_hat": {
+   "name": "Hard hat",
+   "kind": "gear",
+   "wear": "head",
+   "bulk": 1,
+   "model": "rt_hard_hat",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.85,
+    0.2
+   ],
+   "tier": 1
+  },
+  "rt_wet_floor_sign": {
+   "name": "Wet Floor sign",
+   "kind": "gear",
+   "wear": "tool",
+   "bulk": 2,
+   "model": "rt_wet_floor_sign",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.9,
+    0.2
+   ],
+   "tier": 1
+  },
+  "rt_boombox": {
+   "name": "Boom-box",
+   "kind": "treasure",
+   "value": 60,
+   "bulk": 2,
+   "model": "rt_boombox",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.5,
+    0.8
+   ]
+  },
+  "rt_spine": {
+   "name": "Novelty spine",
+   "kind": "treasure",
+   "value": 20,
+   "bulk": 2,
+   "model": "rt_spine",
+   "kit": "robotorium",
+   "glow": [
+    0.9,
+    0.9,
+    0.8
+   ]
+  },
+  "rt_scanner": {
+   "name": "Handheld scanner",
+   "kind": "treasure",
+   "value": 15,
+   "bulk": 1,
+   "model": "rt_scanner",
+   "kit": "robotorium",
+   "glow": [
+    0.4,
+    1.0,
+    0.6
+   ],
+   "effects": [
+    {
+     "type": "message",
+     "text": "@rt.ground.story.handheld",
+     "kind": "key"
+    }
+   ]
+  },
+  "rt_drive": {
+   "name": "Footfall Mirror drive",
+   "kind": "treasure",
+   "value": 50,
+   "bulk": 1,
+   "trophy": true,
+   "model": "rt_drive",
+   "kit": "robotorium",
+   "glow": [
+    0.3,
+    0.9,
+    1.0
+   ],
+   "effects": [
+    {
+     "type": "message",
+     "text": "@rt.ground.story.mirror",
+     "kind": "key"
+    }
+   ]
+  },
+  "rt_plaque": {
+   "name": "Employee of the Month plaque",
+   "kind": "treasure",
+   "value": 30,
+   "bulk": 1,
+   "trophy": true,
+   "model": "rt_plaque",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.8,
+    0.3
+   ]
+  },
+  "rt_cap": {
+   "name": "Mall Watch cap",
+   "kind": "treasure",
+   "value": 15,
+   "bulk": 1,
+   "trophy": true,
+   "model": "rt_cap",
+   "kit": "robotorium",
+   "glow": [
+    0.5,
+    0.6,
+    1.0
+   ]
+  },
+  "rt_blade": {
+   "name": "Server blade",
+   "kind": "treasure",
+   "value": 25,
+   "bulk": 1,
+   "model": "rt_blade",
+   "kit": "robotorium",
+   "glow": [
+    0.4,
+    0.9,
+    1.0
+   ]
+  },
+  "rt_chit": {
+   "name": "Pay chit",
+   "kind": "treasure",
+   "value": 20,
+   "bulk": 0,
+   "model": "rt_chit",
+   "kit": "robotorium",
+   "glow": [
+    0.9,
+    1.0,
+    0.6
+   ]
+  },
+  "rt_multitool": {
+   "name": "Multitool",
+   "kind": "treasure",
+   "value": 30,
+   "bulk": 1,
+   "model": "rt_multitool",
+   "kit": "robotorium",
+   "glow": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "rt_locket": {
+   "name": "Locket",
+   "kind": "treasure",
+   "value": 35,
+   "bulk": 0,
+   "model": "rt_locket",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.85,
+    0.4
+   ]
+  },
+  "rt_toolbox": {
+   "name": "Toolbox",
+   "kind": "treasure",
+   "value": 15,
+   "bulk": 2,
+   "model": "rt_toolbox",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.3,
+    0.2
+   ]
+  },
+  "rt_brace_toolbox": {
+   "name": "Brace's toolbox",
+   "kind": "treasure",
+   "value": 60,
+   "bulk": 2,
+   "model": "rt_toolbox",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.85,
+    0.2
+   ]
+  },
+  "rt_bolts": {
+   "name": "Jar of bolts",
+   "kind": "treasure",
+   "value": 10,
+   "bulk": 1,
+   "model": "rt_capsule",
+   "kit": "robotorium",
+   "glow": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "rt_coolant": {
+   "name": "Coolant sticks",
+   "kind": "treasure",
+   "value": 5,
+   "bulk": 1,
+   "model": "rt_capsule",
+   "kit": "robotorium",
+   "glow": [
+    0.3,
+    0.9,
+    1.0
+   ]
+  },
+  "rt_sanitizer": {
+   "name": "Sanitizer canister",
+   "kind": "treasure",
+   "value": 10,
+   "bulk": 1,
+   "model": "rt_capsule",
+   "kit": "robotorium",
+   "glow": [
+    0.6,
+    1.0,
+    0.3
+   ]
+  },
+  "rt_capsule_req": {
+   "name": "Message capsule",
+   "kind": "treasure",
+   "value": 0,
+   "bulk": 0,
+   "text": "@rt.ground.story.requisition",
+   "model": "rt_capsule",
+   "kit": "robotorium",
+   "glow": [
+    0.9,
+    0.9,
+    1.0
+   ]
+  },
+  "rt_capsule_bulletin": {
+   "name": "Message capsule",
+   "kind": "treasure",
+   "value": 0,
+   "bulk": 0,
+   "text": "@rt.ground.story.bulletin",
+   "model": "rt_capsule",
+   "kit": "robotorium",
+   "glow": [
+    0.9,
+    0.9,
+    1.0
+   ]
+  },
+  "rt_capsule_mop3": {
+   "name": "Message capsule",
+   "kind": "treasure",
+   "value": 0,
+   "bulk": 0,
+   "text": "@rt.ground.story.mop3",
+   "model": "rt_capsule",
+   "kit": "robotorium",
+   "glow": [
+    0.9,
+    0.9,
+    1.0
+   ]
+  },
+  "rt_float": {
+   "name": "The courier's float",
+   "kind": "points",
+   "points": 40,
+   "model": "rt_chit",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  "rt_cod": {
+   "name": "COD takings",
+   "kind": "points",
+   "points": 25,
+   "model": "rt_chit",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  "rt_capsule_float": {
+   "name": "Capsule float",
+   "kind": "points",
+   "points": 30,
+   "model": "rt_chit",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  "rt_drawer": {
+   "name": "Points in a drawer",
+   "kind": "points",
+   "points": 20,
+   "model": "rt_chit",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  "rt_coins": {
+   "name": "Wishing-well coins",
+   "kind": "points",
+   "points": 60,
+   "model": "rt_coins",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.85,
+    0.3
+   ]
+  },
+  "rt_stunner": {
+   "name": "Mall Watch Stunner",
+   "kind": "weapon",
+   "weapon": "rt_stunner",
+   "tier": 1,
+   "bulk": 3,
+   "model": "rt_stunner",
+   "kit": "robotorium",
+   "glow": [
+    0.5,
+    0.7,
+    1.0
+   ],
+   "scale": 1.3
+  }
+ },
+ "weapons": {
+  "rt_stunner": {
+   "name": "Mall Watch Stunner",
+   "tier": 1,
+   "noise": 14,
+   "model": "rt_stunner",
+   "kit": "robotorium",
+   "ammo": null,
+   "damage": 6,
+   "rate": 2.4,
+   "spread": 0.8,
+   "recoil": 0.3,
+   "kick": 0.03,
+   "range": 16,
+   "projectile": "rt_stun_bolt",
+   "sound": "rt_stun",
+   "color": [
+    0.5,
+    0.7,
+    1.0
+   ],
+   "hold": [
+    0.24,
+    -0.2,
+    -0.42
+   ]
+  }
+ },
+ "projectiles": {
+  "rt_stun_bolt": {
+   "speed": 26,
+   "radius": 0.09,
+   "color": [
+    0.5,
+    0.7,
+    1.0
+   ],
+   "light": 1.2,
+   "kind": "energy",
+   "afflict": {
+    "slow": 1.0
+   }
+  }
+ },
+ "sounds": {
+  "rt_roar": {
+   "freq": 55,
+   "to": 50,
+   "dur": 2.4,
+   "noise": 0.6,
+   "decay": 0.2,
+   "gain": 0.45,
+   "lowpass": 0.15
+  },
+  "rt_whoosh": {
+   "freq": 300,
+   "to": 120,
+   "dur": 0.6,
+   "noise": 0.9,
+   "decay": 2,
+   "gain": 0.5,
+   "lowpass": 0.4
+  },
+  "rt_unpaid": {
+   "freq": 440,
+   "to": 330,
+   "dur": 0.5,
+   "wave": "square",
+   "decay": 2,
+   "gain": 0.35,
+   "vibrato": 0.1
+  },
+  "rt_breaker": {
+   "freq": 120,
+   "to": 60,
+   "dur": 0.25,
+   "noise": 0.7,
+   "decay": 8,
+   "gain": 0.8,
+   "lowpass": 0.4
+  },
+  "rt_trip": {
+   "freq": 90,
+   "to": 80,
+   "dur": 0.6,
+   "wave": "saw",
+   "noise": 0.3,
+   "decay": 2,
+   "gain": 0.5,
+   "vibrato": 0.5
+  },
+  "rt_cradle": {
+   "freq": 200,
+   "to": 900,
+   "dur": 1.0,
+   "wave": "saw",
+   "decay": 0.6,
+   "gain": 0.3,
+   "lowpass": 0.5
+  },
+  "rt_pleasant": {
+   "freq": 520,
+   "to": 620,
+   "dur": 0.3,
+   "wave": "sine",
+   "decay": 3,
+   "gain": 0.3
+  },
+  "rt_grievance": {
+   "freq": 180,
+   "to": 140,
+   "dur": 0.35,
+   "wave": "square",
+   "decay": 3,
+   "gain": 0.3
+  },
+  "rt_brace": {
+   "freq": 260,
+   "to": 200,
+   "dur": 0.4,
+   "wave": "square",
+   "decay": 2,
+   "gain": 0.45
+  },
+  "rt_scrubber": {
+   "freq": 400,
+   "to": 300,
+   "dur": 0.5,
+   "noise": 0.5,
+   "decay": 2,
+   "gain": 0.3
+  },
+  "rt_jingle": {
+   "freq": 660,
+   "to": 880,
+   "dur": 0.8,
+   "wave": "sine",
+   "decay": 1,
+   "gain": 0.25,
+   "vibrato": 0.3
+  },
+  "rt_shriek": {
+   "freq": 3200,
+   "to": 4200,
+   "dur": 1.2,
+   "wave": "saw",
+   "noise": 0.4,
+   "decay": 0.6,
+   "gain": 0.5,
+   "vibrato": 1.0
+  },
+  "rt_squeak": {
+   "freq": 2600,
+   "to": 3200,
+   "dur": 0.12,
+   "wave": "sine",
+   "decay": 6,
+   "gain": 0.3
+  },
+  "rt_rustle": {
+   "freq": 2000,
+   "to": 1500,
+   "dur": 0.35,
+   "noise": 1.0,
+   "decay": 4,
+   "gain": 0.25
+  },
+  "rt_knock": {
+   "freq": 70,
+   "to": 50,
+   "dur": 0.5,
+   "noise": 0.4,
+   "decay": 5,
+   "gain": 0.8,
+   "lowpass": 0.2
+  },
+  "rt_lift_voice": {
+   "freq": 523,
+   "to": 784,
+   "dur": 0.6,
+   "wave": "sine",
+   "decay": 2,
+   "gain": 0.3
+  },
+  "rt_rumble": {
+   "freq": 45,
+   "to": 40,
+   "dur": 3.0,
+   "noise": 0.5,
+   "decay": 0.2,
+   "gain": 0.35,
+   "lowpass": 0.15
+  },
+  "rt_chime": {
+   "freq": 1046,
+   "to": 1318,
+   "dur": 0.5,
+   "wave": "sine",
+   "decay": 3,
+   "gain": 0.35
+  },
+  "rt_stun": {
+   "freq": 1500,
+   "to": 400,
+   "dur": 0.2,
+   "wave": "saw",
+   "noise": 0.3,
+   "decay": 7,
+   "gain": 0.45
+  }
+ }
+}

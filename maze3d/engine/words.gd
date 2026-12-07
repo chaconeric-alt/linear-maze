@@ -3,7 +3,8 @@ extends RefCounted
 ## all the blurbs and text as easily editable"). Every .json file in the game's "words/" folder is a dictionary of
 ## entries by key ("rt.ground.sign.bunker_door": "THE ROBOTORIUM ...", or a list of lines). Anywhere a level, a def or
 ## a panel has text:
-##   "@<key>"        the whole string is that entry (a list stays a list where a list is wanted: a message's "pick")
+##   "@<key>"        the whole string is that entry (a key with a dot in it, or one there is: other "@words", a
+##                   generator's templates, are left alone) (a list stays a list where a list is wanted: a message's "pick")
 ##   "{w:<key>}"     the entry is put in place, inside other words
 ## Resolved as the text is shown (Game.say, panels, signs, what things say), so a change to a words file shows on the
 ## next run with no level script run again. A key that is not there is warned of once and shows as the key itself.
@@ -33,6 +34,12 @@ static func load_game(root: String) -> void:
 		if d is Dictionary:
 			for k in d:
 				_table[str(k)] = d[k]
+
+
+## Is "@<key>" one of ours: an entry, or (missing, and so warned of) a dotted key ("rt.ground.x")? Other "@words"
+## (a generator's templates, "@monster1") are left as they are.
+static func _ours(key: String) -> bool:
+	return _table.has(key) or (key.contains(".") and not key.begins_with(".") and not key.ends_with("."))
 
 
 ## Is there an entry of that key?
@@ -79,14 +86,14 @@ static func text(v: Variant) -> String:
 
 
 static func _one(s: String) -> Variant:
-	if s.begins_with("@") and s.length() > 1 and not s.contains(" "):
+	if s.begins_with("@") and s.length() > 1 and not s.contains(" ") and Words._ours(s.substr(1)):
 		return Words.fill(Words.entry(s.substr(1)))
 	var at := s.find("{w:")
 	while at >= 0:
 		var end := s.find("}", at)
 		if end < 0:
 			break
-		var e: Variant = Words.entry(s.substr(at + 3, end - at - 3))
+		var e: Variant = Words.entry(s.substr(at + 3, end - at - 3))       # ({w:...} is only ever ours)
 		var put := "\n".join(e) if e is Array else str(e)
 		s = s.substr(0, at) + put + s.substr(end + 1)
 		at = s.find("{w:", at + put.length())

@@ -1,0 +1,50 @@
+"""staffonly_late.py - the kits Staff Only took in last: the Exalted Cup's cafe, the Clinic, the War Bunker (Dec 2026)
+and the Robotorium (6 Dec). Each has a wing after everything before it, so adding one moved nothing already on the
+floor: its rooms and furniture (staffonly.kit_wing), its monsters wandering its rooms, and, for a kit that brings its
+monsters and things in a defs file of its own (the Robotorium's defs/robotorium.json), those things on the floor of its
+rooms, three to a cell along the row under their north walls.
+
+Given staffonly.py's helpers and lists (a namespace of its globals), as the other staffonly_ modules are.
+"""
+
+KITS = ('cafe', 'clinic', 'warbunker', 'robotorium')
+OWN_DEFS = {'robotorium': ('defs', 'robotorium.json')}       # kit -> its own defs file, under the game's folder
+
+
+def own_defs(load, game_dir, kits):
+    """The monsters and things the late kits bring in defs files of their own: (actors, items, kit of each id)."""
+    actors, items, kit_of = {}, {}, {}
+    for kid, path in OWN_DEFS.items():
+        if kid not in kits:
+            continue
+        d = load(game_dir, *path)
+        for aid, a in d.get('actors', {}).items():
+            actors[aid] = a
+            kit_of[aid] = kid
+        for iid, it in d.get('items', {}).items():
+            items[iid] = it
+            kit_of[iid] = kid
+    return actors, items, kit_of
+
+
+def lay(S):
+    """Each late kit's wing, its monsters, and its own things."""
+    for k in S.LATE_KITS:
+        S.kit_wing(*S.later[k], k)
+        rooms_of = [st for st in S.KITS[k]['styles'] if st != S.HALLS[k]] or [S.HALLS[k]]
+        for i, aid in enumerate(a for a in S.LATE_ACTORS if S.KIT_OF.get(a, S.actors[a].get('kit')) == k):
+            S.put(aid, S.wander_spots[rooms_of[i % len(rooms_of)]].pop(-1))
+        _things(S, rooms_of, sorted(n for n in S.LATE_ITEMS if S.KIT_OF.get(n) == k))
+
+
+def _things(S, rooms_of, ids):
+    """`ids` on the floor of the wing's rooms: the row under the north wall, inside the side walls, three to a cell."""
+    cells = []
+    for st in rooms_of:
+        x, y, w, h = S.home_of[st]
+        cells += [(cx, y + 1) for cx in range(x + 1, x + w - 1)]
+    if len(ids) > 3 * len(cells):
+        raise SystemExit("staffonly_late.py: more things than the wing's rooms have floor for")
+    for j, n in enumerate(ids):
+        cx, cy = cells[j // 3]
+        S.item(n, cx, cy, offset=[(j % 3 - 1) * 1.2, 0, 0])

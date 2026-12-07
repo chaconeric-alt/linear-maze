@@ -1,0 +1,483 @@
+{
+ "name": "The Robotorium",
+ "about": "A shopping mall for robots, balanced on its point (the Robotorium design, Eric, Dec 2026). Its Ground Floor is the bunker round the point: the Bunker kit's concrete for the shell, the ring and the service wings, the high-tech kit's machines for the core, the Megaplex's cream and teal for the lifts' lobbies, the Works' pipework in the Cooling Plant. Its own pieces (rt_: the Balance Engine, the inclined lift car, the breaker board, the Stockroom Returns hopper, the Rewards sign-up kiosk, its items) are built by tools/blender/kits_robotorium.py, its living things by tools/blender/actors_robotorium.py.",
+ "uses": [
+  "bunker",
+  "hightech",
+  "megaplex",
+  "works",
+  "robots",
+  "loot",
+  "fittings",
+  "curios",
+  "agency",
+  "anomalous",
+  "warbunker",
+  "arms",
+  "executive"
+ ],
+ "cell": 4.0,
+ "height": 4.0,
+ "grime": 1.0,
+ "styles": {
+  "rt_dock": {
+   "floor": [
+    [
+     "floor_bk_slab",
+     4
+    ],
+    [
+     "floor_bk_duck",
+     2
+    ]
+   ],
+   "wall": [
+    [
+     "wall_bk_concrete",
+     4
+    ],
+    [
+     "wall_bk_concrete2",
+     3
+    ],
+    [
+     "wall_bk_conduit",
+     3
+    ],
+    [
+     "wall_bk_cracked",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_bk_slab",
+     3
+    ],
+    [
+     "ceil_bk_vents",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_bk_bulb",
+    "every": 3,
+    "flicker": 0.35,
+    "energy": 0.7,
+    "shadows": false,
+    "tint": [
+     1.0,
+     0.62,
+     0.25
+    ]
+   }
+  },
+  "rt_service": {
+   "floor": [
+    [
+     "floor_bk_slab",
+     4
+    ],
+    [
+     "floor_bk_duck",
+     2
+    ]
+   ],
+   "wall": [
+    [
+     "wall_bk_concrete",
+     4
+    ],
+    [
+     "wall_bk_concrete2",
+     3
+    ],
+    [
+     "wall_bk_conduit",
+     3
+    ],
+    [
+     "wall_bk_cracked",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_bk_slab",
+     3
+    ],
+    [
+     "ceil_bk_vents",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_bk_bulb",
+    "every": 3,
+    "flicker": 0.2,
+    "shadows": false
+   }
+  },
+  "rt_ring": {
+   "floor": [
+    [
+     "floor_bk_slab",
+     4
+    ],
+    [
+     "floor_bk_duck",
+     2
+    ]
+   ],
+   "wall": [
+    [
+     "wall_bk_concrete",
+     4
+    ],
+    [
+     "wall_bk_concrete2",
+     3
+    ],
+    [
+     "wall_bk_conduit",
+     3
+    ],
+    [
+     "wall_bk_cracked",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_bk_slab",
+     3
+    ],
+    [
+     "ceil_bk_vents",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_bk_bulb",
+    "every": 3,
+    "flicker": 0.25,
+    "shadows": false
+   }
+  },
+  "rt_core": {
+   "floor": [
+    [
+     "floor_glow",
+     1
+    ],
+    [
+     "floor_plate_b",
+     4
+    ],
+    [
+     "floor_plate_a",
+     3
+    ]
+   ],
+   "wall": [
+    [
+     "wall_hex",
+     3
+    ],
+    [
+     "wall_screen",
+     2
+    ],
+    [
+     "wall_screen_dead",
+     1
+    ],
+    [
+     "wall_plain_c",
+     3
+    ],
+    [
+     "wall_ribbed",
+     2
+    ],
+    [
+     "wall_light",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_plain",
+     4
+    ],
+    [
+     "ceil_ducts",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_light",
+    "every": 3,
+    "flicker": 0.1,
+    "dead": 0.15,
+    "dead_tile": "ceil_plain",
+    "shadows": false
+   }
+  },
+  "rt_machine": {
+   "floor": [
+    [
+     "floor_grate",
+     4
+    ],
+    [
+     "floor_hazard",
+     2
+    ],
+    [
+     "floor_plate_a",
+     2
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pipes",
+     4
+    ],
+    [
+     "wall_vent",
+     2
+    ],
+    [
+     "wall_plain_a",
+     2
+    ],
+    [
+     "wall_breach",
+     1
+    ],
+    [
+     "wall_light",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_plain_a",
+     2
+    ],
+    [
+     "wall_pipes",
+     2
+    ],
+    [
+     "wall_vent",
+     1
+    ],
+    [
+     "wall_ribbed",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_truss",
+     3
+    ],
+    [
+     "ceil_ducts",
+     3
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_truss",
+    "every": 2,
+    "flicker": 0.2,
+    "energy": 1.2
+   },
+   "wall_plain": "wall_plain_a"
+  },
+  "rt_cooling": {
+   "floor": [
+    [
+     "floor_wk_plate",
+     4
+    ],
+    [
+     "floor_wk_belt",
+     1
+    ],
+    [
+     "floor_wk_drain",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wk_plate",
+     4
+    ],
+    [
+     "wall_wk_pipes",
+     3
+    ],
+    [
+     "wall_wk_brick",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_wk_beams",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_wk_lamp",
+    "every": 3,
+    "flicker": 0.3
+   }
+  },
+  "rt_lobby": {
+   "floor": [
+    [
+     "floor_mp_tile",
+     6
+    ],
+    [
+     "floor_mp_arrow",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_mp_store",
+     3
+    ],
+    [
+     "wall_mp_store2",
+     3
+    ],
+    [
+     "wall_mp_shutter",
+     2
+    ],
+    [
+     "wall_mp_tile",
+     2
+    ],
+    [
+     "wall_mp_ad",
+     2
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_mp_tile",
+     2
+    ],
+    [
+     "wall_mp_tile2",
+     2
+    ],
+    [
+     "wall_mp_ad",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_mp_grid",
+     3
+    ],
+    [
+     "ceil_mp_sign",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_mp_sky",
+    "every": 2,
+    "flicker": 0.05,
+    "shadows": false
+   },
+   "wall_plain": "wall_mp_tile"
+  },
+  "rt_ops": {
+   "floor": [
+    [
+     "floor_bk_duck",
+     3
+    ],
+    [
+     "floor_bk_slab",
+     3
+    ],
+    [
+     "floor_bk_hatch",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_bk_map",
+     2
+    ],
+    [
+     "wall_bk_conduit",
+     3
+    ],
+    [
+     "wall_bk_concrete",
+     3
+    ],
+    [
+     "wall_bk_shelves",
+     1
+    ],
+    [
+     "wall_bk_lamp",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_bk_vents",
+     2
+    ],
+    [
+     "ceil_bk_slab",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_bk_bulb",
+    "every": 2,
+    "flicker": 0.05
+   },
+   "wall_upper": [
+    [
+     "wall_bk_map",
+     2
+    ],
+    [
+     "wall_bk_conduit",
+     3
+    ],
+    [
+     "wall_bk_concrete",
+     3
+    ],
+    [
+     "wall_bk_shelves",
+     0.1
+    ],
+    [
+     "wall_bk_lamp",
+     1
+    ]
+   ],
+   "wall_plain": "wall_bk_concrete"
+  }
+ }
+}

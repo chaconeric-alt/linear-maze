@@ -43,10 +43,12 @@ func _new_character() -> void:
 ## An item that carries points gives them as it is taken.
 func _item_points() -> void:
 	var id := ""
-	for k in LM.defs.get("items", {}):
-		if int(LM.defs["items"][k].get("points", 0)) > 0 and LM.defs["items"][k].get("kind", "treasure") in ["treasure", "quest"]:
+	for k in LM.defs.get("items", {}):              # an item that is only points first, else any that carries them
+		var kd := str(LM.defs["items"][k].get("kind", "treasure"))
+		if int(LM.defs["items"][k].get("points", 0)) > 0 and (kd == "points" or (id == "" and kd in ["treasure", "quest"])):
 			id = str(k)
-			break
+			if kd == "points":
+				break
 	if id == "":
 		print("INFO  no item carries points in this game")
 		return
@@ -57,6 +59,7 @@ func _item_points() -> void:
 	var p := int(LM.defs["items"][id]["points"])
 	say(Points.held() == before + p and _said.any(func(s: Array) -> bool: return str(s[0]).contains(Points.title())),
 		"%s gives its %d points as it is taken (%d now)" % [id, p, Points.held()])
+	Points.add(before - Points.held(), true)
 
 
 ## A panel option priced in points shows its price, is refused without enough, and takes them with.
@@ -124,6 +127,9 @@ func _broadcasts() -> void:
 	var c := State.character()
 	var sent_was: Dictionary = c.get("sent", {}).duplicate()
 	var flag := str(b.get("when", ""))
+	var had_flag := flag != "" and Game.has_flag(flag)
+	if had_flag:                                     # (set already in this run: as if it were not, for the test)
+		State.flags_for(flag).erase(flag)
 	var loud: Variant = b.get("noise", 0.0)
 	b["noise"] = 0.0                                 # no noise here: it would wake the level for the finish part
 	var does: Variant = b.get("do")
@@ -141,7 +147,7 @@ func _broadcasts() -> void:
 	say(quiet and _said.size() == 2 and _said[0][1] == "broadcast" and (first == "" or str(_said[0][0]).ends_with(first))
 		and Broadcasts.sent(id) == int(sent_was.get(id, 0)) + 2,
 		"a broadcast comes while its flag is set, its lines in order and counted, and not before (%d sent)" % _said.size())
-	if flag != "":
+	if flag != "" and not had_flag:
 		State.flags_for(flag).erase(flag)
 	c["sent"] = sent_was
 	b["noise"] = loud

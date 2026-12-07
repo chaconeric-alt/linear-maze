@@ -42,7 +42,8 @@
   "cafe",
   "clinic",
   "warbunker",
-  "carbon"
+  "carbon",
+  "robotorium"
  ],
  "defs": [
   "defs/arsenal.json",
@@ -57,7 +58,8 @@
   "defs/settings.json",
   "defs/features.json",
   "defs/overlays.json",
-  "defs/curios.json"
+  "defs/curios.json",
+  "defs/robotorium.json"
  ],
  "levels": [
   "levels/home.json",
@@ -86,7 +88,9 @@
   "levels/asylum_1.json",
   "levels/asylum_2.json",
   "levels/asylum_3.json",
-  "levels/faces.json"
+  "levels/faces.json",
+  "levels/robotorium_ground.json",
+  "levels/robotorium_lz1.json"
  ],
  "looks": {
   "exalted_cup": {
@@ -426,6 +430,7 @@
  "menu": [
   "home",
   "carbon_house",
+  "robotorium",
   "anomalous",
   "deepworks",
   "menagerie",
@@ -460,6 +465,21 @@
   "cleaners": {"name": "Cleaners", "hostile": []}
  },
  "points": {"name": "Reward Points", "short": "RP"},
+ "transitions": {
+  "default": {"min": 2, "first": 2},
+  "lift_ride": {"car": "rt_lift_car", "kit": "robotorium", "eye": [0, 1.6, 0.5], "look": [0, 1.45, -2.0],
+   "window": {"strip": "pictures/rt_edge_strip.png", "speed": [0.0, -0.05], "at": [0, 1.45, -1.3], "size": [2.6, 1.6],
+    "glimpse": {"from": 0.45, "to": 0.62, "picture": "pictures/rt_stockroom_glimpse.png"}},
+   "voice": "rt_lift_voice", "title": "@rt.lift.title",
+   "lines": [[0.4, "@rt.lift.l1"], [2.5, "@rt.lift.l2"], [5.0, "@rt.lift.l3"], [7.5, "@rt.lift.l4"], [10.5, "@rt.lift.l5"]],
+   "min": 6, "first": 12},
+  "lift_down": {"car": "rt_lift_car", "kit": "robotorium", "eye": [0, 1.6, 0.5], "look": [0, 1.45, -2.0],
+   "window": {"strip": "pictures/rt_edge_strip.png", "speed": [0.0, 0.05], "at": [0, 1.45, -1.3], "size": [2.6, 1.6]},
+   "voice": "rt_lift_voice", "title": "@rt.lift.down", "lines": [[0.4, "@rt.lift.d1"]], "min": 4, "first": 4},
+  "bunker_ride": {"window": {"strip": "pictures/waste_strip.png", "speed": [0.02, 0.0], "at": [0, 1.5, -1.3], "size": [2.6, 1.6]},
+   "eye": [0, 1.6, 0.4], "look": [0, 1.5, -2.0], "title": "@rt.bunker.ride.title",
+   "lines": [[0.3, "@rt.bunker.ride.l1"], [2.0, "@rt.bunker.ride.l2"]], "min": 3, "first": 5}
+ },
  "broadcasts": {
   "rt_rewards": {"when": "char:rt_subscribed", "unless": "char:rt_unsubscribed", "every": [240, 480], "noise": 15,
    "sound": "rt_chime", "kicker": "@rt.rewards.kicker", "lines": "@rt.rewards.spam"}

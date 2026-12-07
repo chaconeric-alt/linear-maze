@@ -27,6 +27,10 @@ game = load(GAME, 'game.json')
 actors = load(GAME, 'defs', 'actors.json')
 actors = actors.get('actors', actors)
 items = load(GAME, 'defs', 'items.json')['items']
+import staffonly_late
+LATE_DEFS = staffonly_late.own_defs(load, GAME, game['kits'])      # a late kit's own monsters and things (the Robotorium's)
+actors.update(LATE_DEFS[0])
+LATE_ITEMS, KIT_OF = LATE_DEFS[1], LATE_DEFS[2]
 
 # ------------------------------------------------------------------ what there is
 KITS = {}                       # kit -> {'styles': [..], 'props': {id: meta}, 'doors': [..]}
@@ -121,9 +125,9 @@ def kit_furniture(kid):
 kit_wings = [k for k in KITS if k in HALLS]
 SPECIAL = ['SHAPES', 'EXIT', 'BREAK', 'RANGE', 'STORES', 'NEST', 'DEPOT', 'FITTINGS', 'GRAND', 'ANGLES', 'AFTERMATH', 'CURIOS']
 LATER = SPECIAL[-5:]            # laid out last, after the monsters, so adding one moved nothing already on the floor
-LATE_KITS = [k for k in ('cafe', 'clinic', 'warbunker') if k in KITS]     # kits added since: their wings last, as LATER (a monster's
+LATE_KITS = [k for k in staffonly_late.KITS if k in KITS]      # kits added since: their wings last, as LATER (a monster's
 unknown = [k for k in KITS if KITS[k]['styles'] and k not in HALLS and k not in LATE_KITS]     # random numbers follow its place)
-LATE_ACTORS = sorted(a for a in actors if actors[a].get('kit') in LATE_KITS)      # and their monsters, in their wings
+LATE_ACTORS = sorted(a for a in actors if KIT_OF.get(a, actors[a].get('kit')) in LATE_KITS)      # and their monsters, in their wings
 for k in unknown + LATE_KITS:   # a new kit: its first style is its hall
     HALLS[k] = KITS[k]['styles'][0]
     if k in unknown:
@@ -577,11 +581,7 @@ if 'grand' in KITS:
 WEAR = staffonly_aftermath.lay(types.SimpleNamespace(**globals()), *later['AFTERMATH']) if 'aftermath' in KITS else []
 if 'curios' in KITS:
     staffonly_curios.lay(types.SimpleNamespace(**globals()), *later['CURIOS'])
-for k in LATE_KITS:                                 # the Exalted Cup, the Clinic, the War Bunker (Dec 2026): after all before them
-    kit_wing(*later[k], k)
-    rooms_of = [st for st in KITS[k]['styles'] if st != HALLS[k]] or [HALLS[k]]
-    for i, aid in enumerate(a for a in LATE_ACTORS if actors[a].get('kit') == k):
-        put(aid, wander_spots[rooms_of[i % len(rooms_of)]].pop(-1))
+staffonly_late.lay(types.SimpleNamespace(**globals()))     # the Exalted Cup, the Clinic, the War Bunker, the Robotorium: last
 
 ONLY = os.environ.get('SO_ACTORS')                  # for looking at part of it: SO_ACTORS=monoid,sphinx keeps just those monsters
 if ONLY is not None:
@@ -595,7 +595,7 @@ for kid, k in KITS.items():
     missing += ["door %s" % d for d in k['doors'] if d not in doors_used]
     missing += ["prop %s" % n for n in k['props'] if n not in placed and not NOT_FURNITURE(n)]
 missing += ["actor %s" % a for a in actors if a not in actors_used]
-missing += ["item %s" % n for n in items if n not in items_used]
+missing += ["item %s" % n for n in list(items) + list(LATE_ITEMS) if n not in items_used]
 missing += ["station for %s" % a for a in STATIONS if STATIONS[a] not in placed]
 if missing:
     sys.exit("staffonly.py: no place found for: " + ", ".join(missing))
