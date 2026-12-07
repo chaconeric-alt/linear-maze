@@ -6,7 +6,7 @@ extends RefCounted
 class_name HudMessages
 
 const KINDS := {"warn": Color(1.0, 0.45, 0.3), "good": Color(0.5, 1.0, 0.6), "key": Color(1.0, 0.9, 0.4),
-	"room": Color(0.75, 0.9, 1.0)}           # and "loot", the accent
+	"room": Color(0.75, 0.9, 1.0), "broadcast": Color(1.0, 0.6, 0.95)}           # and "loot", the accent
 
 var prompt: Label
 var _toasts: VBoxContainer

@@ -48,7 +48,7 @@ var lights_by_room: Dictionary = {}
 var explored: Dictionary = {}
 var perception: LevelPerception  # what can be seen and shot here: every actor asks it
 var way_home: Dictionary = {}    # Vector3i(x, y, floor) -> true: the cells of the ways home, marked (LevelWayHome)
-var _way_marks: Array = []
+var way_marks: Array = []        # the lights and squares that mark the ways home (LevelWayHome)
 var doors: Dictionary = {}       # Vector2i -> Door
 var doors_up: Dictionary = {}    # Vector3i(x, y, storey) -> Door, for doors that are not on storey 0
 var lifts: Array = []
@@ -63,7 +63,7 @@ var traps: Array = []            # Traps (engine/trap.gd), for hazard()
 var died: Array = []             # [kind, storey] of everything that has died here, in order (the repair bay reads it)
 var home: Home = null            # the bunker's workings, on a level with "home": true (engine/home.gd)
 var bad_doors := 0
-var _effects: LevelEffects
+var place_effects: LevelEffects   # the place's own effects, registered as it is built (LevelStages)
 
 ## Where the player starts. A thing in the level can move it, so it is the data's, read through.
 var start_cell: Vector2i:
@@ -80,7 +80,7 @@ var start_yaw: float:
 ## A named way in ({"start": "<name>"} in the data): {"cell", "level", "yaw"}, or {} if the level has none of that name.
 ## The squares of light on the floors of the ways home (LevelWayHome), one node each, its half size as meta "half".
 func way_home_marks() -> Array:
-	return _way_marks
+	return way_marks
 
 
 func arrival(name: String) -> Dictionary:
@@ -90,67 +90,13 @@ func arrival(name: String) -> Dictionary:
 ## Build the level from its data. `memory`: what it remembers from an earlier visit (State's memory of it, LevelMemory),
 ## laid over it as it is built; empty for a level seen for the first time, or one that keeps no memory (the bunker).
 func build(level_data: Dictionary, memory: Dictionary = {}) -> void:
-	ld = LevelData.new(level_data)
-	data = ld.data
-	kit = ld.kit
-	kit_id = ld.kit_id
-	C = ld.C
-	H = ld.H
-	_effects = LevelEffects.new(self)
-	_effects.register(Game.effects)
-	ld.parse()
-	w = ld.w
-	h = ld.h
-	cells = ld.cells
-	floors = ld.floors
-	f_min = ld.f_min
-	f_max = ld.f_max
-	rooms = ld.rooms
-	tags = ld.tags
-	lights = LevelLights.new(self, ld)
-	lights_by_room = lights.by_room
-	builder = LevelBuilder.new(self, ld, lights)
-	tiles_at = builder.tiles_at
-	builder.make_bodies()
-	perception = LevelPerception.new(self)
-	systems = LevelSystems.new(self)
-	ld.hung = LevelHung.find(ld)
-	var homes := LevelWayHome.find(ld)
-	for on in homes:
-		for k in on:
-			way_home[k] = true
-	_way_marks = LevelWayHome.mark(self, homes)
-	builder.build_shell()
-	var trim := Node3D.new()                       # rooms' coloured bands (a room's "trim": LevelTrim)
-	trim.name = "Trim"
-	add_child(trim)
-	LevelTrim.new(ld).build(trim)
-	builder.build_collision()
-	nav_graph = builder.build_nav()
-	nav = nav_graph.astar
-	spawner = Spawner.new(self, ld)
-	restocked = LevelMemory.prepare(self, memory)
-	wear = LevelWear.new(self, ld)
-	spawner.build_things()
-	wear.apply()                                   # (before the water: it is not worn)
-	builder.build_fluid()
-	builder.build_environment()
-	var ldb := LightingDebug.new()
-	ldb.name = "LightingDebug"
-	ldb.setup(builder.env, lights)
-	add_child(ldb)
-	triggers = Triggers.new(self, ld)
-	explored = triggers.explored
-	LevelMemory.lay(self, memory)
-	shadows = LevelShadows.new()                   # last: it chooses among the lights and things made above
-	add_child(shadows)
-	shadows.setup(self)
-	Game.flag_set.connect(_on_flag)
-	if data.get("home", false):
-		home = Home.new()
-		home.name = "Home"
-		add_child(home)
-		home.setup(self)
+	LevelStages.all(self, level_data, memory)
+
+
+## As build(), but a frame goes by between its stages, and between every LevelStages.CHUNK things, so a travel show
+## (TravelShow) keeps moving while the level is made. The level comes out the same as one built at once.
+func build_staged(level_data: Dictionary, memory: Dictionary = {}) -> void:
+	await LevelStages.staged(self, level_data, memory)
 
 
 # ------------------------------------------------------------------ the map (LevelData)
@@ -353,12 +299,14 @@ func drill_target_for(a: Actor) -> Node3D:
 func _process(dt: float) -> void:
 	lights.tick(dt)
 	var pl: Node3D = Game.player
-	if pl == null or not is_instance_valid(pl):
+	if pl == null or not is_instance_valid(pl) or triggers == null:      # (nor while it is still being built in stages)
 		return
+	Broadcasts.tick(self, dt)                    # what comes over the radio unasked (the game's "broadcasts")
 	triggers.track(pl)
+	triggers.tick(dt)
 
 
-func _on_flag(name: String) -> void:
+func on_flag(name: String) -> void:
 	triggers.fire("flag", name)
 
 

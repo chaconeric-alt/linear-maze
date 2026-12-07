@@ -45,6 +45,14 @@ func frames(n: int) -> void:
 	await runner.frames(n)
 
 
+## Wait while a travel show is up and the next level is being made behind it (Main.travelling; TravelShow).
+func arrived() -> void:
+	var n := 0
+	while main.travelling() and n < 1200:
+		await runner.frames(1)
+		n += 1
+
+
 func look_at(target: Vector3) -> void:
 	runner.look_at(target)
 

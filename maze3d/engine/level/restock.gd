@@ -105,4 +105,6 @@ static func off(e: Dictionary, mem: Dictionary, world_flags: Dictionary) -> bool
 	var f := str(e["restock"].get("off", e.get("rebuild", {}).get("off", "")))
 	if f == "":
 		return false
+	if f.begins_with("char:"):
+		return State.has_flag(f)
 	return world_flags.has(f) if f.begins_with("world:") else mem.get("flags", {}).has(f)

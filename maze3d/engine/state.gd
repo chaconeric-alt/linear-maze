@@ -5,7 +5,7 @@ extends Node
 ##               weapons and armour in the armoury, the gear, salvage, trophies, what was bought and where it was put,
 ##               the robot)
 ##   characters  the roster: each character ({"id", "name", "runs", "deaths", "best", "load", "origin", "mutations",
-##               "skills": its choices, CharacterSheet works out the rest; "made": false until they have been made at
+##               "points" (Points), "flags" (its "char:" flags), "skills": its choices, CharacterSheet works out the rest; "made": false until they have been made at
 ##               the ledger, HomeCreation}) and which one is
 ##               "active"; "load" is what they take when they leave the bunker ({"weapons", "gear"}: what they came
 ##               home with, or chose at the rack; Profile.outfit)
@@ -18,8 +18,8 @@ extends Node
 ##               panel options used, and what changed in it (taken, killed, opened, moved). Kept for as long as the
 ##               world, except a generated level's, which goes when the run that made it ends, and any level's on a
 ##               death there.
-## Flags have a scope: a flag whose name starts "world:" is the world's and is seen everywhere; any other belongs to
-## the level it was set in. Old levels' flags (a trap's "off", a door's "flag", a puzzle's) are level flags, as
+## Flags have a scope: a flag whose name starts "world:" is the world's and is seen everywhere; one that starts "char:"
+## is the character's and goes where they go; any other belongs to the level it was set in. Old levels' flags (a trap's "off", a door's "flag", a puzzle's) are level flags, as
 ## before: nothing is renamed.
 ## Every system reads and writes through here. Profile (the bunker) and Game (the run) are fronts over it, so no number
 ## is kept twice.
@@ -33,7 +33,7 @@ extends Node
 ## SPEC.md 5.10.
 class_name WorldState
 
-const VERSION := 5
+const VERSION := 6
 const DIR := "user://saves/"
 const OLD_HOME := "user://havenot_home.json"
 var data: Dictionary = {}
@@ -143,8 +143,16 @@ func memory() -> Dictionary:
 	return data["levels"][level_key]
 
 
-## Where a flag of that name is kept: the world's flags for "world:...", the level's own for any other.
+## Where a flag of that name is kept: the world's flags for "world:...", the character's for "char:..." (they go with
+## them, from level to level and run to run; a new scavenger has none), the level's own for any other.
 func flags_for(name: String) -> Dictionary:
+	if name.begins_with("char:"):
+		var c := character()
+		if c.is_empty():
+			return {}
+		if not c.has("flags"):
+			c["flags"] = {}
+		return c["flags"]
 	return data["world"]["flags"] if name.begins_with("world:") else memory()["flags"]
 
 
@@ -210,7 +218,7 @@ static func join(w: Dictionary, name := "") -> Dictionary:
 	var chars: Dictionary = w["characters"]
 	var n := int(chars.get("next", 1))
 	var c := {"id": "c%d" % n, "name": name, "runs": 0, "deaths": 0, "best": 0, "load": {"weapons": [], "gear": []},
-		"origin": CharacterSheet.ORIGIN, "mutations": [], "skills": {}, "made": false}
+		"origin": CharacterSheet.ORIGIN, "mutations": [], "skills": {}, "made": false, "points": 0, "flags": {}}
 	chars["next"] = n + 1
 	chars["roster"].append(c)
 	chars["active"] = c["id"]

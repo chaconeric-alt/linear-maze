@@ -84,6 +84,35 @@
   "lockdown": {
    "start": "engaged",
    "rooms": []
+  },
+  "feed_1": {
+   "kind": "valve",
+   "name": "Feed 1",
+   "start": "shut",
+   "rooms": []
+  },
+  "feed_2": {
+   "kind": "valve",
+   "name": "Feed 2",
+   "start": "shut",
+   "rooms": []
+  },
+  "breaker": {
+   "kind": "bus",
+   "name": "The breaker",
+   "start": "off",
+   "rooms": [],
+   "requires": {
+    "on": [
+     {
+      "feed_1": "open"
+     },
+     {
+      "feed_2": "open"
+     }
+    ]
+   },
+   "trip": "{name} trips: it needs a feed open."
   }
  },
  "factions": {
@@ -245,5 +274,26 @@
    "text": "Arm a sector; stand the base down."
   }
  ],
- "triggers": []
+ "triggers": [
+  {
+   "on": {
+    "type": "every",
+    "secs": [
+     2,
+     3
+    ]
+   },
+   "when": "clock_on",
+   "do": [
+    {
+     "type": "message",
+     "pick": [
+      "TICK.",
+      "TOCK.",
+      "TICK-TOCK."
+     ]
+    }
+   ]
+  }
+ ]
 }

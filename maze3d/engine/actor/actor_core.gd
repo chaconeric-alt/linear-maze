@@ -58,6 +58,7 @@ var patrol: ActorPatrol
 var wounds: ActorWounds           # armour by side, splitting, fearing light
 var moves: ActorMoves             # beam, latch, charge, burst
 var brood: ActorBrood             # what it makes and the doors it seals while it fights
+var hail: ActorHail               # it speaks before it fights (its entry's "hail")
 var cloak: ActorCloak
 var mending: ActorMending         # it mends, or gets up again ("regen", "rises")
 var afflictions: Afflictions      # burning, poisoned, stunned: added the first time it is
@@ -102,7 +103,7 @@ func setup(lv: Level, def: Dictionary, entry: Dictionary) -> void:
 	_overlay.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	_overlay.albedo_color = Color(0.9, 0.5, 0.4)
 	home = position
-	_components()
+	ActorParts.add_all(self)
 	vis.rotation.y = deg_to_rad(m.get("model_yaw", 0.0))      # models from elsewhere do not always face our way
 	vis.position.y = m.get("model_y", 0.0)
 	var climb_t := rng.randf_range(1.0, 3.0)         # drawn for every kind, so its stream is the same whatever it can do
@@ -123,6 +124,8 @@ func setup(lv: Level, def: Dictionary, entry: Dictionary) -> void:
 		od.remember_post.call_deferred()
 	elif e.get("alert", false):
 		alert()
+	if ActorConversation.neutral(self):          # a neutral with words of its own: talked to as one off duty is
+		talker = add_part(ActorConversation.new())
 
 
 func _body() -> void:
@@ -140,41 +143,8 @@ func _body() -> void:
 	add_child(cs)
 
 
-## Each component only if the def asks for it (Looks for any of its keys). The order is the order they were made in
-## before the split, so the random choices they make (a face's first line, a tail's sway) come out the same.
-func _components() -> void:
-	senses = _add(ActorSenses.new())
-	aware = _add(ActorAware.new())
-	move = _add(ActorLocomotion.new())
-	if d.has("aim"):
-		aim = _add(ActorAimRig.new())
-	if ActorLooks.wanted(d):
-		looks = _add(ActorLooks.new())
-	if d.has("climb"):
-		climb = _add(ActorClimb.new())
-	if d.has("attacks") or d.has("touch"):
-		attacks = _add(ActorAttacks.new())
-	if d.has("lounge"):
-		lounge = _add(ActorLounge.new())
-	if d.get("fly", false) or d.has("climb"):
-		wary = _add(ActorWary.new())
-	if ActorFoes.wanted(self):
-		foes = _add(ActorFoes.new())
-	if e.has("patrol"):
-		patrol = _add(ActorPatrol.new())
-	if ActorWounds.wanted(d):
-		wounds = _add(ActorWounds.new())
-	if ActorMoves.wanted(d):
-		moves = _add(ActorMoves.new())
-	if d.has("makes") or d.get("seals_doors", false):
-		brood = _add(ActorBrood.new())
-	if d.has("cloak"):
-		cloak = _add(ActorCloak.new())
-	if d.has("regen") or d.has("rises"):
-		mending = _add(ActorMending.new())
-
-
-func _add(c: Node) -> Node:
+## Add a component, named for its class, and set it up (ActorParts, and as the level asks: off duty, foes).
+func add_part(c: Node) -> Node:
 	c.name = c.get_script().get_global_name().trim_prefix("Actor")
 	add_child(c)
 	c.setup(self)
@@ -183,8 +153,8 @@ func _add(c: Node) -> Node:
 
 func _add_off_duty() -> void:
 	if od == null:
-		od = _add(ActorOffDuty.new())
-		talker = _add(ActorConversation.new())
+		od = add_part(ActorOffDuty.new())
+		talker = add_part(ActorConversation.new())
 
 
 func _collect(n: Node) -> void:
@@ -283,6 +253,8 @@ func _physics_process(dt: float) -> void:
 	if attacks:
 		attacks.cool(dt)
 	state = _decide()
+	if hail and hail.holds(dt, pl, flat, dist):
+		return
 	match state:
 		State.DORMANT, State.IDLE:
 			move.idle_tick(dt)
@@ -363,6 +335,8 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 		alert("hurt" if someone else "pain", null if someone else global_position)
 	if someone:
 		aware.hurt()
+		if hail:
+			hail.hurt()                              # it was talking; now it fights
 	if off_duty and e.get("provoke", false) and info.get("from_player", info.get("type", "") != "trap"):
 		anger()                                      # this one was only being polite
 	if off_duty:
@@ -406,5 +380,5 @@ func _die(info: Dictionary) -> void:
 		moves.on_death()
 	if brood:
 		brood.on_death()
-	remains = _add(ActorRemains.new())
+	remains = add_part(ActorRemains.new())
 	remains.die(info)

@@ -45,7 +45,7 @@ func _cell(by: Dictionary, t: Dictionary, c: Dictionary, p: Vector2i, f: int) ->
 	var key := "%s|%s" % [col.to_html(), glow]
 	if not by.has(key):
 		by[key] = [Color(col.r, col.g, col.b), glow, []]
-	var closed: Array = LevelData.DIAG[c["diag"]][0] if c["diag"] != "" else []
+	var closed: Array = LevelData.DIAG[c["diag"]][0] if c["diag"] != "" else (c["slant"]["closed"] if c.has("slant") else [])
 	var top_lv := int(c["height"]) - 1
 	var ceil := ld.ceiling_y(p.x, p.y, f + top_lv) - f * ld.H
 	for d in 4:

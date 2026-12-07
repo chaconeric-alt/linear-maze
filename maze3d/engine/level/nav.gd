@@ -32,6 +32,8 @@ func _add_points(x: int, y: int, f: int) -> void:
 	if c["solid"]:
 		return
 	var p := ld.center(Vector2i(x, y), f * ld.H)
+	if c.has("slant"):                               # cut by a face: its point is the middle of what is open
+		p = LevelSlants.middle(ld, x, y, c["slant"], p.y)
 	if _ground_ok(c):
 		_add(x, y, 0, f, p)
 	for lv in c["decks"]:
@@ -84,7 +86,11 @@ func _link_corners(x: int, y: int, f: int, c: Dictionary) -> void:
 		var b: Vector2i = Vector2i(x, y) + dirs[d2]
 		var t2: Vector2i = a + dirs[d2]
 		if _open_side(x, y, d, f) and _open_side(x, y, d2, f) and _open_side(a.x, a.y, d2, f) and _open_side(b.x, b.y, d, f):
-			if c["diag"] == "" and ld.cell(a.x, a.y, f)["diag"] == "" and ld.cell(b.x, b.y, f)["diag"] == "" and ld.cell(t2.x, t2.y, f)["diag"] == "":
+			var cut := false                         # a cut corner or a face beside it: no corner to cut
+			for q in [Vector2i(x, y), a, b, t2]:
+				var qc := ld.cell(q.x, q.y, f)
+				cut = cut or qc["diag"] != "" or qc.has("slant")
+			if not cut:
 				_link(_nid(x, y, 0, f), _nid(t2.x, t2.y, 0, f))
 
 
@@ -124,7 +130,7 @@ func _open_side(x: int, y: int, d: int, f := 0) -> bool:
 
 ## Is side d of this cell closed by a thin wall or a cut corner?
 func _shut(c: Dictionary, d: int) -> bool:
-	return c["edges"].has(d) or (c["diag"] != "" and d in LevelData.DIAG[c["diag"]][0])
+	return c["edges"].has(d) or (c["diag"] != "" and d in LevelData.DIAG[c["diag"]][0]) or (c.has("slant") and LevelSlants.shut(ld, c["slant"], d))
 
 
 func _link(a: int, b: int) -> void:

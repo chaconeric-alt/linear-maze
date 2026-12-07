@@ -83,7 +83,8 @@ func storey() -> int:
 ## The sides of cell c that are wall, as directions out of the cell (a cut corner has no square wall to stand against).
 func walls_at(c: Vector2i) -> Array:
 	var out: Array = []
-	if a.level.air(c.x, c.y, storey())["diag"] != "":
+	var here: Dictionary = a.level.air(c.x, c.y, storey())
+	if here["diag"] != "" or here.has("slant"):      # nor a wall at an angle (LevelSlants)
 		return out
 	for i in 4:
 		var n: Vector2i = c + Level.DIRS[i]

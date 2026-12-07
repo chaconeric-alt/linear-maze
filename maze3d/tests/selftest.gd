@@ -12,7 +12,7 @@ extends Node
 ## of the game and of this runner.
 class_name SelfTest
 
-const STANDARD := ["shadows", "looks", "movement", "reach", "traps", "identify", "arches", "actors", "balcony", "trap_victims", "remains", "use_key", "containers", "carrying", "pickups", "doors", "menus", "pictures", "panels", "sounds", "memory", "restock", "save", "unstick", "finish"]
+const STANDARD := ["shadows", "looks", "movement", "reach", "traps", "identify", "arches", "actors", "balcony", "trap_victims", "remains", "use_key", "containers", "carrying", "pickups", "doors", "menus", "pictures", "panels", "sounds", "memory", "restock", "save", "unstick", "points", "finish"]
 
 var main: Node
 var level: Level
@@ -29,6 +29,7 @@ static func configure() -> void:
 	Debug.memory_profile = true
 	Debug.fixed_settings = true
 	Debug.record_events = true                       # the events part holds the run's events up against the level
+	Debug.quick_shows = true                         # a travel show ends as soon as the next level is built
 	Debug.carry_anything = true                      # every part takes what it finds; the carrying part tests the limits
 
 

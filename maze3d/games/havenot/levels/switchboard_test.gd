@@ -6,6 +6,9 @@ extends SelfTestPart
 ## switching Sector B off and on fires its laser once more. Standing the base down powers the guard down where it stands
 ## (awake or not, hurt or alerted after, it stays down) and the station's robot in its station. Then the level is left
 ## and entered again: the systems as they were, the lasers armed but not fired again, the guard and the robot still down.
+## The breaker (SPEC 5.25, "Breakers") will not come on with both feeds shut, comes on with either open, stays on while
+## one is, and trips back off as the last is shut. The clock (an "every" trigger, SPEC 4.10) says nothing until its
+## flag is set, then a picked line every two or three seconds, never the same twice running.
 
 const NECK_A := Vector2i(7, 4)
 
@@ -22,6 +25,8 @@ func run() -> void:
 	await _purge()
 	await _stand_down()
 	await _remembered()
+	_breaker()
+	await _clock()
 
 
 func _kinds() -> void:
@@ -106,3 +111,40 @@ func _remembered() -> void:
 		"left and entered again, the systems are as they were (%s): Sector A armed, its laser not fired again" % JSON.stringify(before))
 	say(guard != null and guard.powered_down and st != null and st.bot != null and st.bot.powered_down,
 		"  the guard and the station's robot are still powered down")
+
+
+func _breaker() -> void:
+	var sy: LevelSystems = level.systems
+	var tripped: Array = []
+	var heard := func(p: Dictionary) -> void: tripped.append(p.get("system", ""))
+	Events.on("system.tripped", heard)
+	level.run_effect({"type": "system", "system": "breaker", "to": "on"}, {})
+	var refused: bool = sy.state["breaker"] == "off" and tripped == ["breaker"]
+	level.run_effect({"type": "system", "system": "feed_2", "to": "open"}, {})
+	level.run_effect({"type": "system", "system": "breaker", "to": "on"}, {})
+	var on_with_2: bool = sy.state["breaker"] == "on"
+	level.run_effect({"type": "system", "system": "feed_1", "to": "open"}, {})
+	level.run_effect({"type": "system", "system": "feed_2", "to": "shut"}, {})
+	var kept: bool = sy.state["breaker"] == "on"
+	level.run_effect({"type": "system", "system": "feed_1", "to": "shut"}, {})
+	say(refused and on_with_2 and kept and sy.state["breaker"] == "off" and tripped.size() == 2,
+		"a breaker comes on only with a feed open, holds while one is, and trips off as the last shuts (%s)" % str(tripped))
+	Events.off("system.tripped", heard)
+
+
+func _clock() -> void:
+	var said: Array = []
+	var heard := func(text: String, _kind: String) -> void:
+		if text.begins_with("TICK") or text.begins_with("TOCK"):
+			said.append(text)
+	Game.toast.connect(heard)
+	await frames(300)
+	var quiet := said.is_empty()
+	Game.set_flag("clock_on")
+	await frames(480)
+	var twice := false
+	for i in range(1, said.size()):
+		twice = twice or said[i] == said[i - 1]
+	say(quiet and said.size() >= 2 and said.size() <= 4 and not twice,
+		"a clock says nothing before its flag, then a line every 2 to 3 s, never the same twice (%d in 8 s)" % said.size())
+	Game.toast.disconnect(heard)

@@ -188,6 +188,8 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 		velocity.y += float(info.get("lift", 0.0))     # a blast's (SPEC.md 5.21): thrown up as well as back
 	LM.sound("hurt")
 	Game.changed.emit()
+	if hp <= 0.0 and Detention.takes(self, info):   # taken in rather than killed (a level's "detention")
+		return
 	if hp <= 0.0:
 		hp = 0.0
 		dead = true

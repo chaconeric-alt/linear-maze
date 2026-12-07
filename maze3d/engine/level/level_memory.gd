@@ -52,7 +52,7 @@ static func take(level: Level) -> Dictionary:
 			if not r.is_empty():
 				things[k] = r
 	return {"sig": sp.signature(), "things": things, "gone": gone.keys(), "extra": extra, "extra_n": sp.extra_n,
-		"triggers": level.triggers.remember() if level.triggers else {}, "systems": level.systems.remember(), "left": State.day()}
+		"triggers": level.triggers.remember() if level.triggers else {}, "systems": level.systems.remember(), "wars": Factions.wars(), "left": State.day()}
 
 
 ## Before the level's things are made: wipe a memory of a level of another shape; let its makers catch up on the days
@@ -101,6 +101,9 @@ static func lay(level: Level, mem: Dictionary) -> void:
 	if level.triggers:
 		level.triggers.recall(mem.get("triggers", {}))
 	level.systems.recall(mem.get("systems", {}))
+	if not (mem.get("wars", []) as Array).is_empty():  # the wars made here in play (the "war" effect)
+		Factions.recall_wars(mem["wars"])
+		ActorFoes.refresh(level)
 
 
 ## A monster left standing in a working trap (one that would hurt it at some point in its cycle) is remembered at the

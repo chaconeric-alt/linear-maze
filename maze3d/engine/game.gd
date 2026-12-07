@@ -9,7 +9,7 @@ signal toast(text: String, kind: String)
 signal identified(title: String, detail: String)      # easy mode: E named what the player is looking at
 signal changed            # something the HUD shows changed
 signal ended(info: Dictionary)
-signal travel_requested(level_id: String, arrive: String)    # the travel effect: Main carries the expedition there
+signal travel_requested(level_id: String, arrive: String, show: String)    # the travel effect: Main carries the expedition there, behind that show
 
 var shadows := "balanced"    # which lights cast shadows: "full", "balanced" (as designed) or "low" (LevelShadows; title screen)
 var looks: Array = []        # the game's alternative looks turned on, by id (LevelLooks; title screen, or --looks=a,b)
@@ -42,6 +42,7 @@ var effects := EffectRegistry.new()     # effect type -> handler: the one place 
 var _prop_uses := PropUses.new()        # held here: the registry's handlers do not keep their owners alive
 var _gates := OptionGates.new()
 var interaction := Interaction.new()    # the rules of panels, and what has been used (engine/interaction.gd)
+var _last_pick: Dictionary = {}         # a message's "pick" list -> the line said last from it
 
 
 func _init() -> void:
@@ -128,7 +129,7 @@ func set_flag(name: String) -> void:
 	if name == "" or not State.set_flag(name):
 		return
 	flag_set.emit(name)
-	Events.emit("flag.set", {"name": name, "scope": "world" if name.begins_with("world:") else "level"})
+	Events.emit("flag.set", {"name": name, "scope": name.get_slice(":", 0) if name.begins_with("world:") or name.begins_with("char:") else "level"})
 	changed.emit()
 
 
@@ -160,7 +161,7 @@ func has_flag(f: Variant) -> bool:
 
 
 func say(text: String, kind := "info") -> void:
-	toast.emit(text, kind)
+	toast.emit(Points.fill(Words.text(text)), kind)        # "@key" and "{w:key}": the game's words files (Words)
 
 
 func give_key(color: String) -> void:
@@ -197,7 +198,8 @@ func _run(ef: Dictionary, ctx: Dictionary) -> void:
 
 # ------------------------------------------------------------------ the run's own effects
 func _register_effects() -> void:
-	effects.register("message", func(ef: Dictionary, _c: Dictionary) -> void: say(ef.get("text", ""), ef.get("kind", "info")))
+	effects.register("points", func(ef: Dictionary, _c: Dictionary) -> void: Points.add(int(ef.get("amount", 0)), bool(ef.get("quiet", false))))
+	effects.register("message", _fx_message)
 	effects.register("flag", func(ef: Dictionary, _c: Dictionary) -> void: set_flag(ef.get("name", "")))
 	effects.register("sound", func(ef: Dictionary, _c: Dictionary) -> void: LM.sound(ef.get("id", "")))
 	effects.register("credits", func(ef: Dictionary, _c: Dictionary) -> void: add_credits(int(ef.get("amount", 0))))
@@ -210,10 +212,30 @@ func _register_effects() -> void:
 	effects.register("chance", _fx_chance)
 	effects.register("take", _fx_take)
 	effects.register("end", func(ef: Dictionary, _c: Dictionary) -> void: finish(ef))
-	effects.register("travel", func(ef: Dictionary, _c: Dictionary) -> void: travel_requested.emit(str(ef.get("level", "")), str(ef.get("arrive", ""))))
+	effects.register("travel", func(ef: Dictionary, _c: Dictionary) -> void: travel_requested.emit(str(ef.get("level", "")), str(ef.get("arrive", "")), str(ef.get("show", ""))))
 	effects.register("pass_time", func(ef: Dictionary, _c: Dictionary) -> void: State.pass_days(int(ef.get("days", 1))))
 	_prop_uses.register(effects)
 	_gates.register(effects)
+
+
+## {"text", "kind"}; or "pick": a list of lines (or "@key" to one), one drawn from the "message" stream, never the one
+## said last from the same list; "sound" too.
+func _fx_message(ef: Dictionary, _ctx: Dictionary) -> void:
+	var text: Variant = ef.get("text", "")
+	if ef.has("pick"):
+		var lines: Variant = Words.fill(ef["pick"])
+		if lines is Array and not (lines as Array).is_empty():
+			var key := str(ef["pick"]).hash()
+			var r: RandomNumberGenerator = (level as Level).dice("message") if level is Level else Dice.stream("message")
+			var i: int = r.randi() % (lines as Array).size()
+			if lines.size() > 1 and i == int(_last_pick.get(key, -1)):
+				i = (i + 1) % lines.size()
+			_last_pick[key] = i
+			text = lines[i]
+		elif lines is String:
+			text = lines
+	say(str(text), ef.get("kind", "info"))
+	LM.sound(str(ef.get("sound", "")))
 
 
 func _fx_heal(ef: Dictionary, _ctx: Dictionary) -> void:

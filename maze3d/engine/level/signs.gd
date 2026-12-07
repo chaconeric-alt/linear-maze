@@ -9,7 +9,7 @@ class_name LevelSigns
 static func make(level: Node3D, ld: LevelData, e: Dictionary, p: Vector2i) -> Node3D:
 	var d := ld.wall_side(p, e.get("face", ""), int(e.get("level", 0)))
 	var l := Label3D.new()
-	l.text = e["sign"]
+	l.text = Words.text(e["sign"])                 # "@key": the game's words files (Words)
 	l.font_size = int(e.get("size", 96))
 	l.pixel_size = 0.004
 	l.modulate = LM.col(e.get("color"), Color(1.0, 0.35, 0.7))

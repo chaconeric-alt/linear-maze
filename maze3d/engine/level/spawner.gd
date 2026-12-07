@@ -109,7 +109,12 @@ func plan() -> Array:
 
 
 func build_things() -> void:
-	for step in plan():
+	build_steps(plan())
+
+
+## Some of the plan's steps, in order (built in stages: LevelStages.staged).
+func build_steps(steps: Array) -> void:
+	for step in steps:
 		if step.has("door"):
 			var d := _door(step["p"], step["door"])
 			if d != null:

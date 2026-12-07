@@ -3,7 +3,8 @@ extends RefCounted
 ## "when": flag, "unless": flag}], and what sets them off: the player entering a tagged cell, a room or a zone, a flag being
 ## set, a thing being used or walked through or picked up (Level.notify), the last of a tagged group dying ("clear"),
 ## or an event on the bus ("event": {"type": "event", "name": "actor.died", "kind": "drone"} goes off when that event
-## is emitted with every other key of "on" in its payload, at the same value).
+## is emitted with every other key of "on" in its payload, at the same value), or time ("every": {"type": "every",
+## "secs": [180, 240]}: again and again, each wait drawn from the level's own stream, while its when and unless allow).
 ## It also keeps the map's record of where the player has been, and names each room the first time it is entered.
 class_name Triggers
 
@@ -11,6 +12,7 @@ var level: Level
 var ld: LevelData
 var explored: Dictionary = {}    # Vector3i(x, y, storey): seen on the map
 var _list: Array = []            # [{"t": trigger, "fired": bool}]
+var _every: Array = []           # the "every" triggers: [{"tr": an entry of _list, "left": seconds to the next}]
 var _rooms_seen: Dictionary = {} # index in rooms -> true: its name has been shown (kept here, not in the level's room dictionaries)
 var _last_cell := Vector2i(-99, -99)
 var _last_floor := 0
@@ -25,6 +27,8 @@ func _init(lv: Level, data: LevelData) -> void:
 	for t in ld.data.get("triggers", []):
 		_list.append({"t": t, "fired": false})
 		var on: Dictionary = t.get("on", {})
+		if on.get("type", "") == "every":
+			_every.append({"tr": _list[-1], "left": _wait(on)})
 		if on.get("type", "") == "event" and not heard.has(on.get("name", "")):
 			heard[on.get("name", "")] = true
 			Events.on(on.get("name", ""), _heard.bind(on.get("name", "")))      # let go when the level is: the callable dies with this
@@ -86,6 +90,31 @@ func _go(tr: Dictionary) -> void:
 		return
 	tr["fired"] = true
 	Game.run_effects(t.get("do", []), {})
+
+
+## Time passes for the "every" triggers: each counts down while its when and unless allow, and at nought goes off and
+## draws its next wait. They go off again and again unless written "once": true.
+func tick(dt: float) -> void:
+	for ev in _every:
+		var tr: Dictionary = ev["tr"]
+		var t: Dictionary = tr["t"]
+		if (t.has("when") and not Game.has_flag(t["when"])) or (t.has("unless") and Game.has_flag(t["unless"])):
+			continue
+		if tr["fired"] and t.get("once", false):
+			continue
+		ev["left"] = float(ev["left"]) - dt
+		if ev["left"] <= 0.0:
+			ev["left"] = _wait(t.get("on", {}))
+			tr["fired"] = true
+			Game.run_effects(t.get("do", []), {})
+
+
+## The next wait of an "every" trigger: "secs" seconds, or [low, high] drawn from the level's "every" stream.
+func _wait(on: Dictionary) -> float:
+	var s: Variant = on.get("secs", 60.0)
+	if s is Array and (s as Array).size() >= 2:
+		return level.dice("every").randf_range(float(s[0]), float(s[1]))
+	return maxf(0.1, float(s))
 
 
 ## Something died: remember it (the repair bay reads level.died), and if it was the last of its tag, "clear".

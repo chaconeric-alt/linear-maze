@@ -62,7 +62,14 @@ func _draw_cells(lv: Level, pl: Node3D, pf: int, s: float, pc: Vector2, mid: Vec
 			var at := mid + (Vector2(p) - pc) * s
 			if at.x < 0 or at.y < 0 or at.x > size.x - s or at.y > size.y - s:
 				continue
-			draw_rect(Rect2(at, Vector2(s - 1, s - 1)), HudMap.cell_color(lv, p, pf, accent))
+			var sl: Dictionary = lv.ld.cell(p.x, p.y, pf).get("slant", {})
+			if sl.is_empty():
+				draw_rect(Rect2(at, Vector2(s - 1, s - 1)), HudMap.cell_color(lv, p, pf, accent))
+			else:                                    # cut by a face (LevelSlants): only what is open
+				var pts := PackedVector2Array()
+				for q in sl["poly"]:
+					pts.append(at + q * (s - 1))
+				draw_colored_polygon(pts, HudMap.cell_color(lv, p, pf, accent))
 			var zid := lv.zone_at_cell(p, pf)
 			if zid != "":
 				_draw_zone_edges(lv, p, pf, zid, at, s)

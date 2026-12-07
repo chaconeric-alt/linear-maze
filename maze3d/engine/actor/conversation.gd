@@ -17,6 +17,15 @@ func setup(actor: Actor) -> void:
 	d = actor.d
 
 
+## Is `a` a neutral with words of its own (its entry's or its kind's "talk", on no side against the player, not off
+## duty)? Then it is put among the things to use (E). ActorCore asks as it is set up.
+static func neutral(a: Actor) -> bool:
+	if a.off_duty or not (a.e.has("talk") or a.d.has("talk")) or Factions.hostile(Factions.of(a), Factions.PLAYER):
+		return false
+	a.add_to_group("usable")
+	return true
+
+
 ## What this one has to say: its kind's "talk", or its own, with any "after" block whose flag is set laid over it.
 func talk() -> Dictionary:
 	var t: Dictionary = a.e.get("talk", d.get("talk", {}))
@@ -31,10 +40,12 @@ func talk() -> Dictionary:
 
 ## Say one of its lines of that kind (or of `fallback`, or its barks): on its face, over its head, and out loud.
 func say(kind: String, fallback: Array = []) -> void:
-	var lines: Array = talk().get(kind, fallback if not fallback.is_empty() else d.get("barks", []))
+	var lines: Variant = Words.fill(talk().get(kind, fallback if not fallback.is_empty() else d.get("barks", [])))
+	if not lines is Array:
+		lines = [lines]
 	if lines.is_empty():
 		return
-	var line: String = lines[a.rng.randi() % lines.size()]
+	var line: String = Words.text(lines[a.rng.randi() % lines.size()])
 	a.set_screen(line)
 	Fx.words(a.level, a.eye() + Vector3(0, 0.6, 0), line, LM.col(d.get("talk", {}).get("color", d.get("bark_color")), Color(0.6, 0.95, 0.8)), 2.6)
 	LM.sound(d.get("sounds", {}).get("bark", ""), a.global_position, -6.0)
@@ -50,7 +61,9 @@ func use() -> void:
 	if a.prompt() == "":
 		return
 	var t: Dictionary = talk()                       # the level may give this one its own conversation
-	var opens: Array = t.get("open", ["It looks at you. It does not seem to mind."])
+	var opens: Variant = Words.fill(t.get("open", ["It looks at you. It does not seem to mind."]))
+	if not opens is Array:                          # one line, or "@key" to one line
+		opens = [opens]
 	var spec := {"kicker": t.get("kicker", "OFF DUTY"), "title": d.get("name", ""), "text": opens[a.rng.randi() % opens.size()], "options": []}
 	if t.has("picture"):                            # a badge, a face on its screen (PanelPicture)
 		spec["picture"] = t["picture"]
@@ -61,7 +74,8 @@ func use() -> void:
 		spec["options"].append(o)
 	if not d.get("attacks", []).is_empty() and not a.e.has("talk"):
 		spec["options"].append({"label": t.get("drill_label", "Show me what you do on duty"), "call": "drill_ask", "close": true, "after": true})
-	a.od.attend()
+	if a.od:
+		a.od.attend()
 	Game.hud.open_panel(a, spec)
 
 

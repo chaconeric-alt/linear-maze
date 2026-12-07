@@ -309,6 +309,8 @@ func inventory() -> void:
 	var room := "   %d / %d" % [Carrying.used(), Carrying.capacity(pl.gear)] if Carrying.limited() else ""
 	_carry_part(str(w.get("carry_pack", "PACK")) + room, pack)
 	_carry_part(str(w.get("carry_keys", "KEYS AND PASSES FOR HERE")), Keyring.here())
+	if LM.game.has("points"):                       # the character's points (Points), wherever they are
+		_carry_part(Points.title().to_upper(), ["%d" % Points.held()])
 	var others: Array = Keyring.by_place().filter(func(p: Dictionary) -> bool: return p["place"] != Keyring.here_place())
 	var more: int = others.reduce(func(n: int, p: Dictionary) -> int: return n + p["lines"].size(), 0)
 	var note := style.label(str(w.get("carry_note", "Treasure is sold when you get home and trophies go to the case; "

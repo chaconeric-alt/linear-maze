@@ -158,6 +158,25 @@ func post() -> Vector3:
 	return od.post if od else home
 
 
+## Sent back where it belongs, knowing nothing (Detention): to its station's spot or where it was put, asleep, its
+## attack dropped; a robot that talks before it fights (ActorHail) will talk again.
+func send_home() -> void:
+	if dead or powered_down:
+		return
+	aware.give_up()
+	awake = false
+	roused = false
+	stun = 0.0
+	velocity = Vector3.ZERO
+	if surf != 0 and climb:
+		climb.drop()
+	global_position = home
+	if dock != null:
+		(dock as Station).hold(self)
+	if hail:
+		hail.again()
+
+
 ## The station it is waiting in has put it where it stands.
 func set_home(at: Vector3) -> void:
 	home = at
@@ -199,8 +218,8 @@ func talk() -> Dictionary:
 
 
 func prompt() -> String:
-	if not off_duty or talker == null:
-		return ""
+	if talker == null or (not off_duty and (awake or (foes != null and foes.angry))):
+		return ""                                    # a neutral is talked to only while it is calm
 	return talker.prompt()
 
 

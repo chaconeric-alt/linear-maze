@@ -89,6 +89,12 @@ func _shell_cell(batches: Dictionary, styles: Dictionary, x: int, y: int, f: int
 			ceil_tile = li.get("tile", ceil_tile) if ld.rng.randf() >= li.get("dead", 0.0) else li.get("dead_tile", ceil_tile)
 	_ceiling(batches, ceil_tile, x, y, f, p, hh, room, st)
 	var closed: Array = LevelData.DIAG[c["diag"]][0] if c["diag"] != "" else []
+	if c.has("slant"):                               # a wall at any angle (the level's "faces": LevelSlants)
+		closed = c["slant"]["closed"]
+		var fr := LevelSlants.frame(ld, x, y, f)
+		for lv in hh:
+			var st_t := ld.pick(st.get("wall") if lv == 0 else st.get("wall_upper", st.get("wall")))
+			_add(batches, st_t, Transform3D(fr.basis.scaled_local(Vector3(LevelSlants.length(c["slant"]), 1, 1)), fr.origin + Vector3(0, lv * ld.H, 0)), x, y, room, st)
 	if c["diag"] != "":                              # a wall across the corner, a diagonal long
 		for lv in hh:
 			var dt := ld.pick(st.get("wall") if lv == 0 else st.get("wall_upper", st.get("wall")))
@@ -148,7 +154,7 @@ func _balconies_and_rails(batches: Dictionary, c: Dictionary, x: int, y: int, f:
 ## Is there a drop off this side of a floor (lv 0) or a balcony lv storeys up?
 func _needs_rail(x: int, y: int, f: int, lv: int, d: int) -> bool:
 	var c := ld.cell(x, y, f)
-	if c["edges"].has(d) or (c["diag"] != "" and d in LevelData.DIAG[c["diag"]][0]):
+	if c["edges"].has(d) or (c["diag"] != "" and d in LevelData.DIAG[c["diag"]][0]) or (c.has("slant") and d in c["slant"]["closed"]):
 		return false
 	var s := f + lv
 	var nb := ld.cell_s(x + LevelData.DIRS[d].x, y + LevelData.DIRS[d].y, s)

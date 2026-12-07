@@ -19,6 +19,9 @@ var _in_run := false             # an expedition is under way (run.started ... r
 var _arrive := ""                # the named way in the next level is entered by ("<level>@<way in>"; Arrival)
 var _carry: Dictionary = {}      # travelling: the player as they left the last level, to be made again in the next
 var _args: Dictionary = {}
+var _showing := false            # a travel show is up (TravelShow): the next level is being made behind it
+var _total := 0                  # (between the two halves of loading a level: the run's treasure count, and whether it
+var _was_travelling := false     # came by travel)
 
 
 func _ready() -> void:
@@ -27,7 +30,7 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		var kv := a.trim_prefix("--").split("=")
 		_args[kv[0]] = kv[1] if kv.size() > 1 else "1"
-	_debug_switches()
+	CommandLine.switches(_args)
 	LM.boot(_args.get("game", ProjectSettings.get_setting("maze3d/game", _first_game())))
 	if not Debug.fixed_settings:                     # the self-test always measures the game as designed
 		Game.load_settings()
@@ -43,7 +46,7 @@ func _ready() -> void:
 	perf = PerfReadout.new()
 	add_child(perf)
 	Game.ended.connect(_on_ended)
-	Game.travel_requested.connect(func(id: String, way: String) -> void: travel.call_deferred(id, way))
+	Game.travel_requested.connect(func(id: String, way: String, show: String) -> void: travel.call_deferred(id, way, show))
 	var first: String = _args.get("level", LM.game.get("start", ""))
 	if not _load(first, true):
 		push_error("no level %s" % first)
@@ -71,38 +74,6 @@ func _first_game() -> String:
 	return found[0] if not found.is_empty() else ""
 
 
-## Switches for testing and looking at things, from the command line. Game code asks Debug (engine/debug.gd), never
-## the command line; the self-test sets its own.
-func _debug_switches() -> void:
-	# --repeatable[=seed]: the same run every time (see Debug.now_msec). The self-test is repeatable unless --realtime.
-	if _args.has("repeatable") or (_args.has("selftest") and not _args.has("realtime")):
-		var given: bool = _args.has("repeatable") and OS.get_cmdline_user_args().has("--repeatable=" + _args["repeatable"])
-		_repeatable(int(_args["repeatable"]) if given else 12345)
-	else:
-		Dice.base = randi()                          # a new run's own numbers, every time it starts
-	if _args.has("selftest"):
-		load("res://tests/selftest.gd").configure()
-	Debug.hold_zoom = Debug.hold_zoom or _args.has("zoom")
-	Debug.memory_profile = Debug.memory_profile or _args.has("noprofile")
-	Debug.no_ao = _args.has("noao")
-	Debug.ssil = _args.has("ssil")
-	Debug.no_vfog = _args.has("novfog")
-	Debug.print_prompts = _args.has("prompts")
-	Debug.trace_events = _args.get("trace", "") == "events"
-	if Debug.memory_profile:
-		Profile.keep_in_memory()
-
-
-## Seeds the random numbers before anything draws one (the level is not loaded yet) and stops the clock reading real
-## time. Physics still steps with real time unless Godot itself is started with --fixed-fps 60, and a script cannot
-## see Godot's own arguments to check, so the log says it.
-func _repeatable(n: int) -> void:
-	Debug.repeatable = true
-	seed(n)
-	Dice.base = n
-	print("repeatable: seed %d, clock in physics frames (start Godot with --fixed-fps 60 for the same run every time)" % n)
-
-
 ## Start (or restart) a level by id, as the title screen does.
 func start_level(id: String) -> void:
 	_on_start(id)
@@ -124,7 +95,13 @@ func _on_start(id: String) -> void:
 		hud.show_title()
 		get_tree().paused = true
 		return
-	if not _load(id, false):                         # a generator that could not make a level with its settings
+	var show: String = str(level.home.cfg.get("lift_show", "")) if level != null and level.home != null and Profile.sortie else ""
+	var made := false
+	if show != "":                                   # the bunker's lift: its own ride (the bunker's "lift_show")
+		made = await _load_shown(id, show)
+	else:
+		made = _load(id, false)
+	if not made:                                     # a generator that could not make a level with its settings
 		_load(LM.game.get("start", ""), true)
 		hud.show_title()
 		get_tree().paused = true
@@ -138,6 +115,31 @@ func _on_start(id: String) -> void:
 ## such level, or the generator could make nothing with its settings. `back`: a save's place (SavePoint) being come
 ## back to: the seed it was made from, the run kept as it was saved, the player put back where they stood.
 func _load(target: String, _attract: bool, back: Dictionary = {}) -> bool:
+	var data := begin_load(target, back)
+	if data.is_empty():
+		return false
+	level.build(data, {} if data.get("home", false) else State.memory())
+	end_load(data, back)
+	return true
+
+
+## As _load, but behind a travel show (TravelShow.carry): the level built in stages while it plays, the world paused
+## until it is over. False if no level could be made.
+func _load_shown(target: String, show: String) -> bool:
+	_showing = true
+	var made: bool = await TravelShow.carry(self, target, show)
+	_showing = false
+	return made
+
+
+## Is a travel show up, the next level being made behind it?
+func travelling() -> bool:
+	return _showing
+
+
+## The first half of loading a level: the old one gone, the run set, the level's data, the memory entered, an empty
+## Level in place. {} if there is no such level. (TravelShow.carry builds the level between the halves.)
+func begin_load(target: String, back: Dictionary) -> Dictionary:
 	_unload()
 	var to: Array = Installations.split(target)  # "<level>@<way in>": an entrance other than the level's start
 	var id: String = to[0]
@@ -159,7 +161,7 @@ func _load(target: String, _attract: bool, back: Dictionary = {}) -> bool:
 		Game.looks = Array(str(_args["looks"]).split(",", false))
 	var data := _level_data(id, back)
 	if data.is_empty():
-		return false
+		return {}
 	var home: bool = data.get("home", false)
 	if not home and not _in_run and back.is_empty():
 		State.depart()                               # an expedition sets out: what a death goes back to (a save keeps its own)
@@ -169,8 +171,16 @@ func _load(target: String, _attract: bool, back: Dictionary = {}) -> bool:
 	level.process_mode = Node.PROCESS_MODE_PAUSABLE      # Main keeps running while paused; the world must not
 	add_child(level)
 	Game.level = level
-	var total: int = int(Game.stats.get("treasure_total", 0))
-	level.build(data, {} if home else State.memory())
+	_total = int(Game.stats.get("treasure_total", 0))
+	_was_travelling = travelling
+	return data
+
+
+## The second half, once the level is built: the player made in it and the arrival said.
+func end_load(data: Dictionary, back: Dictionary) -> void:
+	var total := _total
+	var travelling := _was_travelling
+	var home: bool = data.get("home", false)
 	if not back.is_empty():                          # a save's run counted the level's treasure already; its pickups count it again as they are made
 		Game.stats["treasure_total"] = total
 	var sortie := _put_player(data, back)
@@ -188,29 +198,14 @@ func _load(target: String, _attract: bool, back: Dictionary = {}) -> bool:
 	if not level.restocked.is_empty():               # its makers have been at work since it was last left
 		Events.emit("level.restocked", {"level": level_key(), "keys": level.restocked})
 		Game.say(str(LM.game.get("words", {}).get("restocked", "Something has been at work here since you left.")), "warn")
-	return true
 
 
-## The level's data: from the game's levels, or generated (with the seed given, a save's, or a new one).
+## The level's data (LevelSource), and the seed a generated one was made from.
 func _level_data(id: String, back: Dictionary) -> Dictionary:
-	if not id.begins_with("gen:"):                   # a written programme is laid out now (ProgrammeGen), from the world's seed
-		return ProgrammeGen.entered(LM.levels.get(id, {}).duplicate(true), int(_args.get("seed", -1)), str(_args.get("dump", "")))
-	var bits := id.substr(4).split(":")            # gen:<generator>[:<theme>[:<threat level>]]
-	var g: Object = LM.generators.get(bits[0])
-	if g == null:
-		return {}
-	var params: Dictionary = LM.game.get("generator_params", {}).duplicate(true)
-	if bits.size() > 1:
-		params.merge(LM.game.get("generator_themes", {}).get(bits[1], {}), true)
-		params["theme"] = bits[1]                    # (a generator with themes of its own reads which: InstallationGen)
-	if bits.size() > 2: params["threat"] = int(bits[2])     # (Threat; a generator that has levels reads it)
-	_seed = int(back.get("seed", _args.get("seed", randi())))      # (randi is drawn either way, as it always was)
-	var data: Dictionary = g.generate(_seed, params)
-	if _args.has("dump"):                            # --dump=file.json: keep the level that was generated
-		var f := FileAccess.open(_args["dump"], FileAccess.WRITE)
-		if f:
-			f.store_string(JSON.stringify(data, " "))
-	return data
+	var got := LevelSource.make(id, back, _args)
+	if got.has("seed"):
+		_seed = int(got["seed"])
+	return got.get("data", {})
 
 
 ## Make the player (Arrival): with what they carried, coming back to a save or travelling in from another level; with
@@ -225,7 +220,7 @@ func _put_player(data: Dictionary, back: Dictionary) -> bool:
 
 ## The travel effect (deferred, so whatever ran it is done with this level): into another level by its way in `way`,
 ## with the player as they stand, the run and the departure copy; the level left is remembered. SPEC.md 5.19.
-func travel(id: String, way := "") -> void:
+func travel(id: String, way := "", show := "") -> void:
 	if level == null or player == null or player.dead or _left or level.data.get("home", false):
 		return
 	if not LM.levels.has(id) and not id.begins_with("gen:"):
@@ -236,7 +231,7 @@ func travel(id: String, way := "") -> void:
 	_leave("travel")
 	if hud.in_panel():
 		hud.close_panel()
-	if _load(id, false):
+	if await _load_shown(id, show):
 		hud.begin_play()
 		save_game(true)                              # saved on arrival, as any level is
 		return

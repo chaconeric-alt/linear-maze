@@ -30,6 +30,19 @@ static func wanted(actor: Node) -> bool:
 	return Factions.fights_others(f) or not vs_player or Factions.allies_here()
 
 
+## `a` gets a foes component if the level's wars now call for one (a "war" made in play: SPEC 4.10).
+static func ensure(a: Actor) -> void:
+	if a.foes == null and not a.dead and ActorFoes.wanted(a):
+		a.foes = a.add_part(ActorFoes.new())
+
+
+## Everything in `level` that the wars now set fighting gets what it needs to (after a "war").
+static func refresh(level: Level) -> void:
+	for a in level.actors:
+		if is_instance_valid(a):
+			ActorFoes.ensure(a)
+
+
 func setup(actor: Actor) -> void:
 	a = actor
 	faction = Factions.of(actor)

@@ -5,7 +5,7 @@ extends RefCounted
 ## which will change with later versions. A save newer than this game is left as it is (and warned about).
 class_name StateMigrations
 
-const CURRENT := 5
+const CURRENT := 6
 
 
 static func up(d: Dictionary) -> Dictionary:
@@ -24,6 +24,8 @@ static func up(d: Dictionary) -> Dictionary:
 				d = v3_to_v4(d)
 			4:
 				d = v4_to_v5(d)
+			5:
+				d = v5_to_v6(d)
 		v = int(d.get("v", v + 1))
 	return d
 
@@ -106,4 +108,21 @@ static func v4_to_v5(d: Dictionary) -> Dictionary:
 		if not c.has("made"):
 			c["made"] = true
 	d["v"] = 5
+	return d
+
+
+## Version 6: a character's points and flags (SPEC.md 5.28: Points, "char:" flags). One made before has none of either.
+## The departure copy carries characters too, so it is brought up the same way.
+static func v5_to_v6(d: Dictionary) -> Dictionary:
+	var rosters: Array = [d["characters"]["roster"]]
+	var dep: Variant = d.get("run", {}).get("departure")
+	if dep is Dictionary and dep.has("characters"):
+		rosters.append(dep["characters"].get("roster", []))
+	for roster in rosters:
+		for c in roster:
+			if not c.has("points"):
+				c["points"] = 0
+			if not c.has("flags"):
+				c["flags"] = {}
+	d["v"] = 6
 	return d

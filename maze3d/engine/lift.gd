@@ -32,6 +32,8 @@ var _light: OmniLight3D
 var working := true               # the level's systems let it run (its entry's "needs"; LevelSystems)
 var _needs: Dictionary = {}
 var _dead_told := false
+var _placed = null                # where it was put, until physics has it there (a synced body moves at the next physics
+                                  # step, and a level built behind a travel show waits for its first one, paused)
 
 
 func setup(lv: Level, e: Dictionary, p: Vector2i) -> void:
@@ -52,7 +54,8 @@ func setup(lv: Level, e: Dictionary, p: Vector2i) -> void:
 	collision_layer = 1
 	collision_mask = 0
 	sync_to_physics = true
-	position = lv.center(p, stops[at])
+	_placed = lv.center(p, stops[at])                 # (read back, a synced body's position is still where physics has it)
+	position = _placed
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = Vector3(_half * 2, 0.24, _half * 2)
@@ -137,6 +140,10 @@ func _physics_process(dt: float) -> void:
 		if _leaving > 0.0:
 			_carry_out(dt)
 		return
+	if _placed != null:                              # not where it was put yet: nobody is on it or off it
+		if global_position.distance_to(_placed) > 0.01:
+			return
+		_placed = null
 	var rel: Vector3 = pl.global_position - global_position
 	var inside: bool = absf(rel.x) < _half and absf(rel.z) < _half
 	var on: bool = inside and rel.y > -0.4 and rel.y < 1.6
@@ -237,5 +244,5 @@ func _carry_out(dt: float) -> void:
 	_leaving -= dt
 	if _leaving <= 0.0:
 		_leaving = -1.0                               # once: the level is let go at the end of the frame
-		Game.run_effects([{"type": "travel", "level": str(_travel.get("level", "")), "arrive": str(_travel.get("arrive", ""))}])
+		Game.run_effects([{"type": "travel", "level": str(_travel.get("level", "")), "arrive": str(_travel.get("arrive", "")), "show": str(_travel.get("show", ""))}])
 

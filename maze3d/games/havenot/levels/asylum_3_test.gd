@@ -158,10 +158,12 @@ func _protocol() -> void:
 func _home() -> void:
 	thing("stair_up").use(pl)
 	await frames(10)
+	await arrived()
 	again()
 	say(main.level_id() == "asylum_2" and level.cell_of(pl.global_position) == level.arrival("s2").get("cell"), "Stair S2 goes up to processing")
 	thing("stair_up").use(pl)
 	await frames(10)
+	await arrived()
 	again()
 	say(main.level_id() == "asylum_1" and level.cell_of(pl.global_position) == level.arrival("s1").get("cell") and int(Game.haul.get("aa_lbs1", 0)) == 1,
 		"Stair S1 up to administration, Little Buddy still in the pack")

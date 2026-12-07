@@ -85,7 +85,8 @@
   "levels/installation.json",
   "levels/asylum_1.json",
   "levels/asylum_2.json",
-  "levels/asylum_3.json"
+  "levels/asylum_3.json",
+  "levels/faces.json"
  ],
  "looks": {
   "exalted_cup": {
@@ -454,7 +455,14 @@
  },
  "factions": {
   "robots": {"name": "Machines", "hostile": ["player"]},
-  "monsters": {"name": "Creatures", "hostile": ["player"]}
+  "monsters": {"name": "Creatures", "hostile": ["player"]},
+  "mallwatch": {"name": "Mall Watch", "hostile": ["player"]},
+  "cleaners": {"name": "Cleaners", "hostile": []}
+ },
+ "points": {"name": "Reward Points", "short": "RP"},
+ "broadcasts": {
+  "rt_rewards": {"when": "char:rt_subscribed", "unless": "char:rt_unsubscribed", "every": [240, 480], "noise": 15,
+   "sound": "rt_chime", "kicker": "@rt.rewards.kicker", "lines": "@rt.rewards.spam"}
  },
  "player": {
   "hp": 100,
@@ -1857,6 +1865,18 @@
                   "refuse": "The base has been stood down."}}},
   "valve": {"name": "Valve", "states": {
    "shut": {"name": "SHUT", "say": "{name}: shut.", "sound": "locker"},
-   "open": {"name": "OPEN", "say": "{name}: open.", "kind": "warn", "sound": "locker"}}}
+   "open": {"name": "OPEN", "say": "{name}: open.", "kind": "warn", "sound": "locker"}}},
+  "bus": {"name": "Bus", "states": {
+   "off": {"name": "OFF", "say": "{name}: OFF.", "sound": "rt_breaker", "refuse": "{name} is off."},
+   "on": {"name": "ON", "say": "{name}: ON.", "kind": "good", "sound": "rt_breaker"}}},
+  "socket": {"name": "Socket", "states": {
+   "empty": {"name": "EMPTY", "say": "{name}: empty.", "sound": "locker", "refuse": "Nothing in the {name}."},
+   "fitted": {"name": "FITTED", "say": "{name}: fitted.", "kind": "good", "sound": "rt_breaker"}}},
+  "pest": {"name": "Pest control", "states": {
+   "suspended": {"name": "SUSPENDED", "refuse": "Pest control is suspended."},
+   "resumed": {"name": "RESUMED", "say": "{name}: RESUMED.", "kind": "warn", "sound": "confirm"}}},
+  "post": {"name": "Guard post", "states": {
+   "on_duty": {"name": "ON DUTY", "refuse": "The {name} is on duty."},
+   "stand_by": {"name": "STANDING BY", "say": "{name}: ALL UNITS STANDING BY.", "kind": "good", "sound": "confirm"}}}
  }
 }

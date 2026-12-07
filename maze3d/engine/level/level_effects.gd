@@ -30,6 +30,9 @@ func register(reg: EffectRegistry) -> void:
 	reg.register("cloud", cloud)
 	reg.register("system", system)
 	reg.register("park", park)
+	reg.register("war", war)
+	reg.register("hail", func(ef: Dictionary, _c: Dictionary) -> void: ActorHail.end(str(ef.get("group", ""))))
+	reg.register("peace", war)
 
 
 func _tagged(ef: Dictionary) -> Array:
@@ -206,3 +209,12 @@ func cloud(ef: Dictionary, ctx: Dictionary) -> void:
 	elif ctx.get("prop") is Node3D and is_instance_valid(ctx["prop"]):
 		at = ctx["prop"].global_position
 	Cloud.make(level, at, ef)
+
+
+## {"side": "cleaners", "on": ["monsters"]}: the side goes to war with each named side in this level from now on
+## ("peace": the war ends); everything those sides have gets what it needs to fight (ActorFoes). Remembered.
+func war(ef: Dictionary, _ctx: Dictionary) -> void:
+	var on: Variant = ef.get("on", [])
+	for other in (on if on is Array else [on]):
+		Factions.declare(str(ef.get("side", "")), str(other), ef.get("type", "war") == "war")
+	ActorFoes.refresh(level)

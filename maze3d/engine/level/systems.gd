@@ -90,8 +90,13 @@ func watch(n: Node, needs: Dictionary) -> void:
 
 ## The system comes to `to`: the things that need it are told, the lights it serves change, it says so and sounds,
 ## `system.changed` is announced and the level's `do` for that state is run. Nothing happens if it is there already.
+## A state the level's spec `requires` other systems for, none of whose sets holds, trips: it says so and stays put; and
+## after every change, anything that no longer has what it requires drops back to its first state (a breaker).
 func set_state(name: String, to: String) -> void:
 	if not state.has(name) or to == state[name] or not states(name).has(to):
+		return
+	if not allowed(name, to):
+		_trip(name, to)
 		return
 	var was: String = state[name]
 	state[name] = to
@@ -104,6 +109,48 @@ func set_state(name: String, to: String) -> void:
 	LM.sound(str(now.get("sound", "")))
 	Events.emit("system.changed", {"system": name, "state": to, "was": was})
 	Game.run_effects(spec[name].get("do", {}).get(to, []), {})
+	_recheck()
+
+
+## May the system come to `to`? Its spec's "requires": {state: [set, set, ...]}: any one set holding (every system in
+## the set in a state it lists, as `needs` reads) lets it; a state with no sets needs nothing.
+func allowed(name: String, to: String) -> bool:
+	var sets: Array = spec.get(name, {}).get("requires", {}).get(to, [])
+	if sets.is_empty():
+		return true
+	for s in sets:
+		if s is Dictionary and ok(s):
+			return true
+	return false
+
+
+## It tried and could not: its spec's "trip" said (or a plain line), its "trip_sound", and `system.tripped`.
+func _trip(name: String, to: String) -> void:
+	var words: String = str(spec[name].get("trip", "%s trips: it needs something else on first." % display(name)))
+	Game.say(Words.text(words).replace("{name}", display(name)), "warn")
+	LM.sound(str(spec[name].get("trip_sound", "")))
+	Events.emit("system.tripped", {"system": name, "wanted": to})
+
+
+## Anything that no longer has what its state requires drops to its first state, tripping as it goes. At most as many
+## rounds as there are systems, so two that require each other cannot keep one another going.
+func _recheck() -> void:
+	for _round in spec.size():
+		var dropped := false
+		for n in spec:
+			if state.has(n) and not allowed(n, state[n]):
+				var first: String = states(n)[0]
+				var was: String = state[n]
+				_trip(n, was)
+				state[n] = first
+				changing = true
+				_apply()
+				changing = false
+				Events.emit("system.changed", {"system": n, "state": first, "was": was, "tripped": true})
+				Game.run_effects(spec[n].get("do", {}).get(first, []), {})
+				dropped = true
+		if not dropped:
+			return
 
 
 ## The next of its states, in order (a switch of two flips).

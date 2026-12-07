@@ -15,9 +15,9 @@ const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale",
 	"own_materials", "model_yaw", "model_y", "jelly", "touch", "equalizer", "dance", "trail", "talk", "faction",
 	"sides", "split", "fears_light", "makes", "cloak", "drain", "stolen_item", "seals_doors", "regen", "rises"]
 const ITEM := ["name", "kind", "value", "amount", "ammo", "color", "weapon", "model", "kit", "scale", "glow", "sound",
-	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier", "resist"]
+	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier", "resist", "points"]
 const ITEM_ARMOR := ["points", "soak"]                            # worn armour (gear): SPEC.md 5.17
-const INSTALLATION := ["name", "text", "blurb", "levels", "entrances", "regrow"]
+const INSTALLATION := ["name", "text", "blurb", "levels", "entrances", "regrow", "points"]
 const ENTRANCE := ["name", "level", "arrive"]
 const REGROW := ["returns", "multiplies", "chance", "most"]      # a place's monsters coming back while it is left (Regrow)
 const STAT := ["name", "text", "gives"]                          # the character (SPEC.md 5.22)
@@ -43,7 +43,7 @@ const PROG_RELEASE := ["side", "thing"]
 # decides what to make), except that a "trap": "pit" is a pit.
 const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "find", "curio"]     # (find: a place's gear of its threat
 	# level; curio: one of the very Have-Not things; both for the test)
-const LEVEL_SYSTEM := ["start", "rooms", "do", "kind", "name"]                   # a level's systems (SPEC.md 5.25)
+const LEVEL_SYSTEM := ["start", "rooms", "do", "kind", "name", "requires", "trip", "trip_sound"]                   # a level's systems (SPEC.md 5.25)
 const SYSTEM := ["name", "states"]                               # the game's systems
 const LEVEL_THREAT := ["level", "cleared"]                        # a level's threat level (SPEC.md 5.26)
 const LEVEL_WEAR := ["rect", "cells", "level", "burn", "water", "growth", "decay", "line", "spill"]     # a worn part of a level (4.14)
@@ -55,7 +55,7 @@ const THING_KINDS := {
 	"station": ["station", "actor", "shut", "wake", "blocks", "robot_needs", "faction"],
 	"maker": ["maker", "every", "zone", "when", "off", "max", "model", "say"],
 	"actor": ["actor", "still", "alert", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
-		"roam", "greet", "faction", "patrol", "keep_to"],
+		"roam", "greet", "faction", "patrol", "keep_to", "hail"],
 	"prop": ["prop", "use", "hp", "loot", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
 		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip", "broken",
 		"breaks", "unstable"],

@@ -14,6 +14,7 @@ const PLAYER := "player"
 static var _table: Dictionary = {}
 static var _allies := false       # the level's data places allies (actors of the player's faction)
 static var _for := -1             # the level the table was made for (its instance id)
+static var _wars: Array = []      # wars and peaces made in this level in play ("war", "peace"): [a, b, at war], in order
 
 
 ## The table for the level being played: the game's factions, with the level's over them.
@@ -24,6 +25,7 @@ static func table() -> Dictionary:
 		_for = id
 		_table = (LM.game.get("factions", {}) as Dictionary).duplicate(true)
 		_allies = false
+		_wars = []
 		if id != 0:
 			var own: Dictionary = lv.data.get("factions", {})
 			for f in own:
@@ -73,3 +75,36 @@ static func fights_others(f: String) -> bool:
 		if g != PLAYER and Factions.at_war(t, f, g):
 			return true
 	return false
+
+
+## Two sides go to war in the level being played, from now on (the "war" effect), or make peace ("peace"): either way
+## round. Kept in order, for the level's memory (LevelMemory: wars()).
+static func declare(f1: String, f2: String, on: bool) -> void:
+	Factions.table()
+	Factions._set_war(f1, f2, on)
+	_wars.append([f1, f2, on])
+
+
+## What was declared in this level in play, in order.
+static func wars() -> Array:
+	Factions.table()
+	return _wars.duplicate(true)
+
+
+## The level is entered again: its wars and peaces as they were left.
+static func recall_wars(list: Array) -> void:
+	for w in list:
+		if w is Array and (w as Array).size() >= 3:
+			Factions.declare(str(w[0]), str(w[1]), bool(w[2]))
+
+
+static func _set_war(f1: String, f2: String, on: bool) -> void:
+	for pair in [[f1, f2], [f2, f1]]:
+		var entry: Dictionary = (_table.get(pair[0], {}) as Dictionary).duplicate(true)
+		var h: Array = (entry.get("hostile", []) as Array).duplicate()
+		if on and pair[0] == f1 and not h.has(pair[1]):
+			h.append(pair[1])
+		elif not on:
+			h.erase(pair[1])
+		entry["hostile"] = h
+		_table[pair[0]] = entry

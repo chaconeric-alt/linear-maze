@@ -143,6 +143,52 @@ class Legend(dict):
         return ch
 
 
+def _cut(x, y, p0, n):
+    """How much of cell (x, y) is on the open side (n) of the line through p0, as the engine reckons it (LevelSlants):
+    (open area 0..1, whether the line crosses the cell)."""
+    corners = [(x, y), (x + 1, y), (x + 1, y + 1), (x, y + 1)]
+    g = [(cx - p0[0]) * n[0] + (cy - p0[1]) * n[1] for cx, cy in corners]
+    poly = []
+    for k in range(4):
+        a, b, ga, gb = corners[k], corners[(k + 1) % 4], g[k], g[(k + 1) % 4]
+        if ga >= -0.0005:
+            poly.append(a)
+        if (ga > 0.0005 and gb < -0.0005) or (ga < -0.0005 and gb > 0.0005):
+            t = ga / (ga - gb)
+            poly.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+    area = abs(sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1]
+                   for i in range(len(poly)))) / 2 if len(poly) >= 3 else 0.0
+    return area, min(g) < -0.0005 and max(g) > 0.0005
+
+
+def face(level, g, frm, to, open='right', storey=0, things=None):
+    """A wall along a straight line at any angle (SPEC 4.2, "faces"): writes the face into the level and makes solid,
+    in the map `g`, every cell wholly beyond it, or less than a quarter open beside it, within the line's reach. Warns of
+    any thing standing in a cell the line crosses or beyond it (furniture there would stand across the wall)."""
+    import math
+    level.setdefault('faces', []).append({'from': list(frm), 'to': list(to), 'level': storey, 'open': open})
+    dx, dy = to[0] - frm[0], to[1] - frm[1]
+    ln = math.hypot(dx, dy)
+    n = (-dy / ln, dx / ln) if open == 'right' else (dy / ln, -dx / ln)
+    cut = set()
+    for y in range(len(g)):
+        for x in range(len(g[0])):
+            mx, my = x + 0.5, y + 0.5                # within the line's reach: its middle projects onto the segment
+            t = ((mx - frm[0]) * dx + (my - frm[1]) * dy) / (ln * ln)
+            if t < -0.05 or t > 1.05:
+                continue
+            area, crossed = _cut(x, y, frm, n)
+            if g[y][x] != '#' and area < 0.25:
+                g[y][x] = '#'
+            elif crossed:
+                cut.add((x, y))
+    for t in things or []:
+        at = tuple(t.get('at', (-1, -1)))
+        if t.get('level', 0) == storey and at in cut and ('prop' in t or 'sign' in t):
+            print('levelkit.face: %s at %s stands where the face crosses' % (t.get('prop', 'sign'), list(at)))
+    return cut
+
+
 def unhung(level, meta):
     """What would hang in the air: every sign, wall charge and wall-mounted model ("mount": "wall") whose wall, the
     cell behind it as it faces, is not solid rock (an opening, a door, a window). A list of (what, cell, side)."""

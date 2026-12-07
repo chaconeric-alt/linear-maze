@@ -1,6 +1,8 @@
 extends RefCounted
 ## OptionGates - keys on a panel option that have to be got past before its effects run (SPEC.md, "Terminals"):
 ##   "cost": credits      not enough: it says so and nothing happens; enough: paid once the option goes ahead
+##   "points": n         the character's points (Points), as "cost" is credits: shown "[25 RP]"; not enough: "missing",
+##                        or it says how many they have
 ##   "hack": true         a job that may fail: Game.hack_chance(o["hard"]). Failing runs "fail" and says "fail_result";
 ##                        it can be tried again, at the same price
 ##   "risk": 0..1         it goes wrong that often, after it has been paid for: "fail" effects, "fail_result" words,
@@ -27,6 +29,7 @@ func register(reg: EffectRegistry) -> void:
 	reg.register_gate("carrying", carrying)
 	reg.register_gate("skill", skill)
 	reg.register_gate("cost", cost_check, cost_pay)
+	reg.register_gate("points", points_check, points_pay)
 	reg.register_gate("hack", hack)
 	reg.register_gate("risk", Callable(), risk)
 
@@ -91,6 +94,21 @@ func cost_pay(o: Dictionary, _s: Object) -> bool:
 	var cost: int = int(o.get("cost", 0))
 	if cost > 0:
 		Game.add_credits(-cost)
+	return true
+
+
+func points_check(o: Dictionary, s: Object) -> bool:
+	var n: int = int(o.get("points", 0))
+	if n > Points.held():
+		LM.sound("denied")
+		s.show_panel("%s\n\n%s" % [s.panel_text(), o.get("missing", "That is %s. You have %d." % [Points.label(n), Points.held()])])
+		return false
+	return true
+
+
+func points_pay(o: Dictionary, _s: Object) -> bool:
+	if int(o.get("points", 0)) > 0:
+		Points.add(-int(o["points"]), true)
 	return true
 
 

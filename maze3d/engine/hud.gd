@@ -131,7 +131,7 @@ func refresh() -> void:
 	var w: Dictionary = pl.weapon()
 	_weapon.text = str(w.get("name", "")).to_upper()
 	_ammo.text = "" if w.is_empty() else ("∞" if w.get("ammo") == null else str(pl.ammo.get(w["ammo"], 0)))
-	_credits.text = "%d cr" % Game.credits + Carrying.readout(pl.gear)
+	_credits.text = "%d cr" % Game.credits + ("   %s" % Points.label(Points.held()) if Points.shown_here() else "") + Carrying.readout(pl.gear)
 	for c in _keys.get_children():
 		c.queue_free()
 	for k in Game.keys:
@@ -171,6 +171,7 @@ func _process(_dt: float) -> void:
 func open_panel(prop: Node, spec: Dictionary) -> void:
 	if _state == "panel":
 		return
+	spec = Words.fill(spec)                              # its words from the game's words files (Words)
 	Game.interaction.open(prop, spec)
 	_state = "panel"
 	get_tree().paused = not HudPanels.world_runs(spec)       # the default pauses; "world": "runs" lets it go on
@@ -183,6 +184,7 @@ func open_panel(prop: Node, spec: Dictionary) -> void:
 
 ## A panel whose options carry "do": a Callable. Opens it, or swaps what an open panel shows (engine/home.gd).
 func repanel(prop: Node, spec: Dictionary) -> void:
+	spec = Words.fill(spec)
 	if _state != "panel":
 		open_panel(prop, spec)
 		return
@@ -218,7 +220,7 @@ func paused() -> bool:
 
 ## Draw the open panel again: `text` as its body, then what it offers (or `working` while a hack runs).
 func draw_panel(text: String, working := "", final := false) -> void:
-	_panels.fill(text, working, final)
+	_panels.fill(Points.fill(Words.text(text)), working, final)     # "{points}", "{name}": as they are now
 
 
 ## The open panel's module (the sector map), or null (the self-test drives it).

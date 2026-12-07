@@ -81,6 +81,8 @@ func offered(final := false) -> Array:
 		if final and not o.get("after", false):
 			continue
 		var lab: String = o.get("label", "")
+		if int(o.get("points", 0)) > 0:                  # a price in points shows it
+			lab += "   [%s]" % Points.label(int(o["points"]))
 		if o.has("hack"):                                # a hack shows its odds
 			lab += "   [hack: %d%%]" % roundi(Game.hack_chance(float(o.get("hard", 0.0))) * 100.0)
 		if o.has("carrying"):                            # and an option that needs a tool says which

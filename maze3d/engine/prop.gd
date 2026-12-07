@@ -83,7 +83,7 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	if e.has("screen") and meta.has("screen"):
 		var sc: Dictionary = meta["screen"]
 		_label = Label3D.new()
-		_label.text = e["screen"]
+		_label.text = Words.text(e["screen"])
 		_label.font_size = 28
 		_label.pixel_size = 0.0022
 		_label.width = sc["size"][0] / 0.0022 * 0.9
@@ -373,7 +373,7 @@ func open_up() -> void:
 
 func set_screen(text: String) -> void:
 	if _label:
-		_label.text = text
+		_label.text = Words.text(text)
 
 
 # ------------------------------------------------------------------ breaking it

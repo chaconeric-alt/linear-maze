@@ -146,6 +146,8 @@ func _on_body(b: Node) -> void:
 				_stow()
 				Game.say(_words("stowed", "%s: in the pack.") % name, "key")
 	LM.sound(d.get("sound", "pickup"))
+	if int(d.get("points", 0)) != 0:               # the character's points (Points: Reward Points)
+		Points.add(int(d["points"]))
 	Game.run_effects(d.get("effects"))
 	if d.has("flag"):
 		Game.set_flag(d["flag"])

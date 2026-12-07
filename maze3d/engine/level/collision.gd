@@ -86,6 +86,8 @@ func _cell_pieces(x: int, y: int, f: int, sunk: float) -> void:
 	var c := ld.cell(x, y, f)
 	var p := ld.center(Vector2i(x, y), f * H)
 	var hh2: float = c["height"] * H
+	if c.has("slant"):                               # a wall at any angle: a slab along it, behind its face
+		shape(body, LevelSlants.frame(ld, x, y, f) * Transform3D(Basis(), Vector3(0, hh2 / 2, -0.15)), Vector3(C * LevelSlants.length(c["slant"]), hh2, 0.3))
 	if c["diag"] != "":
 		shape(body, Transform3D(Basis(Vector3.UP, LevelData.DIAG[c["diag"]][1]), p + Vector3(0, hh2 / 2, 0)) * Transform3D(Basis(), Vector3(0, 0, -0.15)), Vector3(C * 1.4142, hh2, 0.3))
 	for d in c["edges"].keys():

@@ -104,3 +104,35 @@ func _use(what: String) -> void:
 		if str(opts[i].get("label", "")).begins_with(p[1]):
 			Game.interaction.choose(i)
 			return
+
+
+## Switches for testing and looking at things, from the command line (Main, as it starts; moved here 6 Dec). Game code asks Debug (engine/debug.gd), never
+## the command line; the self-test sets its own.
+static func switches(_args: Dictionary) -> void:
+	# --repeatable[=seed]: the same run every time (see Debug.now_msec). The self-test is repeatable unless --realtime.
+	if _args.has("repeatable") or (_args.has("selftest") and not _args.has("realtime")):
+		var given: bool = _args.has("repeatable") and OS.get_cmdline_user_args().has("--repeatable=" + _args["repeatable"])
+		CommandLine._repeatable(int(_args["repeatable"]) if given else 12345)
+	else:
+		Dice.base = randi()                          # a new run's own numbers, every time it starts
+	if _args.has("selftest"):
+		load("res://tests/selftest.gd").configure()
+	Debug.hold_zoom = Debug.hold_zoom or _args.has("zoom")
+	Debug.memory_profile = Debug.memory_profile or _args.has("noprofile")
+	Debug.no_ao = _args.has("noao")
+	Debug.ssil = _args.has("ssil")
+	Debug.no_vfog = _args.has("novfog")
+	Debug.print_prompts = _args.has("prompts")
+	Debug.trace_events = _args.get("trace", "") == "events"
+	if Debug.memory_profile:
+		Profile.keep_in_memory()
+
+
+## Seeds the random numbers before anything draws one (the level is not loaded yet) and stops the clock reading real
+## time. Physics still steps with real time unless Godot itself is started with --fixed-fps 60, and a script cannot
+## see Godot's own arguments to check, so the log says it.
+static func _repeatable(n: int) -> void:
+	Debug.repeatable = true
+	seed(n)
+	Dice.base = n
+	print("repeatable: seed %d, clock in physics frames (start Godot with --fixed-fps 60 for the same run every time)" % n)

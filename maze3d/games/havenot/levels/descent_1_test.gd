@@ -8,6 +8,8 @@ extends SelfTestPart
 ## not take them straight back. A save made down there comes back down there, as it was. The stairs carry them up to
 ## Level 1's stairwell, which is as they left it. The gate ends the expedition and banks both crystals. Then a second expedition
 ## goes down, kills Level 2's roach and dies there: both levels go back to how that expedition found them.
+## Every way down and up plays a travel show while the next level is built behind it in stages (TravelShow, SPEC 5.30),
+## and the show is gone once the player stands in the level; a level built in stages is the same as one built at once.
 
 
 func replaces_standard() -> bool:
@@ -20,6 +22,8 @@ func run() -> void:
 	await _down_and_up()
 	await _out()
 	await _death_below()
+	_shows()
+	await _staged_same()
 
 
 ## The installation in the game's data, and in the bunker's lift.
@@ -124,6 +128,39 @@ func _death_below() -> void:
 		"a death on Level 2 puts it back as the expedition found it (its roach alive again)")
 
 
+## Every travel played a show, and none is left up.
+func _shows() -> void:
+	var shows := Events.recorded().filter(func(ev: Array) -> bool: return ev[0] == "travel.show").size()
+	var travels := Events.recorded().filter(func(ev: Array) -> bool: return ev[0] == "level.entered" and ev[1].get("how", "") == "travel").size()
+	var up := main.get_children().filter(func(n: Node) -> bool: return n is TravelShow).size()
+	say(shows >= 3 and shows == travels and up == 0 and not main.travelling(),
+		"every travel played a show (%d of %d), and none is left up" % [shows, travels])
+
+
+## Level 2 built in stages and built at once come out the same: its things, where each stands, its tiles, its walks.
+func _staged_same() -> void:
+	var data: Dictionary = LM.levels["descent_2"]
+	var a := Level.new()
+	var b := Level.new()
+	main.add_child(a)
+	main.add_child(b)
+	a.build(data.duplicate(true), {})
+	await b.build_staged(data.duplicate(true), {})
+	var same := a.things.keys() == b.things.keys() and a.tiles_at.size() == b.tiles_at.size() \
+		and a.nav.get_point_count() == b.nav.get_point_count() and a.get_child_count() == b.get_child_count()
+	for k in a.things:                               # (a monster may have stepped since: where it was put)
+		var na: Node = a.things[k]
+		var nb: Node = b.things[k]
+		var pa: Vector3 = (na as Actor).home if na is Actor else (na as Node3D).position
+		var pb: Vector3 = (nb as Actor).home if nb is Actor else (nb as Node3D).position
+		same = same and na is Node3D and nb is Node3D and pa.is_equal_approx(pb)
+	say(same, "Level 2 built in stages is the same as built at once (%d things, %d tiles, %d walking points)" % [a.things.size(), a.tiles_at.size(), a.nav.get_point_count()])
+	for lv in [a, b]:
+		Game.flag_set.disconnect(lv.on_flag)
+		lv.queue_free()
+	level.place_effects.register(Game.effects)       # the level being played's own effects again (each build registers its own)
+
+
 # ------------------------------------------------------------------ helpers
 ## Stand on the lift out of the level until it has carried the player to `to`.
 func _ride_lift(to: String) -> void:
@@ -144,7 +181,7 @@ func _use_travel(to: String) -> void:
 
 func _arrive(to: String) -> void:
 	var n := 0
-	while main.level_id() != to and n < 300:
+	while (main.level_id() != to or main.travelling()) and n < 600:
 		await frames(1)
 		n += 1
 	await frames(3)

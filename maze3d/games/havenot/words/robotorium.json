@@ -1,0 +1,10 @@
+{
+ "rt.rewards.kicker": "ROBOTORIUM REWARDS",
+ "rt.rewards.spam": [
+  "You have 0 new offers! Visit soon.",
+  "Your 25 points expire in three days. Points are forever. You are not.",
+  "We noticed you haven't visited. We noticed.",
+  "Our partners at the Troll Farm say hello.",
+  "You have opened 0 of our {sent} messages. We are not angry. We are counting."
+ ]
+}

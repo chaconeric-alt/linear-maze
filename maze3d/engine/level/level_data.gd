@@ -58,6 +58,7 @@ func parse() -> void:
 		if int(fd.get("level", 1)) != 0:
 			_parse_floor(fd, int(fd.get("level", 1)))
 	cells = floors[0]
+	LevelSlants.read(self)                   # walls at any angle (the level's "faces")
 	for f in floors:
 		f_min = mini(f_min, f)
 		f_max = maxi(f_max, f)

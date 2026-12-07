@@ -31,6 +31,7 @@ pen             | --level=pen --selftest
 perception      | --level=perception --selftest
 plant           | --level=plant --selftest
 switchboard     | --level=switchboard --selftest
+faces           | --level=faces --selftest
 trials          | --level=trials --selftest
 carbon_house    | --level=carbon_house --selftest
 installation    | --level=installation --selftest

@@ -8,6 +8,9 @@ sector and stands the base down. Each sector's neck has a laser that needs its s
 is armed in play (its "pulse": the purge) and spares the base's own faction. A guard of the base stands in the Guard
 Post and a robot waits in its station; both need the Lockdown engaged and power down for good when it is stood down.
 
+A breaker (a "bus") comes on only while one of two feeds (valves) is open, and trips back when neither is (SPEC 5.25,
+"Breakers"); a clock (an "every" trigger) says its picked lines while its flag is set (SPEC 4.10).
+
 The level has no monsters of its own beyond those: its test (switchboard_test.gd) makes and watches each it needs.
 
     python3 tools/levels/switchboard.py
@@ -54,9 +57,15 @@ L = {"id": "switchboard", "name": "The Switchboard (sector defenses and stand do
                {"name": "The Guard Post", "rect": [9, 6, 3, 2], "style": "bunker_hall"}],
      "systems": {"def_a": {"kind": "defenses", "name": "Sector A defenses", "start": "off", "rooms": ["Sector A"]},
                  "def_b": {"kind": "defenses", "name": "Sector B defenses", "start": "active", "rooms": ["Sector B"]},
-                 "lockdown": {"start": "engaged", "rooms": []}},
+                 "lockdown": {"start": "engaged", "rooms": []},
+                 "feed_1": {"kind": "valve", "name": "Feed 1", "start": "shut", "rooms": []},
+                 "feed_2": {"kind": "valve", "name": "Feed 2", "start": "shut", "rooms": []},
+                 "breaker": {"kind": "bus", "name": "The breaker", "start": "off", "rooms": [],
+                             "requires": {"on": [{"feed_1": "open"}, {"feed_2": "open"}]},
+                             "trip": "{name} trips: it needs a feed open."}},
      "factions": {"base": {"name": "The base", "hostile": ["player", "monsters"]},
                   "monsters": {"hostile": ["player", "base"]}},
-     "things": T, "objectives": [{"text": "Arm a sector; stand the base down."}], "triggers": []}
+     "things": T, "objectives": [{"text": "Arm a sector; stand the base down."}], "triggers": [
+         {"on": {"type": "every", "secs": [2, 3]}, "when": "clock_on", "do": [{"type": "message", "pick": ["TICK.", "TOCK.", "TICK-TOCK."]}]}]}
 lk.write(L)
 print('\n'.join(lk.rows(g0)))

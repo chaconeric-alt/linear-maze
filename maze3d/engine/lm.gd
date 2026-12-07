@@ -53,6 +53,7 @@ func boot(game_id: String) -> void:
 	var pr: Variant = read_json(root + "prompts.json")
 	prompts = pr if pr is Dictionary else {}
 	sounds = SoundBank.new(defs.get("sounds", {}), root)
+	Words.load_game(root)                            # the game's lines of text, by key (SPEC 3.8)
 	_check_schema()
 
 
