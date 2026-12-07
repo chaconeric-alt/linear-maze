@@ -101,9 +101,11 @@ func park(ef: Dictionary, _ctx: Dictionary) -> void:
 	var cells: Array = level.tags.get(str(ef.get("at", "")), [])
 	if cells.is_empty():
 		return
-	for a in _tagged(ef):
-		if a is Actor and is_instance_valid(a):
-			a.park(level.center(cells[0], (a as Actor).global_position.y))
+	var i := 0
+	for a in _tagged(ef):                            # each to a cell of its own, the cells in turn (two Arachnos on one
+		if a is Actor and is_instance_valid(a):      # spot shoved each other about)
+			a.park(level.center(cells[i % cells.size()], (a as Actor).global_position.y))
+			i += 1
 
 
 ## Props placed with "hidden": true, and props that should go.

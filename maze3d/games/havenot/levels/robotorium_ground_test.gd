@@ -198,15 +198,34 @@ func _polite_way() -> void:
 	say(lp.size() == 2 and lp.all(func(a: Actor) -> bool: return a.off_duty) and Game.has_flag("rt_post_done"),
 		"the Reward Card shown: the Arachnos stand down and walk the player to the lift")
 	say(drones.all(func(a: Actor) -> bool: return a.off_duty or a.dead), "  and the drones are recalled")
-	var escort: Vector3 = level.center(level.tags["lp_escort"][0])
-	var going := lp.filter(func(a: Actor) -> bool: return a.od != null and a.od.parked and Vector2(a.od.post.x - escort.x, a.od.post.z - escort.z).length() < 1.0)
-	say(going.size() == 2, "  and they are off to Lobby 1, to stand by the lift (%d of 2)" % going.size())
+	var posts: Array = level.tags["lp_escort"].map(func(c: Variant) -> Vector2i: return Vector2i(c[0], c[1]))
+	var going := lp.filter(func(a: Actor) -> bool: return a.od != null and a.od.parked and posts.has(level.cell_of(a.od.post)))
+	var own: bool = going.size() == 2 and level.cell_of(going[0].od.post) != level.cell_of(going[1].od.post)
+	var lift_in: Vector2i = level.arrival("lift").get("cell", Vector2i(-1, -1))
+	say(going.size() == 2 and own and not posts.has(lift_in),
+		"  and they are off to Lobby 1, to stand by the lift, each on a cell of its own and neither where the lift sets the player down (%d of 2)" % going.size())
 	await pick(thing("console"), w("security.standby"))
 	say(level.systems.state["gf_guard"] == "stand_by", "the console stands the guard post by")
 	var ev := door(14, 22)
 	say(ev != null and not shut(ev), "  and the evidence room opens")
 	var back := await take("fuel_cell")
 	say(back >= 3 and int(Game.haul.get("fuel_cell", 0)) >= 3, "  what Loss Prevention took is there to take back (%d)" % back)
+	await _back_past_the_escort(going[0] if not going.is_empty() else null, lift_in)
+
+
+## An Arachno standing on Lift 1's way in (where the escort sent them before 7 Dec, and an old save keeps them): ridden
+## up and back, the player is set down on the floor all the same, the Arachno stepped aside. (Made inside it, the
+## player was thrown out of the level and the Arachno with them: Eric's testers, 7 Dec.)
+func _back_past_the_escort(a: Actor, lift_in: Vector2i) -> void:
+	if a == null:
+		return
+	a.global_position = level.center(lift_in, 0.05)
+	a.od.post = a.global_position                    # (the old escort's post)
+	await _ride()
+	var arachno: Array = _actors("lp").filter(func(x: Actor) -> bool: return Vector2(x.global_position.x - pl.global_position.x,
+		x.global_position.z - pl.global_position.z).length() < float(x.d.get("radius", 0.5)) + 0.4)
+	say(level.cell_of(pl.global_position) == lift_in and absf(pl.global_position.y) < 0.5 and arachno.is_empty(),
+		"  with an Arachno standing on the lift's way in, the ride back sets the player down on the floor (y=%.2f) and it steps aside" % pl.global_position.y)
 
 
 # ---------------------------------------------------------------- detention

@@ -548,7 +548,7 @@ Shipped: **medical** (green cross: heals 30, three times), **security** (red eye
 | `credits`, `key`, `heal`, `hurt`, `quake`, `sound` | `amount` / `color` / `strength` / `id` |
 | `end` | `title`, `text`: the level is finished. Anything placed with this in its `use` (at any depth, an option of a terminal too) is a way home, and is marked: a square of light on the floor before it, across every cell a thing hung on the wall covers, and those cells in the game's `theme.way_home` colour on the map (`LevelWayHome`, `Level.way_home`, `way_home_marks()`) |
 | `anger`, `pacify` | `tag`: an off-duty actor with that tag becomes a monster and comes for you (its `on_anger` effects run); or a monster stands down for good |
-| `park` | `tag`, `at` (a tag of cells): the actors with that tag stand down for good and go to the first cell of `at`, and stand there, wandering nowhere; the level's memory keeps them parked there |
+| `park` | `tag`, `at` (a tag of cells): the actors with that tag stand down for good and go to the cells of `at`, each to the next cell in turn (back to the first when there are more of them than cells), and stand there, wandering nowhere; the level's memory keeps them parked there |
 | `show`, `hide` | `tag` (props placed `hidden`) |
 | `drop` | `items`: pickups appear between the thing that ran the effect and the player (never inside a wall), on the floor there (one used from a balcony over the room drops its goods on the floor below); an item is an id or an item entry |
 | `chance` | `p`, `do`: sometimes |

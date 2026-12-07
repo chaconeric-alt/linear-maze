@@ -17,6 +17,8 @@ static func make(level: Level, data: Dictionary, back: Dictionary, carry: Dictio
 	var pl := Player.new()
 	level.add_child(pl)
 	Arrival.place(level, pl, arrive)
+	if not carry.is_empty() and back.is_empty():      # travelling: whoever the level put on the way in steps aside
+		Arrival.clear_way(level, level.cell_of(pl.position), level.floor_of(pl.position))
 	var cfg: Dictionary = LM.game.get("player", {}).duplicate(true)
 	for k in data.get("player", {}):
 		cfg[k] = data["player"][k]
@@ -46,3 +48,22 @@ static func place(level: Level, pl: Node3D, arrive: String) -> void:
 	var storey: int = int(a.get("level", level.start_level))
 	pl.position = level.center(cell, 0.05 + storey * level.H)
 	pl.rotation.y = float(a.get("yaw", level.start_yaw)) + PI
+
+
+## Nothing stands on the way in, travelling: a living actor there (one sent to stand on that cell, say) is moved to the
+## nearest open cell beside it. Made inside one, the player was thrown out of the level, and it with them (Eric's
+## testers, 7 Dec: the Arachnos walked to Lobby 1 stood where Lift 1 sets the player down).
+static func clear_way(level: Level, cell: Vector2i, storey: int) -> void:
+	var at := level.center(cell, storey * level.H)
+	for act in level.actors:
+		var a := act as Actor
+		if a == null or not is_instance_valid(a) or a.dead:
+			continue
+		var r: Vector3 = a.global_position - at
+		if Vector2(r.x, r.z).length() >= float(a.d.get("radius", 0.5)) + 1.0 or absf(r.y) > level.H * 0.75:
+			continue
+		for d in Level.DIRS:
+			var q: Vector2i = cell + d
+			if level.open_s(q.x, q.y, storey) and not level.is_blocked(q, storey):
+				a.global_position = level.center(q, a.global_position.y)
+				break

@@ -4,6 +4,11 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-12-07
 
+- **Thrown out of the level coming back down from Landing Zone 1** (Eric's testers, 7 Dec: "appeared outside the map ... an arachnid robot floating in space"). The polite way sent both Arachnos to Lobby 1's `lp_escort` cell, which was the very cell Lift 1 sets the player down on; arriving inside one, the player was thrown up out of the level and the Arachno with them. Now:
+  - Travelling into a level, whoever the level put on the way in steps aside to the nearest open cell (`Arrival.clear_way`).
+  - The `park` effect sends each actor to a cell of its own, the tag's cells in turn (SPEC 4.10); the escort is two cells beside the lift, off its way in.
+  - The level's test puts an Arachno on the way in, rides up and back, and checks the player stands on the floor and the Arachno has stepped aside (y 0.01; without the fix, 1.57 and a failure).
+
 - **The Ground Floor, from Eric's second play** (7 Dec, four notes):
   - **The cicadas' speaker hangs on a conduit.** A ceiling is modelled up from its face (the bunker kit's planks sit 0.4 m above it, its slab 0.6 m), so a thing hung at the face floated under them. The speaker now hangs on a conduit that runs up into the ceiling (`tools/blender/actors_robotorium.py`).
   - **Reward Points are on the inventory screen only.** On the HUD they pushed the pack's readout off the screen; the Robotorium no longer has `points` (the inventory screen lists them, and gaining or spending them still says so). The HUD's top right now grows leftwards from its margin, so a long credits line, or the map made big with Tab, stays on the screen (it ran off the right edge before), and the map keeps its own size whatever the line above it.

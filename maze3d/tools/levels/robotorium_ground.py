@@ -85,7 +85,7 @@ cut = F.triangle(L, CX, BASE_Y, HALF)
 # ---------------------------------------------------------------- tags
 F.tag_rect('holding', 11, 20, 2, 2)
 F.tag_rect('gyro', 17, 20, 4, 6)
-F.tag('lp_escort', (2, 28))
+F.tag('lp_escort', (3, 29), (3, 30))                 # by the lift, off its way in (2, 28): each Arachno to a cell
 F.tag('dock', (18, 34))
 F.tag('pa_south', (18, 27))
 F.tag('vent', (26, 16))
