@@ -5,13 +5,16 @@ extends AnimatableBody3D
 ## The numbers are the storeys it stops at. The shaft is the cell at its lowest stop, made tall enough by the level; the
 ## floors above must have somewhere to step off beside it. Stand on it and it goes to its next stop (up, then back
 ## down); step off and on again to go further. Stand beside the shaft on another floor and it comes to you.
-## It will not come down on top of the player, or of a living monster. Monsters do not use it.
+## It will not come down on top of the player; a monster in its shaft it waits a moment for, then moves out beside
+## the shaft. Monsters do not use it.
 ## "travel": {"level": "descent_2", "arrive": "lift", "way": "down", "text": "Down to Level 2."} makes it a lift out of
 ## the level: ridden past its last stop that way (or, with one stop, at all), it sinks (or rises) out of sight and the
 ## travel effect carries the expedition to that level, arriving at its way in "arrive" (SPEC.md 5.19). A player who
 ## arrives standing on a lift has to step off before it takes them anywhere.
 ## "lock": {"flag": "stand_down", "need": "the stand-down order"} holds it where it is (a list of flags: any one opens
 ## it): it neither takes a rider nor comes when called until the flag is set, and says what it needs once a step-on.
+
+const HOLD := 1.0                 # seconds it waits for a monster in its shaft to go before moving it out
 
 var level: Level
 var stops: Array = []             # heights
@@ -32,6 +35,7 @@ var _light: OmniLight3D
 var working := true               # the level's systems let it run (its entry's "needs"; LevelSystems)
 var _needs: Dictionary = {}
 var _dead_told := false
+var _held := 0.0                  # seconds a monster in its shaft has held it (it is then moved out: HOLD)
 var _placed = null                # where it was put, until physics has it there (a synced body moves at the next physics
                                   # step, and a level built behind a travel show waits for its first one, paused)
 
@@ -151,8 +155,10 @@ func _physics_process(dt: float) -> void:
 		return
 	if going >= 0:
 		var ty: float = stops[going]
-		if ty < global_position.y and ((inside and rel.y < -0.4) or _monster_under(ty)):
-			return                                    # somebody is underneath
+		if ty < global_position.y and inside and rel.y < -0.4:
+			return                                    # the player is underneath
+		if ty < global_position.y and _monster_under(ty, dt):
+			return                                    # a monster is: a moment's wait, then it is moved out
 		global_position.y = move_toward(global_position.y, ty, speed * dt)
 		if absf(global_position.y - ty) < 0.001:
 			at = going
@@ -180,15 +186,41 @@ func _physics_process(dt: float) -> void:
 			_go(at + dir)
 
 
-## A living monster in the shaft between it and the stop it is going down to: it waits, as for the player, rather
-## than come down on it (which pushed it through the floor, out of reach and out of the fight).
-func _monster_under(ty: float) -> bool:
+## A living monster in the shaft between it and the stop it is going down to holds it: it waits a moment (HOLD) for
+## it to go, then moves it out beside the shaft and goes on, rather than come down on it (which pushed it through the
+## floor, out of reach and out of the fight) or wait on it for ever (one loitering there would keep the player
+## standing on it).
+func _monster_under(ty: float, dt: float) -> bool:
+	var under: Array = []
 	for a in level.actors:
 		if is_instance_valid(a) and not a.dead:
 			var r: Vector3 = a.global_position - global_position
 			if absf(r.x) < _half + 0.3 and absf(r.z) < _half + 0.3 and r.y < -0.4 and a.global_position.y > ty - 1.0:
-				return true
-	return false
+				under.append(a)
+	if under.is_empty():
+		_held = 0.0
+		return false
+	_held += dt
+	if _held >= HOLD:
+		_held = 0.0
+		for a in under:
+			_move_out(a)
+	return true
+
+
+## Out of the shaft, into the open cell beside it (on its own storey) nearest where it stands.
+func _move_out(a: Node3D) -> void:
+	var p := level.cell_of(global_position)
+	var st := roundi(a.global_position.y / level.H)
+	var best := Vector3.INF
+	for d in Level.DIRS:
+		var q: Vector2i = p + d
+		if level.open_s(q.x, q.y, st) and not level.is_blocked(q, st):
+			var c := level.center(q, a.global_position.y)
+			if best == Vector3.INF or c.distance_to(a.global_position) < best.distance_to(a.global_position):
+				best = c
+	if best != Vector3.INF:
+		a.global_position = best
 
 
 ## The level's systems let it run, or not (LevelSystems). A lift moving when it stops stops where it is.
