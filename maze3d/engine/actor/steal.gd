@@ -5,7 +5,10 @@ extends Node
 ## of a container opened), nearest first, and goes for it whatever else it was doing; it takes it (gone from where it
 ## lay), runs home and leaves it lying by its nest, and is itself again. Killed carrying it, it drops it where it
 ## falls. What it carries goes with it in the level's memory. A thing set down to stay ("placed") it leaves alone, and
-## its own hoard, by its nest.
+## its own hoard, by its nest. With "grab" ({"clip": "grab", "secs": 1.15, "at": 0.56, "near": 0.5}) it comes within
+## "near" metres, stops and plays that clip, and takes the thing "at" seconds into it (the Mall Rat rears up on its hind
+## legs for it: Eric, 7 Dec); with "carry" ({"bone": "head", "at": [x, y, z]}) what it carries rides on that bone of its
+## model, at that place in the model's rest pose, rather than in front of its body.
 ## Added when the def has "steals"; asked each tick before it hunts.
 class_name ActorSteal
 
@@ -19,6 +22,7 @@ var carrying: Dictionary = {}      # the entry of what it carries, or {}
 var _aim: Node3D = null            # the pickup it is after
 var _t := 0.0
 var _shown: Node3D = null          # what it carries, in its mouth
+var _grab := -1.0                  # seconds into its grab, or below 0 when it is not grabbing
 
 
 func setup(actor: Actor) -> void:
@@ -30,10 +34,13 @@ func setup(actor: Actor) -> void:
 func holds(dt: float) -> bool:
 	if a.surf != 0 or a.stun > 0.0 or a.off_duty:
 		return false
+	if _grab >= 0.0 and not carrying.is_empty():
+		return _grabbing(dt, cfg["grab"], a.global_position + a.global_transform.basis.z)      # (the rest of the clip)
 	if not carrying.is_empty():
 		return _home(dt)
 	if _aim != null and (not is_instance_valid(_aim) or _aim.is_queued_for_deletion()):
 		_aim = null
+		_grab = -1.0
 	if _aim == null:
 		_t -= dt
 		if _t > 0.0:
@@ -44,11 +51,31 @@ func holds(dt: float) -> bool:
 			return false
 	var at := _aim.global_position
 	a.state = ActorCore.State.ALERT
-	if Vector2(at.x - a.global_position.x, at.z - a.global_position.z).length() > GRAB:
+	var g: Dictionary = cfg.get("grab", {}) if cfg.get("grab") is Dictionary else {}
+	if _grab < 0.0 and Vector2(at.x - a.global_position.x, at.z - a.global_position.z).length() > float(g.get("near", GRAB)):
 		a.move.go(dt, at, 1.0)
 		return true
-	_take(_aim)
-	_aim = null
+	if g.is_empty():
+		_take(_aim)
+		_aim = null
+		return true
+	return _grabbing(dt, g, at)
+
+
+## Stopped over the thing, its grab clip playing: taken `at` seconds in; done after `secs`, and off home with it.
+func _grabbing(dt: float, g: Dictionary, at: Vector3) -> bool:
+	_grab = maxf(_grab, 0.0) + dt
+	a.velocity.x = move_toward(a.velocity.x, 0, 30 * dt)
+	a.velocity.z = move_toward(a.velocity.z, 0, 30 * dt)
+	a.move.fall(dt)
+	a.move_and_slide()
+	a.move.turn_to(Vector3(at.x - a.global_position.x, 0, at.z - a.global_position.z), dt, 8.0)
+	a.play(str(g.get("clip", "grab")))
+	if _grab >= float(g.get("at", 0.5)) and carrying.is_empty():
+		_take(_aim)
+	if _grab >= float(g.get("secs", 1.0)):
+		_grab = -1.0
+		_aim = null
 	return true
 
 
@@ -125,13 +152,28 @@ func dropped() -> void:
 		_leave(a.global_position)
 
 
-## What it carries, in its mouth.
+## What it carries, in its mouth: on its "carry" bone if it has one, else in front of it.
 func _show() -> void:
 	var d: Dictionary = LM.get_def("items", str(carrying.get("item", "")))
 	_shown = LM.spawn_model(str(d.get("kit", a.level.kit_id)), str(d.get("model", "item_chips")))
 	_shown.scale = Vector3.ONE * 0.6
-	_shown.position = Vector3(0, float(a.d.get("height", 0.5)) * 0.6, -float(a.d.get("radius", 0.35)) - 0.1)
-	a.add_child(_shown)
+	var c: Dictionary = cfg.get("carry", {}) if cfg.get("carry") is Dictionary else {}
+	var sk := LM.find_type(a.vis, "Skeleton3D") as Skeleton3D if a.vis != null else null
+	var bi := sk.find_bone(str(c.get("bone", ""))) if sk != null and not c.is_empty() else -1
+	if bi < 0:
+		_shown.position = Vector3(0, float(a.d.get("height", 0.5)) * 0.6, -float(a.d.get("radius", 0.35)) - 0.1)
+		a.add_child(_shown)
+		return
+	var ba := BoneAttachment3D.new()                 # in its jaws: it moves with the head
+	sk.add_child(ba)
+	ba.bone_idx = bi
+	var at := LM.vec(c.get("at"), Vector3.ZERO)
+	var holder := Node3D.new()
+	ba.add_child(holder)
+	holder.transform = sk.get_bone_global_rest(bi).affine_inverse() * Transform3D(Basis(), at)
+	holder.add_child(_shown)
+	_shown.scale = Vector3.ONE * 0.6 / maxf(0.01, a.vis.scale.x)       # (the model is scaled by its def; the thing is not)
+	_shown = ba
 
 
 func remember() -> Dictionary:

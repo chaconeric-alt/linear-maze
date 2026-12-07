@@ -262,7 +262,8 @@
   },
   "rt_rat": {
    "name": "Mall Rat",
-   "model": "actors/rt_rat.glb",
+   "model": "actors/rt_rat_tripo.glb",
+   "own_materials": true,
    "scale": 1.0,
    "hp": 30,
    "speed": 10.0,
@@ -277,7 +278,7 @@
     0.2,
     0.2
    ],
-   "walk_rate": 1.6,
+   "walk_rate": 1.8,
    "attacks": [
     {
      "type": "melee",
@@ -319,7 +320,21 @@
     "nest": "rat_nest",
     "kinds": [
      "treasure"
-    ]
+    ],
+    "grab": {
+     "clip": "grab",
+     "secs": 1.15,
+     "at": 0.56,
+     "near": 0.55
+    },
+    "carry": {
+     "bone": "head",
+     "at": [
+      0,
+      0.31,
+      0.47
+     ]
+    }
    }
   },
   "rt_worm": {

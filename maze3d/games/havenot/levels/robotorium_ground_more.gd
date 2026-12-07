@@ -311,7 +311,12 @@ func _rat() -> void:
 	go(Vector2i(19, 4))                              # out of the way, in Lobby 3
 	var stolen := [false]
 	var hoarded := [false]
-	var took := func(p: Dictionary) -> void: stolen[0] = stolen[0] or str(p.get("item", "")) in ["fuel_cell", "rt_bolts"]
+	var how := ["", false]                           # the clip playing as it takes it; whether it rides on the head bone
+	var took := func(p: Dictionary) -> void:
+		stolen[0] = stolen[0] or str(p.get("item", "")) in ["fuel_cell", "rt_bolts"]
+		if how[0] == "" and rat.anim != null:
+			how[0] = str(rat.anim.current_animation)
+			_in_jaws.call_deferred(rat, how)             # (it is put in its jaws just after the event)
 	var left := func(p: Dictionary) -> void: hoarded[0] = hoarded[0] or str(p.get("item", "")) == "fuel_cell"
 	Events.on("item.stolen", took)
 	Events.on("item.hoarded", left)
@@ -323,6 +328,7 @@ func _rat() -> void:
 		return is_instance_valid(p) and p.d.get("item", "") == "fuel_cell" and p.global_position.distance_to(nest.global_position) < 2.6)
 	say(stolen[0] and hoarded[0] and not is_instance_valid(it) and not by_nest.is_empty(),
 		"a fuel cell dropped near the Mall Rat: it takes it home to its nest in Dispatch and leaves it there (%.1f s)" % (n / 60.0))
+	say(how[0] == "grab" and how[1] == true, "  it rears up on its hind legs to grab it (%s playing as it takes it) and carries it in its jaws (on its head: %s)" % [how[0], how[1]])
 	var it2: Node3D = level.spawn_thing({"item": "rt_bolts", "rest": true}, Vector2i(23, 12))      # a cell from the nest
 	stolen[0] = false
 	n = 0
@@ -339,6 +345,13 @@ func _rat() -> void:
 	Events.off("item.hoarded", left)
 	say(stolen[0] and held and not is_instance_valid(it2) and not dropped.is_empty(),
 		"  killed carrying another, it drops it where it falls (took it: %s, carrying: %s, %d there)" % [stolen[0], held, dropped.size()])
+
+
+## Does what the rat carries ride on its head bone? (Set into how[1], after the steal has put it there.)
+func _in_jaws(rat: Actor, how: Array) -> void:
+	var sk := LM.find_type(rat.vis, "Skeleton3D") as Skeleton3D
+	how[1] = sk != null and sk.get_children().any(func(c: Node) -> bool:
+		return c is BoneAttachment3D and (c as BoneAttachment3D).bone_name == "head" and c.get_child_count() > 0)
 
 
 ## The words of a key in the words file, as the game shows them.

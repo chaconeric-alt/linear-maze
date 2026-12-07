@@ -7,7 +7,8 @@ extends RefCounted
 ## with at least "health"; every treasure they carry leaves the pack and the run's haul, its worth out of the run's
 ## credits (as "take" does), and is put in the container tagged "evidence": in its places first, the rest at its foot,
 ## things made in play that the level remembers; every actor of those sides goes back where it belongs (its station,
-## or where it was put), knowing nothing, and talks again before it fights (ActorHail); "text" is said and "do" runs (the
+## or where it was put), knowing nothing, and talks again before it fights (ActorHail), and their shots still in the air
+## are gone (a drone's bolt fired a moment before hit the player in the cell, 7 Dec); "text" is said and "do" runs (the
 ## cell door shut); "player.detained" goes on the bus. A hit by anything else kills as before. SPEC.md 5.20.
 class_name Detention
 
@@ -49,6 +50,9 @@ static func _hold(pl: Player, lv: Level, rules: Dictionary, cell: Vector2i) -> v
 	for a in lv.actors:
 		if is_instance_valid(a) and not a.dead and (rules.get("by", []) as Array).has(Factions.of(a)):
 			(a as Actor).send_home()
+	for n in lv.get_children():                      # what they had already fired does not follow the player in
+		if n is Projectile and is_instance_valid((n as Projectile).by) and (rules.get("by", []) as Array).has(Factions.of((n as Projectile).by)):
+			n.queue_free()
 	Detention._fade(lv)
 	if rules.has("text"):
 		Game.say(str(rules["text"]), "warn")
