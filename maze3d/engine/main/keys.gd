@@ -7,7 +7,7 @@ class_name MainKeys
 
 const KEYS := {"move_forward": [KEY_W, KEY_UP], "move_back": [KEY_S, KEY_DOWN], "move_left": [KEY_A], "move_right": [KEY_D],
 	"jump": [KEY_SPACE], "dash": [KEY_SHIFT], "use": [KEY_E], "flashlight": [KEY_F], "map": [KEY_TAB],
-	"image_prompt": [KEY_P], "inventory": [KEY_I], "keyring": [KEY_K], "mute": [KEY_M]}
+	"image_prompt": [KEY_P], "inventory": [KEY_I], "keyring": [KEY_K], "mute": [KEY_M], "tool": [KEY_G]}
 
 
 static func define() -> void:

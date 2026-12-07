@@ -28,7 +28,7 @@
  "rt.ground.sign.lift3": "LIFT 3 → LANDING ZONE 3\nOUT OF SERVICE",
  "rt.ground.sign.lean": "THE ROBOTORIUM STANDS ON ITS POINT.\nPLEASE DO NOT LEAN ON THE ROBOTORIUM.",
  "rt.ground.sign.smile": "LOSS PREVENTION\nSMILE, YOU ARE INVENTORY",
- "rt.ground.sign.footfall": "TODAY'S FOOTFALL\n41,227,918",
+ "rt.ground.sign.footfall": "TODAY'S FOOTFALL\n{count}",
  "rt.ground.sign.month": "EMPLOYEE OF THE MONTH:\nVACANT\n1,354 MONTHS RUNNING",
  "rt.ground.sign.clean": "A CLEAN ROBOT IS A PRODUCTIVE ROBOT.\nA PRODUCTIVE ROBOT IS A REPLACEABLE ROBOT.",
  "rt.ground.sign.dispatch": "DISPATCH\nALL MESSAGES GO UP\nNOTHING COMES DOWN",

@@ -193,7 +193,7 @@ func _ceiling_tick(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 	mv.path_t -= dt
 	if mv.path_t <= 0.0:
 		mv.path_t = 0.4
-		mv.path = a.level.path(Vector3(a.position.x, a.base_y, a.position.z), pl.global_position)      # the way there, as the floor under it knows it
+		mv.path = a.route(Vector3(a.position.x, a.base_y, a.position.z), pl.global_position)      # the way there, as the floor under it knows it
 	if mv.path.size() > 1:
 		var next := mv.path[1]
 		var gap := Vector3(next.x - a.position.x, 0, next.z - a.position.z)

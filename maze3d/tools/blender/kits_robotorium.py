@@ -45,14 +45,16 @@ WARM = (1.0, 0.72, 0.4)
 # ---------------------------------------------------------------- big pieces
 def balance_engine():
     """The Balance Engine: the pyramid's point, a steel spire as wide as a truck coming down through the ceiling into a
-    cradle, on a ring that turns in a well; a guard rail round it. Two storeys tall. Its ring is a part that spins."""
+    cradle, on a ring that turns in a well; a guard rail round it, open towards the hall's door. Two storeys tall. Its
+    ring is a part that spins; only the cradle and spire are solid, so the well can be reached (and the ring, a trap,
+    hits whoever does)."""
     m = Mesh('rt_balance_engine')
     m.cyl(1.7, 0.4, at=(0, 0, 0.2), mat='hull_dark', seg=32)                      # the well's lip
     m.cyl(1.35, 0.42, at=(0, 0, 0.22), mat='rubber', seg=32)                      # the well, dark
-    for k in range(12):                                                           # the guard rail's posts
-        a = 2 * math.pi * k / 12
+    rail = [math.radians(d) for d in range(120, 421, 15)]                        # the guard rail, open to the north (+Y)
+    for a in rail[::2]:                                                           # for the way to the well (the ring, E13)
         m.cyl(0.04, 1.1, at=(1.9 * math.cos(a), 1.9 * math.sin(a), 0.55), mat='hazard', seg=6)
-    m.ring(1.9, 0.035, at=(0, 0, 1.08), mat='hazard', seg=40)
+    m.tube([(1.9 * math.cos(a), 1.9 * math.sin(a), 1.08) for a in rail], 0.035, mat='hazard', seg=6)
     m.cyl(0.9, 0.5, at=(0, 0, 0.65), mat='rt_steel', seg=24)                      # the cradle
     for k in range(4):
         a = math.pi / 4 + k * math.pi / 2
@@ -67,7 +69,7 @@ def balance_engine():
         ring.box((0.4, 0.08, 0.12), at=(1.25 * math.cos(a), 1.25 * math.sin(a), 0.5), rot=(0, 0, math.degrees(a)), mat='glow_amber')
     objs = [m.to_object(), ring.to_object(origin=(0, 0, 0))]
     objs[1].name = 'ring'
-    return dict(objects=objs, meta=dict(type='prop', name='The Balance Engine', solid=(3.8, 8.0, 3.8), spin={'ring': 90},
+    return dict(objects=objs, meta=dict(type='prop', name='The Balance Engine', solid=(2.0, 8.0, 2.0), spin={'ring': 90},
                                         light=LAMP((0, -2.2, 1.0), 1.2, 8.0, (1.0, 0.7, 0.3))))
 
 

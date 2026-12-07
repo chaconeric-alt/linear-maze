@@ -204,8 +204,9 @@ func is_blocked(p: Vector2i, f := 0) -> bool:
 	return nav_graph.is_blocked(p, f)
 
 
-func path(from: Vector3, to: Vector3) -> PackedVector3Array:
-	return nav_graph.path(from, to)
+## `avoid`: cells kept out of the route ([Vector2i, floor] each: what a monster avoids, Actor.route).
+func path(from: Vector3, to: Vector3, avoid: Array = []) -> PackedVector3Array:
+	return nav_graph.path(from, to, avoid)
 
 
 func floor_y(pos: Vector3) -> float:

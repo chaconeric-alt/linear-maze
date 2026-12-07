@@ -78,21 +78,12 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 			fz.setup(self)
 	if e.has("use"):
 		add_to_group("usable")
+	if e.get("glide") is Dictionary:                 # it glides round a route for ever (PropGlide)
+		PropGlide.attach(self)
 	if e.get("hidden", false):                       # not there until a "show" effect on its tag
 		_hide_now.call_deferred()
 	if e.has("screen") and meta.has("screen"):
-		var sc: Dictionary = meta["screen"]
-		_label = Label3D.new()
-		_label.text = Words.text(e["screen"])
-		_label.font_size = 28
-		_label.pixel_size = 0.0022
-		_label.width = sc["size"][0] / 0.0022 * 0.9
-		_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_label.modulate = Color(0.5, 1.0, 0.9)
-		_label.shaded = false
-		_label.position = LM.vec(sc["at"]) + Vector3(0, 0, 0.012)
-		_label.rotation.x = deg_to_rad(sc.get("tilt", 0.0))
-		add_child(_label)
+		_label = PropScreen.make(self, meta["screen"], Words.text(e["screen"]))
 	set_process(not _spin.is_empty() or not _parts.is_empty() or not _walk.is_empty())
 
 
@@ -347,11 +338,15 @@ func remember() -> Dictionary:
 		r["hp"] = hp
 	if not _walk.is_empty() and _walk_left != _charges0:
 		r["charges"] = _walk_left
+	if has_node("Glide"):
+		r.merge((get_node("Glide") as PropGlide).remember())
 	return r
 
 
 func recall(r: Dictionary) -> void:
 	used = int(r.get("used", used))
+	if has_node("Glide"):
+		(get_node("Glide") as PropGlide).recall(r)
 	if r.get("open", false):
 		_open = 0.999                                # all but there: it settles open on its next frame, without a sound
 		_open_target = 1.0

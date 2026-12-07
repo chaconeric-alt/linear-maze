@@ -222,7 +222,8 @@ const CONTROLS := [
 		["Dash", "dash"]]],
 	["FIGHTING", [["Fire", "fire"], ["Aim (zoom in)", "=Hold the right mouse button"],
 		["Change weapon", "=1 to 9, or the mouse wheel"]]],
-	["USING THINGS", [["Use, open, talk, pick up", "use"], ["Lamp on or off", "flashlight"], ["Map: small or large", "map"],
+	["USING THINGS", [["Use, open, talk, pick up", "use"], ["Lamp on or off", "flashlight"],
+		["Set down or throw your last tool or bait", "tool"], ["Map: small or large", "map"],
 		["What you carry", "inventory"], ["Key ring: every key and pass, by place", "keyring"], ["Choose in a panel", "=1 to 9, or click"],
 		["Step away from a panel", "=Esc"]]],
 	["THE GAME", [["Pause, and this menu", "=Esc"], ["Sound off or on", "mute"], ["Save", "=F9"],
@@ -308,6 +309,8 @@ func inventory() -> void:
 			("   %d cr" % worth if worth > 0 else "") + ("   trophy" if it.get("trophy", false) else "")])
 	var room := "   %d / %d" % [Carrying.used(), Carrying.capacity(pl.gear)] if Carrying.limited() else ""
 	_carry_part(str(w.get("carry_pack", "PACK")) + room, pack)
+	for b in PlayerTools.buttons(pl, style, hud.begin_play):      # set down or throw a tool or bait carried
+		box.add_child(b)
 	_carry_part(str(w.get("carry_keys", "KEYS AND PASSES FOR HERE")), Keyring.here())
 	if LM.game.has("points"):                       # the character's points (Points), wherever they are
 		_carry_part(Points.title().to_upper(), ["%d" % Points.held()])

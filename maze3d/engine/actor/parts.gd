@@ -37,3 +37,5 @@ static func add_all(a: ActorCore) -> void:
 		a.hail = a.add_part(ActorHail.new())
 	if a.d.has("regen") or a.d.has("rises"):
 		a.mending = a.add_part(ActorMending.new())
+	if a.d.get("steals") is Dictionary:
+		a.steal = a.add_part(ActorSteal.new())

@@ -1,5 +1,6 @@
 extends Area3D
-## Pickup - anything you take by walking into it: treasure, health, armour, ammunition, key cards, weapons, gear.
+## Pickup - anything you take by walking into it: treasure, health, armour, ammunition, key cards, weapons, gear. One
+## set down to stay ("placed": a Wet Floor sign, PlayerTools) is taken up with E instead.
 ## Defined in a game's defs (items) and placed by a level. What goes in the pack (treasure, a weapon found with both
 ## hands full, gear for a place already worn) must fit, or it is left where it lies (Carrying, SPEC.md 5.17).
 class_name Pickup
@@ -53,6 +54,8 @@ func setup(lv: Level, entry: Dictionary, kit_id: String) -> void:
 	add_child(l)
 	if d.get("kind", "") == "treasure":
 		Game.stats["treasure_total"] += 1
+	if d.get("placed", false):                       # set down to stay (PlayerTools): taken up with E, not walked into
+		add_to_group("usable")
 	body_entered.connect(_on_body)
 	_t = randf() * 6.0
 
@@ -97,8 +100,26 @@ func _process(dt: float) -> void:
 
 
 func _on_body(b: Node) -> void:
-	if b != Game.player or _armed > 0.0 or is_queued_for_deletion():
+	if b != Game.player or _armed > 0.0 or is_queued_for_deletion() or d.get("placed", false):
 		return
+	_take()
+
+
+## A thing set down to stay ("placed"): what E says, and taking it up again.
+func prompt() -> String:
+	return _words("take_up", "Take up the %s") % str(d.get("name", "")) if d.get("placed", false) else ""
+
+
+func use(_player: Node) -> void:
+	if not is_queued_for_deletion():
+		_take()
+
+
+func focus_point() -> Vector3:
+	return global_position + Vector3(0, 0.5, 0)
+
+
+func _take() -> void:
 	var pl := Game.player
 	var name: String = d.get("name", d.get("id", "something"))
 	var goes := ""                                   # where it goes, for what the pack holds: Carrying.place_for

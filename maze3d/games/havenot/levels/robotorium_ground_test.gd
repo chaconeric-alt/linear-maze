@@ -13,6 +13,8 @@ extends SelfTestPart
 ##     evidence room opens, and what was taken is there to take back.
 ##   Brace: with the hard hat from the Staff Lockers, the Safety Officer talks and does not fight.
 ##   The spam: subscribed at the sign-up kiosk, a Rewards broadcast comes, and its noise wakes a sleeper 10 m off.
+##   Phase 2 (robotorium_ground_more.gd): the ring, the roar, the crate, the footfall, the live water, the Wet Floor
+##     sign, the cookies and the rat.
 ## Then the standard movement part.
 
 
@@ -29,6 +31,7 @@ func run() -> void:
 	await _detention()
 	await _polite_way()
 	await _spam()
+	await load("res://games/havenot/levels/robotorium_ground_more.gd").new(runner).run()      # Phase 2: E10 to E17
 	await part_movement()
 
 

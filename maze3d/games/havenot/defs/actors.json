@@ -115,6 +115,7 @@
   },
   "custodian": {
    "name": "Custodian",
+   "avoids": ["wet_floor"],
    "robot": true,
    "model": "actors/custodian_tripo.glb",
    "hp": 150,

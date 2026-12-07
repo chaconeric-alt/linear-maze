@@ -160,8 +160,8 @@ func _process(_dt: float) -> void:
 	if not playing:
 		return
 	_vignette.color.a = clamp(pl.hurt_flash * 0.45, 0.0, 0.3) + (0.1 if pl.hp < pl.max_hp * 0.25 else 0.0)
-	var f: Node = pl.focus
-	_messages.prompt.text = ("[E]  " + f.prompt()) if f and is_instance_valid(f) else ""
+	var f: Variant = pl.focus                        # (it may have gone since: a thing set down, taken up again)
+	_messages.prompt.text = ("[E]  " + f.prompt()) if is_instance_valid(f) else ""
 	_cross.queue_redraw()
 	_map.queue_redraw()
 

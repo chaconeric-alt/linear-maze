@@ -236,8 +236,9 @@ func point_at(pos: Vector3) -> int:
 
 ## Where to walk, one place after another, from here to there: over ramps and along balconies if that is the way.
 ## Either end may be in a blocked cell (a crate that fills it, the floor under a lift): it is let in for the asking,
-## and the route ends where `to` stands, beside what blocks it, not at the cell's middle.
-func path(from: Vector3, to: Vector3) -> PackedVector3Array:
+## and the route ends where `to` stands, beside what blocks it, not at the cell's middle. `avoid`: cells ([Vector2i,
+## floor]) shut for this route only (a Wet Floor sign, for those that avoid it), but for the ends.
+func path(from: Vector3, to: Vector3, avoid: Array = []) -> PackedVector3Array:
 	var out := PackedVector3Array()
 	var a := point_at(from)
 	var b := point_at(to)
@@ -248,7 +249,15 @@ func path(from: Vector3, to: Vector3) -> PackedVector3Array:
 	var shut := [a, b].filter(func(id: int) -> bool: return astar.is_point_disabled(id))
 	for id in shut:
 		astar.set_point_disabled(id, false)
+	var kept: Array = []
+	for c in avoid:
+		var id := point_id(c[0], 0, int(c[1]))
+		if id >= 0 and id != a and id != b and not astar.is_point_disabled(id):
+			astar.set_point_disabled(id, true)
+			kept.append(id)
 	out = astar.get_point_path(a, b)
+	for id in kept:
+		astar.set_point_disabled(id, false)
 	for id in shut:
 		astar.set_point_disabled(id, true)
 	if b in shut and out.size() > 1:

@@ -18,9 +18,9 @@
    "model": "models/rt_balance_engine.glb",
    "name": "The Balance Engine",
    "solid": [
-    3.8,
+    2.0,
     8.0,
-    3.8
+    2.0
    ],
    "spin": {
     "ring": 90

@@ -7,7 +7,8 @@ extends RefCounted
 ##    turns the least it must to pass it, keeping to the side it picked for a while so it does not dither;
 ##  - it charges straight at its target only when the walk there is clear as well as the sight (walk_clear);
 ##  - it notices when it is not getting anywhere: it takes its route again at once and goes round by one side for a
-##    moment, the other side if that fails too.
+##    moment, the other side if that fails too;
+##  - it keeps AVOID metres from anything it "avoids" (a Wet Floor sign set down), as from furniture.
 ## Flyers, climbers and things on the ceiling go their own ways (ActorWary, ActorClimb).
 class_name ActorSteer
 
@@ -21,6 +22,7 @@ const WINDOW := 0.6               # seconds over which it measures how far it go
 const SLOW := 0.3                 # got less than this share of the way it meant to: stuck
 const DETOUR := 0.9               # seconds it goes round by a side after getting stuck (longer each time in a row)
 const CLEAR_CACHE := 0.25         # seconds a walk_clear answer is good for
+const AVOID := 1.2                # metres it keeps from a thing it "avoids" (a Wet Floor sign set down)
 
 var a: Actor
 var stuck_count := 0              # stuck this many times in a row
@@ -36,6 +38,7 @@ var _detour_t := 0.0
 var _clear_at := Vector3.INF
 var _clear := false
 var _clear_t := 0.0
+var _avoid: Array = []            # where the things it avoids stand, at its last look
 
 
 func _init(actor: Actor) -> void:
@@ -62,6 +65,7 @@ func steer(want: Vector3, dt: float) -> Vector3:
 		return want
 	_frame += 1
 	if (_frame + a.get_instance_id()) % EVERY == 0:
+		_avoid = a.avoided().map(func(n: Node3D) -> Vector3: return n.global_position) if a.d.has("avoids") else []
 		_turn = _choose(Vector3(want.x, 0, want.z).normalized())
 	if _turn == 0.0:
 		return want
@@ -103,6 +107,13 @@ func _free(dir: Vector3, reach: float) -> float:
 	var best := reach
 	for off in [Vector3.ZERO, side, -side]:
 		best = minf(best, _ray(from + off, dir, reach))
+	for p in _avoid:                                 # a thing it avoids is a ring AVOID metres round to keep out of
+		var rel: Vector3 = p - a.global_position
+		rel.y = 0.0
+		var t := rel.dot(dir)
+		var across := (rel - dir * t).length()
+		if t > 0.0 and across < AVOID:
+			best = minf(best, maxf(0.0, t - sqrt(AVOID * AVOID - across * across)))
 	return best
 
 

@@ -520,6 +520,9 @@
    ],
    "style": "rt_machine",
    "height": 2,
+   "noise": {
+    "damp": 0.25
+   },
    "lights": {
     "every": 2,
     "ox": 0,
@@ -794,6 +797,80 @@
    [
     26,
     16
+   ]
+  ],
+  "belt_loop": [
+   [
+    17,
+    31
+   ],
+   [
+    18,
+    31
+   ],
+   [
+    19,
+    31
+   ],
+   [
+    20,
+    31
+   ],
+   [
+    21,
+    31
+   ],
+   [
+    22,
+    31
+   ],
+   [
+    22,
+    30
+   ],
+   [
+    22,
+    29
+   ],
+   [
+    21,
+    29
+   ],
+   [
+    20,
+    29
+   ],
+   [
+    19,
+    29
+   ],
+   [
+    18,
+    29
+   ],
+   [
+    17,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    15,
+    29
+   ],
+   [
+    15,
+    30
+   ],
+   [
+    15,
+    31
+   ],
+   [
+    16,
+    31
    ]
   ]
  },
@@ -1169,6 +1246,11 @@
    ],
    "blocks": false,
    "tag": "belt_crate",
+   "glide": {
+    "route": "belt_loop",
+    "speed": 1.8,
+    "off": "rt_belt_off"
+   },
    "use": {
     "type": "read",
     "prompt": "@rt.ground.prompt.crate",
@@ -1513,7 +1595,8 @@
       "item": "rt_wet_floor_sign"
      }
     ]
-   }
+   },
+   "tag": "sign_stack"
   },
   {
    "sign": "@rt.ground.sign.picket",
@@ -1655,7 +1738,8 @@
       "item": "cookies"
      }
     ]
-   }
+   },
+   "tag": "cookie_locker"
   },
   {
    "prop": "locker",
@@ -2222,7 +2306,8 @@
    "period": 0.5,
    "needs": {
     "gf_security": "on"
-   }
+   },
+   "bare": true
   },
   {
    "trap": "shock",
@@ -2234,7 +2319,8 @@
    "period": 0.5,
    "needs": {
     "gf_security": "on"
-   }
+   },
+   "bare": true
   },
   {
    "trap": "shock",
@@ -2246,7 +2332,8 @@
    "period": 0.5,
    "needs": {
     "gf_security": "on"
-   }
+   },
+   "bare": true
   },
   {
    "trap": "shock",
@@ -2258,7 +2345,8 @@
    "period": 0.5,
    "needs": {
     "gf_security": "on"
-   }
+   },
+   "bare": true
   },
   {
    "trap": "shock",
@@ -2270,7 +2358,8 @@
    "period": 0.5,
    "needs": {
     "gf_security": "on"
-   }
+   },
+   "bare": true
   },
   {
    "trap": "shock",
@@ -2282,7 +2371,8 @@
    "period": 0.5,
    "needs": {
     "gf_security": "on"
-   }
+   },
+   "bare": true
   },
   {
    "actor": "roach",
@@ -2319,6 +2409,18 @@
    ],
    "blocks": true,
    "tag": "engine"
+  },
+  {
+   "trap": "ring",
+   "at": [
+    18,
+    23
+   ],
+   "radius": 2.2,
+   "height": 1.2,
+   "damage": 30,
+   "knock": 12,
+   "tag": "ring"
   },
   {
    "sign": "@rt.ground.sign.engine",
@@ -2408,9 +2510,15 @@
   {
    "item": "rt_coins",
    "at": [
-    19,
-    24
-   ]
+    18,
+    23
+   ],
+   "offset": [
+    1.4,
+    0,
+    0.5
+   ],
+   "tag": "well_coins"
   },
   {
    "station": "rb_station_custodian",
@@ -2985,7 +3093,11 @@
     1.0,
     0.3,
     0.2
-   ]
+   ],
+   "count": {
+    "from": 41227918,
+    "per_sec": 3
+   }
   },
   {
    "prop": "signals_desk",

@@ -229,7 +229,7 @@ func _pick_stroll() -> void:
 	var ac: Dictionary = a.level.air(c.x, c.y, st)
 	if ac["solid"] or ac["door"] != "" or ac.get("pit", false) or ac.has("lift") or a.level.is_blocked(c, st) or (ac["fluid"] and not d.has("swim")):
 		return
-	var pth := a.level.path(a.global_position, a.level.center(c, st * a.level.H))
+	var pth := a.route(a.global_position, a.level.center(c, st * a.level.H))
 	if pth.size() > 1 and pth.size() < 16:
 		a.move.roam = pth
 		_roam_for = 0.0

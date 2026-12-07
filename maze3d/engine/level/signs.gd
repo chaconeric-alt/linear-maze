@@ -2,7 +2,8 @@ extends RefCounted
 ## LevelSigns - lettering on a wall ("sign" in a level entry). It is shown on a monitor of its own: a dark screen in a
 ## bezel, standing off the wall far enough to clear whatever the wall has on it, with a mount behind it. "plain": true is
 ## bare lettering. The words are wrapped here (to "width" pixels; a word too long for it makes the lettering smaller) so
-## the screen is exactly the size of what it shows. SPEC.md, "Easy mode" and "Levels".
+## the screen is exactly the size of what it shows. A sign with a "count" has a number that climbs while it is watched
+## (SignCount). SPEC.md, "Easy mode" and "Levels".
 class_name LevelSigns
 
 
@@ -10,6 +11,13 @@ static func make(level: Node3D, ld: LevelData, e: Dictionary, p: Vector2i) -> No
 	var d := ld.wall_side(p, e.get("face", ""), int(e.get("level", 0)))
 	var l := Label3D.new()
 	l.text = Words.text(e["sign"])                 # "@key": the game's words files (Words)
+	var count: SignCount = null
+	if e.get("count") is Dictionary:               # a number that climbs while it is watched (SignCount)
+		count = SignCount.new()
+		count.level = level
+		count.words = l.text
+		count.cfg = e["count"]
+		l.text = count.text()
 	l.font_size = int(e.get("size", 96))
 	l.pixel_size = 0.004
 	l.modulate = LM.col(e.get("color"), Color(1.0, 0.35, 0.7))
@@ -32,6 +40,9 @@ static func make(level: Node3D, ld: LevelData, e: Dictionary, p: Vector2i) -> No
 	root.position = ld.center(p, st * ld.H) + Vector3(LevelData.DIRS[d].x, 0, LevelData.DIRS[d].y) * (ld.C / 2 - out) + Vector3(0, yy, 0) + LM.vec(e.get("offset"), Vector3.ZERO)
 	root.rotation.y = LevelData.DIR_ROT[d]
 	root.add_child(l)
+	if count != null:
+		count.label = l
+		root.add_child(count)
 	if e.get("plain", false):
 		l.outline_size = 8
 		return root

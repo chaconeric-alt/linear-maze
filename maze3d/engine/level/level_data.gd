@@ -289,6 +289,18 @@ func room_at(p: Vector2i) -> String:
 	return cell(p.x, p.y)["room"]
 
 
+## How far a noise made at `pos` carries, as a share of how far it would: its room's "noise" "damp" (a hall where a
+## machine roars: 0.25), else 1 (SPEC 4.1).
+func noise_damp(pos: Vector3) -> float:
+	var nm := str(cell_at(pos).get("room", ""))
+	if nm == "":
+		return 1.0
+	for rm in rooms:
+		if str(rm.get("name", "")) == nm and rm.get("noise") is Dictionary:
+			return clampf(float(rm["noise"].get("damp", 1.0)), 0.0, 1.0)
+	return 1.0
+
+
 func fluid_at(pos: Vector3) -> bool:
 	var c := cell_at(pos)
 	return c["fluid"] and pos.y < int(c["f"]) * H - 0.22

@@ -77,7 +77,7 @@ func want(dt: float, pl: Node3D, flat: Vector3, dist: float) -> Vector3:
 	mv.path_t -= dt
 	if mv.path_t <= 0.0:
 		mv.path_t = 0.45
-		mv.path = a.level.path(a.global_position, pl.global_position)
+		mv.path = a.route(a.global_position, pl.global_position)
 		_cut_off = mv.path.size() < 2
 		if not _cut_off:
 			_t = 0.0                                 # cut off again later: it looks round afresh
@@ -125,7 +125,7 @@ func _to_spot(dt: float, spot: Vector3) -> Vector3:
 	mv.path_t -= dt
 	if mv.path_t <= 0.0:
 		mv.path_t = 0.45
-		mv.path = a.level.path(a.global_position, spot)
+		mv.path = a.route(a.global_position, spot)
 	return _along(mv.path) if mv.path.size() > 1 else flat.normalized()
 
 
@@ -187,7 +187,7 @@ func _no_route(dt: float, pl: Node3D, flat: Vector3) -> Vector3:
 	if _t <= 0.0:
 		_t = RETHINK
 		_spot = _choose(pl)
-		_route = a.level.path(a.global_position, _spot) if _spot != null else PackedVector3Array()
+		_route = a.route(a.global_position, _spot) if _spot != null else PackedVector3Array()
 	if _spot == null:
 		return flat.normalized() if a.senses.see else Vector3.ZERO
 	var to: Vector3 = _spot - a.global_position

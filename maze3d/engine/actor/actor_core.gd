@@ -61,6 +61,8 @@ var brood: ActorBrood             # what it makes and the doors it seals while i
 var hail: ActorHail               # it speaks before it fights (its entry's "hail")
 var cloak: ActorCloak
 var mending: ActorMending         # it mends, or gets up again ("regen", "rises")
+var steal: ActorSteal             # a thief ("steals"): it takes things lying about home to its nest
+var lured: ActorLure              # drawn to a bait (Bait): added the first time one lures it
 var afflictions: Afflictions      # burning, poisoned, stunned: added the first time it is
 # shared state the components read and write
 var surf := 0                     # 0 floor · 1 on a wall · 2 on the ceiling · 3 falling off · 4 on foot, heading for a wall
@@ -253,6 +255,8 @@ func _physics_process(dt: float) -> void:
 	if attacks:
 		attacks.cool(dt)
 	state = _decide()
+	if (lured and lured.holds(dt)) or (steal and steal.holds(dt)):      # a bait, or something to steal, comes first
+		return
 	if hail and hail.holds(dt, pl, flat, dist):
 		return
 	match state:
@@ -326,6 +330,8 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 	amount *= 1.0 - (wounds.armor(info) if wounds else d.get("armor", 0.0))     # by the side it is hit on, or plain
 	hp -= amount
 	Afflictions.on_hurt(self, info)
+	if lured:
+		lured.hurt()                                 # hurt, it forgets the bait
 	if mending:
 		mending.hurt(info)
 	if foes:
@@ -380,5 +386,7 @@ func _die(info: Dictionary) -> void:
 		moves.on_death()
 	if brood:
 		brood.on_death()
+	if steal:
+		steal.dropped()                              # what it was carrying falls where it does
 	remains = add_part(ActorRemains.new())
 	remains.die(info)

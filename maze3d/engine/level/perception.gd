@@ -75,6 +75,7 @@ var _spread_cache: Dictionary = {}
 ## (Actor.hear). `by` made it (it does not hear itself, and a call is heeded only by its own faction); `about` is the
 ## place it tells of (where the noise is, unless it carries word of somewhere else: a call tells where the player is).
 func noise(at: Vector3, loud: float, kind: String, by: Node = null, about: Variant = null) -> void:
+	loud *= level.ld.noise_damp(at)                 # a quiet room's (a roaring machine's) noise carries only so far
 	if loud <= 0.0:
 		return
 	var most := loud

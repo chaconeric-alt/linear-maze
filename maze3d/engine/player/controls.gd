@@ -1,6 +1,6 @@
 extends Node
-## PlayerControls - the mouse and keys. Events (looking, the wheel and 1-9 for weapons, E, F for the lamp, P in easy
-## mode) are
+## PlayerControls - the mouse and keys. Events (looking, the wheel and 1-9 for weapons, E, F for the lamp, G for a tool
+## or bait, P in easy mode) are
 ## handled as they come; what is held down (move keys, dash, jump, fire, right button to zoom) is read when the
 ## player's frame asks. The mouse only aims and fires while it is captured (not over a panel).
 class_name PlayerControls
@@ -33,6 +33,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 			pl.image_prompt()
 		elif ev.is_action("flashlight"):
 			pl.eye.toggle_lamp()
+		elif ev.is_action("tool"):                     # G: set down or throw the last tool or bait used (PlayerTools)
+			PlayerTools.use_last(pl)
 
 
 func move_vector() -> Vector2:

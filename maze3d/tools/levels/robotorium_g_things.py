@@ -47,7 +47,9 @@ def dock(F):
           walk={"cost": 0, "cooldown": 1.0, "sound": "rt_unpaid", "color": [1.0, 0.25, 0.15],
                 "effects": [fx('hurt', amount=5, kind='shock'), msg(W('arch.unpaid'), 'warn')]})
     F.sign('sign.scanned', (20, 29), 'n', size=26, color=CYAN, y=2.8)
-    F.put('crate', (17, 31), None, tag='belt_crate',
+    loop = [(x, 31) for x in range(17, 22)] + [(22, 31), (22, 30)] + [(x, 29) for x in range(22, 14, -1)] + [(15, 30), (15, 31), (16, 31)]
+    F.tag('belt_loop', *loop)                                             # the belt's loop, the way it runs (E15)
+    F.put('crate', (17, 31), None, tag='belt_crate', glide={"route": "belt_loop", "speed": 1.8, "off": "rt_belt_off"},
           use=dict(type='read', prompt=W('prompt.crate'), kicker=KICK, title=W('title.crate'), text=W('story.crate')))
     F.cache('dead_scavenger', (20, 30), None, 'courier', 'courier', ['rt_reward_card', 'rt_float', 'rt_scanner'], face='w', tag='courier')
     F.put('lt_shelf_bk', (14, 29), 'w', holds=['ch_watch'])
@@ -76,7 +78,7 @@ def depot_and_north(F):
     F.put('aw_fallen_alpha', (4, 21), None, turn=70, solid=False)                    # MOP-3, split open
     for at, perch in (((5, 22), 'floor'), ((6, 21), 'floor'), ((4, 22), 'wall'), ((6, 22), 'wall')):
         F.actor('roach', at, perch=perch, faction=MONSTERS, tag='nest_roach')
-    F.cache('bk_crates', (7, 19), 'n', 'signs', 'signs', ['rt_wet_floor_sign', 'rt_wet_floor_sign'])
+    F.cache('bk_crates', (7, 19), 'n', 'signs', 'signs', ['rt_wet_floor_sign', 'rt_wet_floor_sign'], tag='sign_stack')
     F.sign('sign.picket', (5, 25), 'n', size=34, color=STENCIL)
     talk = {"kicker": W('scrubbers.kicker'), "open": [W('scrubbers.open')], "greet": W('scrubbers.greet'),
             "options": [opt(W('scrubbers.why'), result=W('scrubbers.why_r')),
@@ -88,7 +90,7 @@ def depot_and_north(F):
         F.actor('rt_scrubber', at, faction='cleaners', tag='scrubbers', lounge='none', talk=talk)
     # the Staff Lockers
     F.cache('locker', (13, 9), 'n', 'locker', 'locker', ['rt_hard_hat'], tag='hat_locker')
-    F.cache('locker', (14, 9), 'n', 'locker', 'locker', ['cookies'])
+    F.cache('locker', (14, 9), 'n', 'locker', 'locker', ['cookies'], tag='cookie_locker')
     F.cache('locker', (15, 9), 'n', 'locker', 'locker', ['rt_coolant'])
     F.cache('locker', (13, 12), 's', 'locker', 'locker', ['rt_chit'])
     F.put('locker', (14, 12), 's')
@@ -137,20 +139,21 @@ def core(F):
     F.cache('server_rack', (27, 16), 'e', 'mirror', 'mirror', ['rt_drive'], lit=True)
     F.sign('sign.mirror', (27, 17), 'w', size=20, color=CYAN, y=2.8)
     for x in range(22, 28):
-        F.trap('shock', (x, 21), damage=10, period=0.5, needs=LP)
+        F.trap('shock', (x, 21), damage=10, period=0.5, needs=LP, bare=True)        # live water, no plates (E17)
     for at in ((24, 18), (26, 20), (22, 19)):
         F.actor('roach', at, perch='ceiling' if at[0] == 24 else 'floor', faction=MONSTERS)
     F.T.add({"prop": "floor_grate", "at": [26, 16], "blocks": False, "solid": False,
              "restock": {"every": 3, "max": 6, "makes": ["roach"]}}) if 'floor_grate' in F.T.meta else None
     # the Gyro Hall: the Balance Engine under the point, Brace by the door
     F.put('rt_balance_engine', (18, 23), None, blocks=True, tag='engine')
+    F.trap('ring', (18, 23), radius=2.2, height=1.2, damage=30, knock=12, tag='ring')          # inside the rail (E13)
     F.sign('sign.engine', (18, 24), 'n', size=22, y=1.6)
     F.sign('sign.hard_hat', (19, 20), 's', size=40, color=(1.0, 0.85, 0.2), y=3.4)
     F.sign('sign.incidents', (20, 21), 'w', size=22, y=3.0, color=RED)
     F.put('pin_board', (20, 22), 'e', use=dict(type='read', prompt=W('prompt.incidents'), kicker=KICK,
           title=W('title.incidents'), text=W('story.incidents')))
     F.cache('lt_box_wk', (17, 21), 'w', 'toolbox', 'toolbox', ['rt_brace_toolbox'])
-    F.item('rt_coins', (19, 24))
+    F.item('rt_coins', (18, 23), offset=[1.4, 0, 0.5], tag='well_coins')             # glinting in the well, inside the ring
     hail = {"group": "brace", "reach": 6, "wait": 30,
             "talk": {"kicker": W('brace.kicker'), "open": [W('brace.open')], "sound": "rt_brace",
                      "options": [opt(W('brace.hat'), [fx('pacify', tag='brace')], W('brace.hat_r'), carrying='rt_hard_hat', final=True),
@@ -198,7 +201,7 @@ def security(F):
                 when='rt_post_done', missing=W('security.standby_no'), once=True),
             opt(W('security.holding'), [fx('open', tag='holding_door')], W('security.holding_r')),
             opt(W('security.cameras'), result=W('security.cameras_r'))], kicker=W('security.kicker')))
-    F.sign('sign.footfall', (13, 23), 's', size=26, color=RED, y=3.0)
+    F.sign('sign.footfall', (13, 23), 's', size=26, color=RED, y=3.0, count={"from": 41227918, "per_sec": 3})     # (E16)
     F.put('signals_desk', (11, 25), 's')
     F.cache('footlocker', (12, 25), 's', 'drawer', 'drawer', ['rt_drawer'])
     F.reading('pin_board', (14, 25), 's', 'clipboard', 'clipboard', W('story.shift'))

@@ -85,6 +85,8 @@ func remember() -> Dictionary:
 		r["sealed"] = brood.sealed.duplicate()       # the doors it sealed, opened again when it dies
 	if od != null and od.parked:
 		r["parked"] = [od.post.x, od.post.y, od.post.z]
+	if steal:
+		r.merge(steal.remember())                    # what it was carrying home
 	return r
 
 
@@ -106,10 +108,43 @@ func recall(r: Dictionary) -> void:
 		off_duty = false
 		od.stop()
 		remove_from_group("usable")
+	if steal:
+		steal.recall(r)
 	if r.has("parked"):                              # it was sent away, and got there while the player was gone
 		var to := Vector3(float(r["parked"][0]), float(r["parked"][1]), float(r["parked"][2]))
 		park(to)
 		global_position = to
+
+
+## Drawn to a bait (Bait): it goes and feeds (ActorLure, added the first time one lures it).
+func lure(b: Node) -> void:
+	if lured == null:
+		lured = add_part(ActorLure.new())
+	lured.set_bait(b)
+
+
+## Its way from one place to another: the level's walking route, kept out of the cells of anything it "avoids" (a
+## Wet Floor sign set down: PlayerTools), unless it starts or ends in one.
+func route(from: Vector3, to: Vector3) -> PackedVector3Array:
+	return level.path(from, to, avoid_cells())
+
+
+## The cells of what it avoids ("avoids": tags of things), on their floors: [Vector2i, floor].
+func avoid_cells() -> Array:
+	var out: Array = []
+	for n in avoided():
+		out.append([level.cell_of(n.global_position), level.floor_of(n.global_position)])
+	return out
+
+
+## The things it avoids that are there now.
+func avoided() -> Array:
+	var out: Array = []
+	for t in d.get("avoids", []):
+		for n in level.things_by_tag.get(str(t), []):
+			if is_instance_valid(n) and not n.is_queued_for_deletion():
+				out.append(n)
+	return out
 
 
 ## On a wall or the ceiling.

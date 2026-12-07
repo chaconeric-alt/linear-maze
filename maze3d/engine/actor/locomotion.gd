@@ -364,7 +364,7 @@ func go(dt: float, dest: Vector3, pace: float, direct := false) -> void:
 	path_t -= dt
 	if path_t <= 0.0 or roam.size() < 2:
 		path_t = 0.7
-		roam = a.level.path(a.global_position, dest)
+		roam = a.route(a.global_position, dest)
 	if roam.size() > 1:
 		if follow(dt, pace):
 			roam = PackedVector3Array()
