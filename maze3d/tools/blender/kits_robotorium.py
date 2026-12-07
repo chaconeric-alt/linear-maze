@@ -171,8 +171,17 @@ def valve():
 
 def breakers():
     """The breaker board: a steel cabinet on the wall, three big levers (LIGHTS, LIFTS, SECURITY) and a socket with a
-    red surround, a hazard band, a placard."""
+    red surround, a hazard band, a placard. A caged work lamp on an arm over it and a row of red POWER OFF lamps light it
+    in the dark room (Eric, 7 Dec: it was easy to miss before the lights were on)."""
     m = Mesh('rt_breakers')
+    m.box((0.06, 0.5, 0.06), at=(0, -0.25, 2.62), mat='hull_dark')                # the lamp's arm, out of the wall
+    m.cyl(0.2, 0.16, at=(0, -0.5, 2.6), r2=0.08, mat='hull_dark', seg=12)        # its shade
+    m.ball(0.09, at=(0, -0.5, 2.48), mat='glow_amber', seg=10)                   # its bulb
+    for k in range(4):                                                            # its cage
+        a = k * math.pi / 2
+        m.box((0.012, 0.012, 0.16), at=(0.11 * math.cos(a), -0.5 + 0.11 * math.sin(a), 2.44), mat='hull_dark')
+    for k in range(5):
+        m.cyl(0.035, 0.03, at=(-0.8 + k * 0.12, -0.17, 2.05), rot=(90, 0, 0), mat='glow_red', seg=8)   # POWER OFF lamps
     m.box((2.2, 0.35, 1.9), at=(0, 0.02, 1.35), mat='hull_dark', bevel=0.04)
     m.box((2.24, 0.37, 0.12), at=(0, 0.02, 2.33), mat='hazard')
     for k, x in enumerate((-0.7, -0.15, 0.4)):
@@ -182,7 +191,7 @@ def breakers():
     m.box((0.3, 0.06, 0.3), at=(0.85, -0.18, 1.3), mat='rt_red')                 # the socket
     m.box((0.14, 0.06, 0.14), at=(0.85, -0.21, 1.3), mat='rubber')
     m.box((0.9, 0.02, 0.25), at=(0.2, -0.17, 0.75), mat='rt_card')               # the placard
-    return W(m, 'The Breaker Board', (2.2, 2.4, 0.4), light=LAMP((0, -0.8, 1.6), 0.4, 3.0, (1.0, 0.8, 0.5)))
+    return W(m, 'The Breaker Board', (2.2, 2.4, 0.4), light=LAMP((0, -0.7, 2.3), 1.6, 6.0, (1.0, 0.72, 0.38)))
 
 
 def hopper():

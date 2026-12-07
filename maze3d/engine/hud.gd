@@ -96,9 +96,12 @@ func _build_status() -> void:
 	_objective.custom_minimum_size = Vector2(520, 0)
 	_objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	root.add_child(_objective)
-	var tr := VBoxContainer.new()
-	tr.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	tr.position = Vector2(-240, 20)
+	var tr := VBoxContainer.new()                   # the top right: credits, keys, the map; it grows leftwards, so a
+	tr.set_anchors_preset(Control.PRESET_TOP_RIGHT)  # long credits line (points, the pack) stays on the screen
+	tr.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	tr.offset_left = -240
+	tr.offset_right = -28
+	tr.offset_top = 20
 	tr.custom_minimum_size = Vector2(212, 0)
 	root.add_child(tr)
 	_credits = _label("0 cr", 20, accent)
@@ -110,6 +113,7 @@ func _build_status() -> void:
 	_map = HudMap.new()
 	_map.accent = accent
 	_map.custom_minimum_size = HudMap.SMALL
+	_map.size_flags_horizontal = Control.SIZE_SHRINK_END     # its own size at the right, however long the line above it
 	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tr.add_child(_map)
 
@@ -220,7 +224,10 @@ func paused() -> bool:
 
 ## Draw the open panel again: `text` as its body, then what it offers (or `working` while a hack runs).
 func draw_panel(text: String, working := "", final := false) -> void:
-	_panels.fill(Points.fill(Words.text(text)), working, final)     # "{points}", "{name}": as they are now
+	var t := Points.fill(Words.text(text))           # "{points}", "{name}": as they are now
+	if t.contains("{sys:") and Game.level is Level:  # ... and the level's systems' states, in an option's result too
+		t = (Game.level as Level).systems.fill(t)
+	_panels.fill(t, working, final)
 
 
 ## The open panel's module (the sector map), or null (the self-test drives it).

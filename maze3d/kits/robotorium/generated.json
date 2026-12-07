@@ -40,16 +40,16 @@
    "light": {
     "at": [
      0,
-     1.6,
-     0.8
+     2.3,
+     0.7
     ],
     "color": [
      1.0,
-     0.8,
-     0.5
+     0.72,
+     0.38
     ],
-    "energy": 0.4,
-    "range": 3.0
+    "energy": 1.6,
+    "range": 6.0
    },
    "model": "models/rt_breakers.glb",
    "mount": "wall",

@@ -4,6 +4,12 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-12-07
 
+- **The Ground Floor, from Eric's second play** (7 Dec, four notes):
+  - **The cicadas' speaker hangs on a conduit.** A ceiling is modelled up from its face (the bunker kit's planks sit 0.4 m above it, its slab 0.6 m), so a thing hung at the face floated under them. The speaker now hangs on a conduit that runs up into the ceiling (`tools/blender/actors_robotorium.py`).
+  - **Reward Points are on the inventory screen only.** On the HUD they pushed the pack's readout off the screen; the Robotorium no longer has `points` (the inventory screen lists them, and gaining or spending them still says so). The HUD's top right now grows leftwards from its margin, so a long credits line, or the map made big with Tab, stays on the screen (it ran off the right edge before), and the map keeps its own size whatever the line above it.
+  - **The breaker board is lit**: a caged work lamp on an arm over it and a row of red POWER OFF lamps, its light four times as strong and twice as far.
+  - **A terminal's `{sys:...}` in an option's result** is filled too: the HUD fills the level's systems' states into whatever a panel shows, as it draws it (the Maintenance terminal's lift status showed `{sys:gf_lifts}`).
+
 - **The Ground Floor, from Eric's first play** (7 Dec, six notes with screenshots):
   - **Nothing hangs in the air.** Four things stood against a wall that was not there: the Loading Dock's wall speaker (the dock's front is open into Receiving; it is on the wall beside it now), Receiving's SCANNED FOR VALUE sign (written facing the wrong way: it is on the north wall now), the Balance Engine's placard (in the middle of the Gyro Hall: on its south wall now) and the Cooling Plant's valve (in the doorway to the east leg: beside it now); and Loss Prevention's SMILE sign stood in front of Security Control's windows (beside them now). The level scripts now refuse to write a level with anything like it (`Floor.check`: `levelkit.unhung`, which no longer takes the map's edge for an opening, and anything standing where a face runs across its cell).
   - **Furniture along the slanted walls.** A shelf put against its cell's own wall stood through the pyramid's face (the Custodial Depot's, and the Returns Cage's): `Floor.put_on_face` stands a piece with its back to the face, square to it (`levelkit.face_at`, `levelkit.on_face`: its `face`, `offset` and `turn`). The tool cage's sign moved off the face.

@@ -99,10 +99,14 @@ def worm():
 def cicadas():
     """A ceiling speaker that has gone wrong: its cream grille bulges and splits, and out of it crowd fat bronze-green
     cicadas, wings folded like glass, crawling over each other; their song is the mall's music, stretched. Hangs from
-    the ceiling (z = 0 downward); its turret bones turn the swarm toward a sound."""
+    the ceiling (z = 0 downward); its turret bones turn the swarm toward a sound. It hangs on a conduit that runs up
+    into the ceiling: a ceiling is modelled up from its face, its planks and coffers up to half a metre above it, and
+    without one the speaker hung in the air under them (Eric, 7 Dec)."""
     _mats()
     m = Mesh('rt_cicadas')
     m.bone = 'base'
+    m.cyl(0.045, 0.6, at=(0, 0, 0.3), mat='hull_dark', seg=8)                                 # the conduit, up into the ceiling
+    m.cyl(0.07, 0.05, at=(0, 0, 0.025), mat='hull_dark', seg=8)                               # its gland on the ring
     m.cyl(0.34, 0.05, at=(0, 0, -0.025), mat='rt_cream', seg=20)                             # the ceiling ring
     m.cyl(0.3, 0.16, at=(0, 0, -0.12), r2=0.24, mat='rt_cream', seg=20)                       # the can
     m.bone = 'yaw'
