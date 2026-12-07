@@ -70,13 +70,25 @@
     0.7,
     1.0
    ],
-   "faction": "mallwatch"
+   "faction": "mallwatch",
+   "talk": {
+    "greet": "@rt.off.mallwatch.greet",
+    "idle": "@rt.off.mallwatch.idle",
+    "hurt": "@rt.off.mallwatch.hurt",
+    "open": "@rt.off.mallwatch.open",
+    "options": [
+     {
+      "label": "@rt.off.mallwatch.ask",
+      "result": "@rt.off.mallwatch.ask_r"
+     }
+    ]
+   }
   },
   "rt_watch_drone": {
    "name": "Mall Watch Drone",
    "robot": true,
-   "model": "actors/heavy.glb",
-   "kit": "hightech",
+   "model": "actors/rt_watch_drone.glb",
+   "kit": "robotorium",
    "hp": 40,
    "armor": 0.2,
    "speed": 4.2,
@@ -152,7 +164,19 @@
     "damage": 8
    },
    "faction": "mallwatch",
-   "scale": 0.55
+   "scale": 1.0,
+   "talk": {
+    "greet": "@rt.off.drone.greet",
+    "idle": "@rt.off.drone.idle",
+    "hurt": "@rt.off.drone.hurt",
+    "open": "@rt.off.drone.open",
+    "options": [
+     {
+      "label": "@rt.off.drone.ask",
+      "result": "@rt.off.drone.ask_r"
+     }
+    ]
+   }
   },
   "rt_brace": {
    "name": "Safety Officer Brace",
@@ -219,7 +243,19 @@
    "walk_rate": 1.0,
    "faction": "robots",
    "wake_sight": 6,
-   "hearing": 6
+   "hearing": 6,
+   "talk": {
+    "greet": "@rt.off.brace.greet",
+    "idle": "@rt.off.brace.idle",
+    "hurt": "@rt.off.brace.hurt",
+    "open": "@rt.off.brace.open",
+    "options": [
+     {
+      "label": "@rt.off.brace.ask",
+      "result": "@rt.off.brace.ask_r"
+     }
+    ]
+   }
   },
   "rt_rat": {
    "name": "Mall Rat",
@@ -262,7 +298,19 @@
      "chance": 0.3
     }
    ],
-   "kit": "robotorium"
+   "kit": "robotorium",
+   "talk": {
+    "greet": "@rt.off.rat.greet",
+    "idle": "@rt.off.rat.idle",
+    "hurt": "@rt.off.rat.hurt",
+    "open": "@rt.off.rat.open",
+    "options": [
+     {
+      "label": "@rt.off.rat.ask",
+      "result": "@rt.off.rat.ask_r"
+     }
+    ]
+   }
   },
   "rt_worm": {
    "name": "Receipt Worm",
@@ -301,7 +349,19 @@
     "alert": "rt_rustle",
     "die": "squish"
    },
-   "kit": "robotorium"
+   "kit": "robotorium",
+   "talk": {
+    "greet": "@rt.off.worm.greet",
+    "idle": "@rt.off.worm.idle",
+    "hurt": "@rt.off.worm.hurt",
+    "open": "@rt.off.worm.open",
+    "options": [
+     {
+      "label": "@rt.off.worm.ask",
+      "result": "@rt.off.worm.ask_r"
+     }
+    ]
+   }
   },
   "rt_cicadas": {
    "name": "Muzak Cicadas",
@@ -331,7 +391,19 @@
     1.0,
     0.9,
     0.5
-   ]
+   ],
+   "talk": {
+    "greet": "@rt.off.cicadas.greet",
+    "idle": "@rt.off.cicadas.idle",
+    "hurt": "@rt.off.cicadas.hurt",
+    "open": "@rt.off.cicadas.open",
+    "options": [
+     {
+      "label": "@rt.off.cicadas.ask",
+      "result": "@rt.off.cicadas.ask_r"
+     }
+    ]
+   }
   },
   "rt_signup": {
    "name": "Rewards Sign-Up Kiosk",
@@ -359,7 +431,19 @@
     1.0,
     0.75,
     0.9
-   ]
+   ],
+   "talk": {
+    "greet": "@rt.off.signup.greet",
+    "idle": "@rt.off.signup.idle",
+    "hurt": "@rt.off.signup.hurt",
+    "open": "@rt.off.signup.open",
+    "options": [
+     {
+      "label": "@rt.off.signup.ask",
+      "result": "@rt.off.signup.ask_r"
+     }
+    ]
+   }
   },
   "rt_scrubber": {
    "name": "Scrubber (on strike)",
@@ -409,7 +493,19 @@
      "knock": 2.0,
      "sound": "rt_scrubber"
     }
-   ]
+   ],
+   "talk": {
+    "greet": "@rt.off.scrubber.greet",
+    "idle": "@rt.off.scrubber.idle",
+    "hurt": "@rt.off.scrubber.hurt",
+    "open": "@rt.off.scrubber.open",
+    "options": [
+     {
+      "label": "@rt.off.scrubber.ask",
+      "result": "@rt.off.scrubber.ask_r"
+     }
+    ]
+   }
   }
  },
  "items": {

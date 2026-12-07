@@ -2624,7 +2624,7 @@
    "hail": {
     "group": "lp",
     "reach": 8,
-    "wait": 5,
+    "wait": 8,
     "talk": {
      "kicker": "@rt.ground.lp.kicker",
      "open": [
@@ -2744,7 +2744,7 @@
    "hail": {
     "group": "lp",
     "reach": 8,
-    "wait": 5,
+    "wait": 8,
     "talk": {
      "kicker": "@rt.ground.lp.kicker",
      "open": [

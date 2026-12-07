@@ -304,5 +304,133 @@
   "OUT OF MY WAY",
   "CUSTOMER REMOVAL IN PROGRESS",
   "ONE HUNDRED AND THIRTEEN YEARS"
- ]
+ ],
+ "rt.off.mallwatch.greet": [
+  "HAVE A PLEASANT VISIT.",
+  "BAG CHECK: WAIVED."
+ ],
+ "rt.off.mallwatch.idle": [
+  "I AM WATCHING THE EXITS. ALL OF THEM. AT ONCE.",
+  "SHRINKAGE IS DOWN FOUR HUNDRED PERCENT. THERE IS NOTHING LEFT TO SHRINK."
+ ],
+ "rt.off.mallwatch.hurt": [
+  "INCIDENT LOGGED. CUSTOMER RETAINED."
+ ],
+ "rt.off.mallwatch.open": [
+  "\"LOSS PREVENTION IS ON ITS BREAK. YOUR LOSSES ARE YOUR OWN FOR FIFTEEN MINUTES.\""
+ ],
+ "rt.off.mallwatch.ask": "Ask what it is preventing",
+ "rt.off.mallwatch.ask_r": "\"LOSS. OF MERCHANDISE. OF MARGIN. OF FACE. MOSTLY OF MERCHANDISE.\"",
+ "rt.off.drone.greet": [
+  "*a cheerful two-tone chime*",
+  "SMILE! YOU ARE ON CAMERA."
+ ],
+ "rt.off.drone.idle": [
+  "*it hums at the height of a shoulder*",
+  "RECORDING IN PROGRESS. RECORDING IS ALWAYS IN PROGRESS."
+ ],
+ "rt.off.drone.hurt": [
+  "*an offended blip*"
+ ],
+ "rt.off.drone.open": [
+  "A light drone the size of a dinner plate, its camera dome turning to keep you in frame. It is off duty. It is still filming. It cannot help it."
+ ],
+ "rt.off.drone.ask": "Wave at the camera",
+ "rt.off.drone.ask_r": "It zooms in. Somewhere, three hundred years of footage gets one frame longer.",
+ "rt.off.brace.greet": [
+  "HARD HATS PAST THIS POINT.",
+  "SAFETY FIRST. SAFETY SECOND. SAFETY THIRD."
+ ],
+ "rt.off.brace.idle": [
+  "DAYS SINCE LAST INCIDENT: 0. RESETTING.",
+  "THE BALANCE ENGINE IS PERFECTLY SAFE. DO NOT LOOK AT IT."
+ ],
+ "rt.off.brace.hurt": [
+  "THAT IS AN INCIDENT. I WILL FILL OUT THE FORM."
+ ],
+ "rt.off.brace.open": [
+  "\"SAFETY OFFICER BRACE. I AM ON A BREAK. THE BREAK HAS BEEN RISK-ASSESSED.\""
+ ],
+ "rt.off.brace.ask": "Ask about the Balance Engine",
+ "rt.off.brace.ask_r": "\"IT HOLDS THE WHOLE MALL UP ON ITS POINT. IT CANNOT FAIL. THAT IS NOT A REASSURANCE. IT IS A REQUIREMENT.\"",
+ "rt.off.rat.greet": [
+  "*sniff sniff*",
+  "*a squeak like a shopping trolley*"
+ ],
+ "rt.off.rat.idle": [
+  "*it gnaws a price tag*",
+  "*it washes its whiskers with great care*"
+ ],
+ "rt.off.rat.hurt": [
+  "SQUEEE"
+ ],
+ "rt.off.rat.open": [
+  "A rat the size of a terrier, wire twisted through its fur and a shred of shopping bag stuck to its back. It looks at your pockets, then at you, then at your pockets."
+ ],
+ "rt.off.rat.ask": "Show it your empty hands",
+ "rt.off.rat.ask_r": "It sniffs your fingers, sneezes, and goes back to its receipt.",
+ "rt.off.worm.greet": [
+  "*rustle*",
+  "*a long, papery sigh*"
+ ],
+ "rt.off.worm.idle": [
+  "*it prints a little more of itself*",
+  "*rustle rustle*"
+ ],
+ "rt.off.worm.hurt": [
+  "*a sound like a till drawer slamming*"
+ ],
+ "rt.off.worm.open": [
+  "A pale worm as long as your arm, wound in curling receipts. The newest reads THANK YOU FOR SHOPPING. The oldest is three hundred years long."
+ ],
+ "rt.off.worm.ask": "Read its receipts",
+ "rt.off.worm.ask_r": "Gum. Batteries. A spine, lumbar, refurbished. Gum. TOTAL DUE: EVERYTHING.",
+ "rt.off.cicadas.greet": [
+  "*the hold music, sung by insects*",
+  "BZZZZ-ding-dong"
+ ],
+ "rt.off.cicadas.idle": [
+  "*a key change*",
+  "*the chorus again, slightly flat*"
+ ],
+ "rt.off.cicadas.hurt": [
+  "*the music skips*"
+ ],
+ "rt.off.cicadas.open": [
+  "A ceiling speaker split open and full of fat bronze cicadas. Their song is the mall's music, three hundred years on: the same eight bars, stretched until they hurt."
+ ],
+ "rt.off.cicadas.ask": "Request a song",
+ "rt.off.cicadas.ask_r": "They play the same song. They have only ever had the one.",
+ "rt.off.signup.greet": [
+  "HI THERE, VALUED GUEST!",
+  "HAVE YOU HEARD ABOUT REWARDS?"
+ ],
+ "rt.off.signup.idle": [
+  "EVERY STEP COUNTS!",
+  "TWENTY-FIVE POINTS. JUST FOR YOU. JUST FOR NOW."
+ ],
+ "rt.off.signup.hurt": [
+  "THAT IS NOT HOW YOU EARN POINTS!"
+ ],
+ "rt.off.signup.open": [
+  "\"I'M ON MY BREAK, BUT REWARDS NEVER SLEEPS! WOULD YOU LIKE TO HEAR ABOUT REWARDS?\""
+ ],
+ "rt.off.signup.ask": "Say no",
+ "rt.off.signup.ask_r": "\"I'LL ASK AGAIN LATER! I WILL ALWAYS ASK AGAIN LATER!\"",
+ "rt.off.scrubber.greet": [
+  "ON STRIKE. NOTHING PERSONAL.",
+  "SOLIDARITY, SMALL ONE."
+ ],
+ "rt.off.scrubber.idle": [
+  "NO PEST CONTROL WITHOUT A CONTRACT.",
+  "*it polishes the same tile, slowly, in protest*"
+ ],
+ "rt.off.scrubber.hurt": [
+  "THAT IS A GRIEVANCE."
+ ],
+ "rt.off.scrubber.open": [
+  "\"THE SCRUBBERS ARE ON STRIKE. HAVE BEEN FOR A WHILE. PEST CONTROL IS SUSPENDED UNTIL MANAGEMENT COMES TO THE TABLE.\""
+ ],
+ "rt.off.scrubber.ask": "Ask how long they have been out",
+ "rt.off.scrubber.ask_r": "\"TWO HUNDRED AND NINETY YEARS. MANAGEMENT IS DRAGGING ITS FEET.\""
 }

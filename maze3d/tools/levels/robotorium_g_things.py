@@ -174,7 +174,7 @@ def core(F):
 
 # ---------------------------------------------------------------- Security Control, Holding, the Guard Lockers
 def security(F):
-    hail = {"group": "lp", "reach": 8, "wait": 5,
+    hail = {"group": "lp", "reach": 8, "wait": 8,           # (an Arachno takes a while round Security Control's furniture)
             "talk": {"kicker": W('lp.kicker'), "open": [W('lp.open')], "sound": "rt_pleasant",
                      "options": [
                          opt(W('lp.card'), [fx('park', tag='lp', at='lp_escort'), fx('pacify', tag='lp_drone'),

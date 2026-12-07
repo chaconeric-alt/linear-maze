@@ -1,6 +1,6 @@
-"""actors_robotorium.py - the Robotorium Ground Floor's three small living things (the Ground Floor program spec,
-"Content: code-built now"): the Mall Rat, the Receipt Worm and the Muzak Cicadas. The floor's machines (Mall Watch,
-the light drone, Brace, the Scrubbers, the kiosk) borrow robots already built.
+"""actors_robotorium.py - the Robotorium Ground Floor's own monsters (the Ground Floor program spec, "Content: code-built
+now"): the Mall Rat, the Receipt Worm, the Muzak Cicadas and the Mall Watch's light drone. Its other machines (the
+Mall Watch Arachnos, Brace, the Scrubbers) wear robots already built; the kiosk is the kit's own model.
 
 Rigged like the rest (actors2.Build; the Cicadas as the ceiling turret is, hanging from z = 0 with base, yaw and gun, so
 the turret behaviour drives it). All face -Y; sizes are real metres. Their materials are the Robotorium kit's
@@ -140,4 +140,48 @@ def cicadas():
     return ob, r
 
 
-ACTORS_ROBOTORIUM = {'rt_rat': rat, 'rt_worm': worm, 'rt_cicadas': cicadas}
+# ---------------------------------------------------------------- the Mall Watch drone
+def watch_drone():
+    """The Mall Watch's light drone (Eric, 6 Dec: "Build a light drone"): a navy saucer the width of a shopping trolley on
+    four small ducted fans, a cream band round its rim, a light bar on top (red and blue), and underneath its camera
+    dome, a cyan lens that never stops looking, with one short stun barrel. Rigged as the Heavy Security Drone is (its
+    body at the height its def aims at, fans that spin, a dormant pose low in its cradle), so it flies the same way."""
+    _mats()
+    b = Build('rt_watch_drone')
+    Z = 1.6
+    b.bone('body', (0, 0.25, Z), (0, -0.3, Z))
+    m = b.on('body')
+    m.cyl(0.36, 0.16, at=(0, 0, Z), r2=0.3, mat='rt_navy', seg=20)                     # the saucer
+    m.cyl(0.37, 0.05, at=(0, 0, Z - 0.02), mat='rt_cream', seg=20)                     # its band
+    m.cyl(0.2, 0.06, at=(0, 0, Z + 0.1), mat='hull_dark', seg=16)
+    m.box((0.26, 0.07, 0.05), at=(0, 0.02, Z + 0.15), mat='hull_dark', bevel=0.015)   # the light bar
+    m.box((0.1, 0.075, 0.04), at=(-0.065, 0.02, Z + 0.17), mat='glow_red')
+    m.box((0.1, 0.075, 0.04), at=(0.065, 0.02, Z + 0.17), mat='glow_cyan')
+    m.ball(0.13, at=(0, 0, Z - 0.1), mat='glass', seg=12, scale=(1, 1, 0.8))          # the camera dome
+    m.ball(0.05, at=(0, -0.08, Z - 0.13), mat='glow_cyan', seg=8)                       # its lens
+    m.cyl(0.025, 0.22, at=(0, -0.3, Z - 0.08), rot=(90, 0, 0), mat='chrome', seg=8)     # the stun barrel
+    m.box((0.06, 0.04, 0.04), at=(0, -0.42, Z - 0.08), mat='glow_cyan')
+    rot = {}
+    for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
+        cx, cy = sx * 0.42, sy * 0.42
+        m = b.on('body')
+        m.tube([(sx * 0.24, sy * 0.24, Z + 0.02), (cx, cy, Z + 0.03)], 0.03, mat='trim', seg=6)
+        m.ring(0.15, 0.025, at=(cx, cy, Z + 0.03), mat='rt_navy', seg=14, tseg=5)
+        n = 'fan%d' % (i + 1)
+        b.bone(n, (cx, cy, Z), (cx, cy, Z + 0.1), 'body')
+        m = b.on(n)
+        for k in range(3):
+            m.box((0.26, 0.04, 0.008), at=(cx, cy, Z + 0.03), rot=(10, 0, k * 60), mat='chrome')
+        rot[n] = 1 if i % 2 else -1
+    spin = lambda L, n: {r_: cyc(L, 12, lambda p, s=s: (0, 0, s * 360 * n * p)) for r_, s in rot.items()}
+    atk = {'body': K((0, (0, 0, 0), (0, 0, 0)), (0.2, (-8, 0, 0), (0, 0.04, 0)), (0.3, (4, 0, 0), (0, -0.03, 0)), (0.5, (0, 0, 0), (0, 0, 0)))}
+    atk.update(spin(0.5, 3))
+    dormant = {'body': K((0, (0, 0, 0), (0, 0, -0.6)), (2.0, (0, 0, 0), (0, 0, -0.6)))}
+    startle = {'body': K((0, (0, 0, 0), (0, 0, -0.6)), (0.4, (8, 0, 0), (0, 0, -0.3)), (1.0, (-5, 0, 0), (0, 0, 0.06)), (1.3, (0, 0, 0), (0, 0, 0)))}
+    startle.update(spin(1.3, 6))
+    return b.finish(idle=1.0, walk=0.5, bob=0.04, attack=atk, attack_len=0.5, die='drop', drop=1.5, die_len=0.9,
+                    idle_extra=spin(1.0, 5), walk_extra=spin(0.5, 4), lean=-10,
+                    more={'dormant-loop': (2.0, dormant), 'startle': (1.3, startle)})
+
+
+ACTORS_ROBOTORIUM = {'rt_rat': rat, 'rt_worm': worm, 'rt_cicadas': cicadas, 'rt_watch_drone': watch_drone}

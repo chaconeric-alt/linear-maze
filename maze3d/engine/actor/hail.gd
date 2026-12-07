@@ -52,7 +52,9 @@ func holds(dt: float, pl: Node3D, flat: Vector3, dist: float) -> bool:
 		return false                                 # (a startled one gets its wits back as usual: it cannot attack)
 	if g["state"] == "spoken":
 		return _waiting(dt, g, flat)
-	if a.senses.see:                                 # the wait counts from when it has seen them
+	var now := Engine.get_physics_frames()
+	if a.senses.see and int(g.get("seen_at", -1)) != now:     # the wait counts from when it has seen them, once a tick
+		g["seen_at"] = now                           # for the group, however many of it see them
 		g["t"] = float(g["t"]) + dt
 	if dist <= float(h.get("reach", 8.0)) and a.level.los(a.eye(), pl.global_position + Vector3(0, 1.4, 0)):
 		_speak(g)

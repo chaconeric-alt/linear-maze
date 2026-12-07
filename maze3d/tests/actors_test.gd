@@ -77,16 +77,30 @@ func run() -> void:
 
 
 ## Frames a fight may take: 900, or three times what the weapon in hand needs to kill it if every shot hits
-## (its damage, pellets and rate against the monster's health, armour and what it takes from that kind of shot). One
+## (its damage, pellets and rate against the monster's health, armour and what it takes from that kind of shot; of a
+## spread weapon's pellets, only the share that can land from where the player stands, `_landing`). One
 ## with armour by side is fought from in front, so its front's armour is the one that counts.
 func _time_allowed(a: Actor) -> int:
 	var w: Dictionary = pl.weapon()
 	var per_second: float = w.get("damage", 10.0) * w.get("pellets", 1) * w.get("rate", 4.0) * Game.deal_scale()
 	var armour: float = a.d.get("sides", {}).get("front", a.d.get("armor", 0.0))     # it keeps its front to the one fighting it
-	per_second *= a.d.get("takes", {}).get(w.get("kind", "bullet"), 1.0) * (1.0 - armour)
+	per_second *= a.d.get("takes", {}).get(w.get("kind", "bullet"), 1.0) * (1.0 - armour) * _landing(w, a)
 	if per_second <= 0.0:
 		return 900
 	return maxi(900, ceili(3.0 * a.hp / per_second * 60.0))
+
+
+## For a weapon of many pellets, the share of them that land on it from where the player stands, and what is left of
+## each after its falloff: its pellets go out in a square as wide as twice its spread once the recoil has built up
+## (PlayerWeapons.fire), and its body is the circle of its radius. At a turret twelve metres up a scattergun lands about
+## one pellet in thirty, and a player would go on firing. A weapon of one shot is taken to land it.
+func _landing(w: Dictionary, a: Actor) -> float:
+	if int(w.get("pellets", 1)) <= 1:
+		return 1.0
+	var d := pl.cam.global_position.distance_to(_middle(a))
+	var half := d * tan(deg_to_rad(float(w.get("spread", 1.0))) * 2.0)
+	var share := clampf(PI * pow(float(a.d.get("radius", 0.5)), 2) / maxf(4.0 * half * half, 0.001), 0.02, 1.0)
+	return share * (1.0 - float(w.get("falloff", 0.0)) * clampf(d / float(w.get("range", 80.0)), 0.0, 1.0))
 
 
 ## True for a weapon whose shot's blast hurts the one who fired it.

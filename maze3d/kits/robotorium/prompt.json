@@ -1,0 +1,22 @@
+{
+ "about": "How easy mode's P describes this kit to an image generator (engine/imageprompt.gd). tail: the kit's style line. styles: a different line for a room style. looks: what a model is, by id ({name, look, class}; class is wall, mounted, floor, centrepiece or corner). tag: the kit's id prefix.",
+ "tag": "rt",
+ "tail": "The Robotorium, an Age of War shopping mall for robots built as an upside-down pyramid, its service bunker under the point: cream enamel and teal trim, hot pink loyalty branding, brushed steel and brass, bare concrete, amber lamps, a little shabby",
+ "styles": {
+  "rt_dock": "a mall's loading dock, bare concrete, yellow and black hazard stripes, roller shutters, parcel cages",
+  "rt_service": "a mall's service corridor, scuffed concrete walls, pipes and cable trays overhead, amber caged lamps",
+  "rt_ring": "the service ring round a mall's core, curved concrete walls, painted direction arrows, emergency lights",
+  "rt_core": "the machine core under a pyramid's point, steel plate and rivets, warning placards",
+  "rt_machine": "a mall's server and switch room, racks of blinking machines, cable trays, cold blue light",
+  "rt_cooling": "a mall's cooling plant, big pipes and pumps, condensation, steam",
+  "rt_lobby": "a mall's lift lobby, cream and teal tiles, brass rails, mannequins, pink loyalty signs",
+  "rt_ops": "a mall security office, consoles and monitors, a pin board of incident reports"
+ },
+ "looks": {
+  "rt_balance_engine": {"name": "The Balance Engine", "look": "the point of an upside-down pyramid coming down through the ceiling as a steel spire as wide as a truck, seated in a cradle of four posts over a dark round well, a chrome ring with amber lights turning round it, a hazard-striped guard rail and a brass plaque", "class": "centrepiece"},
+  "rt_lift_car": {"name": "Lift 1", "look": "an inclined lift car, a cream and teal cabin with a brass hand rail, a bench facing a wide window with a mullion, a cracked glass panel beside it, sliding doors at the front", "class": "centrepiece"},
+  "rt_breakers": {"name": "The Breaker Board", "look": "a steel breaker cabinet on the wall with a hazard-striped top, three big levers in yellow and red with amber labels, a red-rimmed socket for a missing part, a cream placard", "class": "wall"},
+  "rt_hopper": {"name": "Stockroom Returns", "look": "a steel funnel hopper on four legs under a hazard-striped hatch in the ceiling, a catch tray underneath", "class": "floor"},
+  "rt_signup_kiosk": {"name": "Rewards Sign-Up Kiosk", "look": "a chirpy rounded cream kiosk robot with a glowing pink screen for a face, a card slot, and a little antenna with a pink bulb", "class": "floor"}
+ }
+}

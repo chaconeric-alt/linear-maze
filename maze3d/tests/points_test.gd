@@ -55,7 +55,7 @@ func _item_points() -> void:
 	var before := Points.held()
 	var n: Node3D = level.spawn_thing({"item": id, "level": storey(pl.global_position)}, level.cell_of(pl.global_position))
 	n.global_position = pl.global_position + Vector3(0, 0.4, 0)
-	await frames(6)
+	await frames(40)                                 # (a pickup is armed half a second after it is made)
 	var p := int(LM.defs["items"][id]["points"])
 	say(Points.held() == before + p and _said.any(func(s: Array) -> bool: return str(s[0]).contains(Points.title())),
 		"%s gives its %d points as it is taken (%d now)" % [id, p, Points.held()])
