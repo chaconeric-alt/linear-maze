@@ -16,6 +16,8 @@ FRONT = ['neck1', 'neck2', 'neck3', 'head']           # out from the middle to t
 BACK = ['tail1', 'tail2', 'tail3', 'tail4', 'tail5']  # out from the middle to the tip
 ALONG = {'head': 0.06, 'neck3': 0.17, 'neck2': 0.3, 'neck1': 0.43, 'tail1': 0.55, 'tail2': 0.67, 'tail3': 0.78,
          'tail4': 0.88, 'tail5': 0.96}                 # where each bone lies, 0 at the mouth, 1 at the tip
+LIE = {'tail1': -8, 'tail2': -6, 'tail3': -1, 'tail4': -2}   # the tail laid down on the floor in every clip (degrees
+                                                       # about X): the model holds it level, its tip 13 cm up
 OPEN = (1.3, 1.3, 1.0)                                 # the mouth's ring of teeth spread
 SHUT = (0.85, 0.85, 1.0)
 ONE = (1.0, 1.0, 1.0)
@@ -75,7 +77,7 @@ def idle():
 
 def walk():
     L = 0.6
-    return L, wave(L, 18, 0.035, 0.085, 1.2)
+    return L, wave(L, 18, 0.045, 0.11, 1.2)
 
 
 def rear_keys(t_up, t_hit, L, strike):
@@ -143,8 +145,16 @@ SHOTS = [('idle-loop', 0.6, (0.9, -0.9, 0.5)), ('walk-loop', 0.0, ABOVE), ('walk
          ('startle', 0.4, (0.9, -0.9, 0.5)), ('hurt', 0.08, (0.9, -0.9, 0.5)), ('die', 0.3, ABOVE), ('die', 1.3, (0.9, -0.9, 0.7))]
 
 
+def lie(L, keys):
+    """The tail laid on the floor (LIE) under whatever the clip does with it."""
+    for b, x in LIE.items():
+        ks = keys.get(b) or [(0, Z3), (L, Z3)]
+        keys[b] = [(k[0], (k[1][0] + x, k[1][1], k[1][2])) + tuple(k[2:]) for k in ks]
+    return keys
+
+
 def write(a):
     for name, make in (('idle-loop', idle), ('walk-loop', walk), ('attack', attack), ('startle', startle), ('hurt', hurt),
                        ('die', die)):
         L, keys = make()
-        a.clip(name, L, keys)
+        a.clip(name, L, lie(L, keys))
