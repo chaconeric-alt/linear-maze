@@ -49,8 +49,11 @@ func display(name: String) -> String:
 	return str(spec.get(name, {}).get("name", _kind(name).get("name", name.capitalize())))
 
 
-## What the player calls its state now ("ON").
+## What the player calls its state now ("ON"): the level's own name for it first ("names": {"on": "IN SERVICE"}).
 func state_name(name: String) -> String:
+	var own: Dictionary = spec.get(name, {}).get("names", {})
+	if own.has(state.get(name, "")):
+		return Words.text(str(own[state[name]]))
 	return str(_now(name).get("name", str(state.get(name, "")).to_upper()))
 
 

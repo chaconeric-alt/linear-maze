@@ -17,6 +17,12 @@ ENAMEL = (1.0, 0.8, 0.35)
 RED = (1.0, 0.3, 0.2)
 CYAN = (0.4, 0.9, 1.0)
 PINK = (1.0, 0.5, 0.85)
+DARK = (0.08, 0.08, 0.08)
+# Words made to last stand on enamelled plates (SPEC 4.8; Eric's testers, 7 Dec: status signs on monitors, the rest
+# physical and unchanging): the mall's own navy, red for a warning, yellow for a hazard.
+NAVY_PLATE = [0.07, 0.09, 0.2]
+RED_PLATE = [0.5, 0.06, 0.04]
+YELLOW_PLATE = [0.85, 0.65, 0.08]
 
 
 def W(key, area='ground'):

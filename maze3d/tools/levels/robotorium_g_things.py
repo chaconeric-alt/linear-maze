@@ -3,7 +3,8 @@ the rooms; this puts things in them), wing by wing: the dock and Receiving; the 
 core (Maintenance Control, the Server Hall, the Gyro Hall, the Cooling Plant, Security Control, Holding and the Guard
 Lockers); the Returns Cage and the lobbies. Every line of text is a key into words/robotorium.json (W).
 """
-from robotorium_kit import W, msg, flag, fx, opt, panel, KICK, CYAN, RED, PINK, STENCIL
+from robotorium_kit import W, msg, flag, fx, opt, panel, KICK, CYAN, RED, PINK, STENCIL, DARK
+from robotorium_kit import NAVY_PLATE, RED_PLATE, YELLOW_PLATE
 LOGO = {"file": "pictures/rt_rewards_logo.png", "height": 100}          # Rewards' letterhead (tools/pictures/robotorium_pictures.py)
 CARD = {"file": "pictures/rt_reward_card.png", "at": "side", "width": 200}      # the card, as a new member is shown it
 
@@ -25,9 +26,9 @@ def dock(F):
     F.T.add({"start": True, "face": "n", "at": [18, 35]})
     F.put('rt_door_broken', (18, 35), 's', solid=False, tag='way_out',               # the bunker door, bent half open
           use=dict(type='effects', prompt=W('prompt.leave'), effects=[fx('end', title=W('leave.title'), text=W('leave.text'))]))
-    F.sign('sign.bunker_door', (19, 35), 'n', size=30, y=3.3)
-    F.sign('sign.deliveries', (14, 34), 'e', size=40, color=STENCIL, plain=True)
-    F.sign('sign.overdue', (23, 34), 'w', size=30, color=RED)
+    F.sign('sign.bunker_door', (19, 35), 'n', size=30, y=3.3, plate=NAVY_PLATE)
+    F.sign('sign.deliveries', (14, 34), 'e', size=40, color=STENCIL, painted=True)
+    F.sign('sign.overdue', (23, 34), 'w', size=30, color=RED, count={"from": 41206, "per_day": 1, "per_sec": 0})  # its days
     F.put('bk_crates', (15, 33), 'n')
     F.put('bk_crates', (21, 35), 's')
     F.put('crate', (16, 35), None, offset=[0.6, 0, 0.4], turn=20)
@@ -73,13 +74,13 @@ def dock(F):
 def depot_and_north(F):
     F.cache('locker', (5, 19), 'n', 'tool_cage', 'tool_cage', ['rt_bus_jumper', 'rt_toolbox', 'rt_sanitizer'], tag='tool_cage')
     F.put_on_face('lt_shelf_wk', (4, 20))                                 # along the pyramid's face
-    F.sign('sign.tool_cage', (6, 19), 's', size=24, y=2.6)
+    F.sign('sign.tool_cage', (6, 19), 's', size=24, y=2.6, plate=NAVY_PLATE)
     F.put('nest', (5, 21), None)
     F.put('aw_fallen_alpha', (4, 21), None, turn=70, solid=False)                    # MOP-3, split open
     for at, perch in (((5, 22), 'floor'), ((6, 21), 'floor'), ((4, 22), 'wall'), ((6, 22), 'wall')):
         F.actor('roach', at, perch=perch, faction=MONSTERS, tag='nest_roach')
     F.cache('bk_crates', (7, 19), 'n', 'signs', 'signs', ['rt_wet_floor_sign', 'rt_wet_floor_sign'], tag='sign_stack')
-    F.sign('sign.picket', (5, 25), 'n', size=34, color=STENCIL)
+    F.sign('sign.picket', (5, 25), 'n', size=34, color=STENCIL, painted=True)
     talk = {"kicker": W('scrubbers.kicker'), "open": [W('scrubbers.open')], "greet": W('scrubbers.greet'),
             "options": [opt(W('scrubbers.why'), result=W('scrubbers.why_r')),
                         opt(W('scrubbers.anyway'), result=W('scrubbers.anyway_r')),
@@ -98,7 +99,7 @@ def depot_and_north(F):
     F.put('mp_bench', (14, 11), None, face='s')
     F.cache('pin_board', (16, 10), 'e', 'notice', 'notice', ['rt_plaque'])
     F.sign('sign.month', (16, 9), 'w', size=22, y=2.6)
-    F.sign('sign.clean', (13, 11), 'e', size=22, color=STENCIL)
+    F.sign('sign.clean', (13, 11), 'e', size=22, color=STENCIL, plate=NAVY_PLATE)
     # Dispatch
     F.put('signals_desk', (23, 9), 'n')
     F.put('server_rack', (25, 9), 'n')
@@ -106,7 +107,7 @@ def depot_and_north(F):
     F.cache('bk_crates', (25, 12), 's', 'bins', 'bins', ['rt_capsule_req', 'rt_capsule_bulletin', 'rt_capsule_mop3',
                                                         'circuit', 'rt_capsule_float'])
     F.cache('crate', (22, 12), None, 'nest', 'nest', ['rt_locket'], tag='rat_nest')
-    F.sign('sign.dispatch', (22, 10), 'e', size=26, color=CYAN)
+    F.sign('sign.dispatch', (22, 10), 'e', size=26, color=CYAN, plate=NAVY_PLATE)
     F.sign('sign.lift3', (18, 9), 'e', size=26)
 
 
@@ -121,7 +122,7 @@ def core(F):
     ]
     F.put('rt_breakers', (16, 16), 'n', tag='breakers', use=panel(W('prompt.breakers'), W('breakers.title'),
           W('breakers.text'), bus, kicker=W('breakers.kicker')))
-    F.sign('sign.breakers', (17, 16), 's', size=18, y=2.8, color=RED)
+    F.sign('sign.breakers', (17, 16), 's', size=18, y=2.8, color=STENCIL, plate=RED_PLATE)
     term = [opt(W('terminal.resume'), [fx('system', system='gf_pest', to='resumed')], W('pest.resumed'), unless='rt_pest_resumed'),
             opt(W('terminal.status'), result=W('terminal.status_text')),
             opt(W('terminal.log'), result=W('terminal.log_text')),
@@ -147,8 +148,8 @@ def core(F):
     # the Gyro Hall: the Balance Engine under the point, Brace by the door
     F.put('rt_balance_engine', (18, 23), None, blocks=True, tag='engine')
     F.trap('ring', (18, 23), radius=2.2, height=1.2, damage=30, knock=12, tag='ring')          # inside the rail (E13)
-    F.sign('sign.engine', (18, 25), 'n', size=22, y=2.2)                   # on the hall's south wall, facing it
-    F.sign('sign.hard_hat', (19, 20), 's', size=40, color=(1.0, 0.85, 0.2), y=3.4)
+    F.sign('sign.engine', (18, 25), 'n', size=22, y=2.2, plate=NAVY_PLATE)                   # on the hall's south wall, facing it
+    F.sign('sign.hard_hat', (19, 20), 's', size=40, color=DARK, y=3.4, plate=YELLOW_PLATE)
     F.sign('sign.incidents', (20, 21), 'w', size=22, y=3.0, color=RED)
     F.put('pin_board', (20, 22), 'e', use=dict(type='read', prompt=W('prompt.incidents'), kicker=KICK,
           title=W('title.incidents'), text=W('story.incidents')))
@@ -166,10 +167,11 @@ def core(F):
     # the Cooling Plant: three steam jets and the valve
     for y in (23, 24, 25):
         F.trap('flame', (24, y), period=5.0, on=2.0, damage=12, off='rt_steam_off', phase=(y - 23) * 0.4)
+    shut = [flag('rt_steam_off'), fx('sign', tag='coolant_sign', text=W('sign.coolant_off'))]     # (the status screen too)
     F.put('rt_valve', (27, 25), 'e', tag='valve', use=panel(W('prompt.valve'), W('valve.title'), W('valve.text'),
-          [opt(W('valve.shut'), [flag('rt_steam_off')], W('valve.shut_r'), once=True, call='open_up')],   # (its wheel turns)
+          [opt(W('valve.shut'), shut, W('valve.shut_r'), once=True, call='open_up')],   # (its wheel turns)
           kicker=W('valve.kicker')))
-    F.sign('sign.coolant', (27, 23), 'w', size=20, color=RED)
+    F.sign('sign.coolant', (27, 23), 'w', size=20, color=RED, tag='coolant_sign')      # (nominal once the valve is shut)
     F.put('dead_scavenger', (25, 24), None, face='w')
     F.put('lt_box_wk', (25, 25), 's', holds=['find:weapon', 'fuel_cell'])
     F.put('barrel', (22, 25), None)
@@ -206,7 +208,7 @@ def security(F):
     F.put('signals_desk', (11, 25), 's')
     F.cache('footlocker', (12, 25), 's', 'drawer', 'drawer', ['rt_drawer'])
     F.reading('pin_board', (14, 25), 's', 'clipboard', 'clipboard', W('story.shift'))
-    F.sign('sign.smile', (9, 22), 'w', size=24, color=CYAN, y=2.4)          # beside the windows, not across them
+    F.sign('sign.smile', (9, 22), 'w', size=24, color=CYAN, y=2.4, plate=NAVY_PLATE)          # beside the windows, not across them
     # Holding: the release kiosk
     kiosk = [opt(W('holding.pay'), [fx('open', tag='holding_door')], W('holding.pay_r'), points=25,
                  missing=W('holding.poor'), close=True),
@@ -231,7 +233,7 @@ def lobbies(F):
     F.put('aw_security', (29, 20), 'e', tag='cage_reader', use=panel(W('prompt.cage'), W('cage.title'), W('cage.text'),
           [opt(W('cage.reader'), [flag('rt_cage_open')], W('cage.reader_r'), carrying='rt_reward_card', missing=W('no_card'),
                once=True)], kicker=W('cage.kicker')))
-    F.sign('sign.returns', (29, 18), 'w', size=24)
+    F.sign('sign.returns', (29, 18), 'w', size=24, plate=NAVY_PLATE)
     F.put_on_face('lt_shelf_bk', (33, 19), holds=['rt_boombox', 'rt_spine', 'health'])     # along the pyramid's face
     F.put('lt_shelf_bk', (32, 20), 's', use=dict(type='read', prompt=W('prompt.parcels'), kicker=KICK,
           title=W('cage.kicker'), text=W('cage.tags')))
@@ -239,7 +241,7 @@ def lobbies(F):
     F.T.add({"lift": [0], "at": [1, 29], "needs": {"gf_lifts": "on"}, "color": [1.0, 0.75, 0.35],
              "travel": {"level": "robotorium_lz1", "arrive": "lift", "way": "up", "show": "lift_ride", "text": W('lift.text')}})
     F.T.add({"start": "lift", "at": [2, 28], "face": "e"})
-    F.sign('sign.capacity', (0, 28), 'e', size=22)
+    F.sign('sign.capacity', (0, 28), 'e', size=22, plate=NAVY_PLATE)
     F.sign('sign.ad', (3, 30), 'n', size=30, color=PINK)
     F.put('ag_kiosk', (0, 30), 's', needs={"gf_lifts": "on"}, screen=W('lift.ready'),
           use=dict(type='read', prompt=W('prompt.lift_panel'), kicker=KICK, title=W('title.lift_panel'), text=W('lift.ready')))
@@ -254,11 +256,11 @@ def lobbies(F):
     F.actor('rt_signup', (3, 28), off_duty=True, still=True, tag='signup', face='w', talk=signup)
     F.sign('sign.lift1', (5, 27), 's', size=24)
     F.sign('sign.lift2', (31, 27), 's', size=24)
-    F.sign('sign.lean', (19, 14), 'n', size=22, color=STENCIL)
+    F.sign('sign.lean', (19, 14), 'n', size=22, color=STENCIL, painted=True)
     # Lobby 2 and Lobby 3, behind their shutters (later visits)
     F.put('mp_vendor', (37, 28), 'e')
     F.put('lt_trophy_mp', (36, 30), 's', holds=['find:armor'])
-    F.sign('sign.valet', (36, 30), 'n', size=22, y=2.6)
+    F.sign('sign.valet', (36, 30), 'n', size=22, y=2.6, plate=NAVY_PLATE)
     F.sign('sign.closed', (32, 27), 's', size=18, y=2.6)
     F.put('ex_desk', (18, 4), None, face='s')
     F.put('lt_box_mp', (20, 3), 'n', holds=['fuel_cell_big', 'ch_scrip'])

@@ -30,6 +30,7 @@ func register(reg: EffectRegistry) -> void:
 	reg.register("cloud", cloud)
 	reg.register("system", system)
 	reg.register("park", park)
+	reg.register("sign", sign_words)
 	reg.register("war", war)
 	reg.register("detain", func(_ef: Dictionary, _c: Dictionary) -> void: Detention.detain(level))
 	reg.register("hail", func(ef: Dictionary, _c: Dictionary) -> void: ActorHail.end(str(ef.get("group", ""))))
@@ -106,6 +107,13 @@ func park(ef: Dictionary, _ctx: Dictionary) -> void:
 		if a is Actor and is_instance_valid(a):      # spot shoved each other about)
 			a.park(level.center(cells[i % cells.size()], (a as Actor).global_position.y))
 			i += 1
+
+
+## A tagged sign's new words (a status screen's new status): {"type": "sign", "tag": "...", "text": "@words"}.
+func sign_words(ef: Dictionary, _ctx: Dictionary) -> void:
+	for t in _tagged(ef):
+		if t is SignBoard and is_instance_valid(t):
+			(t as SignBoard).set_words(str(ef.get("text", "")))
 
 
 ## Props placed with "hidden": true, and props that should go.

@@ -4,6 +4,13 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-12-07
 
+- **Status signs on screens, the rest made to last** (Eric's testers, 7 Dec: "status signs appear on frames that look like video monitors with the ability to change as statuses change while persistent signs remain as they are, appearing to be physical, unchanging words"; SPEC 4.8):
+  - A sign is a `SignBoard` (`engine/level/sign_board.gd`; `LevelSigns` draws its face). `{sys:<name>}` in its words is that system's state now, redrawn when a system changes and when the level is entered (its systems as the level's memory left them); the new `sign` effect gives a tagged sign new words, and the level's memory keeps them (SPEC 4.10).
+  - A level's system may name its states (`names`: `{"on": "IN SERVICE"}`), which `{sys:...}` shows on a sign or a terminal (SPEC 5.25).
+  - Words made to last: `plate` (true, or its colour) on an enamelled plate with a rim and bolts, or `painted` straight on the wall; both lit by the room, where screens glow.
+  - The Robotorium's signs sorted: 14 made to last (the bunker door's, the room names, the warnings and placards on plates; the deliveries stencil, the Scrubbers' picket and THE ROBOTORIUM STANDS ON ITS POINT painted) and 13 statuses on screens, three of them live: Lift 1's says IN SERVICE or OUT OF SERVICE as LIFTS is, the coolant screen goes NOMINAL when the master valve is shut, and the overdue delivery counts the world's days.
+  - The level's test checks both kinds and the changes (Lift 1's screen was stale coming back to the floor before it listened for the level being entered).
+
 - **Thrown out of the level coming back down from Landing Zone 1** (Eric's testers, 7 Dec: "appeared outside the map ... an arachnid robot floating in space"). The polite way sent both Arachnos to Lobby 1's `lp_escort` cell, which was the very cell Lift 1 sets the player down on; arriving inside one, the player was thrown up out of the level and the Arachno with them. Now:
   - Travelling into a level, whoever the level put on the way in steps aside to the nearest open cell (`Arrival.clear_way`).
   - The `park` effect sends each actor to a cell of its own, the tag's cells in turn (SPEC 4.10); the escort is two cells beside the lift, off its way in.

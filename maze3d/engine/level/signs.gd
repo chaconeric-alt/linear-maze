@@ -1,54 +1,60 @@
 extends RefCounted
-## LevelSigns - lettering on a wall ("sign" in a level entry). It is shown on a monitor of its own: a dark screen in a
-## bezel, standing off the wall far enough to clear whatever the wall has on it, with a mount behind it. "plain": true is
-## bare lettering. The words are wrapped here (to "width" pixels; a word too long for it makes the lettering smaller) so
-## the screen is exactly the size of what it shows. A sign with a "count" has a number that climbs while it is watched
-## (SignCount). SPEC.md, "Easy mode" and "Levels".
+## LevelSigns - lettering on a wall ("sign" in a level entry), drawn on a SignBoard (engine/level/sign_board.gd: words
+## that can change, a count that climbs). Two kinds (Eric's testers, 7 Dec: "status signs appear on frames that look
+## like video monitors ... while persistent signs remain as they are, appearing to be physical, unchanging words"):
+##   a status, on a monitor of its own (the default): a dark screen in a bezel, glowing, standing off the wall far
+##     enough to clear whatever the wall has on it, with a mount behind it;
+##   words made to last: "plate" (true, or the plate's colour) on an enamelled plate with a rim and four bolts, or
+##     "painted" straight on the wall; lit by the room like anything else, so they do not glow.
+## "plain": true is bare glowing lettering, as before. The words are wrapped here (to "width" pixels; a word too long
+## for it makes the lettering smaller) so the screen or plate is exactly the size of what it shows. SPEC.md 4.5, 4.8.
 class_name LevelSigns
 
 
 static func make(level: Node3D, ld: LevelData, e: Dictionary, p: Vector2i) -> Node3D:
+	var b := SignBoard.new()
+	level.add_child(b)
+	b.setup(level, ld, e, p)
+	return b
+
+
+## Put the sign's face on `board` (placed on its wall) with `text`: its lettering, wrapped, and the monitor or plate
+## behind it. The lettering, for whatever counts or changes it.
+static func draw(board: Node3D, ld: LevelData, e: Dictionary, p: Vector2i, text: String) -> Label3D:
 	var d := ld.wall_side(p, e.get("face", ""), int(e.get("level", 0)))
+	var plate: Variant = e.get("plate", false)
+	var made: bool = plate is Array or (plate is bool and plate) or bool(e.get("painted", false))     # words made to last
 	var l := Label3D.new()
-	l.text = Words.text(e["sign"])                 # "@key": the game's words files (Words)
-	var count: SignCount = null
-	if e.get("count") is Dictionary:               # a number that climbs while it is watched (SignCount)
-		count = SignCount.new()
-		count.level = level
-		count.words = l.text
-		count.cfg = e["count"]
-		l.text = count.text()
+	l.text = text
 	l.font_size = int(e.get("size", 96))
 	l.pixel_size = 0.004
 	l.modulate = LM.col(e.get("color"), Color(1.0, 0.35, 0.7))
 	l.outline_modulate = Color(0, 0, 0, 0.6)
-	l.outline_size = 8
-	l.shaded = false
+	l.shaded = made                                     # paint and enamel are lit by the room; a screen and neon glow
 	l.double_sided = false
 	l.outline_size = 0
 	var px := _wrap(l, minf(float(e.get("width", 800)), (ld.C - 0.7) / l.pixel_size))
 	var sw: float = px.x + 0.3
 	var sh: float = px.y + 0.2
 	var st := int(e.get("level", 0))
-	var out: float = e.get("out", 0.36)                 # how far the screen's face stands off the wall
-	var root := Node3D.new()
-	level.add_child(root)
+	var out: float = e.get("out", 0.06 if made else 0.36)       # how far its face stands off the wall
 	var yy: float = e.get("y", 2.6)
-	if not e.get("plain", false):                       # all of it below the ceiling (lower under a room than under rock) and clear of the floor
+	if not e.get("plain", false) and not e.get("painted", false):      # all of it below the ceiling (lower under a room than under rock) and clear of the floor
 		var top: float = ld.ceiling_y(p.x, p.y, st) - st * ld.H - 0.12
 		yy = clampf(yy, sh / 2 + 0.2, maxf(sh / 2 + 0.2, top - sh / 2 - 0.07))
-	root.position = ld.center(p, st * ld.H) + Vector3(LevelData.DIRS[d].x, 0, LevelData.DIRS[d].y) * (ld.C / 2 - out) + Vector3(0, yy, 0) + LM.vec(e.get("offset"), Vector3.ZERO)
-	root.rotation.y = LevelData.DIR_ROT[d]
-	root.add_child(l)
-	if count != null:
-		count.label = l
-		root.add_child(count)
+	board.position = ld.center(p, st * ld.H) + Vector3(LevelData.DIRS[d].x, 0, LevelData.DIRS[d].y) * (ld.C / 2 - out) + Vector3(0, yy, 0) + LM.vec(e.get("offset"), Vector3.ZERO)
+	board.rotation.y = LevelData.DIR_ROT[d]
+	board.add_child(l)
 	if e.get("plain", false):
 		l.outline_size = 8
-		return root
-	l.position.z = 0.012
-	_monitor(root, l.modulate, sw, sh, out)
-	return root
+	elif made:
+		if not e.get("painted", false):
+			l.position.z = 0.012
+			_plate(board, LM.col(plate if plate is Array else null, Color(0.1, 0.1, 0.11)), sw, sh)
+	else:
+		l.position.z = 0.012
+		_monitor(board, l.modulate, sw, sh, out)
+	return l
 
 
 ## Wrap the label's words to maxw pixels (shrinking the lettering if one word will not fit), and return the size of
@@ -77,6 +83,33 @@ static func _wrap(l: Label3D, maxw: float) -> Vector2:
 		px.x = maxf(px.x, fnt.get_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, -1, l.font_size).x)
 	px.y = lines.size() * (fnt.get_height(l.font_size) + l.line_spacing)
 	return px * l.pixel_size
+
+
+## Words made to last: an enamelled plate on a darker rim, a bolt at each corner, its back to the wall.
+static func _plate(root: Node3D, c: Color, sw: float, sh: float) -> void:
+	var face := StandardMaterial3D.new()
+	face.albedo_color = c
+	face.metallic = 0.3
+	face.roughness = 0.6
+	_box(root, Vector3(sw + 0.1, sh + 0.08, 0.025), Vector3(0, 0, -0.008), face)
+	var rim := StandardMaterial3D.new()
+	rim.albedo_color = c.darkened(0.55)
+	rim.metallic = 0.6
+	rim.roughness = 0.45
+	_box(root, Vector3(sw + 0.18, sh + 0.16, 0.02), Vector3(0, 0, -0.03), rim)
+	for sx in [-1.0, 1.0]:
+		for sy in [-1.0, 1.0]:
+			_box(root, Vector3(0.035, 0.035, 0.02), Vector3(sx * (sw / 2 + 0.02), sy * (sh / 2 + 0.01), 0.006), rim)
+
+
+static func _box(root: Node3D, size: Vector3, at: Vector3, m: Material) -> void:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	bm.material = m
+	mi.mesh = bm
+	mi.position = at
+	root.add_child(mi)
 
 
 ## The screen, its bezel, the arm that holds it off the wall, and a line of the sign's own colour under it.

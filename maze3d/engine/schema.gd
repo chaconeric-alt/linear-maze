@@ -43,7 +43,7 @@ const PROG_RELEASE := ["side", "thing"]
 # decides what to make), except that a "trap": "pit" is a pit.
 const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "find", "curio"]     # (find: a place's gear of its threat
 	# level; curio: one of the very Have-Not things; both for the test)
-const LEVEL_SYSTEM := ["start", "rooms", "do", "kind", "name", "requires", "trip", "trip_sound"]                   # a level's systems (SPEC.md 5.25)
+const LEVEL_SYSTEM := ["start", "rooms", "do", "kind", "name", "requires", "trip", "trip_sound", "names"]                   # a level's systems (SPEC.md 5.25)
 const SYSTEM := ["name", "states"]                               # the game's systems
 const LEVEL_THREAT := ["level", "cleared"]                        # a level's threat level (SPEC.md 5.26)
 const LEVEL_WEAR := ["rect", "cells", "level", "burn", "water", "growth", "decay", "line", "spill"]     # a worn part of a level (4.14)
@@ -65,7 +65,7 @@ const THING_KINDS := {
 		"trip", "effects", "delay", "volleys", "interval", "cooldown", "height", "radius", "blast", "cloud", "time",
 		"hidden", "rearm", "model", "warn", "afflict", "pulse", "near", "door", "knock", "bare"],
 	"belt": ["belt", "speed", "model", "off"],
-	"sign": ["sign", "size", "color", "y", "out", "width", "plain", "count"],
+	"sign": ["sign", "size", "color", "y", "out", "width", "plain", "count", "plate", "painted"],
 	"light": ["light", "y", "flicker", "shadows"],
 	"mark": ["mark", "size", "wall", "strength"],       # a place's later life marked on its surfaces (LevelWear)
 }

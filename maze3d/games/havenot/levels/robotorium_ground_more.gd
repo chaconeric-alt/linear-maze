@@ -6,7 +6,9 @@ extends SelfTestPart
 ##   The crate (E15): it rides the belt, stops when the belt is stopped at the clerk's switch, and remembers stopping.
 ##   The footfall (E16): the screen's number climbs while it is watched, and not otherwise.
 ##   The live water (E17): no plates drawn, and with SECURITY on it hurts.
-##   The master valve: hauled shut, the steam stops and its wheel turns (Eric, 7 Dec: the lever it was never moved).
+##   The master valve: hauled shut, the steam stops and its wheel turns (Eric, 7 Dec: the lever it was never moved),
+##     and the coolant status screen changes.
+##   The signs: statuses on screens that follow the systems (Lift 1's), words made to last on plates or paint.
 ##   The Wet Floor sign (E10): set down (G), the Scrubbers' routes keep out of its cell; taken up again with E.
 ##   The cookies (E11): thrown into a room of roaches, they go to them and feed, leaving the player alone, until eaten.
 ##   The rat (E12): something dropped near a rat is taken home to its nest; killed carrying another, it drops it.
@@ -20,6 +22,7 @@ func run() -> void:
 	await _footfall()
 	await _water()
 	await _valve()
+	await _signs()
 	await _wet_floor()
 	await _cookies()
 	await _rat()
@@ -77,8 +80,8 @@ func _crate() -> void:
 
 # ---------------------------------------------------------------- the footfall screen
 func _footfall() -> void:
-	var counts := level.find_children("*", "SignCount", true, false)
-	if counts.is_empty():
+	var counts := level.find_children("*", "SignCount", true, false).filter(func(c: SignCount) -> bool: return float(c.cfg.get("per_sec", 0)) > 0.0)
+	if counts.is_empty():                            # (the one that counts while watched: the overdue delivery counts days)
 		say(false, "the footfall screen counts")
 		return
 	var sc: SignCount = counts[0]
@@ -128,6 +131,28 @@ func _valve() -> void:
 	var turned := rad_to_deg(rest.angle_to(wheel.quaternion)) if wheel else 0.0
 	say(Game.has_flag("rt_steam_off") and turned > 90.0,
 		"the Cooling Plant's master valve, hauled shut, stops the steam and its wheel turns (%.0f degrees on from where it stood)" % turned)
+	var screen: Array = level.things_by_tag.get("coolant_sign", [])
+	var now: String = (screen[0] as SignBoard).label.text if not screen.is_empty() else ""
+	say(now.contains("NOMINAL"), "  and the coolant status screen says so (%s)" % now.replace("\n", " / "))
+
+
+# ---------------------------------------------------------------- signs: statuses on screens, the rest made to last
+func _signs() -> void:
+	var boards: Array = level.get_children().filter(func(n: Node) -> bool: return n is SignBoard)
+	var made: Array = boards.filter(func(b: SignBoard) -> bool: return b.e.has("plate") or b.e.get("painted", false))
+	var lit := made.all(func(b: SignBoard) -> bool: return b.label.shaded)
+	var glowing := boards.filter(func(b: SignBoard) -> bool: return not made.has(b)).all(func(b: SignBoard) -> bool: return not b.label.shaded)
+	say(made.size() >= 12 and lit and glowing,
+		"words made to last are on plates or painted, lit by the room (%d); the status screens glow (%d)" % [made.size(), boards.size() - made.size()])
+	var lift: Array = boards.filter(func(b: SignBoard) -> bool: return b.words.contains("{sys:gf_lifts}"))
+	var on: String = (lift[0] as SignBoard).label.text if not lift.is_empty() else ""
+	level.systems.set_state("gf_lifts", "off")
+	await frames(2)
+	var off: String = (lift[0] as SignBoard).label.text if not lift.is_empty() else ""
+	level.systems.set_state("gf_lifts", "on")
+	await frames(2)
+	say(on.contains(w("lifts.in_service")) and off.contains(w("lifts.out_of_service")) and (lift[0] as SignBoard).label.text == on,
+		"Lift 1's status screen follows LIFTS: \"%s\", then \"%s\" with it off, and back" % [on.replace("\n", " "), off.replace("\n", " ")])
 
 
 # ---------------------------------------------------------------- the Wet Floor sign

@@ -22,7 +22,7 @@ F.T.add({"lift": [0], "at": [2, 4], "color": [1.0, 0.75, 0.35],
 for y in (3, 4, 5):                                       # the turnstiles, chained shut
     F.put('arch_security', (6, y), None, face='e', walk={"cooldown": 2.0, "effects": [], "when": "rt_lz1_never"},
           blocks=True, tag='turnstile')
-F.T.sign(W('sign', 'lz1'), [7, 4], 'w', 40, 3.0, list(ENAMEL))
+F.T.sign(W('sign', 'lz1'), [7, 4], 'w', 40, 3.0, list(ENAMEL), plate=K.NAVY_PLATE)      # a placard, made to last
 F.put('ag_kiosk', (5, 2), 'n', tag='placard', use=dict(type='read', prompt=W('prompt.lift_panel'), kicker=KICK, title=W('sign', 'lz1'),
       text=W('turnstile', 'lz1')))
 F.put('dead_scavenger', (5, 6), None, face='n')

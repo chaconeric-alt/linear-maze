@@ -95,6 +95,7 @@ L["systems"] = {
     "gf_lights": {"kind": "power", "name": "LIGHTS", "start": "off", "rooms": ALL_ROOMS,
                   "do": {"on": [msg(W('lights.on'), 'good'), flag('rt_lights_on')]}},
     "gf_lifts": {"kind": "bus", "name": "LIFTS", "start": "off", "rooms": [],
+                 "names": {"on": W('lifts.in_service'), "off": W('lifts.out_of_service')},      # (Lift 1's status screen)
                  "requires": {"on": [{"gf_security": "on"}, {"gf_jumper": "fitted", "gf_lights": "on"}]},
                  "trip": W('lifts.trip'), "trip_sound": "rt_trip",
                  "do": {"on": [msg(W('lifts.on'), 'good'), flag('rt_lifts_on')]}},
