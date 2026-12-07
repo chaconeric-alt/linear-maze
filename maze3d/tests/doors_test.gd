@@ -1,7 +1,10 @@
 extends SelfTestPart
 ## Doors: every door closes an opening wall to wall; pits drop you, lifts carry you (a lift held by its lock stays
-## put), and every door opens and can be stood in. A door still shut on a flag that a thing of the level sets by its
+## put; one sent down onto a monster in its shaft waits for it), and every door opens and can be stood in. A door still shut on a flag that a thing of the level sets by its
 ## use alone (a gate's release, which no other part uses) is tried once that thing is used, as a player would.
+
+
+var _crush_tried := false
 
 
 func run() -> void:
@@ -25,6 +28,9 @@ func run() -> void:
 				say(n.at == was, "lift at %s is held by its lock: it stays put with the player on it" % level.cell_of(n.global_position))
 				continue
 			say(n.at != was and absf(pl.global_position.y - n.global_position.y) < 0.6, "lift at %s carries the player (stop %d to %d, player y=%.1f, lift y=%.1f)" % [level.cell_of(n.global_position), was, n.at, pl.global_position.y, n.global_position.y])
+			if not _crush_tried and n.at > 0 and not n._travel.has("level"):
+				_crush_tried = true
+				await _not_on_a_monster(n)
 	await _released()
 	var was_calm := Game.calm
 	Game.calm = true                                 # nothing turns on the player at a door: a grab mid-check is not the door
@@ -74,3 +80,38 @@ func _names(f: Variant) -> Array:
 	if f is Dictionary:
 		return _names(f.get("all", []))
 	return [str(f)]
+
+
+## A lift sent down onto a monster standing in its shaft waits above it, and goes on down once it has gone (the
+## lift used to come down on it and push it through the floor, out of reach: Lift._monster_under).
+func _not_on_a_monster(n: Lift) -> void:
+	var a: Actor = null
+	for x in level.actors:
+		if is_instance_valid(x) and not x.dead and not x.off_duty and x.surf == 0 and not x.d.get("fly", false) and x.dock == null:
+			a = x
+			break
+	if a == null:
+		return
+	var was_calm := Game.calm
+	Game.calm = true
+	var home: Vector3 = a.global_position
+	var below: float = n.stops[n.at - 1]
+	pl.global_position = level.center(level.start_cell, 0.05 + level.start_level * level.H)
+	a.global_position = Vector3(n.global_position.x, below + 0.05, n.global_position.z)
+	a.velocity = Vector3.ZERO
+	a.set_physics_process(false)                     # it stays there (it would wander out, and the lift go on down)
+	n._go(n.at - 1)
+	var low := INF
+	var held := true
+	for _i in 180:
+		await get_tree().physics_frame
+		low = minf(low, a.global_position.y)
+		var r: Vector3 = a.global_position - n.global_position
+		if absf(r.x) < n._half and absf(r.z) < n._half and n.global_position.y < a.global_position.y + 1.0:
+			held = false
+	say(held and low > below - 0.3, "  sent down onto a %s in its shaft, it waits above it (lift y=%.1f, monster lowest y=%.1f)" % [a.d.get("name", "?"), n.global_position.y, low])
+	a.global_position = home
+	a.set_physics_process(true)
+	await frames(300)
+	say(absf(n.global_position.y - below) < 0.05, "  and goes on down once it has gone (lift y=%.1f)" % n.global_position.y)
+	Game.calm = was_calm

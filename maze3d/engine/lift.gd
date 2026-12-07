@@ -5,7 +5,7 @@ extends AnimatableBody3D
 ## The numbers are the storeys it stops at. The shaft is the cell at its lowest stop, made tall enough by the level; the
 ## floors above must have somewhere to step off beside it. Stand on it and it goes to its next stop (up, then back
 ## down); step off and on again to go further. Stand beside the shaft on another floor and it comes to you.
-## It will not come down on top of the player. Monsters do not use it.
+## It will not come down on top of the player, or of a living monster. Monsters do not use it.
 ## "travel": {"level": "descent_2", "arrive": "lift", "way": "down", "text": "Down to Level 2."} makes it a lift out of
 ## the level: ridden past its last stop that way (or, with one stop, at all), it sinks (or rises) out of sight and the
 ## travel effect carries the expedition to that level, arriving at its way in "arrive" (SPEC.md 5.19). A player who
@@ -151,7 +151,7 @@ func _physics_process(dt: float) -> void:
 		return
 	if going >= 0:
 		var ty: float = stops[going]
-		if ty < global_position.y and inside and rel.y < -0.4:
+		if ty < global_position.y and ((inside and rel.y < -0.4) or _monster_under(ty)):
 			return                                    # somebody is underneath
 		global_position.y = move_toward(global_position.y, ty, speed * dt)
 		if absf(global_position.y - ty) < 0.001:
@@ -178,6 +178,17 @@ func _physics_process(dt: float) -> void:
 					return
 				dir = -dir
 			_go(at + dir)
+
+
+## A living monster in the shaft between it and the stop it is going down to: it waits, as for the player, rather
+## than come down on it (which pushed it through the floor, out of reach and out of the fight).
+func _monster_under(ty: float) -> bool:
+	for a in level.actors:
+		if is_instance_valid(a) and not a.dead:
+			var r: Vector3 = a.global_position - global_position
+			if absf(r.x) < _half + 0.3 and absf(r.z) < _half + 0.3 and r.y < -0.4 and a.global_position.y > ty - 1.0:
+				return true
+	return false
 
 
 ## The level's systems let it run, or not (LevelSystems). A lift moving when it stops stops where it is.
