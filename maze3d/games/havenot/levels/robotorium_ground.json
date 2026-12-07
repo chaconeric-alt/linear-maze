@@ -3257,15 +3257,15 @@
   {
    "prop": "mp_bench",
    "at": [
-    12,
+    11,
     21
    ],
    "blocks": false,
-   "face": "n",
+   "face": "e",
    "offset": [
+    -1.25,
     0,
-    0,
-    0.8
+    0.0
    ]
   },
   {

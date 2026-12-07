@@ -218,7 +218,7 @@ def security(F):
              opt(W('holding.illegal'), result=W('holding.illegal_r'))]
     F.put('ag_kiosk', (11, 20), 'n', tag='release', use=panel(W('prompt.holding'), W('holding.title'), W('holding.text'),
           kiosk, kicker=W('holding.kicker'), picture=LOGO))
-    F.put('mp_bench', (12, 21), None, face='n', offset=[0, 0, 0.8])
+    F.put('mp_bench', (11, 21), 'w')                                     # along the west wall, clear of the cell door
     # the Guard Lockers: the evidence locker, and the free lockers
     F.put('lt_box_ht', (15, 20), 'n', tag='evidence_locker', holds=['mesh_armor'])
     F.cache('locker', (14, 20), 'n', 'locker', 'locker', ['health', 'health'])
