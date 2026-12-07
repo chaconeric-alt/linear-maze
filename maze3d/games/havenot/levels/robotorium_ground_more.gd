@@ -30,6 +30,7 @@ func run() -> void:
 	await _wet_floor()
 	await _cookies()
 	await _rat()
+	await _worm()
 	Game.calm = false
 
 
@@ -345,6 +346,25 @@ func _rat() -> void:
 	Events.off("item.hoarded", left)
 	say(stolen[0] and held and not is_instance_valid(it2) and not dropped.is_empty(),
 		"  killed carrying another, it drops it where it falls (took it: %s, carrying: %s, %d there)" % [stolen[0], held, dropped.size()])
+
+
+## The Receipt Worm's clips, posed: rearing to strike lifts its head well up off the floor, and slithering swings it
+## from side to side as the wave runs down its body.
+func _worm() -> void:
+	var worm: Actor = level.spawn_thing({"actor": "rt_worm", "faction": "monsters", "lounge": "none"}, Vector2i(23, 12))
+	await frames(5)
+	var sk := LM.find_type(worm.vis, "Skeleton3D") as Skeleton3D
+	var at := func(clip: String, t: float) -> Vector3:     # where its head is, in its own frame (x: to its side, y: up)
+		worm.anim.play(clip)
+		worm.anim.seek(t, true)
+		return worm.global_transform.affine_inverse() * (sk.global_transform * sk.get_bone_global_pose(sk.find_bone("head")).origin)
+	var low: float = at.call("walk", 0.0).y
+	var high: float = at.call("attack", 0.35).y
+	var sides: Array = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5].map(func(t: float) -> float: return at.call("walk", t).x)
+	var swing: float = sides.max() - sides.min()
+	worm.queue_free()
+	say(high - low > 0.2, "the Receipt Worm rears up to strike (its head %.2f m up, %.2f m as it slithers)" % [high, low])
+	say(swing > 0.04, "  and slithers like a snake, its head swinging %.2f m from side to side" % swing)
 
 
 ## Does what the rat carries ride on its head bone? (Set into how[1], after the steal has put it there.)

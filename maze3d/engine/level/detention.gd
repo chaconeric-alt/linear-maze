@@ -7,10 +7,13 @@ extends RefCounted
 ## with at least "health"; every treasure they carry leaves the pack and the run's haul, its worth out of the run's
 ## credits (as "take" does), and is put in the container tagged "evidence": in its places first, the rest at its foot,
 ## things made in play that the level remembers; every actor of those sides goes back where it belongs (its station,
-## or where it was put), knowing nothing, and talks again before it fights (ActorHail), and their shots still in the air
-## are gone (a drone's bolt fired a moment before hit the player in the cell, 7 Dec); "text" is said and "do" runs (the
-## cell door shut); "player.detained" goes on the bus. A hit by anything else kills as before. SPEC.md 5.20.
+## or where it was put), knowing nothing, its attack dropped, and talks again before it fights (ActorHail), and their
+## shots still in the air are gone, and for two seconds their hits do nothing (a drone's bolt hit the player in the
+## cell, 7 Dec); "text" is said and "do" runs (the cell door shut); "player.detained" goes on the bus. A hit by anything
+## else kills as before. SPEC.md 5.20.
 class_name Detention
+
+const GRACE := 120                 # physics frames after being taken in when the captors' hits do nothing (2 s)
 
 
 ## The `detain` effect: the player is taken in now, as a lethal hit by the level's detaining side would (a guard's last
@@ -42,7 +45,20 @@ static func takes(pl: Player, info: Dictionary) -> bool:
 	return true
 
 
+## Is this hit on a player just taken in, by one of the side that took them? Then it does nothing: for GRACE physics
+## frames (the fade from black) whatever the captors had already started (a bolt in the air, a burst under way) misses.
+static func spares(pl: Player, info: Dictionary) -> bool:
+	var lv: Level = pl.level
+	if lv == null or not lv.has_meta("detained_at"):
+		return false
+	if Engine.get_physics_frames() - int(lv.get_meta("detained_at")) > GRACE:
+		return false
+	var by: Variant = info.get("by")
+	return by is Node and is_instance_valid(by) and (lv.data.get("detention", {}).get("by", []) as Array).has(Factions.of(by))
+
+
 static func _hold(pl: Player, lv: Level, rules: Dictionary, cell: Vector2i) -> void:
+	lv.set_meta("detained_at", Engine.get_physics_frames())
 	pl.hp = maxf(float(rules.get("health", 30)), 1.0)
 	pl.velocity = Vector3.ZERO
 	pl.global_position = lv.center(cell, int(rules.get("level", 0)) * lv.H + 0.05)

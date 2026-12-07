@@ -168,6 +168,8 @@ func shake(s: float) -> void:
 func hurt(amount: float, info: Dictionary = {}) -> void:
 	if dead or movement.dashing() and DamageTypes.canon(str(info.get("type", ""))) != "explosive":       # a dash outruns all but a blast
 		return
+	if Detention.spares(self, info):                 # just taken in: the captors' last blows and shots do nothing
+		return
 	var let_through := Carrying.resist(gear, str(info.get("type", "")))      # worn gear's "resist" (a gas mask: no poison)
 	if let_through <= 0.0:
 		return

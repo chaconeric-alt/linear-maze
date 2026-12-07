@@ -203,6 +203,8 @@ func send_home() -> void:
 	roused = false
 	stun = 0.0
 	velocity = Vector3.ZERO
+	if attacks:
+		attacks.stop()                               # a shot it was winding up is not fired after it (detention, 7 Dec)
 	if surf != 0 and climb:
 		climb.drop()
 	global_position = home
