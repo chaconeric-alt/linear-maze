@@ -12137,7 +12137,7 @@
    "face": "s"
   },
   {
-   "prop": "rt_balance_engine",
+   "prop": "rt_collapse",
    "at": [
     53,
     136
@@ -12146,9 +12146,18 @@
    "blocks": true
   },
   {
-   "prop": "rt_breakers",
+   "prop": "rt_balance_engine",
    "at": [
     58,
+    136
+   ],
+   "face": "s",
+   "blocks": true
+  },
+  {
+   "prop": "rt_breakers",
+   "at": [
+    63,
     136
    ],
    "face": "s"
@@ -12156,7 +12165,7 @@
   {
    "prop": "rt_signup_kiosk",
    "at": [
-    63,
+    67,
     136
    ],
    "face": "s",
@@ -12170,10 +12179,10 @@
   {
    "prop": "rt_valve",
    "at": [
-    67,
-    136
+    37,
+    138
    ],
-   "face": "s"
+   "face": "e"
   },
   {
    "actor": "rt_brace",

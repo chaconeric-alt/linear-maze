@@ -81,6 +81,30 @@
    "model": "models/rt_coins.glb",
    "type": "item"
   },
+  "rt_collapse": {
+   "light": {
+    "at": [
+     0.6,
+     3.5,
+     -0.0
+    ],
+    "color": [
+     1.0,
+     0.85,
+     0.62
+    ],
+    "energy": 0.9,
+    "range": 7.0
+   },
+   "model": "models/rt_collapse.glb",
+   "name": "Caved-in Drop-off",
+   "solid": [
+    4.0,
+    3.6,
+    12.0
+   ],
+   "type": "prop"
+  },
   "rt_door_broken": {
    "light": {
     "at": [

@@ -36,7 +36,8 @@ def dock(F):
     F.item('fuel_cell', (15, 35))
     F.actor('rt_cicadas', (17, 33), tag='cicadas', still=True)            # in the ceiling speaker
     F.put('cu_speaker', (16, 33), 'n')                                     # (on the wall beside the open front, not across it)
-    # Receiving: the conveyor loop round the middle row, through the scanner arch
+    # Receiving: the conveyor loop round the middle row, through the scanner arch, its west end under the caved-in
+    # drop-off where the deliveries came down (Eric's testers, 7 Dec)
     for x in range(15, 22):
         F.T.add({"belt": "E", "at": [x, 31], "tag": "belt", "off": "rt_belt_off"})
         F.T.add({"belt": "W", "at": [x + 1, 29], "tag": "belt", "off": "rt_belt_off"})
@@ -53,8 +54,9 @@ def dock(F):
     F.put('crate', (17, 31), None, tag='belt_crate', glide={"route": "belt_loop", "speed": 1.8, "off": "rt_belt_off"},
           use=dict(type='read', prompt=W('prompt.crate'), kicker=KICK, title=W('title.crate'), text=W('story.crate')))
     F.cache('dead_scavenger', (20, 30), None, 'courier', 'courier', ['rt_reward_card', 'rt_float', 'rt_scanner'], face='w', tag='courier')
-    F.put('lt_shelf_bk', (14, 29), 'w', holds=['ch_watch'])
-    F.put('lt_shelf_bk', (14, 31), 'w', holds=['fuel_cell', 'rt_bolts'])
+    F.put('rt_collapse', (15, 29), None, blocks=True)                     # the old drop-off, caved in: the belts run under it
+    F.put('lt_shelf_bk', (14, 35), 'w', holds=['ch_watch'])
+    F.put('lt_shelf_bk', (23, 33), 'e', holds=['fuel_cell', 'rt_bolts'])
     F.put('typewriter_desk', (23, 29), 'e', tag='belt_switch', use=panel(
         W('prompt.belt'), W('belt.title'), W('belt.text').replace('{sys:gf_conveyor}', 'RUNNING'), [
             opt(W('belt.stop'), [flag('rt_belt_off'), fx('disable', tag='belt')], W('belt.stop_r'), once=True)],

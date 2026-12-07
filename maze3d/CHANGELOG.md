@@ -4,6 +4,8 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-12-07
 
+- **Receiving's belts run into a caved-in drop-off** (Eric's testers, 7 Dec: "the conveyor belts in the entry way should vanish into a caved in region where material drop offs would have occurred in the past"). Receiving's west end is rock now, and against it lies `rt_collapse` (`tools/blender/kits_robotorium.py`): a mound of concrete where the mall's deliveries once came down, the drop chute broken off and driven into it, two slabs of the ceiling hanging by their rebar, crushed parcels, and the two belts running in under it; a dusty light where the roof opened. The crate rides round under it, out of sight. Its two shelves moved to the Loading Dock. Staff Only has the model.
+
 - **Status signs on screens, the rest made to last** (Eric's testers, 7 Dec: "status signs appear on frames that look like video monitors with the ability to change as statuses change while persistent signs remain as they are, appearing to be physical, unchanging words"; SPEC 4.8):
   - A sign is a `SignBoard` (`engine/level/sign_board.gd`; `LevelSigns` draws its face). `{sys:<name>}` in its words is that system's state now, redrawn when a system changes and when the level is entered (its systems as the level's memory left them); the new `sign` effect gives a tagged sign new words, and the level's memory keeps them (SPEC 4.10).
   - A level's system may name its states (`names`: `{"on": "IN SERVICE"}`), which `{sys:...}` shows on a sign or a terminal (SPEC 5.25).

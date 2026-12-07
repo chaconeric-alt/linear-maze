@@ -1,8 +1,8 @@
 """kits_robotorium.py - the Robotorium kit's own pieces (the Ground Floor program spec, "Content: code-built now";
 Eric, 6 Dec): the Balance Engine under the pyramid's point (its ring turns), the inclined lift car (in a lobby, and in
-the ride's show), the bunker door bent half open, the Cooling Plant's master valve, the breaker board, the Stockroom
-Returns hopper, the Rewards sign-up kiosk, and the things to pick up: the Reward Card, the Bus Jumper, the hard hat,
-the Wet Floor sign, the Mall Watch Stunner and the floor's treasures. Every other look of the floor is borrowed
+the ride's show), the bunker door bent half open, the caved-in drop-off, the Cooling Plant's master valve, the breaker
+board, the Stockroom Returns hopper, the Rewards sign-up kiosk, and the things to pick up: the Reward Card, the Bus
+Jumper, the hard hat, the Wet Floor sign, the Mall Watch Stunner and the floor's treasures. Every other look of the floor is borrowed
 (kits/robotorium/kit.json "uses").
 
 A piece stands on the floor (z = 0) centred on its cell and faces -Y; one that stands against a wall has its back at
@@ -38,6 +38,11 @@ MATS.update({
     'rt_ink':        dict(color=(0.35, 0.3, 0.55), metal=0.0, rough=0.6),
     'rt_nest':       dict(color=(0.45, 0.4, 0.22), metal=0.1, rough=0.6, shader='flesh'),
     'rt_cicada':     dict(color=(0.32, 0.36, 0.14), metal=0.45, rough=0.3, shader='flesh'),
+    # the caved-in drop-off
+    'rt_concrete':   dict(color=(0.42, 0.42, 0.40), metal=0.0, rough=0.92, shader='worn', grime=0.6),
+    'rt_concrete_d': dict(color=(0.24, 0.24, 0.23), metal=0.0, rough=0.95, shader='worn', grime=0.7),
+    'rt_kraft':      dict(color=(0.62, 0.48, 0.3), metal=0.0, rough=0.85, shader='worn', grime=0.5),
+    'rt_rebar':      dict(color=(0.3, 0.13, 0.06), metal=0.4, rough=0.8, shader='worn', grime=0.9),
 })
 P, LAMP = G.P, G.LAMP
 WARM = (1.0, 0.72, 0.4)
@@ -95,6 +100,46 @@ def lift_car():
     m.box((0.6, 0.04, 0.9), at=(1.25, 0.6, 1.4), rot=(0, 0, 90), mat='glass')     # the cracked panel
     m.box((0.3, 0.05, 0.2), at=(-1.24, 0.9, 1.4), rot=(0, 0, 90), mat='screen')
     return P(m, 'Lift 1', (2.6, 2.7, 2.4), light=LAMP((0, 0, 2.3), 0.8, 5.0, WARM))
+
+
+def collapse():
+    """The drop-off that caved in (Eric's testers, 7 Dec: "the conveyor belts in the entry way should vanish into a caved
+    in region where material drop offs would have occurred in the past"): one cell wide and three long, its back to the
+    west wall. Where the mall's deliveries once came down a chute from above, the ceiling has come in: a mound of
+    concrete, highest against the wall, sloping to the belts; the drop chute broken off and driven into it at a slant,
+    DROP ZONE banding at its mouth; two slabs of the ceiling hanging by their rebar; crushed parcels in the rubble; and
+    the two belts running in under it at either end, their last rollers showing. A dusty light where the roof opened.
+    The belts' own cells under it carry the crate round (E15), out of sight."""
+    import random
+    rnd = random.Random(31)
+    m = Mesh('rt_collapse')
+    for k in range(170):                                                         # the mound: chunks, high at the wall
+        x = rnd.uniform(-1.95, 1.7)
+        y = rnd.uniform(-5.9, 5.9)
+        h = 3.3 * ((1.85 - x) / 3.8) ** 0.9 * (1.0 - 0.35 * (abs(y) / 6.0) ** 2)
+        z = rnd.uniform(0.15, max(0.3, h))
+        sz = rnd.uniform(0.35, 1.0)
+        m.box((sz, sz * rnd.uniform(0.6, 1.3), sz * rnd.uniform(0.4, 0.9)), at=(x, y, z),
+              rot=(rnd.uniform(-40, 40), rnd.uniform(-40, 40), rnd.uniform(0, 90)), mat='rt_concrete' if k % 3 else 'rt_concrete_d')
+    for k in range(9):                                                           # crushed parcels in it
+        x, y = rnd.uniform(-0.4, 1.6), rnd.uniform(-5.0, 5.0)
+        m.box((0.6, 0.45, rnd.uniform(0.2, 0.45)), at=(x, y, rnd.uniform(0.3, 1.6) * (1.6 - x) / 2.0 + 0.2),
+              rot=(rnd.uniform(-30, 30), rnd.uniform(-25, 25), rnd.uniform(0, 90)), mat='rt_kraft')
+    for y in (-4.0, 4.0):                                                        # the belts, running in under it
+        m.box((1.6, 1.3, 0.12), at=(1.2, y, 0.35), rot=(0, 8, 0), mat='rubber')
+        for k in range(4):
+            m.cyl(0.07, 1.34, at=(0.6 + k * 0.4, y, 0.28), rot=(90, 0, 0), mat='rt_steel', seg=8)
+    m.box((1.1, 1.1, 3.4), at=(-0.35, 0.6, 2.4), rot=(0, -32, 6), mat='rt_steel', bevel=0.03)   # the chute, driven in
+    m.box((1.25, 1.25, 0.3), at=(0.45, 0.62, 1.15), rot=(0, -32, 6), mat='hazard')             # DROP ZONE banding
+    m.box((1.3, 1.3, 0.12), at=(-1.25, 0.55, 3.85), mat='hull_dark')                          # its collar at the roof
+    for y, tilt in ((-2.4, 28), (2.9, -22)):                                     # slabs of the ceiling, hanging
+        m.box((2.2, 1.6, 0.25), at=(0.4, y, 3.15), rot=(tilt, 18, 0), mat='rt_concrete')
+        for k in range(4):
+            m.cyl(0.018, 0.9, at=(-0.5 + k * 0.3, y + (0.5 if tilt > 0 else -0.5), 3.65), rot=(rnd.uniform(-20, 20), 15, 0), mat='rt_rebar', seg=5)
+    for k in range(6):                                                           # dust over the floor at its foot
+        m.box((rnd.uniform(0.6, 1.2), rnd.uniform(0.8, 1.6), 0.02), at=(rnd.uniform(1.4, 1.9), rnd.uniform(-5, 5), 0.01),
+              rot=(0, 0, rnd.uniform(0, 90)), mat='rt_concrete')
+    return P(m, 'Caved-in Drop-off', (4.0, 3.6, 12.0), light=LAMP((0.6, 0.0, 3.5), 0.9, 7.0, (1.0, 0.85, 0.62)))
 
 
 def broken_door():
@@ -292,7 +337,7 @@ def stunner():
 
 PROPS = {
     'rt_balance_engine': balance_engine, 'rt_lift_car': lift_car, 'rt_breakers': breakers, 'rt_hopper': hopper,
-    'rt_door_broken': broken_door, 'rt_valve': valve,
+    'rt_door_broken': broken_door, 'rt_valve': valve, 'rt_collapse': collapse,
     'rt_signup_kiosk': signup_kiosk,
     'rt_reward_card': card, 'rt_bus_jumper': jumper, 'rt_hard_hat': hard_hat, 'rt_wet_floor_sign': wet_floor_sign,
     'rt_boombox': small('rt_boombox', ((0.5, 0.16, 0.26), (0, 0, 0), 'hull_dark'), ((0.14, 0.17, 0.14), (-0.15, 0, 0), 'chrome'),

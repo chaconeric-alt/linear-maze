@@ -45,7 +45,7 @@ F.room('The Custodial Depot', 4, 19, 4, 7, 'rt_service')
 F.room('The Returns Cage', 31, 18, 3, 3, 'rt_service')
 F.room('Lobby 1', 0, 27, 4, 4, 'rt_lobby', lamps=2)
 F.room('Lobby 2', 34, 27, 4, 4, 'rt_lobby', lamps=2)
-F.room('Receiving', 14, 29, 10, 3, 'rt_dock')
+F.room('Receiving', 15, 29, 9, 3, 'rt_dock')                  # (its west end caved in: the old drop-off, rock now)
 F.room('The Loading Dock', 14, 33, 10, 3, 'rt_dock')
 
 # ---------------------------------------------------------------- doors and openings
