@@ -193,7 +193,7 @@
     3,
     2
    ],
-   "style": "rt_service",
+   "style": "rt_lobby",
    "height": 1,
    "lights": {
     "every": 2,
@@ -241,7 +241,7 @@
     6,
     5
    ],
-   "style": "rt_service",
+   "style": "rt_core",
    "height": 1,
    "lights": {
     "every": 2,
@@ -257,7 +257,7 @@
     3,
     5
    ],
-   "style": "rt_service",
+   "style": "rt_core",
    "height": 1,
    "lights": {
     "every": 2,
