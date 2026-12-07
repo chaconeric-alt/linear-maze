@@ -6,7 +6,8 @@ extends RefCounted
 ## Its levels are joined by the travel effect (lifts, stairs, panels), which carries the expedition from one to another;
 ## each level is remembered on its own. An entrance is a level and a named way in ({"start": "<name>"} in that level;
 ## none: its start). The bunker's lift and the title screen go to an installation by an entrance; overland travel, when
-## it comes, can arrive by another. A level that is in no installation is a place of its own, as before.
+## it comes, can arrive by another. A level that is in no installation is a place of its own, as before. Its "show"
+## is what the bunker's lift plays on the way there (the bunker's own "lift_show" if none).
 class_name Installations
 
 
@@ -40,6 +41,12 @@ static func start_of(id: String, i := 0) -> String:
 		return str(lvls[0]) if not lvls.is_empty() else ""
 	var e: Dictionary = es[clampi(i, 0, es.size() - 1)]
 	return str(e.get("level", "")) + ("@" + str(e["arrive"]) if str(e.get("arrive", "")) != "" else "")
+
+
+## The show the bunker's lift plays on the way to installation `id` (its "show", a transition of the game's): `fallback`
+## (the bunker's own "lift_show") if it names none.
+static func show_of(id: String, fallback: String) -> String:
+	return str(Installations.all().get(id, {}).get("show", fallback)) if id != "" else fallback
 
 
 ## The installation a level belongs to, or "".

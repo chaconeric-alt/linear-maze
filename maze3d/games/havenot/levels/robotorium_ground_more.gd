@@ -23,6 +23,7 @@ func run() -> void:
 	await _water()
 	await _valve()
 	await _signs()
+	_approach()
 	await _wet_floor()
 	await _cookies()
 	await _rat()
@@ -154,6 +155,19 @@ func _signs() -> void:
 	say(on.contains(w("lifts.in_service")) and off.contains(w("lifts.out_of_service")) and (lift[0] as SignBoard).label.text == on,
 		"Lift 1's status screen follows LIFTS: \"%s\", then \"%s\" with it off, and back" % [on.replace("\n", " "), off.replace("\n", " ")])
 
+
+
+## The bunker's lift plays the Robotorium's own show on the way there, and every other place's the bunker's ride.
+func _approach() -> void:
+	var ride := "bunker_ride"                                  # (the bunker's "lift_show")
+	var show := Installations.show_of(Installations.of_level("robotorium_ground"), ride)
+	var other := Installations.show_of(Installations.of_level("carbon_house"), ride)
+	var spec: Dictionary = LM.game.get("transitions", {}).get(show, {})
+	var pic := str(LM.game.get("root", "res://")) + str(spec.get("picture", ""))
+	var tex := load(pic) as Texture2D if ResourceLoader.exists(pic) else null
+	say(show == "rt_approach" and other == ride and tex != null and tex.get_width() >= 1600 and Words.text(spec.get("title", "")) != "",
+		"the bunker's lift shows the approach to the Robotorium (%s, %s, %dx%d); other places keep its ride (%s)"
+		% [show, pic, tex.get_width() if tex else 0, tex.get_height() if tex else 0, other])
 
 # ---------------------------------------------------------------- the Wet Floor sign
 func _wet_floor() -> void:

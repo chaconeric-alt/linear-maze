@@ -219,6 +219,10 @@
  "rt.bunker.ride.title": "THE BUNKER LIFT",
  "rt.bunker.ride.l1": "The cage grinds up out of the bunker, past a hundred metres of rock.",
  "rt.bunker.ride.l2": "Daylight, of a kind. The wastes go by, grey and endless.",
+ "rt.approach.title": "The Robotorium",
+ "rt.approach.l1": "Out of the wastes it rises, upside down: a mountain of a mall, balanced on its point.",
+ "rt.approach.l2": "Up top, the concourses and the landing zones, still lit for customers who stopped coming.",
+ "rt.approach.l3": "Down here, the concrete round the point. That is the way in: the Loading Dock.",
  "rt.mallwatch.barks": [
   "PLEASE REMAIN WHERE YOU ARE FOUND",
   "THIS IS A COURTESY STUN",

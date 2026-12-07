@@ -17,7 +17,7 @@ const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale",
 const ITEM := ["name", "kind", "value", "amount", "ammo", "color", "weapon", "model", "kit", "scale", "glow", "sound",
 	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier", "resist", "points", "place", "bait"]
 const ITEM_ARMOR := ["points", "soak"]                            # worn armour (gear): SPEC.md 5.17
-const INSTALLATION := ["name", "text", "blurb", "levels", "entrances", "regrow", "points"]
+const INSTALLATION := ["name", "text", "blurb", "levels", "entrances", "regrow", "points", "show"]
 const ENTRANCE := ["name", "level", "arrive"]
 const REGROW := ["returns", "multiplies", "chance", "most"]      # a place's monsters coming back while it is left (Regrow)
 const STAT := ["name", "text", "gives"]                          # the character (SPEC.md 5.22)

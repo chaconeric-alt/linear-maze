@@ -37,7 +37,8 @@
    "entrances": [
     {"name": "The Loading Dock", "level": "robotorium_ground"}
    ],
-   "regrow": {"returns": ["rt_rat"], "chance": 0.2}
+   "regrow": {"returns": ["rt_rat"], "chance": 0.2},
+   "show": "rt_approach"
   },
   "artilect_asylum": {
    "name": "The Artilect Asylum (Threat 3)",

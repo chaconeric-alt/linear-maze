@@ -96,6 +96,8 @@ func _on_start(id: String) -> void:
 		get_tree().paused = true
 		return
 	var show: String = str(level.home.cfg.get("lift_show", "")) if level != null and level.home != null and Profile.sortie else ""
+	if show != "":                                   # a place with an approach of its own shows that instead
+		show = Installations.show_of(Installations.of_level(Installations.split(id)[0]), show)
 	var made := false
 	if show != "":                                   # the bunker's lift: its own ride (the bunker's "lift_show")
 		made = await _load_shown(id, show)

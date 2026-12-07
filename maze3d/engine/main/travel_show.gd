@@ -8,7 +8,8 @@ extends CanvasLayer
 ##    "default": {"picture": "", "min": 2}}
 ## With a "car" it is a small scene of its own (a SubViewport): the car's model, a camera at eye height in it, and a
 ## window quad whose picture strip scrolls past (window_strip.gdshader), the glimpse mixed over the stretch it names. With
-## none, a picture of the place drifts across the screen under the place's name (the default). Its lines come up as
+## none, a picture of the place drifts across the screen under the place's name (the default; "dim" 0.75 of its
+## brightness, so the words read over it). Its lines come up as
 ## subtitles at their times; it fades in and out. It runs at least "min" seconds ("first" on the world's first time,
 ## kept in the world's "shown") and
 ## until the level is built; once built, any key ends it. Main.travel and the bunker's lift (its "lift_show") play
@@ -90,7 +91,7 @@ func build() -> void:
 		_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_picture.set_anchors_preset(Control.PRESET_FULL_RECT)
-		_picture.modulate = Color(0.75, 0.75, 0.75)
+		_picture.modulate = Color.WHITE.darkened(1.0 - float(spec.get("dim", 0.75)))     # (under the words)
 		root.add_child(_picture)
 	var name_l := Label.new()
 	name_l.text = Words.text(spec.get("title", title)).to_upper()

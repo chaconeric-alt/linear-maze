@@ -91,7 +91,7 @@ godot --headless --path maze3d -- --level=anomalous --selftest --story
 
 The self-test plays the level by script: it checks the data's keys, walks and jumps, checks that everything placed can be reached, stands in every trap, fights every actor with every weapon in turn, opens every container, works every terminal, takes every pickup, opens every door and finishes the level. It prints PASS/FAIL lines and exits with the number of failures. The commands above pass. `CLAUDE.md` lists the full baseline and how to compare two versions exactly.
 
-`-- --level=deepworks --at=15,21 --yaw=0 --shot=C:/tmp/a.png --frames=30` saves a picture from a given cell; `--tour=15,21,0;17,30,90 --shot=C:/tmp/a.png --frames=20` saves one from each of several (`a_0.png`, `a_1.png`), and `--system=gf_lights:on` switches a level's system first.
+`-- --level=deepworks --at=15,21 --yaw=0 --shot=C:/tmp/a.png --frames=30` saves a picture from a given cell; `--tour=15,21,0;17,30,90 --shot=C:/tmp/a.png --frames=20` saves one from each of several (`a_0.png`, `a_1.png`), and `--system=gf_lights:on` switches a level's system first. `--show=rt_approach` plays that travel show over the level, to look at it (`--level=robotorium_ground --show=rt_approach --shot=C:/tmp/a.png --frames=120`).
 
 ## Not done yet
 

@@ -478,7 +478,9 @@
    "voice": "rt_lift_voice", "title": "@rt.lift.down", "lines": [[0.4, "@rt.lift.d1"]], "min": 4, "first": 4},
   "bunker_ride": {"window": {"strip": "pictures/waste_strip.png", "speed": [0.02, 0.0], "at": [0, 1.5, -1.3], "size": [2.6, 1.6]},
    "eye": [0, 1.6, 0.4], "look": [0, 1.5, -2.0], "title": "@rt.bunker.ride.title",
-   "lines": [[0.3, "@rt.bunker.ride.l1"], [2.0, "@rt.bunker.ride.l2"]], "min": 3, "first": 5}
+   "lines": [[0.3, "@rt.bunker.ride.l1"], [2.0, "@rt.bunker.ride.l2"]], "min": 3, "first": 5},
+  "rt_approach": {"picture": "pictures/rt_vista.png", "dim": 0.92, "title": "@rt.approach.title",
+   "lines": [[0.4, "@rt.approach.l1"], [3.0, "@rt.approach.l2"], [5.8, "@rt.approach.l3"]], "min": 4, "first": 8.5}
  },
  "broadcasts": {
   "rt_rewards": {"when": "char:rt_subscribed", "unless": "char:rt_unsubscribed", "every": [240, 480], "noise": 15,

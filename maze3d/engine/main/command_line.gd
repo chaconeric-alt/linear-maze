@@ -2,7 +2,8 @@ extends Node
 ## CommandLine - the switches for looking at things that act while the game runs, given on the command line (the
 ## rest are set once, in Main._debug_switches): --lights, --god, --at, --alert, --up, --yaw, --pitch, --nohud and
 ## --system (the level's systems switched as given) on the second frame, --use (a thing used on the fifth, to look at
-## its panel) and --screen (the pause, controls or inventory screen opened on the fifth), --trace (what each actor is
+## its panel), --screen (the pause, controls or inventory screen opened on the fifth) and --show (a travel show played
+## over the level on the fifth, to look at it), --trace (what each actor is
 ## doing, as it changes), --shot (a screenshot, then quit; with --tour, one from each of several places in turn) and
 ## --frames (run that many frames, then quit). Main adds it only when there are switches and it is not the self-test.
 class_name CommandLine
@@ -70,6 +71,8 @@ func _process(_dt: float) -> void:
 					print("[%.1fs] %s at (%.1f %.1f %.1f)" % [Game.stats["time"], a.d.get("name", "?"), a.position.x, a.position.y, a.position.z])
 	if _frame == 5 and args.has("use"):
 		_use(str(args["use"]))
+	if _frame == 5 and args.has("show"):            # --show=<transition>: that show over the level, as if travelling here
+		TravelShow.play(main, str(args["show"]), main.level_id())
 	if _frame == 5 and args.has("screen"):
 		match str(args["screen"]):
 			"pause": Game.hud.show_pause()
