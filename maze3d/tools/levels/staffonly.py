@@ -48,7 +48,7 @@ ALL_DOORS = [d for k in KITS.values() for d in k['doors']]
 META = {n: m for k in KITS.values() for n, m in k['props'].items()}
 
 # Models that are not furniture to stand in a room: the level uses them some other way.
-NOT_FURNITURE = lambda n: n.startswith('trap_') or n == 'window_obs'        # traps and windows are things of their own
+NOT_FURNITURE = lambda n: n.startswith('trap_') or n in ('window_obs', 'rt_shopfront')    # traps and windows are things of their own
 ARCHES = sorted(n for n, m in META.items() if m.get('arch'))
 STATIONS = game['generator_params']['stations']                             # actor -> station model
 HALLS = {'hightech': 'corridor', 'agency': 'white_hall', 'works': 'greaseway', 'bunker': 'bunker_hall', 'crypt': 'catacomb',
@@ -470,7 +470,7 @@ for i, what in enumerate(order):
         decks.append({"rect": [ax + wa - 1, y0 + 1, 1, 5], "level": 1})
         ramps.extend([{"at": [ax + 3, y0 + 3], "dir": "n", "from": 0, "to": 2}, {"at": [ax + 3, y0 + 2], "dir": "n", "from": 2, "to": 4}])
         diags.append({"at": [ax, y0 + 5], "corner": "sw"})
-        windows.extend([[ax + wa, y0 + 2], [ax + wa, y0 + 4]])                   # windows from the atrium into the store
+        windows.extend([[ax + wa, y0 + 2], {"at": [ax + wa, y0 + 4], "model": "rt_shopfront"}])   # windows from the atrium into the store (the second a shop's)
         carve(g1, cx, y0 + 1, wc, 5)                                             # the loft: a room over a room, its door off the balcony
         door(ax + wa, y0 + 3, 'door_split', g=g1)
         room("Loft", cx, y0 + 1, wc, 5, 'bunker_ops', into=rooms1)

@@ -243,6 +243,8 @@ def unhung(level, meta):
         what = 'sign' if 'sign' in t else 'charge' if t.get('trap') == 'charge' else t.get('prop')
         if 'face' not in t or what is None or (what not in ('sign', 'charge') and meta.get(what, {}).get('mount') != 'wall'):
             continue
+        if t.get('over'):                            # over a door, a window or a shop front: hung on its frame
+            continue
         wall = FACE[t['face']]                       # the side opposite the way it faces
         x, y = t['at']
         dx, dy = step[wall]

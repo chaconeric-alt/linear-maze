@@ -158,6 +158,20 @@ class Mesh:
             vs = self._bevel(vs, bevel)
         return self._done(vs, mat, False)
 
+    def panel(self, corners, thick=0.03, mat='hull'):
+        """A flat slab through four corners (in order, counter-clockwise seen from the side that shows), `thick` deep
+        behind them: a side of a box that is not square (a window display's, widening as it goes back)."""
+        a, b, c, d = [Vector(p) for p in corners]
+        n = (b - a).cross(d - a).normalized() * thick
+        hi = [self.bm.verts.new(self.M @ v) for v in (a, b, c, d)]
+        lo = [self.bm.verts.new(self.M @ (v - n)) for v in (a, b, c, d)]
+        self.bm.faces.new(list(reversed(lo)))
+        self.bm.faces.new(hi)
+        for i in range(4):
+            j = (i + 1) % 4
+            self.bm.faces.new([lo[i], lo[j], hi[j], hi[i]])
+        return self._done(lo + hi, mat, False)
+
     def lathe(self, profile, at=(0, 0, 0), rot=(0, 0, 0), mat='hull', seg=20, smooth=True):
         """Spin a profile [(radius, z), ...] round Z."""
         M = self.M @ T(*at) @ R(*rot)

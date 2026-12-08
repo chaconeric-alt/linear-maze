@@ -76,9 +76,9 @@ class Floor:
         spec.setdefault('door', 'door_split')
         self.g[y][x] = self.legend.letter(spec)
 
-    def window(self, *cells):
+    def window(self, *cells, model=None):
         for (x, y) in cells:
-            self.g[y][x] = self.legend.letter({'window': True})
+            self.g[y][x] = self.legend.letter({'window': model or True})
 
     def fluid(self, *cells):
         for (x, y) in cells:

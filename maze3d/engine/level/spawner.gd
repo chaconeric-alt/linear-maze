@@ -183,10 +183,12 @@ func _door(p: Vector2i, c: Dictionary) -> Door:
 	return d
 
 
-## A wall cell that is a window: it stands across the cell like a door, and never opens.
+## A wall cell that is a window: it stands across the cell like a door, and never opens. It runs from wall to wall, or
+## (a shop's windows either side of its open doorway: wall one side, the doorway the other) between the two sides it
+## looks out on.
 func _window(p: Vector2i, c: Dictionary) -> void:
 	var f: int = c["f"]
-	var across: bool = ld.wallish(p.x - 1, p.y, f) and ld.wallish(p.x + 1, p.y, f)
+	var across: bool = (ld.wallish(p.x - 1, p.y, f) and ld.wallish(p.x + 1, p.y, f)) or not (ld.wallish(p.x, p.y - 1, f) or ld.wallish(p.x, p.y + 1, f))
 	var inst := LM.spawn_model(ld.kit_id, c["window"])
 	if inst:
 		level.add_child(inst)

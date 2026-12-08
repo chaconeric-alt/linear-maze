@@ -1,17 +1,20 @@
 extends SelfTestPart
-## The test floor has to have everything in it: every style, every piece of furniture, every door, monster and item
-## (a level with "covers_all": true).
+## The test floor has to have everything in it: every style, every piece of furniture (a window's model shown as a window),
+## every door, monster and item (a level with "covers_all": true).
 
 
 func run() -> void:
 	var missing: Array = []
 	var styles := {}
+	var windows := {}
 	for f in level.floors:
 		for y in level.h:
 			for x in level.w:
 				var c: Dictionary = level.cell(x, y, f)
 				if not c["solid"]:
 					styles[c["style"]] = true
+				if c["window"] != "":
+					windows[c["window"]] = true       # a window cell's model is there as the window
 	for s in level.kit["styles"]:
 		if not styles.has(s):
 			missing.append("style " + s)
@@ -29,7 +32,7 @@ func run() -> void:
 				doors[src[ch]["door"]] = true
 	for id in level.kit["models"]:
 		var m: Dictionary = level.kit["models"][id]
-		if m.get("type", "") == "prop" and not have.has(id) and not id.begins_with("trap_") and id != "window_obs":
+		if m.get("type", "") == "prop" and not have.has(id) and not windows.has(id) and not id.begins_with("trap_") and id != "window_obs":
 			missing.append("prop " + id)
 		elif m.get("type", "") == "door" and not doors.has(id):
 			missing.append("door " + id)

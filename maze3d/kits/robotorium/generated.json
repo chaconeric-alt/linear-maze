@@ -248,6 +248,71 @@
    "model": "models/rt_drive.glb",
    "type": "item"
   },
+  "rt_fascia": {
+   "model": "models/rt_fascia.glb",
+   "name": "Fascia",
+   "type": "prop"
+  },
+  "rt_fascia_svelte": {
+   "light": {
+    "at": [
+     0,
+     2.8,
+     1.4
+    ],
+    "color": [
+     1.0,
+     0.45,
+     0.8
+    ],
+    "energy": 0.7,
+    "range": 7.0
+   },
+   "model": "models/rt_fascia_svelte.glb",
+   "name": "SVELTE",
+   "pictures": {
+    "left": {
+     "at": [
+      -4.0,
+      3.38,
+      0.125
+     ],
+     "glow": 1.0,
+     "size": [
+      3.4,
+      0.5
+     ],
+     "tilt": 0
+    },
+    "logo": {
+     "at": [
+      0,
+      3.42,
+      0.225
+     ],
+     "glow": 1.0,
+     "size": [
+      4.319999999999999,
+      0.8999999999999999
+     ],
+     "tilt": 0
+    },
+    "right": {
+     "at": [
+      4.0,
+      3.38,
+      0.125
+     ],
+     "glow": 1.0,
+     "size": [
+      3.4,
+      0.5
+     ],
+     "tilt": 0
+    }
+   },
+   "type": "prop"
+  },
   "rt_fountain": {
    "light": {
     "at": [
@@ -465,6 +530,10 @@
    "model": "models/rt_scanner.glb",
    "type": "item"
   },
+  "rt_shopfront": {
+   "model": "models/rt_shopfront.glb",
+   "type": "prop"
+  },
   "rt_signup_kiosk": {
    "light": {
     "at": [
@@ -662,6 +731,149 @@
     0.8
    ],
    "time": 3.0,
+   "type": "prop"
+  },
+  "rt_vitrine_svelte": {
+   "light": {
+    "at": [
+     0,
+     2.7126,
+     -0.8
+    ],
+    "color": [
+     1.0,
+     0.93,
+     0.82
+    ],
+    "energy": 0.5,
+    "range": 4.0
+   },
+   "model": "models/rt_vitrine_svelte.glb",
+   "name": "Window Display",
+   "pictures": {
+    "back": {
+     "at": [
+      0.0,
+      1.6914,
+      -1.4
+     ],
+     "cut": false,
+     "glow": 1.0,
+     "size": [
+      3.4960629921259847,
+      2.636711937853406
+     ],
+     "tilt": 0
+    },
+    "far_a": {
+     "at": [
+      -0.6578,
+      2.7168,
+      -1.2
+     ],
+     "cut": true,
+     "glow": 1.0,
+     "size": [
+      0.5450509961422608,
+      0.510806954499815
+     ],
+     "tilt": 0
+    },
+    "far_b": {
+     "at": [
+      0.9891,
+      2.4891,
+      -1.1
+     ],
+     "cut": true,
+     "glow": 1.0,
+     "size": [
+      0.5599931300533743,
+      0.9286318237066005
+     ],
+     "tilt": 0
+    },
+    "far_c": {
+     "at": [
+      -0.3704,
+      2.2258,
+      -1.0
+     ],
+     "cut": true,
+     "glow": 1.0,
+     "size": [
+      0.5410082967816943,
+      1.4177191777202345
+     ],
+     "tilt": 0
+    },
+    "figure": {
+     "at": [
+      0.2392,
+      1.6532,
+      -0.78
+     ],
+     "cut": true,
+     "glow": 1.0,
+     "size": [
+      0.8007874015748031,
+      2.276063520583417
+     ],
+     "tilt": 0
+    },
+    "front": {
+     "at": [
+      0.0,
+      0.893,
+      -0.3
+     ],
+     "cut": true,
+     "glow": 1.0,
+     "size": [
+      2.9763779527559056,
+      0.6691856470961263
+     ],
+     "tilt": 0
+    },
+    "near_a": {
+     "at": [
+      1.1827,
+      2.1582,
+      -0.58
+     ],
+     "cut": true,
+     "glow": 1.0,
+     "size": [
+      0.560706547587592,
+      1.3952465253923798
+     ],
+     "tilt": 0
+    },
+    "near_b": {
+     "at": [
+      -1.0936,
+      2.0086,
+      -0.5
+     ],
+     "cut": true,
+     "glow": 1.0,
+     "size": [
+      0.5487369867357184,
+      1.6642445700998783
+     ],
+     "tilt": 0
+    }
+   },
+   "solids": [
+    [
+     0,
+     1.6,
+     -0.915,
+     3.5149606299212603,
+     3.2,
+     1.17
+    ]
+   ],
    "type": "prop"
   },
   "rt_volt_cola": {

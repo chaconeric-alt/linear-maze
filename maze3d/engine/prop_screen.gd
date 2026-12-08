@@ -4,7 +4,8 @@ extends RefCounted
 ## places its model's "pictures" name: a kiosk's brand on its top bar and its advert panel, what it sells on its screen;
 ## a list of them on one place is shown in turn, PropCycle).
 ## A picture with "glow" lights itself (its own colours at that brightness: 1 as a screen shows them), and goes dark
-## with the prop's power (PropPower: its material is "picture_lit", which the model lists among its "dark"). Moved
+## with the prop's power (PropPower: its material is "picture_lit", which the model lists among its "dark"). A place
+## with "cut" shows only what the picture's alpha keeps (the cut-out cards of a window display that looks deep). Moved
 ## out of Prop (7 Dec) to keep it in its budget. SPEC.md 2.3, 4.5.
 class_name PropScreen
 
@@ -69,6 +70,9 @@ static func picture(prop: Prop, slot: String, file: String) -> MeshInstance3D:
 	if glow > 0.0:                                   # lit from behind, as a sign or a screen is: its own colours, at
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED      # that brightness, whatever light falls on it
 		m.albedo_color = Color(glow, glow, glow)
+	if sp.get("cut", false):                         # a cut-out: its alpha is its outline (a card of a deep display)
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		m.alpha_scissor_threshold = 0.5
 	q.set_surface_override_material(0, m)            # (not material_override: PropPower swaps surface materials)
 	q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	q.position = LM.vec(sp["at"]) + Vector3(0, 0, 0.004).rotated(Vector3.RIGHT, deg_to_rad(sp.get("tilt", 0.0)))

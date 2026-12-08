@@ -15,8 +15,8 @@ const AGAINST := 0.6
 static func find(ld: LevelData) -> Dictionary:
 	var hung := {}
 	for e in ld.data.get("things", []):
-		if not (e is Dictionary) or not e.has("at") or e.get("crammed", false):
-			continue
+		if not (e is Dictionary) or not e.has("at") or e.get("crammed", false) or e.get("over", false):
+			continue                                 # (a sign over a door hangs on the door's frame, not a wall)
 		var s := int(e.get("level", 0))
 		var p := Vector2i(int(e["at"][0]), int(e["at"][1]))
 		var meta: Dictionary = LM.model_meta(ld.kit_id, e["prop"]) if e.has("prop") else {}

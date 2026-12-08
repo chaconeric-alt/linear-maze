@@ -56,7 +56,7 @@ F.open((8, 11))                                                        # Guest S
 F.window((7, 11), (9, 11))                                             # ... glass either side
 F.door(6, 16)                                                          # Lost & Found, behind it
 F.open((22, 11))                                                       # SVELTE: the archway,
-F.window((21, 11), (23, 11))                                           # ... between its two windows
+F.window((21, 11), (23, 11), model='rt_shopfront')                     # ... between its two windows, displays in them
 F.door(29, 11)                                                         # the Security Office
 F.door(22, 7)                                                          # the Charging Bay (STAFF ONLY)
 F.door(28, 7)                                                          # the supervisor's office

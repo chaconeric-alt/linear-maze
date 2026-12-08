@@ -38,6 +38,25 @@ def place(F):
     visitors(F)
     svelte(F)
     staff(F)
+    doors(F)
+
+
+# ---------------------------------------------------------------- over the doors (Eric, 7 Dec: "signs over the doors to the rooms")
+DOORS = (('sign.break', (6, 7), 's'), ('sign.lockers', (4, 5), 'e'), ('sign.lost', (6, 16), 'n'),
+         ('sign.security', (29, 11), 'n'), ('sign.charging_bay', (22, 7), 's'), ('sign.supervisor', (28, 7), 's'),
+         ('sign.concourse_c', (4, 9), 'e'), ('sign.concourse_a', (32, 9), 'w'))
+
+
+def doors(F):
+    """The mall's plates over its doors, read from the side they face; Guest Services' name painted on a plain fascia
+    over its open front; SVELTE's own fascia, branded and lit (Eric: "svelt should have something special")."""
+    for key, at, face in DOORS:
+        sign(F, key, at, face, 36, 3.55, ENAMEL, plate=NAVY_PLATE, over=True)
+    F.put('rt_fascia', (8, 11), None, face='n', offset=[0, 0, -0.35])
+    sign(F, 'sign.guest', (8, 11), 'n', 84, 3.38, ENAMEL, painted=True, over=True, out=0.48)
+    F.put('rt_fascia_svelte', (22, 11), None, face='n', offset=[0, 0, -0.35], tag='svelte_fascia', pictures={
+        "logo": "pictures/rt_brand_svelte_fascia.png", "left": "pictures/rt_brand_svelte_band_l.png",
+        "right": "pictures/rt_brand_svelte_band_r.png"})
 
 
 # ---------------------------------------------------------------- Lift 1's arrival hall, the turnstiles
@@ -92,7 +111,6 @@ def west(F):
     sign(F, 'sign.c_gate', (5, 8), 'e', 26, 3.3, RED)                        # beside the gate, a red monitor
     sign(F, 'sign.pest', (5, 10), 'e', 24, 2.2, STENCIL, painted=True)
     sign(F, 'sign.staff', (7, 8), 's', 24, 3.1, STENCIL, plate=RED_PLATE)    # by the Break Room's door
-    sign(F, 'sign.guest', (10, 10), 'n', 30, 3.2, ENAMEL, plate=NAVY_PLATE)
     F.put('mp_bench', (9, 8), 'n')
 
 
@@ -100,10 +118,7 @@ def west(F):
 def east(F):
     F.put('rt_mall_kiosk', (26, 8), 'n', pictures=brand('chroma'))         # still lit for customers who stopped coming
     F.put('mp_bench', (30, 8), 'n')
-    sign(F, 'svelte.sign', (24, 10), 'n', 34, 3.0, PINK)
-    sign(F, 'sign.security', (28, 10), 'n', 26, 3.1, ENAMEL, plate=NAVY_PLATE)
     sign(F, 'sign.staff', (21, 8), 's', 24, 3.1, STENCIL, plate=RED_PLATE)
-    sign(F, 'sign.supervisor', (27, 8), 's', 22, 3.1, ENAMEL, plate=NAVY_PLATE)
     sign(F, 'sign.a_shutter', (31, 8), 'w', 26, 3.3, AMBER)
     sign(F, 'sign.pest', (31, 10), 'w', 24, 2.2, STENCIL, painted=True)
     F.actor('rt_hfm_yellow', (27, 9), tag='hfm_hall')
@@ -156,10 +171,25 @@ def svelte(F):
                          {"label": w('queue.ask_why'), "result": w('queue.ask_why_r')}]}
     for at in ((21, 14), (20, 14), (20, 13)):                 # regular Monoids, waiting their turn
         F.actor('monoid', at, off_duty=True, lounge='none', talk=queue, tag='svelte_queue')
-    for model, at, face in (('rt_mannequin_pink', (21, 12), 'n'), ('rt_mannequin_yellow', (23, 12), 'n'),
-                            ('rt_mannequin_stylish', (25, 12), 'w'), ('rt_mannequin_blue', (25, 15), 'w')):
-        F.put(model, at, None, face=face, tag='mannequin')     # in the windows, and about the floor
+    windows(F)
+    for model, at, face in (('rt_mannequin_pink', (20, 12), 'e'), ('rt_mannequin_stylish', (25, 12), 'w'),
+                            ('rt_mannequin_blue', (25, 15), 'w')):
+        F.put(model, at, None, face=face, tag='mannequin')     # about the floor
     F.actor('rt_hfm_pink', (23, 13), patrol={"route": "catwalk", "pause": 3.0}, tag='hfm_catwalk')
+
+
+CARDS = ('back', 'far_a', 'far_b', 'far_c', 'figure', 'near_a', 'near_b', 'front')
+
+
+def windows(F):
+    """SVELTE's two windows (Eric, 7 Dec: his picture of a window, "turned into something that looks 3d"): the display
+    behind each is the picture cut into cards at their depths (rt_vitrine_svelte). The west one shows it all; the east
+    one the same spheres and cubes round a mannequin of the shop's own, standing where the picture's stands, on the
+    case's floor (0.48 m up, that far back: kits_robotorium_vitrine.floor_at(0.78))."""
+    pics = {k: 'pictures/rt_win_svelte_%s.png' % k for k in CARDS}
+    F.put('rt_vitrine_svelte', (21, 11), None, face='n', tag='vitrine', pictures=pics)
+    F.put('rt_vitrine_svelte', (23, 11), None, face='n', tag='vitrine', pictures={k: v for k, v in pics.items() if k != 'figure'})
+    F.put('rt_mannequin_yellow', (23, 11), None, face='n', offset=[-0.24, 0.48, 0.78], tag='mannequin')
 
 
 # ---------------------------------------------------------------- the staff wing

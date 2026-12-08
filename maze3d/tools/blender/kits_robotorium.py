@@ -18,10 +18,11 @@ from kits_curios2 import ITEM, W
 import kits_robotorium_kiosk as KIOSK
 import kits_robotorium_atelier as ATELIER
 import kits_robotorium_lz1 as LZ1
+import kits_robotorium_vitrine as VITRINE
 
 MATS = {k: palette.MATERIALS[k] for k in ('hull', 'hull_dark', 'trim', 'accent', 'accent2', 'hazard', 'rubber', 'copper',
                                           'gold', 'chrome', 'glass', 'screen', 'glow_cyan', 'glow_amber', 'glow_red',
-                                          'glow_green', 'brass')}
+                                          'glow_green', 'brass', 'pane')}
 MATS.update({
     'rt_cream':   dict(color=(0.93, 0.88, 0.76), metal=0.1, rough=0.4, shader='worn', grime=0.4),
     'rt_teal':    dict(color=(0.12, 0.55, 0.55), metal=0.2, rough=0.4, shader='worn', grime=0.3),
@@ -362,5 +363,7 @@ PROPS = {
 PROPS.update(ATELIER.PROPS)                     # SVELTE's body booth and the High Fashion Monoids' mannequins
 PROPS.update(LZ1.PROPS)                         # Landing Zone 1's fountain, totem, Greeter, monitors, plan, dragged body
 MATS.update(LZ1.MATS)
+PROPS.update(VITRINE.PROPS)                     # SVELTE's shop windows, and the display behind one that looks deep
+MATS.update(VITRINE.MATS)
 
 KITS = {'robotorium': dict(mats=MATS, tiles={}, meta={}, props=PROPS)}

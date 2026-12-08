@@ -6,7 +6,8 @@ extends RefCounted
 ##     enough to clear whatever the wall has on it, with a mount behind it;
 ##   words made to last: "plate" (true, or the plate's colour) on an enamelled plate with a rim and four bolts, or
 ##     "painted" straight on the wall; lit by the room like anything else, so they do not glow.
-## "plain": true is bare glowing lettering, as before. The words are wrapped here (to "width" pixels; a word too long
+## "over": true hangs it over the way through its own cell (a door's or a window's frame, a shop front's fascia) on the
+## side it faces, "out" measured from the cell's middle. "plain": true is bare glowing lettering, as before. The words are wrapped here (to "width" pixels; a word too long
 ## for it makes the lettering smaller) so the screen or plate is exactly the size of what it shows. SPEC.md 4.5, 4.8.
 class_name LevelSigns
 
@@ -37,12 +38,16 @@ static func draw(board: Node3D, ld: LevelData, e: Dictionary, p: Vector2i, text:
 	var sw: float = px.x + 0.3
 	var sh: float = px.y + 0.2
 	var st := int(e.get("level", 0))
+	var over: bool = e.get("over", false)       # over the way through its own cell (a door, a window, a shop's front)
 	var out: float = e.get("out", 0.06 if made else 0.36)       # how far its face stands off the wall
+	if over:                                    # ... its wall the front of the frame (0.35 m out from the middle)
+		out = float(e.get("out", 0.42 if made else 0.72))
 	var yy: float = e.get("y", 2.6)
 	if not e.get("plain", false) and not e.get("painted", false):      # all of it below the ceiling (lower under a room than under rock) and clear of the floor
 		var top: float = ld.ceiling_y(p.x, p.y, st) - st * ld.H - 0.12
 		yy = clampf(yy, sh / 2 + 0.2, maxf(sh / 2 + 0.2, top - sh / 2 - 0.07))
-	board.position = ld.center(p, st * ld.H) + Vector3(LevelData.DIRS[d].x, 0, LevelData.DIRS[d].y) * (ld.C / 2 - out) + Vector3(0, yy, 0) + LM.vec(e.get("offset"), Vector3.ZERO)
+	var back: float = -out if over else ld.C / 2 - out          # from the cell's middle towards its wall
+	board.position = ld.center(p, st * ld.H) + Vector3(LevelData.DIRS[d].x, 0, LevelData.DIRS[d].y) * back + Vector3(0, yy, 0) + LM.vec(e.get("offset"), Vector3.ZERO)
 	board.rotation.y = LevelData.DIR_ROT[d]
 	board.add_child(l)
 	if e.get("plain", false):
@@ -53,7 +58,7 @@ static func draw(board: Node3D, ld: LevelData, e: Dictionary, p: Vector2i, text:
 			_plate(board, LM.col(plate if plate is Array else null, Color(0.1, 0.1, 0.11)), sw, sh)
 	else:
 		l.position.z = 0.012
-		_monitor(board, l.modulate, sw, sh, out)
+		_monitor(board, l.modulate, sw, sh, out - 0.35 if over else out)
 	return l
 
 
