@@ -7,6 +7,8 @@ a batch and write the entries). What it does:
     front), and scales it so it is --height metres tall (or --width / --fit W D H: the largest size that fits a box)
   - thins the mesh to about --tris triangles
   - shrinks the textures to --tex pixels and re-saves them as JPEG (normal maps too): a 4K Tripo export is 10 MB, this is ~1
+  - --shade 0.7: its colour maps that much darker (a model painted brighter than the room it stands in: SVELTE's teal
+    accessories wall glared under the shop's warm lamps)
   - measures the box round it: the "solid" the player and monsters collide with
   - --wall: a piece hung on a wall ("mount": "wall"): it stands with its back, not its middle, at the origin, as the
     level hangs such a piece by its back on the wall's face
@@ -22,7 +24,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 
 
 def adopt(src, kit, pid, height=None, width=None, fit=None, yaw=0.0, tris=9000, tex=2048, preview=None, views=None,
-          wall=False, pitch=0.0):
+          wall=False, pitch=0.0, shade=1.0):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=src)
     meshes = [o for o in bpy.data.objects if o.type == 'MESH']
@@ -81,7 +83,7 @@ def adopt(src, kit, pid, height=None, width=None, fit=None, yaw=0.0, tris=9000, 
             bpy.context.scene.world.node_tree.nodes['Background'].inputs[0].default_value = (0.7, 0.72, 0.76, 1)
     bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=85, export_apply=True, export_yup=True,
                               export_animations=False, export_skins=False)
-    recode(out)
+    recode(out, shade=shade)
     entry = {'model': 'models/ext/%s.glb' % pid, 'type': 'prop', 'solid': [round(size.x * 0.9, 2), round(size.z, 2), round(size.y * 0.9, 2)],
              'source': os.path.basename(src)}
     if wall:
@@ -92,9 +94,10 @@ def adopt(src, kit, pid, height=None, width=None, fit=None, yaw=0.0, tris=9000, 
     return entry
 
 
-def recode(path, quality=88):
+def recode(path, quality=88, shade=1.0):
     """Re-save every image in a .glb as a plain baseline JPEG. Blender's own JPEGs of scaled images are ones Godot's
-    loader refuses (the model then comes out white), so they are written again with Pillow and the file repacked."""
+    loader refuses (the model then comes out white), so they are written again with Pillow and the file repacked. Its
+    colour maps (not its normal or roughness maps) are made `shade` as bright."""
     import json, struct, io
     from PIL import Image
     f = open(path, 'rb')
@@ -110,6 +113,9 @@ def recode(path, quality=88):
         d = b[bv.get('byteOffset', 0):bv.get('byteOffset', 0) + bv['byteLength']]
         if i in img_views:
             im = Image.open(io.BytesIO(d)).convert('RGB')
+            nm = img_views[i].get('name', '').lower()
+            if shade != 1.0 and 'normal' not in nm and 'rough' not in nm and '_rm' not in nm and 'metal' not in nm:
+                im = im.point(lambda v: int(v * shade + 0.5))
             buf = io.BytesIO()
             im.save(buf, 'JPEG', quality=quality, subsampling=0 if 'normal' in img_views[i].get('name', '').lower() else 2, progressive=False, optimize=False)
             d = buf.getvalue()
@@ -137,7 +143,7 @@ if __name__ == '__main__':
     ap.add_argument('src'); ap.add_argument('kit'); ap.add_argument('id')
     ap.add_argument('--height', type=float); ap.add_argument('--width', type=float); ap.add_argument('--fit', type=float, nargs=3)
     ap.add_argument('--yaw', type=float, default=0.0); ap.add_argument('--tris', type=int, default=9000); ap.add_argument('--tex', type=int, default=2048)
-    ap.add_argument('--preview'); ap.add_argument('--wall', action='store_true')
+    ap.add_argument('--preview'); ap.add_argument('--wall', action='store_true'); ap.add_argument('--shade', type=float, default=1.0)
     a = ap.parse_args()
     import json
-    print(json.dumps(adopt(a.src, a.kit, a.id, a.height, a.width, a.fit, a.yaw, a.tris, a.tex, a.preview, wall=a.wall)))
+    print(json.dumps(adopt(a.src, a.kit, a.id, a.height, a.width, a.fit, a.yaw, a.tris, a.tex, a.preview, wall=a.wall, shade=a.shade)))

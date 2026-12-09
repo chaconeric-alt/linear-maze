@@ -34,8 +34,8 @@ PROPS = [
     # x 0.08, its front to -Y. Delivered at 500,000 triangles and a 4K map; the source kept here is thinned to 120k
     # (its 4K map kept), the game's copy to 16k with a 2K map (its pictures hold up: compared flat-lit against the
     # original; baking the colour onto UVs of its own blurred them). 2.7 m tall, so 6.5 m along the wall; it stands
-    # with its back to it.
-    ('robotorium', 'rt_shelf_wall', 'svelte_shelves.glb', 'Accessories Wall', dict(height=2.7, tris=16000, tex=2048, wall=True)),
+    # with its back to it. Its map a third darker: its teal glared under SVELTE's warm lamps.
+    ('robotorium', 'rt_shelf_wall', 'svelte_shelves.glb', 'Accessories Wall', dict(height=2.7, tris=16000, tex=2048, wall=True, shade=0.65)),
 ]
 
 if __name__ == '__main__':
