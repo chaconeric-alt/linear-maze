@@ -2,6 +2,10 @@
 
 What changed and when, newest first. The reference for how things are now is `SPEC.md`; how to work on the code is `CLAUDE.md`.
 
+## 2026-12-09
+
+- **SVELTE's centrepiece** (Eric, 9 Dec: "a centerpiece of elegant monoid mannequins in evening wear that could be put on a lit circular plate in the center of the floor. No need for rigging or movement ... visible from the outside and be center in the store"): `rt_svelte_gala` (`tools/blender/kits_robotorium_atelier.py`). His Tripo model, five High Fashion Monoids (four in gowns, one in its bare chassis; `kits/robotorium/source/svelte_gala.glb`, 4,644 triangles, kept whole), stands 2.2 m tall, its 4K map made 2K; the red lamps in the hats' discs are lit (an emission map from `hfm_glow.lamp_map`, laid only where the discs lie on the map, as one gown is red-sequinned). It stands on a round plinth 4.5 m across: black lacquer railed in gold, its top a lit plate ringed in SVELTE's pink neon, a warm light over the figures. In Landing Zone 1 it stands in the middle of SVELTE on the doorway's line (22, 13), seen from the promenade through the doorway; it shuts its cell to walking, and the line, the catwalk and the new bodies' walk out go round it. Its two maps VRAM Compressed at most 2048 px. Staff Only has it. Landing Zone 1's test: one check more (seen from the promenade through the doorway, its lamps lit). The runs that load it pass: Landing Zone 1 69 checks (one more), Staff Only 541, the Ground Floor 86 (its ride to Landing Zone 1), the benchmark's check (95 model textures compressed, two more), none failing and no script errors; no other run uses the Robotorium's kit.
+
 ## 2026-12-07
 
 - **SVELTE's window display, from a flat picture to one that looks deep** (Eric, 7 Dec: "This is a flat image--can it be turned into something that looks 3d in a window display?" ... "build it in as you suggested!"):

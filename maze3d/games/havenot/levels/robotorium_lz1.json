@@ -2147,6 +2147,16 @@
    "tag": "svelte_queue"
   },
   {
+   "prop": "rt_svelte_gala",
+   "at": [
+    22,
+    13
+   ],
+   "blocks": true,
+   "face": "n",
+   "tag": "svelte_gala"
+  },
+  {
    "prop": "rt_vitrine_svelte",
    "at": [
     21,

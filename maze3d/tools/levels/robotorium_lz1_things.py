@@ -171,6 +171,7 @@ def svelte(F):
                          {"label": w('queue.ask_why'), "result": w('queue.ask_why_r')}]}
     for at in ((21, 14), (20, 14), (20, 13)):                 # regular Monoids, waiting their turn
         F.actor('monoid', at, off_duty=True, lounge='none', talk=queue, tag='svelte_queue')
+    F.put('rt_svelte_gala', (22, 13), None, face='n', blocks=True, tag='svelte_gala')    # Eric's centrepiece, on the doorway's line: no way through
     windows(F)
     for model, at, face in (('rt_mannequin_pink', (20, 12), 'e'), ('rt_mannequin_stylish', (25, 12), 'w'),
                             ('rt_mannequin_blue', (25, 15), 'w')):

@@ -37,6 +37,7 @@ MATS = {
     'rt_vit_floor': dict(color=(0.03, 0.04, 0.07), metal=0.3, rough=0.15),
     'rt_vit_lamp':  dict(color=(1.0, 0.95, 0.85), emit=(1.0, 0.95, 0.85), energy=3.0, shader='glow'),
     'rt_lacquer':   dict(color=(0.02, 0.02, 0.03), metal=0.4, rough=0.12),
+    'rt_plate_lit': dict(color=(1.0, 0.93, 0.86), emit=(1.0, 0.93, 0.86), energy=1.4, shader='glow'),   # SVELTE's lit plinth
 }
 
 DT = 0.7                     # the window's frame, front to back (the glass in its middle)

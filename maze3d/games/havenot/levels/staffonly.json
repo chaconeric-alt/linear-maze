@@ -12210,7 +12210,7 @@
    ]
   },
   {
-   "prop": "rt_lift_car",
+   "prop": "rt_svelte_gala",
    "at": [
     38,
     136
@@ -12219,7 +12219,7 @@
    "blocks": true
   },
   {
-   "prop": "rt_hopper",
+   "prop": "rt_lift_car",
    "at": [
     42,
     136
@@ -12228,7 +12228,7 @@
    "blocks": true
   },
   {
-   "prop": "rt_fountain",
+   "prop": "rt_hopper",
    "at": [
     46,
     136
@@ -12237,7 +12237,7 @@
    "blocks": true
   },
   {
-   "prop": "rt_dragged",
+   "prop": "rt_fountain",
    "at": [
     50,
     136
@@ -12246,24 +12246,24 @@
    "blocks": true
   },
   {
-   "prop": "rt_door_broken",
+   "prop": "rt_dragged",
    "at": [
     54,
-    136
-   ],
-   "face": "s"
-  },
-  {
-   "prop": "rt_collapse",
-   "at": [
-    58,
     136
    ],
    "face": "s",
    "blocks": true
   },
   {
-   "prop": "rt_balance_engine",
+   "prop": "rt_door_broken",
+   "at": [
+    58,
+    136
+   ],
+   "face": "s"
+  },
+  {
+   "prop": "rt_collapse",
    "at": [
     61,
     138
@@ -12272,9 +12272,18 @@
    "blocks": true
   },
   {
-   "prop": "rt_breakers",
+   "prop": "rt_balance_engine",
    "at": [
     64,
+    138
+   ],
+   "face": "e",
+   "blocks": true
+  },
+  {
+   "prop": "rt_breakers",
+   "at": [
+    67,
     138
    ],
    "face": "e"
@@ -12282,7 +12291,7 @@
   {
    "prop": "rt_captcha",
    "at": [
-    67,
+    37,
     138
    ],
    "face": "e",
@@ -12296,22 +12305,13 @@
   {
    "prop": "rt_cctv_bank",
    "at": [
-    37,
+    41,
     138
    ],
    "face": "e"
   },
   {
    "prop": "rt_fascia",
-   "at": [
-    41,
-    138
-   ],
-   "face": "e",
-   "blocks": false
-  },
-  {
-   "prop": "rt_fascia_svelte",
    "at": [
     45,
     138
@@ -12320,9 +12320,18 @@
    "blocks": false
   },
   {
-   "prop": "rt_greeter",
+   "prop": "rt_fascia_svelte",
    "at": [
     49,
+    138
+   ],
+   "face": "e",
+   "blocks": false
+  },
+  {
+   "prop": "rt_greeter",
+   "at": [
+    53,
     138
    ],
    "face": "e",
@@ -12336,7 +12345,7 @@
   {
    "prop": "rt_mall_kiosk",
    "at": [
-    53,
+    57,
     138
    ],
    "face": "e",
@@ -12350,20 +12359,6 @@
   {
    "prop": "rt_mannequin_blue",
    "at": [
-    57,
-    138
-   ],
-   "face": "e",
-   "offset": [
-    -1.43,
-    0,
-    0.0
-   ],
-   "blocks": false
-  },
-  {
-   "prop": "rt_mannequin_pink",
-   "at": [
     62,
     138
    ],
@@ -12376,7 +12371,7 @@
    "blocks": false
   },
   {
-   "prop": "rt_mannequin_stylish",
+   "prop": "rt_mannequin_pink",
    "at": [
     65,
     138
@@ -12390,7 +12385,7 @@
    "blocks": false
   },
   {
-   "prop": "rt_mannequin_yellow",
+   "prop": "rt_mannequin_stylish",
    "at": [
     68,
     138
@@ -12404,9 +12399,23 @@
    "blocks": false
   },
   {
-   "prop": "rt_signup_kiosk",
+   "prop": "rt_mannequin_yellow",
    "at": [
     39,
+    138
+   ],
+   "face": "w",
+   "offset": [
+    1.43,
+    0,
+    0.0
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "rt_signup_kiosk",
+   "at": [
+    43,
     138
    ],
    "face": "w",
@@ -12420,7 +12429,7 @@
   {
    "prop": "rt_svelte_booth",
    "at": [
-    43,
+    47,
     138
    ],
    "face": "w",
@@ -12434,7 +12443,7 @@
   {
    "prop": "rt_totem",
    "at": [
-    47,
+    51,
     138
    ],
    "face": "w",
@@ -12448,7 +12457,7 @@
   {
    "prop": "rt_valve",
    "at": [
-    51,
+    55,
     138
    ],
    "face": "w"
@@ -12456,7 +12465,7 @@
   {
    "prop": "rt_vitrine_svelte",
    "at": [
-    55,
+    59,
     138
    ],
    "face": "w",
@@ -12465,10 +12474,10 @@
   {
    "prop": "rt_wall_map",
    "at": [
-    59,
-    138
+    61,
+    140
    ],
-   "face": "w"
+   "face": "e"
   },
   {
    "actor": "rt_brace",

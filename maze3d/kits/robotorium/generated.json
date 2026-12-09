@@ -628,6 +628,48 @@
    "time": 0.7,
    "type": "prop"
   },
+  "rt_svelte_gala": {
+   "light": {
+    "at": [
+     0,
+     3.5,
+     1.6
+    ],
+    "color": [
+     1.0,
+     0.9,
+     0.78
+    ],
+    "energy": 1.6,
+    "range": 7.0
+   },
+   "model": "models/rt_svelte_gala.glb",
+   "name": "SVELTE Evening Wear",
+   "solid": [
+    3.3600000000000003,
+    2.4400000000000004,
+    3.3600000000000003
+   ],
+   "solids": [
+    [
+     0,
+     0.12,
+     0,
+     4.3904000000000005,
+     0.24,
+     2.24
+    ],
+    [
+     0,
+     0.12,
+     0,
+     2.24,
+     0.24,
+     4.3904000000000005
+    ]
+   ],
+   "type": "prop"
+  },
   "rt_toolbox": {
    "model": "models/rt_toolbox.glb",
    "type": "item"

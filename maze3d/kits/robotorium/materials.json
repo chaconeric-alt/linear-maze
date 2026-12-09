@@ -403,6 +403,20 @@
   "metal": 0.1,
   "rough": 0.35
  },
+ "rt_plate_lit": {
+  "color": [
+   1.0,
+   0.93,
+   0.86
+  ],
+  "emit": [
+   1.0,
+   0.93,
+   0.86
+  ],
+  "energy": 1.4,
+  "shader": "glow"
+ },
  "rt_rebar": {
   "color": [
    0.3,

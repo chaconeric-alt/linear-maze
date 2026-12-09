@@ -11,6 +11,8 @@ extends SelfTestPart
 ##   The case is solid; the east window's mannequin stands in it, on its floor.
 ##   The signs over the doors (Eric, 7 Dec: "signs over the doors to the rooms"): every one on the side it is read
 ##     from, in front of its door's frame, above the opening; SVELTE's branded fascia, its wordmark and its line lit.
+##   SVELTE's centrepiece (Eric, 9 Dec: mannequins in evening wear on a lit plate, "visible from the outside and be
+##     center in the store"): seen through the doorway from the promenade, its hats' lamps lit.
 
 const EYE_D := 6.0                     # (kits_robotorium_vitrine.py: EYE_D, EYE)
 const EYE := 1.62
@@ -31,6 +33,7 @@ func run() -> void:
 	_mannequin(cases[1] as Prop)
 	_over_doors()
 	_fascia()
+	_centrepiece()
 
 
 func _windows() -> void:
@@ -143,3 +146,20 @@ func _fascia() -> void:
 		if m != null and m.albedo_texture != null and m.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
 			lit += 1
 	say(lit == 3, "SVELTE's branded fascia: its wordmark over the doorway and its line over each window, lit (%d of 3)" % lit)
+
+
+func _centrepiece() -> void:
+	var g := thing("svelte_gala") as Prop
+	if g == null:
+		say(false, "SVELTE's centrepiece is there")
+		return
+	var from := level.center(Vector2i(22, 9)) + Vector3(0, 1.6, 0)          # on the promenade, facing the doorway
+	var q := PhysicsRayQueryParameters3D.create(from, g.global_position + Vector3(0, 1.4, 0))
+	var hit := pl.get_world_3d().direct_space_state.intersect_ray(q)
+	var lamps := 0
+	for mi in g.inst.find_children("*", "MeshInstance3D", true, false):
+		for i in (mi as MeshInstance3D).mesh.get_surface_count():
+			var m := (mi as MeshInstance3D).mesh.surface_get_material(i) as BaseMaterial3D
+			if m != null and m.emission_enabled and m.emission_texture != null and m.albedo_texture != null:
+				lamps += 1
+	say(not hit.is_empty() and hit["collider"] == g and lamps == 1, "SVELTE's evening-wear centrepiece stands in the middle of the shop, seen from the promenade through the doorway, its hats' lamps lit (in sight %.1f m in from the promenade)" % from.distance_to(hit.get("position", from)))
