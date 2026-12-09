@@ -8,6 +8,9 @@ Given staffonly.py's helpers and lists (a namespace of its globals), as the othe
 """
 
 KITS = ('cafe', 'clinic', 'warbunker', 'robotorium')
+# a late kit's second wing, after every other: the styles and the pieces (by the start of their ids) it took in since
+# its first was laid, so the first moved nothing (the Robotorium's shop fixtures and shop styles, 9 Dec)
+SECOND = {'robotorium': (('rt_store', 'rt_store_soft'), 'rt_shop_')}
 OWN_DEFS = {'robotorium': ('defs', 'robotorium.json')}       # kit -> its own defs file, under the game's folder
 
 
@@ -28,13 +31,19 @@ def own_defs(load, game_dir, kits):
 
 
 def lay(S):
-    """Each late kit's wing, its monsters, and its own things."""
+    """Each late kit's wing, its monsters, and its own things; then the second wings."""
     for k in S.LATE_KITS:
-        S.kit_wing(*S.later[k], k)
-        rooms_of = [st for st in S.KITS[k]['styles'] if st != S.HALLS[k]] or [S.HALLS[k]]
+        later_styles, prefix = SECOND.get(k, ((), None))
+        rooms_of = [st for st in S.KITS[k]['styles'] if st != S.HALLS[k] and st not in later_styles] or [S.HALLS[k]]
+        S.kit_wing(*S.later[k], k, styles=rooms_of if later_styles else None,
+                   pieces=[n for n in S.kit_furniture(k) if not n.startswith(prefix)] if prefix else None)
         for i, aid in enumerate(a for a in S.LATE_ACTORS if S.KIT_OF.get(a, S.actors[a].get('kit')) == k):
             S.put(aid, S.wander_spots[rooms_of[i % len(rooms_of)]].pop(-1))
         _things(S, rooms_of, sorted(n for n in S.LATE_ITEMS if S.KIT_OF.get(n) == k))
+    for k, (styles, prefix) in SECOND.items():
+        if k in S.LATE_KITS:
+            S.kit_wing(*S.later[k + '+'], k, more=True, styles=list(styles),
+                       pieces=[n for n in S.kit_furniture(k) if n.startswith(prefix)])
 
 
 def _things(S, rooms_of, ids):

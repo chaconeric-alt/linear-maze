@@ -313,6 +313,15 @@
   "energy": 3.5,
   "shader": "glow"
  },
+ "rt_goods": {
+  "color": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rough": 0.5,
+  "texture": "art/rt_goods.png"
+ },
  "rt_ink": {
   "color": [
    0.35,

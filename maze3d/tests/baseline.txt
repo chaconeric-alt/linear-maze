@@ -41,5 +41,6 @@ asylum_2        | --level=asylum_2 --selftest
 asylum_3        | --level=asylum_3 --selftest
 robotorium_ground | --level=robotorium_ground --selftest
 robotorium_lz1  | --level=robotorium_lz1 --selftest
+robotorium_a_draft | --level=robotorium_a_draft --selftest
 bench           | --bench=check --repeatable
 bench_diagnose  | --bench=check --diagnose --repeatable

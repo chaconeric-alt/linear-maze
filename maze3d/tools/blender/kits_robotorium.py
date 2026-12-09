@@ -2,7 +2,8 @@
 Eric, 6 Dec): the Balance Engine under the pyramid's point (its ring turns), the inclined lift car (in a lobby, and in
 the ride's show), the bunker door bent half open, the caved-in drop-off, the Cooling Plant's master valve, the breaker
 board, the Stockroom Returns hopper, the Rewards sign-up kiosk, the mall kiosk (kits_robotorium_kiosk.py), and the things to pick up: the Reward Card, the Bus
-Jumper, the hard hat, the Wet Floor sign, the Mall Watch Stunner and the floor's treasures. Every other look of the floor is borrowed
+Jumper, the hard hat, the Wet Floor sign, the Mall Watch Stunner and the floor's treasures; and the shop fixtures (kits_robotorium_retail*.py,
+their goods' colours one picture: the kit's atlas). Every other look of the floor is borrowed
 (kits/robotorium/kit.json "uses").
 
 A piece stands on the floor (z = 0) centred on its cell and faces -Y; one that stands against a wall has its back at
@@ -19,6 +20,10 @@ import kits_robotorium_kiosk as KIOSK
 import kits_robotorium_atelier as ATELIER
 import kits_robotorium_lz1 as LZ1
 import kits_robotorium_vitrine as VITRINE
+import kits_robotorium_retail as RETAIL
+import kits_robotorium_retail2 as RETAIL2
+import kits_robotorium_retail3 as RETAIL3
+import robotorium_retail_parts as RETAIL_PARTS
 
 MATS = {k: palette.MATERIALS[k] for k in ('hull', 'hull_dark', 'trim', 'accent', 'accent2', 'hazard', 'rubber', 'copper',
                                           'gold', 'chrome', 'glass', 'screen', 'glow_cyan', 'glow_amber', 'glow_red',
@@ -365,5 +370,8 @@ PROPS.update(LZ1.PROPS)                         # Landing Zone 1's fountain, tot
 MATS.update(LZ1.MATS)
 PROPS.update(VITRINE.PROPS)                     # SVELTE's shop windows, and the display behind one that looks deep
 MATS.update(VITRINE.MATS)
+for _r in (RETAIL, RETAIL2, RETAIL3):           # the shop fixtures, their goods on one picture (kits_robotorium_retail*.py)
+    PROPS.update(_r.PROPS)
+MATS.update(RETAIL_PARTS.MATS)
 
-KITS = {'robotorium': dict(mats=MATS, tiles={}, meta={}, props=PROPS)}
+KITS = {'robotorium': dict(mats=MATS, tiles={}, meta={}, props=PROPS, atlas=RETAIL_PARTS.ATLAS)}

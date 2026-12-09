@@ -137,6 +137,7 @@ for k in [k for k in kit_wings if len(kit_furniture(k)) > WING_HOLDS]:
     kit_wings.insert(kit_wings.index(k) + 1, k + '+')       # a second wing for the rest
 # west and east of the spine, north to south. The break room and the range are in the middle.
 order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT'] + LATER + LATE_KITS
+order += [k + '+' for k in staffonly_late.SECOND if k in LATE_KITS]      # a late kit's second wing (the shop fixtures)
 if len(order) % 2:
     order.append('SPARE')
 NB = len(order) // 2
@@ -261,14 +262,15 @@ def split(n, total=RW):
 
 
 # ------------------------------------------------------------------ a kit's wing: a room in each style, its furniture round the walls
-def kit_wing(b, side, kid, more=False):
-    """A kit's wing; `more`: its second, for the pieces the first had no room for (the Asylum's)."""
+def kit_wing(b, side, kid, more=False, styles=None, pieces=None):
+    """A kit's wing; `more`: its second, for the pieces the first had no room for (the Asylum's). `styles` and
+    `pieces`: only those rooms and that furniture (a late kit's two wings, staffonly_late.SECOND)."""
     k = KITS[kid]
     hall = HALLS[kid]
     x0, y0 = corridor(b, side, hall, k['name'] + (', continued' if more else ''))
-    styles = [s for s in k['styles'] if s != hall] or [hall]
+    styles = styles or [s for s in k['styles'] if s != hall] or [hall]
     widths = split(len(styles))
-    furniture = [n for n in kit_furniture(kid) if not more or n not in placed]
+    furniture = pieces if pieces is not None else [n for n in kit_furniture(kid) if not more or n not in placed]
     big = [n for n in furniture if (k['props'][n].get('solid') and (k['props'][n]['solid'][2] > 1.7 or k['props'][n]['solid'][0] > 3.0)) or n in ('pillar',)]
     small = [n for n in furniture if n not in big]
     all_slots, all_mid, all_extra = [], [], []
@@ -318,7 +320,7 @@ vault_free, later = [], {}
 for i, what in enumerate(order):
     b, side = i // 2, i % 2
     x0, y0 = wing_x(side), band_y(b)
-    if what in LATER or what in LATE_KITS:
+    if what in LATER or what in LATE_KITS or (what.endswith('+') and what[:-1] in LATE_KITS):
         later[what] = (b, side)                   # the Fittings, Grand Architecture, the slant, Aftermath, Curios, late kits: below
     elif what.endswith('+') and what[:-1] in KITS:
         kit_wing(b, side, what[:-1], more=True)

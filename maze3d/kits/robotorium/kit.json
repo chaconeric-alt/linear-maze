@@ -572,6 +572,68 @@
     "shadows": false
    },
    "wall_plain": "wall_mp_tile"
+  },
+  "rt_store": {
+   "floor": [
+    [
+     "floor_mp_tile",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_mp_tile",
+     4
+    ],
+    [
+     "wall_mp_tile2",
+     3
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_mp_grid",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_mp_track",
+    "every": 2,
+    "flicker": 0.03,
+    "shadows": false
+   },
+   "wall_plain": "wall_mp_tile"
+  },
+  "rt_store_soft": {
+   "floor": [
+    [
+     "floor_mp_carpet",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_mp_tile",
+     4
+    ],
+    [
+     "wall_mp_tile2",
+     3
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_mp_grid",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_mp_track",
+    "every": 2,
+    "flicker": 0.03,
+    "shadows": false
+   },
+   "wall_plain": "wall_mp_tile"
   }
  },
  "models": {

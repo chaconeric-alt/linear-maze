@@ -1,0 +1,5536 @@
+{
+ "id": "robotorium_a_draft",
+ "name": "The Robotorium: Concourse A (draft bays)",
+ "kit": "robotorium",
+ "style": "rt_lobby",
+ "intro": "@rt.adraft.intro",
+ "ambient_energy": 0.5,
+ "threat": 1,
+ "factions": {
+  "neutral": {
+   "name": "Neutral",
+   "hostile": []
+  }
+ },
+ "legend": {
+  "A": {
+   "window": true
+  },
+  "B": {
+   "window": "rt_shopfront"
+  }
+ },
+ "map": [
+  "##############################",
+  "#.......#.........#.....#...##",
+  "#.......#.........#.....#...##",
+  "#.......#.........#.....#...##",
+  "#.......#.........#.....#...##",
+  "#.......#.........#.....#...##",
+  "#.......#.........#.....#...##",
+  "#AAA.AAA#AAA.A.AAA#AA.AA#A.A##",
+  "#............................#",
+  "#............................#",
+  "#............................#",
+  "#AAA.AA#BB.BB#AA.AA#AAA.A.AAA#",
+  "#......#.....#.....#.........#",
+  "#......#.....#.....#.........#",
+  "#......#.....#.....#.........#",
+  "#......#.....#.....#.........#",
+  "#......#.....#.....#.........#",
+  "#......#.....#.....#.........#",
+  "##############################"
+ ],
+ "rooms": [
+  {
+   "name": "Concourse A",
+   "rect": [
+    1,
+    8,
+    28,
+    3
+   ],
+   "style": "rt_lobby",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "A1 Custodial Supply Co.",
+   "rect": [
+    1,
+    1,
+    7,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "A2 Everything Mart",
+   "rect": [
+    9,
+    1,
+    9,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "A3 Chassis Couture",
+   "rect": [
+    19,
+    1,
+    5,
+    6
+   ],
+   "style": "rt_store_soft",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "A4 While-U-Wait Fabrication",
+   "rect": [
+    25,
+    1,
+    3,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "A5 Coolant Sticks & Tagger Guns",
+   "rect": [
+    1,
+    12,
+    6,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "A6 Distressed Chassis Boutique",
+   "rect": [
+    8,
+    12,
+    5,
+    6
+   ],
+   "style": "rt_boutique",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "A7 Cash 4 Cores",
+   "rect": [
+    14,
+    12,
+    5,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "A8 The Department Store",
+   "rect": [
+    20,
+    12,
+    9,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  }
+ ],
+ "tags": {
+  "a1_cells": [
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    7,
+    5
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    7,
+    1
+   ]
+  ],
+  "a1_door": [
+   [
+    4,
+    7
+   ]
+  ],
+  "a2_cells": [
+   [
+    9,
+    6
+   ],
+   [
+    9,
+    5
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    9,
+    3
+   ],
+   [
+    9,
+    2
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    10,
+    5
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    11,
+    5
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    11,
+    3
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    11,
+    1
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    12,
+    3
+   ],
+   [
+    12,
+    2
+   ],
+   [
+    12,
+    1
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    13,
+    3
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    13,
+    1
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    14,
+    5
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    14,
+    3
+   ],
+   [
+    14,
+    2
+   ],
+   [
+    14,
+    1
+   ],
+   [
+    15,
+    6
+   ],
+   [
+    15,
+    5
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    15,
+    3
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    15,
+    1
+   ],
+   [
+    16,
+    6
+   ],
+   [
+    16,
+    5
+   ],
+   [
+    16,
+    4
+   ],
+   [
+    16,
+    3
+   ],
+   [
+    16,
+    2
+   ],
+   [
+    16,
+    1
+   ],
+   [
+    17,
+    6
+   ],
+   [
+    17,
+    5
+   ],
+   [
+    17,
+    4
+   ],
+   [
+    17,
+    3
+   ],
+   [
+    17,
+    2
+   ],
+   [
+    17,
+    1
+   ]
+  ],
+  "a2_door": [
+   [
+    12,
+    7
+   ],
+   [
+    14,
+    7
+   ]
+  ],
+  "a3_cells": [
+   [
+    19,
+    6
+   ],
+   [
+    19,
+    5
+   ],
+   [
+    19,
+    4
+   ],
+   [
+    19,
+    3
+   ],
+   [
+    19,
+    2
+   ],
+   [
+    19,
+    1
+   ],
+   [
+    20,
+    6
+   ],
+   [
+    20,
+    5
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    20,
+    3
+   ],
+   [
+    20,
+    2
+   ],
+   [
+    20,
+    1
+   ],
+   [
+    21,
+    6
+   ],
+   [
+    21,
+    5
+   ],
+   [
+    21,
+    4
+   ],
+   [
+    21,
+    3
+   ],
+   [
+    21,
+    2
+   ],
+   [
+    21,
+    1
+   ],
+   [
+    22,
+    6
+   ],
+   [
+    22,
+    5
+   ],
+   [
+    22,
+    4
+   ],
+   [
+    22,
+    3
+   ],
+   [
+    22,
+    2
+   ],
+   [
+    22,
+    1
+   ],
+   [
+    23,
+    6
+   ],
+   [
+    23,
+    5
+   ],
+   [
+    23,
+    4
+   ],
+   [
+    23,
+    3
+   ],
+   [
+    23,
+    2
+   ],
+   [
+    23,
+    1
+   ]
+  ],
+  "a3_door": [
+   [
+    21,
+    7
+   ]
+  ],
+  "a4_cells": [
+   [
+    25,
+    6
+   ],
+   [
+    25,
+    5
+   ],
+   [
+    25,
+    4
+   ],
+   [
+    25,
+    3
+   ],
+   [
+    25,
+    2
+   ],
+   [
+    25,
+    1
+   ],
+   [
+    26,
+    6
+   ],
+   [
+    26,
+    5
+   ],
+   [
+    26,
+    4
+   ],
+   [
+    26,
+    3
+   ],
+   [
+    26,
+    2
+   ],
+   [
+    26,
+    1
+   ],
+   [
+    27,
+    6
+   ],
+   [
+    27,
+    5
+   ],
+   [
+    27,
+    4
+   ],
+   [
+    27,
+    3
+   ],
+   [
+    27,
+    2
+   ],
+   [
+    27,
+    1
+   ]
+  ],
+  "a4_door": [
+   [
+    26,
+    7
+   ]
+  ],
+  "a5_cells": [
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    6,
+    15
+   ],
+   [
+    6,
+    16
+   ],
+   [
+    6,
+    17
+   ],
+   [
+    5,
+    12
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    5,
+    14
+   ],
+   [
+    5,
+    15
+   ],
+   [
+    5,
+    16
+   ],
+   [
+    5,
+    17
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    4,
+    14
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    4,
+    17
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    3,
+    15
+   ],
+   [
+    3,
+    16
+   ],
+   [
+    3,
+    17
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    2,
+    16
+   ],
+   [
+    2,
+    17
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    14
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    1,
+    17
+   ]
+  ],
+  "a5_door": [
+   [
+    4,
+    11
+   ]
+  ],
+  "a6_cells": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    12,
+    16
+   ],
+   [
+    12,
+    17
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    11,
+    15
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    11,
+    17
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    10,
+    16
+   ],
+   [
+    10,
+    17
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    9,
+    14
+   ],
+   [
+    9,
+    15
+   ],
+   [
+    9,
+    16
+   ],
+   [
+    9,
+    17
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    8,
+    13
+   ],
+   [
+    8,
+    14
+   ],
+   [
+    8,
+    15
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    17
+   ]
+  ],
+  "a6_door": [
+   [
+    10,
+    11
+   ]
+  ],
+  "a7_cells": [
+   [
+    18,
+    12
+   ],
+   [
+    18,
+    13
+   ],
+   [
+    18,
+    14
+   ],
+   [
+    18,
+    15
+   ],
+   [
+    18,
+    16
+   ],
+   [
+    18,
+    17
+   ],
+   [
+    17,
+    12
+   ],
+   [
+    17,
+    13
+   ],
+   [
+    17,
+    14
+   ],
+   [
+    17,
+    15
+   ],
+   [
+    17,
+    16
+   ],
+   [
+    17,
+    17
+   ],
+   [
+    16,
+    12
+   ],
+   [
+    16,
+    13
+   ],
+   [
+    16,
+    14
+   ],
+   [
+    16,
+    15
+   ],
+   [
+    16,
+    16
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    15,
+    12
+   ],
+   [
+    15,
+    13
+   ],
+   [
+    15,
+    14
+   ],
+   [
+    15,
+    15
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    14,
+    12
+   ],
+   [
+    14,
+    13
+   ],
+   [
+    14,
+    14
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    14,
+    17
+   ]
+  ],
+  "a7_door": [
+   [
+    16,
+    11
+   ]
+  ],
+  "a8_cells": [
+   [
+    28,
+    12
+   ],
+   [
+    28,
+    13
+   ],
+   [
+    28,
+    14
+   ],
+   [
+    28,
+    15
+   ],
+   [
+    28,
+    16
+   ],
+   [
+    28,
+    17
+   ],
+   [
+    27,
+    12
+   ],
+   [
+    27,
+    13
+   ],
+   [
+    27,
+    14
+   ],
+   [
+    27,
+    15
+   ],
+   [
+    27,
+    16
+   ],
+   [
+    27,
+    17
+   ],
+   [
+    26,
+    12
+   ],
+   [
+    26,
+    13
+   ],
+   [
+    26,
+    14
+   ],
+   [
+    26,
+    15
+   ],
+   [
+    26,
+    16
+   ],
+   [
+    26,
+    17
+   ],
+   [
+    25,
+    12
+   ],
+   [
+    25,
+    13
+   ],
+   [
+    25,
+    14
+   ],
+   [
+    25,
+    15
+   ],
+   [
+    25,
+    16
+   ],
+   [
+    25,
+    17
+   ],
+   [
+    24,
+    12
+   ],
+   [
+    24,
+    13
+   ],
+   [
+    24,
+    14
+   ],
+   [
+    24,
+    15
+   ],
+   [
+    24,
+    16
+   ],
+   [
+    24,
+    17
+   ],
+   [
+    23,
+    12
+   ],
+   [
+    23,
+    13
+   ],
+   [
+    23,
+    14
+   ],
+   [
+    23,
+    15
+   ],
+   [
+    23,
+    16
+   ],
+   [
+    23,
+    17
+   ],
+   [
+    22,
+    12
+   ],
+   [
+    22,
+    13
+   ],
+   [
+    22,
+    14
+   ],
+   [
+    22,
+    15
+   ],
+   [
+    22,
+    16
+   ],
+   [
+    22,
+    17
+   ],
+   [
+    21,
+    12
+   ],
+   [
+    21,
+    13
+   ],
+   [
+    21,
+    14
+   ],
+   [
+    21,
+    15
+   ],
+   [
+    21,
+    16
+   ],
+   [
+    21,
+    17
+   ],
+   [
+    20,
+    12
+   ],
+   [
+    20,
+    13
+   ],
+   [
+    20,
+    14
+   ],
+   [
+    20,
+    15
+   ],
+   [
+    20,
+    16
+   ],
+   [
+    20,
+    17
+   ]
+  ],
+  "a8_door": [
+   [
+    25,
+    11
+   ],
+   [
+    23,
+    11
+   ]
+  ]
+ },
+ "things": [
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    1,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    2,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    3,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    4,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    5,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    6,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    7,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    1,
+    5
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    1,
+    4
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    1,
+    3
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    1,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    7,
+    5
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    7,
+    4
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    7,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    7,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_end",
+   "at": [
+    2,
+    4
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png",
+    "top_b": "pictures/rt_hdr_cleaning.png",
+    "end": "pictures/rt_promo_new.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_gondola_tall",
+   "at": [
+    2,
+    3
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_parts.png",
+    "top_b": "pictures/rt_hdr_parts.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_end",
+   "at": [
+    2,
+    2
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_organic.png",
+    "top_b": "pictures/rt_hdr_organic.png",
+    "end": "pictures/rt_promo_sale.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_end",
+   "at": [
+    4,
+    4
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_parts.png",
+    "top_b": "pictures/rt_hdr_parts.png",
+    "end": "pictures/rt_promo_new.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_gondola_tall",
+   "at": [
+    4,
+    3
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_organic.png",
+    "top_b": "pictures/rt_hdr_organic.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_end",
+   "at": [
+    4,
+    2
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png",
+    "top_b": "pictures/rt_hdr_cleaning.png",
+    "end": "pictures/rt_promo_sale.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_end",
+   "at": [
+    6,
+    4
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_organic.png",
+    "top_b": "pictures/rt_hdr_organic.png",
+    "end": "pictures/rt_promo_new.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_gondola_tall",
+   "at": [
+    6,
+    3
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning.png",
+    "top_b": "pictures/rt_hdr_cleaning.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_end",
+   "at": [
+    6,
+    2
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_parts.png",
+    "top_b": "pictures/rt_hdr_parts.png",
+    "end": "pictures/rt_promo_sale.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    1,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_aisle_1.png",
+    "top_b": "pictures/rt_aisle_1.png"
+   },
+   "tag": "a1",
+   "offset": [
+    1.5,
+    0,
+    1.0
+   ]
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    3,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_aisle_2.png",
+    "top_b": "pictures/rt_aisle_2.png"
+   },
+   "tag": "a1",
+   "offset": [
+    1.5,
+    0,
+    1.0
+   ]
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    5,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_aisle_3.png",
+    "top_b": "pictures/rt_aisle_3.png"
+   },
+   "tag": "a1",
+   "offset": [
+    -1.5,
+    0,
+    1.0
+   ]
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    7,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_aisle_4.png",
+    "top_b": "pictures/rt_aisle_4.png"
+   },
+   "tag": "a1",
+   "offset": [
+    -1.5,
+    0,
+    1.0
+   ]
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    2,
+    6
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    6,
+    6
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout.png"
+   },
+   "tag": "a1"
+  },
+  {
+   "prop": "rt_shop_bin",
+   "at": [
+    3,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_sale.png",
+    "top_b": "pictures/rt_promo_sale.png"
+   },
+   "tag": "a1",
+   "offset": [
+    0.0,
+    0,
+    -1.0
+   ]
+  },
+  {
+   "prop": "rt_shop_bin",
+   "at": [
+    5,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_sale.png",
+    "top_b": "pictures/rt_promo_sale.png"
+   },
+   "tag": "a1",
+   "offset": [
+    0.0,
+    0,
+    -1.0
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    4,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.35
+   ],
+   "tag": "a1_front"
+  },
+  {
+   "sign": "@rt.adraft.shop.a1",
+   "at": [
+    4,
+    7
+   ],
+   "face": "s",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    4,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    1.3,
+    0,
+    -0.9
+   ],
+   "tag": "a1_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_grid.png",
+    "top_b": "pictures/rt_bay_grid.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "The Artilect Asylum",
+    "title": "@rt.adraft.bay.a1.title",
+    "text": "@rt.adraft.bay.a1.text"
+   }
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    9,
+    5
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    9,
+    4
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    9,
+    3
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    9,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    17,
+    5
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    17,
+    4
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    17,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    17,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay_picked",
+   "at": [
+    9,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay_picked",
+   "at": [
+    10,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay_picked",
+   "at": [
+    11,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay_picked",
+   "at": [
+    12,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay_picked",
+   "at": [
+    13,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay_picked",
+   "at": [
+    14,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay_picked",
+   "at": [
+    15,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay_picked",
+   "at": [
+    16,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_wall_bay_picked",
+   "at": [
+    17,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola_end",
+   "at": [
+    10,
+    4
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_power.png",
+    "top_b": "pictures/rt_hdr_power.png",
+    "end": "pictures/rt_promo_deal.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    11,
+    4
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png",
+    "top_b": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    12,
+    4
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_power.png",
+    "top_b": "pictures/rt_hdr_power.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    13,
+    4
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png",
+    "top_b": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    14,
+    4
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_power.png",
+    "top_b": "pictures/rt_hdr_power.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    15,
+    4
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png",
+    "top_b": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola_end",
+   "at": [
+    16,
+    4
+   ],
+   "blocks": true,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_hdr_power.png",
+    "top_b": "pictures/rt_hdr_power.png",
+    "end": "pictures/rt_promo_sale.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola_end",
+   "at": [
+    10,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_chassis.png",
+    "top_b": "pictures/rt_hdr_chassis.png",
+    "end": "pictures/rt_promo_deal.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    11,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades.png",
+    "top_b": "pictures/rt_hdr_upgrades.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    12,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_chassis.png",
+    "top_b": "pictures/rt_hdr_chassis.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    13,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades.png",
+    "top_b": "pictures/rt_hdr_upgrades.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    14,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_chassis.png",
+    "top_b": "pictures/rt_hdr_chassis.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    15,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades.png",
+    "top_b": "pictures/rt_hdr_upgrades.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_gondola_end",
+   "at": [
+    16,
+    2
+   ],
+   "blocks": true,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_hdr_chassis.png",
+    "top_b": "pictures/rt_hdr_chassis.png",
+    "end": "pictures/rt_promo_sale.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    10,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_table",
+   "at": [
+    11,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "turn": 90
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    12,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "holds": [
+    "rt_locket",
+    "rt_volt_cola",
+    "rt_coolant"
+   ]
+  },
+  {
+   "prop": "rt_shop_plinths",
+   "at": [
+    13,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "holds": [
+    "rt_volt_cola",
+    "rt_coolant",
+    "rt_multitool"
+   ]
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    14,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "holds": [
+    "rt_coolant",
+    "rt_multitool",
+    "rt_scanner"
+   ]
+  },
+  {
+   "prop": "rt_shop_table",
+   "at": [
+    15,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "turn": 90
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    16,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_checkout",
+   "at": [
+    10,
+    6
+   ],
+   "blocks": true,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout.png",
+    "top_b": "pictures/rt_promo_checkout.png",
+    "top_e": "pictures/rt_promo_checkout.png",
+    "top_w": "pictures/rt_promo_checkout.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_shop_checkout",
+   "at": [
+    16,
+    6
+   ],
+   "blocks": true,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout.png",
+    "top_b": "pictures/rt_promo_checkout.png",
+    "top_e": "pictures/rt_promo_checkout.png",
+    "top_w": "pictures/rt_promo_checkout.png"
+   },
+   "tag": "a2"
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    12,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.35
+   ],
+   "tag": "a2_front"
+  },
+  {
+   "sign": "@rt.adraft.shop.a2",
+   "at": [
+    12,
+    7
+   ],
+   "face": "s",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    12,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    1.3,
+    0,
+    -0.9
+   ],
+   "tag": "a2_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_loop.png",
+    "top_b": "pictures/rt_bay_loop.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "The Artilect Asylum",
+    "title": "@rt.adraft.bay.a2.title",
+    "text": "@rt.adraft.bay.a2.text"
+   }
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    19,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_fashion.png"
+   },
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    20,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_fashion.png"
+   },
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    21,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_fashion.png"
+   },
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    22,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_fashion.png"
+   },
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    23,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_fashion.png"
+   },
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    19,
+    5
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.53,
+    0,
+    0.0
+   ],
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    19,
+    4
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.53,
+    0,
+    0.0
+   ],
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    19,
+    3
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.53,
+    0,
+    0.0
+   ],
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    19,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.53,
+    0,
+    0.0
+   ],
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    23,
+    5
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.53,
+    0,
+    0.0
+   ],
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    23,
+    4
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.53,
+    0,
+    0.0
+   ],
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    23,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.53,
+    0,
+    0.0
+   ],
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    23,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.53,
+    0,
+    0.0
+   ],
+   "tag": "a3"
+  },
+  {
+   "prop": "rt_shop_rail_round",
+   "at": [
+    20,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "a3",
+   "offset": [
+    1.03,
+    0,
+    0.8
+   ],
+   "turn": -11
+  },
+  {
+   "prop": "rt_shop_table",
+   "at": [
+    20,
+    4
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "a3",
+   "offset": [
+    -0.22,
+    0,
+    1.28
+   ],
+   "turn": 21
+  },
+  {
+   "prop": "rt_shop_rail_round",
+   "at": [
+    21,
+    4
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "a3",
+   "offset": [
+    -1.3,
+    0,
+    0.03
+   ],
+   "turn": -37
+  },
+  {
+   "prop": "rt_shop_plinths",
+   "at": [
+    20,
+    3
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "a3",
+   "offset": [
+    1.15,
+    0,
+    0.6
+   ],
+   "turn": 25,
+   "holds": [
+    "rt_drive",
+    "rt_coins",
+    "rt_locket"
+   ]
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    21,
+    3
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "a3",
+   "offset": [
+    1.17,
+    0,
+    -0.57
+   ],
+   "turn": 17
+  },
+  {
+   "prop": "rt_shop_table",
+   "at": [
+    20,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "a3",
+   "offset": [
+    1.25,
+    0,
+    -0.35
+   ],
+   "turn": -29
+  },
+  {
+   "prop": "rt_shop_rail_round",
+   "at": [
+    22,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "a3",
+   "offset": [
+    -0.62,
+    0,
+    1.14
+   ],
+   "turn": -10
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    23,
+    6
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout.png"
+   },
+   "tag": "a3",
+   "offset": [
+    0.0,
+    0,
+    -0.6
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    21,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.35
+   ],
+   "tag": "a3_front"
+  },
+  {
+   "sign": "@rt.adraft.shop.a3",
+   "at": [
+    21,
+    7
+   ],
+   "face": "s",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    21,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    1.3,
+    0,
+    -0.9
+   ],
+   "tag": "a3_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_free_flow.png",
+    "top_b": "pictures/rt_bay_free_flow.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "The Artilect Asylum",
+    "title": "@rt.adraft.bay.a3.title",
+    "text": "@rt.adraft.bay.a3.text"
+   }
+  },
+  {
+   "prop": "rt_shop_print_bar",
+   "at": [
+    26,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.57
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_print.png"
+   },
+   "tag": "a4"
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    25,
+    1
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a4",
+   "turn": 25
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    25,
+    5
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_print.png",
+    "top_b": "pictures/rt_hdr_print.png"
+   },
+   "tag": "a4",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    25,
+    4
+   ],
+   "blocks": true,
+   "face": "e",
+   "tag": "a4",
+   "turn": -30
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    25,
+    3
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_parts.png",
+    "top_b": "pictures/rt_hdr_parts.png"
+   },
+   "tag": "a4",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    25,
+    2
+   ],
+   "blocks": true,
+   "face": "e",
+   "tag": "a4",
+   "turn": -30
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    27,
+    1
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a4",
+   "turn": -25
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    27,
+    5
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_print.png",
+    "top_b": "pictures/rt_hdr_print.png"
+   },
+   "tag": "a4",
+   "turn": -45
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    27,
+    4
+   ],
+   "blocks": true,
+   "face": "w",
+   "tag": "a4",
+   "turn": 30
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    27,
+    3
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_parts.png",
+    "top_b": "pictures/rt_hdr_parts.png"
+   },
+   "tag": "a4",
+   "turn": -45
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    27,
+    2
+   ],
+   "blocks": true,
+   "face": "w",
+   "tag": "a4",
+   "turn": 30
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    25,
+    6
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout.png"
+   },
+   "tag": "a4"
+  },
+  {
+   "prop": "rt_shop_bin",
+   "at": [
+    27,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_new.png",
+    "top_b": "pictures/rt_promo_new.png"
+   },
+   "tag": "a4",
+   "offset": [
+    0.0,
+    0,
+    -0.9
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    26,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.35
+   ],
+   "tag": "a4_front"
+  },
+  {
+   "sign": "@rt.adraft.shop.a4",
+   "at": [
+    26,
+    7
+   ],
+   "face": "s",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    26,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    1.3,
+    0,
+    -0.9
+   ],
+   "tag": "a4_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_herringbone.png",
+    "top_b": "pictures/rt_bay_herringbone.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "The Artilect Asylum",
+    "title": "@rt.adraft.bay.a4.title",
+    "text": "@rt.adraft.bay.a4.text"
+   }
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    6,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a5"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    5,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a5"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    4,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a5"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    3,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a5"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    2,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a5"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    1,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a5"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    6,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a5"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    5,
+    13
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades.png",
+    "top_b": "pictures/rt_hdr_upgrades.png"
+   },
+   "tag": "a5",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    3,
+    13
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png",
+    "top_b": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a5",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    1,
+    13
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png",
+    "top_b": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a5",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    6,
+    14
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades.png",
+    "top_b": "pictures/rt_hdr_upgrades.png"
+   },
+   "tag": "a5",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    4,
+    14
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png",
+    "top_b": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a5",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola_picked",
+   "at": [
+    2,
+    14
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png",
+    "top_b": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a5",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    1,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a5"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    6,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a5"
+  },
+  {
+   "prop": "rt_shop_gondola_picked",
+   "at": [
+    5,
+    15
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png",
+    "top_b": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a5",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    3,
+    15
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png",
+    "top_b": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a5",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    1,
+    15
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades.png",
+    "top_b": "pictures/rt_hdr_upgrades.png"
+   },
+   "tag": "a5",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    6,
+    16
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png",
+    "top_b": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a5",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    4,
+    16
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant.png",
+    "top_b": "pictures/rt_hdr_coolant.png"
+   },
+   "tag": "a5",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    2,
+    16
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades.png",
+    "top_b": "pictures/rt_hdr_upgrades.png"
+   },
+   "tag": "a5",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    1,
+    16
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a5"
+  },
+  {
+   "prop": "rt_shop_checkout",
+   "at": [
+    2,
+    12
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout.png",
+    "top_b": "pictures/rt_promo_checkout.png",
+    "top_e": "pictures/rt_promo_checkout.png",
+    "top_w": "pictures/rt_promo_checkout.png"
+   },
+   "tag": "a5"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    6,
+    12
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_coolant",
+    "rt_volt_cola"
+   ],
+   "tag": "a5"
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    5,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "holds": [
+    "rt_coolant",
+    "rt_lubricant",
+    "rt_coolant"
+   ],
+   "tag": "a5",
+   "offset": [
+    -0.0,
+    0,
+    -0.9
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    4,
+    11
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    -0.35
+   ],
+   "tag": "a5_front"
+  },
+  {
+   "sign": "@rt.adraft.shop.a5",
+   "at": [
+    4,
+    11
+   ],
+   "face": "n",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    4,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    -1.3,
+    0,
+    0.9
+   ],
+   "tag": "a5_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_diagonal.png",
+    "top_b": "pictures/rt_bay_diagonal.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "The Artilect Asylum",
+    "title": "@rt.adraft.bay.a5.title",
+    "text": "@rt.adraft.bay.a5.text"
+   }
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    12,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_coins"
+   ],
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    12,
+    14
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.53,
+    0,
+    0.0
+   ],
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    12,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_volt_cola"
+   ],
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    12,
+    16
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.53,
+    0,
+    0.0
+   ],
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    8,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_coins"
+   ],
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    8,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.53,
+    0,
+    0.0
+   ],
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    8,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_volt_cola"
+   ],
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    8,
+    16
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.53,
+    0,
+    0.0
+   ],
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_wall_bay_short",
+   "at": [
+    11,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_chassis.png"
+   },
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_wall_bay_short",
+   "at": [
+    10,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_chassis.png"
+   },
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_wall_bay_short",
+   "at": [
+    9,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_chassis.png"
+   },
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    12,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    8,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a6"
+  },
+  {
+   "prop": "rt_shop_plinths",
+   "at": [
+    10,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "holds": [
+    "rt_locket",
+    "rt_volt_cola",
+    "rt_coolant"
+   ],
+   "tag": "a6",
+   "turn": -20
+  },
+  {
+   "prop": "rt_shop_plinths",
+   "at": [
+    10,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "holds": [
+    "rt_coolant",
+    "rt_multitool",
+    "rt_scanner"
+   ],
+   "tag": "a6",
+   "turn": 20
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    11,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a6",
+   "offset": [
+    -0.0,
+    0,
+    0.9
+   ]
+  },
+  {
+   "prop": "rt_shop_rail_round",
+   "at": [
+    11,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a6",
+   "offset": [
+    1.2,
+    0,
+    0.4
+   ]
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    9,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a6",
+   "offset": [
+    -0.0,
+    0,
+    0.9
+   ]
+  },
+  {
+   "prop": "rt_shop_rail_round",
+   "at": [
+    9,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a6",
+   "offset": [
+    -1.2,
+    0,
+    0.4
+   ]
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    8,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout.png"
+   },
+   "tag": "a6",
+   "offset": [
+    -0.0,
+    0,
+    0.5
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    10,
+    11
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    -0.35
+   ],
+   "tag": "a6_front"
+  },
+  {
+   "sign": "@rt.adraft.shop.a6",
+   "at": [
+    10,
+    11
+   ],
+   "face": "n",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    10,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    -1.3,
+    0,
+    0.9
+   ],
+   "tag": "a6_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_boutique.png",
+    "top_b": "pictures/rt_bay_boutique.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "The Artilect Asylum",
+    "title": "@rt.adraft.bay.a6.title",
+    "text": "@rt.adraft.bay.a6.text"
+   }
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    18,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_coins"
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    18,
+    14
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_locket"
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    18,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_volt_cola"
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    18,
+    16
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_coolant"
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    14,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_multitool"
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    14,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_scanner"
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    14,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_drive"
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    14,
+    16
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_coins"
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    18,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    17,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    16,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    15,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    14,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    17,
+    13
+   ],
+   "blocks": true,
+   "face": "n",
+   "holds": [
+    "rt_drive",
+    "rt_drive",
+    "rt_coins"
+   ],
+   "tag": "a7",
+   "turn": 30
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    15,
+    13
+   ],
+   "blocks": true,
+   "face": "n",
+   "holds": [
+    "rt_drive",
+    "rt_drive",
+    "rt_coins"
+   ],
+   "tag": "a7",
+   "turn": -30
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    16,
+    15
+   ],
+   "blocks": true,
+   "face": "n",
+   "holds": [
+    "rt_drive",
+    "rt_drive",
+    "rt_coins"
+   ],
+   "tag": "a7"
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    17,
+    16
+   ],
+   "blocks": true,
+   "face": "n",
+   "holds": [
+    "rt_drive",
+    "rt_drive",
+    "rt_coins"
+   ],
+   "tag": "a7",
+   "turn": -30
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    15,
+    16
+   ],
+   "blocks": true,
+   "face": "n",
+   "holds": [
+    "rt_drive",
+    "rt_drive",
+    "rt_coins"
+   ],
+   "tag": "a7",
+   "turn": 30
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    18,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a7",
+   "offset": [
+    -0.0,
+    0,
+    0.8
+   ]
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    14,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a7",
+   "offset": [
+    -0.0,
+    0,
+    0.8
+   ]
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    15,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout.png"
+   },
+   "tag": "a7",
+   "offset": [
+    -0.4,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    16,
+    11
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    -0.35
+   ],
+   "tag": "a7_front"
+  },
+  {
+   "sign": "@rt.adraft.shop.a7",
+   "at": [
+    16,
+    11
+   ],
+   "face": "n",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    16,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    -1.3,
+    0,
+    0.9
+   ],
+   "tag": "a7_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_angular.png",
+    "top_b": "pictures/rt_bay_angular.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "The Artilect Asylum",
+    "title": "@rt.adraft.bay.a7.title",
+    "text": "@rt.adraft.bay.a7.text"
+   }
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    28,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_power.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    28,
+    14
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_power.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    28,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_power.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    28,
+    16
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_power.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    28,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    27,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    26,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    25,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    24,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    23,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_end",
+   "at": [
+    27,
+    13
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_power.png",
+    "top_b": "pictures/rt_hdr_power.png",
+    "end": "pictures/rt_promo_new.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_gondola_tall",
+   "at": [
+    27,
+    14
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png",
+    "top_b": "pictures/rt_hdr_snacks.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_gondola_tall",
+   "at": [
+    27,
+    15
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_power.png",
+    "top_b": "pictures/rt_hdr_power.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_end",
+   "at": [
+    27,
+    16
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks.png",
+    "top_b": "pictures/rt_hdr_snacks.png",
+    "end": "pictures/rt_promo_sale.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    28,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_aisle_1.png",
+    "top_b": "pictures/rt_aisle_1.png"
+   },
+   "tag": "a8",
+   "offset": [
+    -1.5,
+    0,
+    -1.2
+   ]
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    26,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_aisle_2.png",
+    "top_b": "pictures/rt_aisle_2.png"
+   },
+   "tag": "a8",
+   "offset": [
+    1.5,
+    0,
+    -1.2
+   ]
+  },
+  {
+   "prop": "rt_shop_rail_round",
+   "at": [
+    25,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "offset": [
+    -1.2,
+    0,
+    0.4
+   ]
+  },
+  {
+   "prop": "rt_shop_table",
+   "at": [
+    24,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "offset": [
+    -0.0,
+    0,
+    1.1
+   ],
+   "turn": 15
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    23,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "offset": [
+    1.1,
+    0,
+    0.6
+   ],
+   "turn": 30
+  },
+  {
+   "prop": "rt_shop_rail_round",
+   "at": [
+    25,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "offset": [
+    -1.0,
+    0,
+    -0.6
+   ]
+  },
+  {
+   "prop": "rt_shop_plinths",
+   "at": [
+    23,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "offset": [
+    1.0,
+    0,
+    -0.4
+   ],
+   "turn": -20,
+   "holds": [
+    "rt_locket",
+    "rt_volt_cola",
+    "rt_coolant"
+   ]
+  },
+  {
+   "prop": "rt_shop_table",
+   "at": [
+    24,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "offset": [
+    -0.0,
+    0,
+    1.2
+   ],
+   "turn": -10
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    24,
+    15
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    20,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    20,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    20,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_drive",
+    "rt_scanner"
+   ],
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_print_bar",
+   "at": [
+    21,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.57
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_print.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    22,
+    17
+   ],
+   "blocks": true,
+   "face": "n",
+   "tag": "a8",
+   "turn": 20
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    20,
+    17
+   ],
+   "blocks": true,
+   "face": "n",
+   "tag": "a8",
+   "turn": -20
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    21,
+    14
+   ],
+   "blocks": true,
+   "face": "n",
+   "holds": [
+    "rt_drive",
+    "rt_multitool",
+    "rt_scanner"
+   ],
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    22,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "offset": [
+    0.9,
+    0,
+    0.3
+   ]
+  },
+  {
+   "prop": "rt_shop_checkout",
+   "at": [
+    27,
+    12
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout.png",
+    "top_b": "pictures/rt_promo_checkout.png",
+    "top_e": "pictures/rt_promo_checkout.png",
+    "top_w": "pictures/rt_promo_checkout.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_queue",
+   "at": [
+    27,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "a8",
+   "offset": [
+    -1.7,
+    0,
+    -0.4
+   ]
+  },
+  {
+   "prop": "rt_shop_checkout",
+   "at": [
+    21,
+    12
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout.png",
+    "top_b": "pictures/rt_promo_checkout.png",
+    "top_e": "pictures/rt_promo_checkout.png",
+    "top_w": "pictures/rt_promo_checkout.png"
+   },
+   "tag": "a8"
+  },
+  {
+   "prop": "rt_shop_queue",
+   "at": [
+    21,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "a8",
+   "offset": [
+    -1.7,
+    0,
+    -0.4
+   ]
+  },
+  {
+   "prop": "rt_shop_endcap",
+   "at": [
+    24,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_deal.png",
+    "top_b": "pictures/rt_promo_deal.png"
+   },
+   "tag": "a8",
+   "offset": [
+    -0.0,
+    0,
+    1.0
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    25,
+    11
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    -0.35
+   ],
+   "tag": "a8_front"
+  },
+  {
+   "sign": "@rt.adraft.shop.a8",
+   "at": [
+    25,
+    11
+   ],
+   "face": "n",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    25,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    -1.3,
+    0,
+    0.9
+   ],
+   "tag": "a8_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_mixed.png",
+    "top_b": "pictures/rt_bay_mixed.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "The Artilect Asylum",
+    "title": "@rt.adraft.bay.a8.title",
+    "text": "@rt.adraft.bay.a8.text"
+   }
+  },
+  {
+   "start": true,
+   "at": [
+    1,
+    9
+   ],
+   "face": "e"
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    8,
+    9
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_brand_volt_top.png",
+    "base": "pictures/rt_brand_volt_base.png",
+    "screen": "pictures/rt_brand_volt_screen.png"
+   },
+   "tag": "concourse"
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    18,
+    9
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_brand_palm_top.png",
+    "base": "pictures/rt_brand_palm_base.png",
+    "screen": "pictures/rt_brand_palm_screen.png"
+   },
+   "tag": "concourse"
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    24,
+    9
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_brand_nibbles_top.png",
+    "base": "pictures/rt_brand_nibbles_base.png",
+    "screen": "pictures/rt_brand_nibbles_screen.png"
+   },
+   "tag": "concourse"
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    4,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    0.9
+   ],
+   "tag": "concourse"
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    13,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    0.9
+   ],
+   "tag": "concourse"
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    21,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    0.9
+   ],
+   "tag": "concourse"
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    27,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    0.9
+   ],
+   "tag": "concourse"
+  },
+  {
+   "sign": "@rt.adraft.sign.lz1",
+   "at": [
+    1,
+    9
+   ],
+   "face": "e",
+   "size": 40,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "sign": "@rt.adraft.sign.lz2",
+   "at": [
+    28,
+    9
+   ],
+   "face": "w",
+   "size": 40,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    3,
+    4
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "n",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    11,
+    2
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "e",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    20,
+    3
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "s",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    26,
+    3
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "n",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    4,
+    13
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "s",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    10,
+    15
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "w",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    16,
+    14
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "n",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    22,
+    13
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "e",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    14,
+    9
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "s",
+   "tag": "shopper"
+  }
+ ],
+ "triggers": []
+}
