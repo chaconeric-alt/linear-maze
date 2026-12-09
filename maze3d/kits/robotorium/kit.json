@@ -573,5 +573,19 @@
    },
    "wall_plain": "wall_mp_tile"
   }
+ },
+ "models": {
+  "rt_shelf_wall": {
+   "model": "models/ext/rt_shelf_wall.glb",
+   "type": "prop",
+   "solid": [
+    5.88,
+    2.7,
+    0.5
+   ],
+   "source": "svelte_shelves.glb",
+   "mount": "wall",
+   "name": "Accessories Wall"
+  }
  }
 }

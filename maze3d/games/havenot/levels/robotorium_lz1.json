@@ -2157,6 +2157,36 @@
    "tag": "svelte_gala"
   },
   {
+   "prop": "rt_shelf_wall",
+   "at": [
+    20,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    0.0,
+    0,
+    2.0
+   ],
+   "tag": "svelte_shelves"
+  },
+  {
+   "prop": "rt_shelf_wall",
+   "at": [
+    25,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    0.0,
+    0,
+    2.0
+   ],
+   "tag": "svelte_shelves"
+  },
+  {
    "prop": "rt_vitrine_svelte",
    "at": [
     21,

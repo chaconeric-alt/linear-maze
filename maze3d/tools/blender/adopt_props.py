@@ -29,6 +29,13 @@ PROPS = [
     # would shut its cell to walking. Its green glow kept. Tripo's 4,944 triangles kept, its map 1K.
     ('hightech', 'nest', 'Nest.glb', 'Nest', dict(fit=(1.5, 1.5, 1.0), pitch=-90, tris=6000, tex=1024,
         meta={'light': {'color': [0.3, 0.9, 0.15], 'energy': 0.7, 'range': 4, 'at': [0, 0.6, 0]}})),
+    # SVELTE's accessories wall (Hunyuan 3D, 9 Dec; Eric: "a shelving unit with some items that could stand on the side
+    # walls ... a still asset"): shelves of boxed goods either side of a lit panel with a screen, made lying 1.11 x 0.45
+    # x 0.08, its front to -Y. Delivered at 500,000 triangles and a 4K map; the source kept here is thinned to 120k
+    # (its 4K map kept), the game's copy to 16k with a 2K map (its pictures hold up: compared flat-lit against the
+    # original; baking the colour onto UVs of its own blurred them). 2.7 m tall, so 6.5 m along the wall; it stands
+    # with its back to it.
+    ('robotorium', 'rt_shelf_wall', 'svelte_shelves.glb', 'Accessories Wall', dict(height=2.7, tris=16000, tex=2048, wall=True)),
 ]
 
 if __name__ == '__main__':
