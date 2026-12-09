@@ -179,6 +179,33 @@ def svelte(F):
                             ('rt_mannequin_blue', (25, 15), 'w')):
         F.put(model, at, None, face=face, tag='mannequin')     # about the floor
     F.actor('rt_hfm_pink', (23, 13), patrol={"route": "catwalk", "pause": 3.0}, tag='hfm_catwalk')
+    svelte_floor(F)
+
+
+def svelte_floor(F):
+    """SVELTE's racks (Eric, 9 Dec: "update Svelt to have some of these fixtures of the appropriate color scheme"): the
+    clothing stores' fixtures (kits_robotorium_apparel.py) in the shop's own scheme, Dusk and Pearl (black plum, pearl,
+    its pink neon, chrome; robotorium_schemes.py), its clothes in its colours; its lookbooks in turn on the poster
+    stand, and Eric's luxury windows in lightboxes on the walls. Clear of the way out of the booth (22, 14),
+    (22, 15), (23, 12), (23, 14), the catwalk and the line; the arch rack and the fitting room fill their cells."""
+    pic = lambda kind, what: 'pictures/rt_%s_%s_svelte.png' % (kind, what)
+    put = lambda model, at, wall=None, **kw: F.put(model, at, wall, scheme='svelte', tag='svelte_fixtures', **kw)
+    put('rt_shop_arch_rack', (21, 12), face='e', blocks=True)                # inside the west window
+    put('rt_shop_dress_forms', (21, 13), face='e')                          # for the line to look at
+    put('rt_shop_waterfall', (24, 12), face='w', offset=[0.4, 0, -0.4],
+        pictures={'top': pic('promo', 'new'), 'top_b': pic('promo', 'new')})
+    looks = ['pictures/rt_look_%s.png' % k for k in ('svelte', 'svelte_crystal', 'svelte_blue')]    # its three, in turn
+    put('rt_shop_poster_stand', (20, 12), face='e', offset=[-1.2, 0, -1.3], pictures={'poster': {"files": looks, "every": 8}})
+    # Eric's two luxury windows (9 Dec: "concept art for other luxury windows you can also use for Svelt's interior")
+    # as lightboxes: the arches on the back wall, on the doorway's line behind the centrepiece, seen from the promenade;
+    # the drapes on the east wall by the door
+    put('rt_shop_lightbox', (22, 15), 's', pictures={'art': 'pictures/rt_svelte_lightbox_arches.png'})
+    put('rt_shop_lightbox', (25, 12), 'e', pictures={'art': 'pictures/rt_svelte_lightbox_drapes.png'})
+    put('rt_shop_wardrobe', (20, 15), 'w')
+    put('rt_shop_fitting_room', (23, 15), face='n', offset=[0, 0, 1.1], blocks=True,
+        pictures={'top': pic('promo', 'fitting')})
+    put('rt_shop_gallery_rail', (24, 15), 's', pictures={'top': pic('hdr', 'evening')})
+    put('rt_shop_mirror', (24, 15), face='w', offset=[1.4, 0, -0.6])
 
 
 CARDS = ('back', 'far_a', 'far_b', 'far_c', 'figure', 'near_a', 'near_b', 'front')

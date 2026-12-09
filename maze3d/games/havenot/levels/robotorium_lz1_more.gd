@@ -6,6 +6,9 @@ extends SelfTestPart
 ##   The remake: the one at the front goes into the booth and is gone, and out steps a High Fashion Monoid (the
 ##     bare chassis first), the event saying so; the line moves up; the new one goes off on its promenade.
 ##   The mannequins: four, each with its look's colour map.
+##   Its racks (Eric, 9 Dec: "update Svelt to have some of these fixtures of the appropriate color scheme"): the
+##     clothing fixtures in its own scheme, Dusk and Pearl, its clothes in its colours, its signs up, its lookbooks in
+##     turn, Eric's luxury windows in lightboxes (9 Dec); the way out of the booth left clear.
 ##   The High Fashion Monoids: their lamps lit; one looks the player over and walks off when they linger; one runs
 ##     when the player comes right up to it; neither hurts them; hurt by the player, one fights back.
 
@@ -14,6 +17,7 @@ func run() -> void:
 	await _booth()
 	await _remake()
 	_mannequins()
+	_fixtures()
 	_lamps()
 	await _aloof()
 	await _runs()
@@ -76,10 +80,54 @@ func _mannequins() -> void:
 	say(ms.size() == 4 and dressed.size() == 4, "four High Fashion Monoids stand as mannequins, each in its look (%d of %d)" % [dressed.size(), ms.size()])
 
 
+func _fixtures() -> void:
+	var ps: Array = level.things_by_tag.get("svelte_fixtures", []).filter(func(n: Node) -> bool: return n is Prop)
+	var house := ["rt_navy", "rt_cream", "rt_steel", "glow_cyan", "rt_goods"]
+	var bad: Array = []
+	var clothes := 0
+	var kinds := {}
+	for p in ps:
+		var worn: Array = _names(p)
+		kinds[p.e["prop"]] = true
+		clothes += 1 if worn.has("rt_goods_svelte") else 0
+		if p.e.get("scheme", "") != "svelte" or not worn.has("rt_sc_svelte_base") or house.any(func(m: String) -> bool: return worn.has(m)):
+			bad.append(p.e["prop"])
+	say(kinds.size() == 9 and bad.is_empty() and clothes >= 4,
+		"SVELTE's floor: %d clothing fixtures in its own colours, Dusk and Pearl, %d hung with its clothes (wrong: %s)" % [ps.size(), clothes, bad])
+	var shown: Array = []
+	for want in [["rt_shop_gallery_rail", "top"], ["rt_shop_fitting_room", "top"], ["rt_shop_poster_stand", "poster"],
+			["rt_shop_waterfall", "top_b"], ["rt_shop_lightbox", "art"]]:
+		for p in ps:
+			var pic: Node3D = p.inst.get_node_or_null("Picture_" + want[1]) if p.e["prop"] == want[0] else null
+			if pic != null and pic.visible:
+				shown.append(want[0])
+	var poster: Array = ps.filter(func(p: Prop) -> bool: return p.e["prop"] == "rt_shop_poster_stand")
+	var cycle: PropCycle = poster[0].get_node_or_null("Cycle_poster") if poster.size() == 1 else null
+	var clear := [Vector2i(22, 14), Vector2i(22, 15), Vector2i(23, 12), Vector2i(23, 14)].all(func(c: Vector2i) -> bool: return not level.is_blocked(c))
+	say(shown.size() == 6 and cycle != null and cycle.textures.size() == 3 and clear,
+		"  its evening wear header, fitting room sign, promotion, Eric's two luxury windows in lightboxes and its three lookbooks in turn up (%s); the way out of the booth clear" % [shown])
+
+
 func _lamps() -> void:
 	var hf := thing("hfm_catwalk") as Actor
 	var lit := _materials(hf.vis).any(func(m: BaseMaterial3D) -> bool: return m.emission_enabled and m.emission_texture != null)
 	say(lit, "a High Fashion Monoid's red lamps are lit (its material gives light from its lamp map)")
+
+
+## The names of every material drawn under `root`, shader materials too (a scheme's worn panels are).
+func _names(root: Node) -> Array:
+	var out: Array = []
+	var stack: Array = [root]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		stack.append_array(n.get_children())
+		var mi := n as MeshInstance3D
+		if mi != null and mi.mesh != null:
+			for s in mi.mesh.get_surface_count():
+				var m := mi.get_active_material(s)
+				if m != null:
+					out.append(m.resource_name)
+	return out
 
 
 ## Every material drawn on the meshes under `root`.

@@ -67,6 +67,10 @@ class Bay:
     def aisle(self, n):
         return self._pic('aisle', n)
 
+    def look(self, kind):
+        """A lookbook poster, in the shop's scheme (tools/pictures/robotorium_lookbook.py)."""
+        return self._pic('look', kind)
+
     # ------------------------------------------------------------------------------------------ the bay's own terms
     def cell(self, i, j):
         """The grid cell of bay cell (i, j)."""

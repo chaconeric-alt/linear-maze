@@ -23,6 +23,9 @@ COLOURS = [                                          # (the start of a model's i
     ('rt_shop_cabinet', (60, 160, 190)), ('rt_shop_tower', (60, 200, 220)), ('rt_shop_rail', (240, 90, 160)),
     ('rt_shop_table', (230, 170, 60)), ('rt_shop_plinths', (230, 200, 120)), ('rt_shop_endcap', (240, 120, 60)),
     ('rt_shop_bin', (240, 120, 60)), ('rt_shop_marker', (255, 255, 255)), ('rt_shop_queue', (40, 200, 120)),
+    ('rt_shop_gallery_rail', (255, 140, 210)), ('rt_shop_arch_rack', (255, 140, 210)), ('rt_shop_waterfall', (255, 140, 210)),
+    ('rt_shop_wardrobe', (60, 160, 190)), ('rt_shop_fitting_room', (150, 110, 235)), ('rt_shop_dress_forms', (250, 215, 230)),
+    ('rt_shop_mirror', (200, 205, 215)), ('rt_shop_poster_stand', (255, 255, 255)),
 ]
 
 
@@ -88,7 +91,9 @@ def _legend(im, px):
     names = [('gondola', 'rt_shop_gondola'), ('wall shelving', 'rt_shop_wall_bay'), ('checkout', 'rt_shop_checkout'),
              ('fabricator', 'rt_shop_fabricator'), ('case, tower', 'rt_shop_case'), ('cabinet', 'rt_shop_cabinet'),
              ('rail', 'rt_shop_rail'), ('table', 'rt_shop_table'), ('plinths', 'rt_shop_plinths'),
-             ('promotion, bin', 'rt_shop_bin'), ('marker', 'rt_shop_marker')]
+             ('promotion, bin', 'rt_shop_bin'), ('marker, poster', 'rt_shop_marker'),
+             ('clothes rack', 'rt_shop_arch_rack'), ('fitting room', 'rt_shop_fitting_room'),
+             ('dress forms', 'rt_shop_dress_forms'), ('mirror', 'rt_shop_mirror')]
     out = Image.new('RGB', (im.width, im.height + 2 * px), (24, 24, 30))
     out.paste(im, (0, 0))
     d = ImageDraw.Draw(out)

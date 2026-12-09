@@ -530,6 +530,16 @@
    "model": "models/rt_scanner.glb",
    "type": "item"
   },
+  "rt_shop_arch_rack": {
+   "model": "models/rt_shop_arch_rack.glb",
+   "name": "Arch Rack",
+   "solid": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "type": "prop"
+  },
   "rt_shop_bin": {
    "model": "models/rt_shop_bin.glb",
    "name": "Dump Bin",
@@ -755,6 +765,16 @@
    ],
    "type": "prop"
   },
+  "rt_shop_dress_forms": {
+   "model": "models/rt_shop_dress_forms.glb",
+   "name": "Dress Forms",
+   "solid": [
+    1.5,
+    1.75,
+    0.75
+   ],
+   "type": "prop"
+  },
   "rt_shop_endcap": {
    "model": "models/rt_shop_endcap.glb",
    "name": "Promotional End Unit",
@@ -834,6 +854,56 @@
    "spin": {
     "plate": 25
    },
+   "type": "prop"
+  },
+  "rt_shop_fitting_room": {
+   "model": "models/rt_shop_fitting_room.glb",
+   "name": "Fitting Room",
+   "pictures": {
+    "top": {
+     "at": [
+      0,
+      2.32,
+      0.822
+     ],
+     "glow": 0.85,
+     "size": [
+      0.6,
+      0.16
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    1.55,
+    2.4,
+    1.55
+   ],
+   "type": "prop"
+  },
+  "rt_shop_gallery_rail": {
+   "model": "models/rt_shop_gallery_rail.glb",
+   "name": "Gallery Rail",
+   "pictures": {
+    "top": {
+     "at": [
+      0,
+      2.47,
+      0.132
+     ],
+     "glow": 0.85,
+     "size": [
+      1.44,
+      0.24
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    3.9,
+    2.68,
+    0.8
+   ],
    "type": "prop"
   },
   "rt_shop_gondola": {
@@ -1059,6 +1129,31 @@
    ],
    "type": "prop"
   },
+  "rt_shop_lightbox": {
+   "model": "models/rt_shop_lightbox.glb",
+   "name": "Lightbox",
+   "pictures": {
+    "art": {
+     "at": [
+      0,
+      1.7,
+      0.012
+     ],
+     "glow": 0.9,
+     "size": [
+      2.7,
+      1.8
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    3.0000000000000004,
+    2.72,
+    0.28
+   ],
+   "type": "prop"
+  },
   "rt_shop_marker": {
    "model": "models/rt_shop_marker.glb",
    "name": "Aisle Marker",
@@ -1098,6 +1193,16 @@
    ],
    "type": "prop"
   },
+  "rt_shop_mirror": {
+   "model": "models/rt_shop_mirror.glb",
+   "name": "Cheval Mirror",
+   "solid": [
+    0.85,
+    1.8,
+    0.5
+   ],
+   "type": "prop"
+  },
   "rt_shop_plinths": {
    "model": "models/rt_shop_plinths.glb",
    "name": "Display Plinths",
@@ -1122,6 +1227,31 @@
     1.2,
     1.0,
     1.2
+   ],
+   "type": "prop"
+  },
+  "rt_shop_poster_stand": {
+   "model": "models/rt_shop_poster_stand.glb",
+   "name": "Poster Stand",
+   "pictures": {
+    "poster": {
+     "at": [
+      0,
+      1.22,
+      -0.013
+     ],
+     "glow": 0.5,
+     "size": [
+      0.8,
+      1.2
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    0.9,
+    1.9,
+    0.45
    ],
    "type": "prop"
   },
@@ -1275,6 +1405,55 @@
     3.2,
     2.5,
     0.6
+   ],
+   "type": "prop"
+  },
+  "rt_shop_wardrobe": {
+   "model": "models/rt_shop_wardrobe.glb",
+   "name": "Wardrobe",
+   "solid": [
+    1.6,
+    2.4,
+    0.65
+   ],
+   "type": "prop"
+  },
+  "rt_shop_waterfall": {
+   "model": "models/rt_shop_waterfall.glb",
+   "name": "Waterfall Stand",
+   "pictures": {
+    "top": {
+     "at": [
+      0,
+      1.92,
+      0.027
+     ],
+     "glow": 0.85,
+     "size": [
+      0.44000000000000006,
+      0.14
+     ],
+     "tilt": 0
+    },
+    "top_b": {
+     "at": [
+      0,
+      1.92,
+      -0.027
+     ],
+     "glow": 0.85,
+     "size": [
+      0.44000000000000006,
+      0.14
+     ],
+     "tilt": 0,
+     "turn": 180
+    }
+   },
+   "solid": [
+    0.7,
+    1.8,
+    1.2
    ],
    "type": "prop"
   },
@@ -1782,6 +1961,16 @@
    "rt_navy": "rt_sc_pawn_base",
    "rt_steel": "rt_sc_pawn_metal",
    "rt_teal": "rt_sc_pawn_accent"
+  },
+  "svelte": {
+   "chrome": "rt_sc_svelte_trim",
+   "glow_cyan": "rt_sc_svelte_light",
+   "rt_cream": "rt_sc_svelte_body",
+   "rt_glow_pk": "rt_sc_svelte_light2",
+   "rt_goods": "rt_goods_svelte",
+   "rt_navy": "rt_sc_svelte_base",
+   "rt_steel": "rt_sc_svelte_metal",
+   "rt_teal": "rt_sc_svelte_accent"
   }
  },
  "tiles": {}

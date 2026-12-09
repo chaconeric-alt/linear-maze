@@ -3,7 +3,8 @@ extends SelfTestPart
 ## series of basic stores / bays"; tools/levels/robotorium_a_draft.py, retail_layouts.py), checked by script. It runs
 ## instead of the standard parts (made for whole levels: nothing here fights, and there is no way out yet), then the
 ## standard parts that fit: movement, reach, what E names, pictures, the plaques' panels.
-##   Every bay is there, laid out its own way, with its plaque, and every shop fixture of the kit stands somewhere.
+##   Every bay is there, laid out its own way, with its plaque, and every shop fixture of the kit stands somewhere (the
+##     clothing stores' too: A3 is a clothes shop, A6 and A8 have dress forms, racks and mirrors).
 ##   Every fixture stands inside its bay, clear of its walls, and no two fixtures overlap (their collision boxes, as
 ##     placed and turned); every open cell of every bay can be walked to from its door (the diagonal bay through the
 ##     gaps at its runs' corners).
@@ -22,7 +23,8 @@ const FIXTURES := ["rt_shop_gondola", "rt_shop_gondola_end", "rt_shop_gondola_ta
 	"rt_shop_gondola_picked", "rt_shop_wall_bay", "rt_shop_wall_bay_short", "rt_shop_wall_bay_picked", "rt_shop_endcap",
 	"rt_shop_cabinet", "rt_shop_case", "rt_shop_tower", "rt_shop_table", "rt_shop_plinths", "rt_shop_rail",
 	"rt_shop_rail_round", "rt_shop_bin", "rt_shop_marker", "rt_shop_queue", "rt_shop_checkout", "rt_shop_checkout_one",
-	"rt_shop_fabricator", "rt_shop_print_bar"]
+	"rt_shop_fabricator", "rt_shop_print_bar", "rt_shop_gallery_rail", "rt_shop_arch_rack", "rt_shop_waterfall",
+	"rt_shop_dress_forms", "rt_shop_wardrobe", "rt_shop_fitting_room", "rt_shop_mirror", "rt_shop_poster_stand"]
 
 
 func replaces_standard() -> bool:

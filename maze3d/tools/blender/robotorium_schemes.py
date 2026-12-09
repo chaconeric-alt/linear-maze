@@ -35,6 +35,9 @@ with its neutrals (`dull`). Colours are written as the eye sees them (hex, sRGB)
               pop on the shelves. A counting house.
   department  Teal and Coral (The Department Store): deep teal and ivory, coral its complement, brushed brass,
               warm light; goods across the board, warmed.
+  svelte      Dusk and Pearl (SVELTE, Haute Chassis, in Landing Zone 1): black plum lacquer and pearl, the brand's hot
+              pink neon with the cyan of its chevrons, polished chrome like its wordmark; goods in the sunset's colours
+              over black, pearl and plum. Spotless (Eric, 9 Dec: "update Svelt to have some of these fixtures").
 """
 
 
@@ -85,6 +88,10 @@ SCHEMES = {
                        metal=('#b8b4a8', 'satin'), trim=('#c8a85a', 'brass'), light='#fff0d0', light2='#f26b5b',
                        text='#f5eedc', loud=['#f26b5b', '#2a9d8f', '#e9c46a', '#f4a261', '#4a7fbf', '#c86b9a', '#6fbf73'],
                        dull=['#f5eedc', '#0f4c5c', '#9a9a92', '#d8c8a8', '#3a3a3e'], grime=0.4),
+    'svelte': dict(title='Dusk and Pearl', base='#1a0e1c', body='#efe4ee', accent='#ff4fa8',
+                   metal=('#d8dae4', 'chrome'), trim=('#e4e6ee', 'chrome'), light='#ff4fa8', light2='#3fe0ff',
+                   text='#ff4fa8', loud=['#ff4fa8', '#3fe0ff', '#9a4fff', '#ff8a5c', '#ffcf6a', '#d02f9a'],
+                   dull=['#0e0c10', '#f3ece8', '#c8c8d2', '#4a1f44', '#2a1a3a'], grime=0.15),
 }
 HOUSE = dict(title='The Robotorium', base='#1a2452', body='#ede0c2', accent='#1f8c8c', metal=('#80858c', 'steel'),
              trim=('#d9dde5', 'chrome'), light='#33e6ff', light2='#ff4dbf', text='#ede0c2')

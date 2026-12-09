@@ -45,9 +45,14 @@ CATEGORIES = {
     'organic': ('ORGANIC SUPPLIES', 'DISCONTINUED. NO DEMAND.', (170, 170, 170), 'cross'),
     'print': ('PRINT ON DEMAND', 'ANYTHING. WHILE YOU WAIT.', PURPLE, 'nozzle'),
     'fashion': ('CHASSIS COUTURE', 'WEAR YOUR WORTH', PINK, 'hanger'),
+    # the clothing stores' (Eric, 9 Dec: "collateral for clothing stores"; kits_robotorium_apparel.py)
+    'evening': ('EVENING WEAR', 'ARRIVE. BE SEEN. POWER DOWN EARLY.', PINK, 'gown'),
+    'outerwear': ('OUTERWEAR', 'WEATHERPROOF YOUR INVESTMENT', CYAN, 'coat'),
+    'newseason': ('NEW SEASON', 'LAST SEASON IS SCRAP', YELLOW, 'star'),
+    'accessories': ('ACCESSORIES', 'IT IS ALL IN THE FITTINGS', MINT, 'gem'),
 }
 PROMOS = {'sale': ('SALE', PINK, YELLOW), 'new': ('NEW!', CYAN, WHITE), 'checkout': ('SELF-CHECKOUT', MINT, WHITE),
-          'deal': ('2 FOR 1', YELLOW, PINK)}
+          'deal': ('2 FOR 1', YELLOW, PINK), 'fitting': ('FITTING ROOM', PURPLE, WHITE)}
 
 
 # ---------------------------------------------------------------------------------------------------- the signs
@@ -96,6 +101,28 @@ def sign(d, kind, cx, cy, s, c, hole=NAVY):
     elif kind == 'hanger':
         d.arc([cx - s * 0.08, cy - s * 0.48, cx + s * 0.08, cy - s * 0.3], 180, 90, fill=c, width=w)
         d.line([(cx, cy - s * 0.3), (cx - s * 0.42, cy + s * 0.2), (cx + s * 0.42, cy + s * 0.2), (cx, cy - s * 0.3)], fill=c, width=w)
+    elif kind == 'gown':                                         # a gown on its straps: bodice, waist, the skirt flaring
+        d.polygon([(cx - s * 0.12, cy - s * 0.4), (cx + s * 0.12, cy - s * 0.4), (cx + s * 0.08, cy - s * 0.12),
+                   (cx + s * 0.34, cy + s * 0.48), (cx - s * 0.34, cy + s * 0.48), (cx - s * 0.08, cy - s * 0.12)], fill=c)
+        for x in (-0.1, 0.1):
+            d.line([(cx + s * x, cy - s * 0.4), (cx + s * x * 0.6, cy - s * 0.5)], fill=c, width=max(2, w // 2))
+        d.rectangle([cx - s * 0.1, cy - s * 0.16, cx + s * 0.1, cy - s * 0.1], fill=hole)
+    elif kind == 'coat':                                         # a coat: shoulders, sleeves, the fall, its lapels
+        d.polygon([(cx - s * 0.2, cy - s * 0.4), (cx + s * 0.2, cy - s * 0.4), (cx + s * 0.24, cy + s * 0.48),
+                   (cx - s * 0.24, cy + s * 0.48)], fill=c)
+        for x in (-1, 1):
+            d.polygon([(cx + x * s * 0.2, cy - s * 0.4), (cx + x * s * 0.36, cy + s * 0.25), (cx + x * s * 0.27, cy + s * 0.28),
+                       (cx + x * s * 0.17, cy - s * 0.1)], fill=c)
+        d.polygon([(cx - s * 0.08, cy - s * 0.4), (cx, cy - s * 0.12), (cx + s * 0.08, cy - s * 0.4)], fill=hole)
+        d.line([(cx, cy - s * 0.12), (cx, cy + s * 0.48)], fill=hole, width=max(2, w // 2))
+    elif kind == 'star':
+        pts = [(cx + s * (0.48 if k % 2 == 0 else 0.2) * math.sin(k * math.pi / 5),
+                cy - s * (0.48 if k % 2 == 0 else 0.2) * math.cos(k * math.pi / 5)) for k in range(10)]
+        d.polygon(pts, fill=c)
+    elif kind == 'gem':                                          # a ring with its stone
+        d.ellipse([cx - s * 0.3, cy - s * 0.12, cx + s * 0.3, cy + s * 0.48], outline=c, width=w)
+        d.polygon([(cx - s * 0.18, cy - s * 0.3), (cx + s * 0.18, cy - s * 0.3), (cx + s * 0.26, cy - s * 0.2),
+                   (cx, cy + s * 0.02), (cx - s * 0.26, cy - s * 0.2)], fill=c)
 
 
 def _frame(im, P=HOUSE):
@@ -121,6 +148,11 @@ def _light(c):
     return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] > 150
 
 
+def _on(tab, c):
+    """A sign's colour on its tab: `c`, unless it would vanish into the tab (a pink sign on a pink tab), then white."""
+    return WHITE if sum(abs(a - b) for a, b in zip(tab, c)) < 150 else c
+
+
 def header(key, P=HOUSE):
     name, line, tab, kind = CATEGORIES[key]
     if P['tabs']:
@@ -130,7 +162,7 @@ def header(key, P=HOUSE):
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, 300, h], fill=mix(tab, P['ground'], 0.15))
     d.polygon([(300, 0), (360, 0), (300, h)], fill=mix(tab, P['ground'], 0.15))
-    sign(d, kind, 150, 128, 170, P['dark'] if P['tabs'] is None or _light(tab) else P['text'], hole=P['ground'])
+    sign(d, kind, 150, 128, 170, P['dark'] if P['tabs'] is None or _light(tab) else _on(tab, P['text']), hole=P['ground'])
     d = _frame(im, P)
     f = fit(name, 'tall', 150, w - 470)
     d.text((410, 112), name, font=f, fill=P['text'], anchor='lm')
@@ -192,16 +224,16 @@ def main():
     for sc in SC.SCHEMES:                                                        # each shop scheme's own
         P = palette(sc)
         for k in CATEGORIES:
-            _save(header(k, P), 'rt_hdr_%s_%s.png' % (k, sc))
+            save_small(header(k, P), 'rt_hdr_%s_%s.png' % (k, sc))
         for k in PROMOS:
-            _save(promo(k, P), 'rt_promo_%s_%s.png' % (k, sc), flat=False)
+            save_small(promo(k, P), 'rt_promo_%s_%s.png' % (k, sc), flat=False)
         for n in range(1, 5):
-            _save(aisle(n, P), 'rt_aisle_%d_%s.png' % (n, sc))
+            save_small(aisle(n, P), 'rt_aisle_%d_%s.png' % (n, sc))
     print('wrote %d headers, %d promotions, 6 aisle numbers, and each of %d schemes\' own, to %s'
           % (len(CATEGORIES), len(PROMOS), len(SC.SCHEMES), OUT))
 
 
-def _save(im, file, flat=True):
+def save_small(im, file, flat=True):
     """A scheme's picture, three quarters the size; a flat one (a header, a number) in 256 colours, which it has room
     for and which halves the file; the neon keeps its glow."""
     im = im.resize((int(im.width * SCHEME_SCALE), int(im.height * SCHEME_SCALE)), Image.LANCZOS)

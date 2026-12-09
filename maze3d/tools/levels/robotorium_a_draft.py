@@ -10,7 +10,8 @@ are made from them. The shops borrow names from Concourse A's design where one f
 North of the concourse (their fronts to the south), west to east:
   A1 Custodial Supply Co.      GRID          tall runs front to back, aisles a cell wide, kiosks by the door
   A2 Everything Mart           LOOP          one aisle round an island of departments; two checkout islands
-  A3 Chassis Couture           FREE-FLOW     rails along the walls, the rest scattered at angles
+  A3 Chassis Couture           FREE-FLOW     a clothes shop: gallery rails and wardrobes round the walls, fitting
+                                             rooms at the back, dress forms, arch racks and waterfalls on the floor
   A4 While-U-Wait Fabrication  HERRINGBONE   one aisle, fabricators and short runs angled off it
 South of it (their fronts to the north), west to east:
   A5 Coolant Sticks & Tagger Guns  DIAGONAL  runs at 45 degrees, chessboard, the checkout sees every aisle
@@ -40,7 +41,7 @@ BAYS = (
     ('a1', 'A1 Custodial Supply Co.', 'grid', 1, 1, 7, 6, 's', 'rt_store', ['cleaning', 'parts', 'organic'], 'custodial'),
     ('a2', 'A2 Everything Mart', 'loop', 9, 1, 9, 6, 's', 'rt_store', ['snacks', 'power', 'coolant', 'chassis', 'upgrades'],
      'everything'),
-    ('a3', 'A3 Chassis Couture', 'free_flow', 19, 1, 5, 6, 's', 'rt_store', ['fashion'], 'couture'),
+    ('a3', 'A3 Chassis Couture', 'free_flow', 19, 1, 5, 6, 's', 'rt_store', ['evening', 'outerwear', 'fashion'], 'couture'),
     ('a4', 'A4 While-U-Wait Fabrication', 'herringbone', 25, 1, 3, 6, 's', 'rt_store', ['print', 'parts'], 'fab'),
     ('a5', 'A5 Coolant Sticks & Tagger Guns', 'diagonal', 1, 12, 6, 6, 'n', 'rt_store', ['coolant', 'upgrades', 'snacks'],
      'coolant'),
@@ -49,11 +50,13 @@ BAYS = (
     ('a8', 'A8 The Department Store', 'mixed', 20, 12, 9, 6, 'n', 'rt_store', ['power', 'snacks', 'upgrades'], 'department'),
 )
 
+OPTIONS = {'a3': dict(clothes=True)}                     # A3 a clothes shop: free-flow with the clothing fixtures
+
 F.room('Concourse A', 1, 8, 28, 3, 'rt_lobby', lamps=2)
 bays = {}
 for key, name, layout, x0, y0, w, depth, front, style, cats, scheme in BAYS:
     B = Bay(F, key, name, x0, y0, w, depth, front, style, area=A, scheme=scheme)
-    LAYOUTS[layout](B, cats)
+    LAYOUTS[layout](B, cats, **OPTIONS.get(key, {}))
     B.fascia(0, 'shop.' + key)
     door_i = [i for i in range(w) if B.cell(i, 0)[0] == B.doors[0][0]][0]
     B.plaque(door_i, 'pictures/rt_bay_%s.png' % layout, 'bay.%s.title' % key, 'bay.%s.text' % key)

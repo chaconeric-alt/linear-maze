@@ -58,9 +58,12 @@ def loop(B, cats, doors=(3, 5)):
         B.checkout_island(i, 0, queue=False)
 
 
-def free_flow(B, cats, door=2, n=7):
+def free_flow(B, cats, door=2, n=7, clothes=False):
     """FREE-FLOW: no aisles; pieces stand where they look best, at angles, and the shopper wanders. Rails along the
-    side walls, shelving at the back, the rest scattered (off the cells' middles, so the way through stays clear)."""
+    side walls, shelving at the back, the rest scattered (off the cells' middles, so the way through stays clear).
+    With `clothes`, a clothes shop's (free_flow_clothes)."""
+    if clothes:
+        return free_flow_clothes(B, cats, door)
     B.shopfront([door])
     _walls(B, cats[0], sides=False)
     for side, i in (('left', 0), ('right', B.w - 1)):
@@ -76,6 +79,39 @@ def free_flow(B, cats, door=2, n=7):
                   turn=round(B.rng.uniform(-50, 50)))
         if e['prop'] == 'rt_shop_plinths':
             e['holds'] = list(LOOT[:3])
+    B.checkout_kiosk(B.w - 1, 0, 'left', deep=0.6)
+
+
+def free_flow_clothes(B, cats, door=2):
+    """FREE-FLOW for a clothes shop (Eric, 9 Dec: "display racks with hanging, high-end clothing";
+    kits_robotorium_apparel.py): lit gallery rails and glass wardrobes round the walls, the accessories' shelving in
+    the middle of the back wall, fitting rooms in the back corners, and on the floor a few pieces each with room round it, angled to the door: a pair of dress forms the hero
+    in the middle, arch racks and waterfalls either side, a round rail, a mirror by the fitting rooms, the lookbook in
+    the window. For a bay five cells wide or more, its door in the middle."""
+    B.shopfront([door])
+    for side, i in (('left', 0), ('right', B.w - 1)):
+        for j in range(1, B.depth - 1):
+            if j % 2:
+                B.on_wall('rt_shop_gallery_rail', i, j, side, pictures={'top': B.hdr(cats[j // 2 % len(cats)])})
+            else:
+                for along in (-0.95, 0.95):
+                    B.on_wall('rt_shop_wardrobe', i, j, side, along=along)
+    for i in range(1, B.w - 1):                                      # the back wall: rails, the accessories in the middle
+        if i == door:
+            B.on_wall('rt_shop_wall_bay', i, B.depth - 1, 'back', pictures={'top': B.hdr('accessories')})
+        else:
+            B.on_wall('rt_shop_gallery_rail', i, B.depth - 1, 'back', pictures={'top': B.hdr(cats[i % len(cats)])})
+    for i, s in ((0, -1), (B.w - 1, 1)):
+        B.put('rt_shop_fitting_room', i, B.depth - 1, 'front', blocks=True, across=s * 0.9, deep=0.9,
+              pictures={'top': B.promo('fitting')})
+        B.put('rt_shop_mirror', i, B.depth - 2, 'right' if s < 0 else 'left', across=s * 0.4, deep=1.2)
+    B.put('rt_shop_dress_forms', door, 2, 'front', turn=0)
+    for i, s in ((door - 1, 1), (door + 1, -1)):
+        B.put('rt_shop_arch_rack', i, 1, 'front', across=s * 0.3, deep=0.2, turn=s * 30)
+        B.put('rt_shop_waterfall', i, 3, 'front', across=s * 0.5, turn=s * 20,
+              pictures={'top': B.promo('new'), 'top_b': B.promo('new')})
+    B.put('rt_shop_rail_round', door, 4, across=0.0, deep=-0.4)
+    B.put('rt_shop_poster_stand', door - 1, 0, 'front', across=-0.6, deep=-0.9, pictures={'poster': B.look('evening')})
     B.checkout_kiosk(B.w - 1, 0, 'left', deep=0.6)
 
 
@@ -118,8 +154,9 @@ def diagonal(B, cats, door=2):
 
 
 def boutique(B, cats, door=2):
-    """BOUTIQUE: the walls do the selling (rails and lit cabinets), the middle is left open but for a few heroes on
-    plinths and two towers by the door; the cash wrap a single kiosk by the window. Few things, much space."""
+    """BOUTIQUE: the walls do the selling (rails and lit cabinets), the middle is left open but for a few heroes (goods
+    on plinths, a pair of dress forms) and two towers by the door, a mirror, the lookbook in the window; the cash wrap
+    a single kiosk by the window. Few things, much space."""
     B.shopfront([door], window='rt_shopfront')
     for side, i in (('left', 0), ('right', B.w - 1)):
         for j in range(1, B.depth - 1):
@@ -130,11 +167,13 @@ def boutique(B, cats, door=2):
     B.wall_run('back', [(i, B.depth - 1) for i in range(1, B.w - 1)], cats[0], model='rt_shop_wall_bay_short')
     for i in (0, B.w - 1):
         B.on_wall('rt_shop_cabinet', i, B.depth - 1, 'back')
-    for j in (2, 4):
-        B.put('rt_shop_plinths', door, j, 'front', turn=20 * (j - 3), holds=list(LOOT[j:j + 3]))
+    B.put('rt_shop_plinths', door, 2, 'front', turn=-20, holds=list(LOOT[2:5]))
+    B.put('rt_shop_dress_forms', door, 4, 'front', turn=20)                # the second hero: the season's two looks
     for i in (door - 1, door + 1):
         B.put('rt_shop_tower', i, 0, deep=0.9)
         B.put('rt_shop_rail_round', i, 3, across=(i - door) * 1.2, deep=0.4)
+    B.put('rt_shop_mirror', door + 1, 4, 'left', across=0.6, deep=0.6)
+    B.put('rt_shop_poster_stand', door - 1, 0, 'front', across=-0.8, deep=-0.9, pictures={'poster': B.look('season')})
     B.checkout_kiosk(B.w - 1, 0, 'left', deep=0.5)
 
 
@@ -165,12 +204,15 @@ def mixed(B, cats, doors=(3, 5)):
     for n, i in enumerate((0, 2)):
         B.put('rt_shop_marker', i, 1, 'front', across=1.5 if i == 0 else -1.5, deep=-1.2,
               pictures={'top': B.aisle(n + 1), 'top_b': B.aisle(n + 1)})
-    for k, (m, i, j, a, d, t) in enumerate((('rt_shop_rail_round', 3, 1, 1.2, 0.4, 0), ('rt_shop_table', 4, 2, 0.0, 1.1, 15),
-                                            ('rt_shop_rail', 5, 1, -1.1, 0.6, 30), ('rt_shop_rail_round', 3, 3, 1.0, -0.6, 0),
+    for k, (m, i, j, a, d, t) in enumerate((('rt_shop_arch_rack', 3, 1, 0.6, 0.4, 20), ('rt_shop_table', 4, 2, 0.0, 1.1, 15),
+                                            ('rt_shop_waterfall', 5, 1, -0.8, 0.6, -20), ('rt_shop_rail_round', 3, 3, 1.0, -0.6, 0),
                                             ('rt_shop_plinths', 5, 3, -1.0, -0.4, -20), ('rt_shop_table', 4, 4, 0.0, 1.2, -10))):
         e = B.put(m, i, j, 'front', across=a, deep=d, turn=t)
         if m == 'rt_shop_plinths':
             e['holds'] = list(LOOT[2:5])
+        if m == 'rt_shop_waterfall':
+            e['pictures'] = {'top': B.promo('new'), 'top_b': B.promo('new')}
+    B.put('rt_shop_dress_forms', 4, 1, 'front', deep=-0.9)                # the clothes' own window
     B.checkout_kiosk(4, 3, 'front', blocks=True)                     # the department's own
     B.wall_run('right', [(B.w - 1, j) for j in (1, 2)], cats[2])
     B.on_wall('rt_shop_cabinet', B.w - 1, 3, 'right', holds=['rt_drive', 'rt_scanner'])

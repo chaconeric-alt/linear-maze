@@ -2283,6 +2283,182 @@
    "tag": "hfm_catwalk"
   },
   {
+   "prop": "rt_shop_arch_rack",
+   "at": [
+    21,
+    12
+   ],
+   "blocks": true,
+   "scheme": "svelte",
+   "tag": "svelte_fixtures",
+   "face": "e"
+  },
+  {
+   "prop": "rt_shop_dress_forms",
+   "at": [
+    21,
+    13
+   ],
+   "blocks": false,
+   "scheme": "svelte",
+   "tag": "svelte_fixtures",
+   "face": "e"
+  },
+  {
+   "prop": "rt_shop_waterfall",
+   "at": [
+    24,
+    12
+   ],
+   "blocks": false,
+   "scheme": "svelte",
+   "tag": "svelte_fixtures",
+   "face": "w",
+   "offset": [
+    0.4,
+    0,
+    -0.4
+   ],
+   "pictures": {
+    "top": "pictures/rt_promo_new_svelte.png",
+    "top_b": "pictures/rt_promo_new_svelte.png"
+   }
+  },
+  {
+   "prop": "rt_shop_poster_stand",
+   "at": [
+    20,
+    12
+   ],
+   "blocks": false,
+   "scheme": "svelte",
+   "tag": "svelte_fixtures",
+   "face": "e",
+   "offset": [
+    -1.2,
+    0,
+    -1.3
+   ],
+   "pictures": {
+    "poster": {
+     "files": [
+      "pictures/rt_look_svelte.png",
+      "pictures/rt_look_svelte_crystal.png",
+      "pictures/rt_look_svelte_blue.png"
+     ],
+     "every": 8
+    }
+   }
+  },
+  {
+   "prop": "rt_shop_lightbox",
+   "at": [
+    22,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.56
+   ],
+   "scheme": "svelte",
+   "tag": "svelte_fixtures",
+   "pictures": {
+    "art": "pictures/rt_svelte_lightbox_arches.png"
+   }
+  },
+  {
+   "prop": "rt_shop_lightbox",
+   "at": [
+    25,
+    12
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.56,
+    0,
+    0.0
+   ],
+   "scheme": "svelte",
+   "tag": "svelte_fixtures",
+   "pictures": {
+    "art": "pictures/rt_svelte_lightbox_drapes.png"
+   }
+  },
+  {
+   "prop": "rt_shop_wardrobe",
+   "at": [
+    20,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.38,
+    0,
+    0.0
+   ],
+   "scheme": "svelte",
+   "tag": "svelte_fixtures"
+  },
+  {
+   "prop": "rt_shop_fitting_room",
+   "at": [
+    23,
+    15
+   ],
+   "blocks": true,
+   "scheme": "svelte",
+   "tag": "svelte_fixtures",
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    1.1
+   ],
+   "pictures": {
+    "top": "pictures/rt_promo_fitting_svelte.png"
+   }
+  },
+  {
+   "prop": "rt_shop_gallery_rail",
+   "at": [
+    24,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "scheme": "svelte",
+   "tag": "svelte_fixtures",
+   "pictures": {
+    "top": "pictures/rt_hdr_evening_svelte.png"
+   }
+  },
+  {
+   "prop": "rt_shop_mirror",
+   "at": [
+    24,
+    15
+   ],
+   "blocks": false,
+   "scheme": "svelte",
+   "tag": "svelte_fixtures",
+   "face": "w",
+   "offset": [
+    1.4,
+    0,
+    -0.6
+   ]
+  },
+  {
    "prop": "cu_poker_table",
    "at": [
     9,
