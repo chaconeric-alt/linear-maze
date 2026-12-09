@@ -12,8 +12,9 @@ extends SelfTestPart
 ##   The signs over the doors (Eric, 7 Dec: "signs over the doors to the rooms"): every one on the side it is read
 ##     from, in front of its door's frame, above the opening; SVELTE's branded fascia, its wordmark and its line lit.
 ##   SVELTE's centrepiece (Eric, 9 Dec: mannequins in evening wear on a lit plate, "visible from the outside and be
-##     center in the store"): seen through the doorway from the promenade, its hats' lamps lit. Its accessories walls
-##     (Eric, 9 Dec: "a shelving unit ... that could stand on the side walls"): one on each, its back to the wall.
+##     center in the store"): seen through the doorway from the promenade, its hats' lamps lit. Its two shelving walls
+##     (Eric, 9 Dec: "a shelving unit ... that could stand on the side walls", "another shelf for the opposite wall"):
+##     one on each, its back to the wall.
 
 const EYE_D := 6.0                     # (kits_robotorium_vitrine.py: EYE_D, EYE)
 const EYE := 1.62
@@ -176,4 +177,4 @@ func _shelves() -> void:
 		if absf((p.global_position - wall).dot(into)) < 0.05 and absf(into.x) > 0.99:
 			walls.append("west" if into.x > 0 else "east")
 	walls.sort()
-	say(walls == ["east", "west"], "SVELTE's accessories walls stand one down each side wall, backs to it, facing into the shop (%s)" % ", ".join(walls))
+	say(walls == ["east", "west"], "SVELTE's two shelving walls stand one down each side wall, backs to it, facing into the shop (%s)" % ", ".join(walls))

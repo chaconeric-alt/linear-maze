@@ -172,8 +172,8 @@ def svelte(F):
     for at in ((21, 14), (20, 14), (20, 13)):                 # regular Monoids, waiting their turn
         F.actor('monoid', at, off_duty=True, lounge='none', talk=queue, tag='svelte_queue')
     F.put('rt_svelte_gala', (22, 13), None, face='n', blocks=True, tag='svelte_gala')    # Eric's centrepiece, on the doorway's line: no way through
-    for at, wall in (((20, 13), 'w'), ((25, 13), 'e')):        # Eric's accessories walls, one down each side
-        F.put('rt_shelf_wall', at, wall, along=2.0, tag='svelte_shelves')
+    for model, at, wall in (('rt_shelf_wall_b', (20, 13), 'w'), ('rt_shelf_wall', (25, 13), 'e')):   # Eric's shelving,
+        F.put(model, at, wall, along=2.0, tag='svelte_shelves')                                       # one down each side
     windows(F)
     for model, at, face in (('rt_mannequin_pink', (20, 12), 'e'), ('rt_mannequin_stylish', (25, 12), 'w'),
                             ('rt_mannequin_blue', (25, 15), 'w')):

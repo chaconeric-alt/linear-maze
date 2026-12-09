@@ -586,6 +586,18 @@
    "source": "svelte_shelves.glb",
    "mount": "wall",
    "name": "Accessories Wall"
+  },
+  "rt_shelf_wall_b": {
+   "model": "models/ext/rt_shelf_wall_b.glb",
+   "type": "prop",
+   "solid": [
+    6.1,
+    2.7,
+    0.86
+   ],
+   "source": "svelte_shelves_b.glb",
+   "mount": "wall",
+   "name": "Lifestyle Wall"
   }
  }
 }

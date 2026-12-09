@@ -36,6 +36,10 @@ PROPS = [
     # original; baking the colour onto UVs of its own blurred them). 2.7 m tall, so 6.5 m along the wall; it stands
     # with its back to it. Its map a third darker: its teal glared under SVELTE's warm lamps.
     ('robotorium', 'rt_shelf_wall', 'svelte_shelves.glb', 'Accessories Wall', dict(height=2.7, tris=16000, tex=2048, wall=True, shade=0.65)),
+    # its partner for the opposite wall (Tripo, 9 Dec, delivered as FBX and written as GLB by Blender to keep here):
+    # gadgets, lava lamps and lotions either side of a dark panel with a readout screen, made lying 1.0 x 0.40 x 0.13.
+    # 9,195 triangles, kept; its 4K map 2K and as much darker as its partner's. 2.7 m tall like it, so 6.8 m long.
+    ('robotorium', 'rt_shelf_wall_b', 'svelte_shelves_b.glb', 'Lifestyle Wall', dict(height=2.7, tris=12000, tex=2048, wall=True, shade=0.65)),
 ]
 
 if __name__ == '__main__':
