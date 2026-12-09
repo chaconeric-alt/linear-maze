@@ -18,6 +18,9 @@ South of it (their fronts to the north), west to east:
   A7 Cash 4 Cores                  ANGULAR   cases in chevrons, cabinets all round
   A8 The Department Store          MIXED     a grid, free-flow and a print corner; three places to pay
 
+Each shop wears its own colour scheme (tools/blender/robotorium_schemes.py; Eric, 9 Dec: "stores will have different
+branding and colors"): its fixtures, its goods, its headers, its fascia, the band round its walls.
+
 Inside each door a marker says the bay and its layout; used, it says what the layout is for and how it is spaced (the
 words file, rt.adraft.bay.*). A few Monoids stand about as shoppers, for scale; nothing here fights.
 
@@ -32,22 +35,24 @@ from robotorium_g_kiosks import brand
 A = 'adraft'
 F = K.Floor(30, 19)
 
-# key, room, layout, x0, y0, w, depth, front, style, the categories on its headers
+# key, room, layout, x0, y0, w, depth, front, style, the categories on its headers, its colour scheme
 BAYS = (
-    ('a1', 'A1 Custodial Supply Co.', 'grid', 1, 1, 7, 6, 's', 'rt_store', ['cleaning', 'parts', 'organic']),
-    ('a2', 'A2 Everything Mart', 'loop', 9, 1, 9, 6, 's', 'rt_store', ['snacks', 'power', 'coolant', 'chassis', 'upgrades']),
-    ('a3', 'A3 Chassis Couture', 'free_flow', 19, 1, 5, 6, 's', 'rt_store_soft', ['fashion']),
-    ('a4', 'A4 While-U-Wait Fabrication', 'herringbone', 25, 1, 3, 6, 's', 'rt_store', ['print', 'parts']),
-    ('a5', 'A5 Coolant Sticks & Tagger Guns', 'diagonal', 1, 12, 6, 6, 'n', 'rt_store', ['coolant', 'upgrades', 'snacks']),
-    ('a6', 'A6 Distressed Chassis Boutique', 'boutique', 8, 12, 5, 6, 'n', 'rt_boutique', ['chassis']),
-    ('a7', 'A7 Cash 4 Cores', 'angular', 14, 12, 5, 6, 'n', 'rt_store', ['upgrades']),
-    ('a8', 'A8 The Department Store', 'mixed', 20, 12, 9, 6, 'n', 'rt_store', ['power', 'snacks', 'upgrades']),
+    ('a1', 'A1 Custodial Supply Co.', 'grid', 1, 1, 7, 6, 's', 'rt_store', ['cleaning', 'parts', 'organic'], 'custodial'),
+    ('a2', 'A2 Everything Mart', 'loop', 9, 1, 9, 6, 's', 'rt_store', ['snacks', 'power', 'coolant', 'chassis', 'upgrades'],
+     'everything'),
+    ('a3', 'A3 Chassis Couture', 'free_flow', 19, 1, 5, 6, 's', 'rt_store', ['fashion'], 'couture'),
+    ('a4', 'A4 While-U-Wait Fabrication', 'herringbone', 25, 1, 3, 6, 's', 'rt_store', ['print', 'parts'], 'fab'),
+    ('a5', 'A5 Coolant Sticks & Tagger Guns', 'diagonal', 1, 12, 6, 6, 'n', 'rt_store', ['coolant', 'upgrades', 'snacks'],
+     'coolant'),
+    ('a6', 'A6 Distressed Chassis Boutique', 'boutique', 8, 12, 5, 6, 'n', 'rt_boutique', ['chassis'], 'boutique'),
+    ('a7', 'A7 Cash 4 Cores', 'angular', 14, 12, 5, 6, 'n', 'rt_store', ['upgrades'], 'pawn'),
+    ('a8', 'A8 The Department Store', 'mixed', 20, 12, 9, 6, 'n', 'rt_store', ['power', 'snacks', 'upgrades'], 'department'),
 )
 
 F.room('Concourse A', 1, 8, 28, 3, 'rt_lobby', lamps=2)
 bays = {}
-for key, name, layout, x0, y0, w, depth, front, style, cats in BAYS:
-    B = Bay(F, key, name, x0, y0, w, depth, front, style, area=A)
+for key, name, layout, x0, y0, w, depth, front, style, cats, scheme in BAYS:
+    B = Bay(F, key, name, x0, y0, w, depth, front, style, area=A, scheme=scheme)
     LAYOUTS[layout](B, cats)
     B.fascia(0, 'shop.' + key)
     door_i = [i for i in range(w) if B.cell(i, 0)[0] == B.doors[0][0]][0]

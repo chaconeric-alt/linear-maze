@@ -8,7 +8,6 @@ doorways in the shopfront and its checkouts where that layout puts them. Robotor
 (robotorium_a_draft.py); a real shop starts from one and is then made its own.
 """
 import math
-from retail_bays import HDR, PROMO
 
 LOOT = ('rt_drive', 'rt_coins', 'rt_locket', 'rt_volt_cola', 'rt_coolant', 'rt_multitool', 'rt_scanner')
 
@@ -32,11 +31,11 @@ def grid(B, cats, tall=True, door=3):
         B.run_deep(i, 2, B.depth - 2, cats[n % len(cats):] + cats[:n % len(cats)], tall=tall)
     for n, i in enumerate(range(0, B.w, 2)):                          # the aisles' numbers, at their front ends
         B.put('rt_shop_marker', i, 1, 'front', across=1.5 if i < B.w // 2 else -1.5, deep=-1.0,
-              pictures={'top': 'pictures/rt_aisle_%d.png' % (n + 1), 'top_b': 'pictures/rt_aisle_%d.png' % (n + 1)})
+              pictures={'top': B.aisle(n + 1), 'top_b': B.aisle(n + 1)})
     for i in (1, B.w - 2):
         B.checkout_kiosk(i, 0, 'back', blocks=True)
     for i in (door - 1, door + 1):
-        B.put('rt_shop_bin', i, 0, deep=1.0, pictures={'top': PROMO % 'sale', 'top_b': PROMO % 'sale'})
+        B.put('rt_shop_bin', i, 0, deep=1.0, pictures={'top': B.promo('sale'), 'top_b': B.promo('sale')})
 
 
 def loop(B, cats, doors=(3, 5)):
@@ -86,17 +85,17 @@ def herringbone(B, cats, door=1):
     off the spine, the print bar at the back."""
     B.shopfront([door])
     sp = door
-    B.on_wall('rt_shop_print_bar', sp, B.depth - 1, 'back', pictures={'top': HDR % 'print'})
+    B.on_wall('rt_shop_print_bar', sp, B.depth - 1, 'back', pictures={'top': B.hdr('print')})
     for side, i, s in (('left', sp - 1, 1), ('right', sp + 1, -1)):
         B.put('rt_shop_fabricator', i, B.depth - 1, 'front', blocks=True, turn=s * 25)
         for j in range(1, B.depth - 1):
             if j % 2 == 0:
                 B.put('rt_shop_fabricator', i, j, side == 'left' and 'right' or 'left', blocks=True, turn=s * -30)
             else:
-                h = HDR % cats[(j // 2) % len(cats)]
+                h = B.hdr(cats[(j // 2) % len(cats)])
                 B.put('rt_shop_gondola', i, j, B.deep_face(), blocks=True, turn=s * 45, pictures={'top': h, 'top_b': h})
     B.checkout_kiosk(sp - 1, 0, 'right', blocks=True)
-    B.put('rt_shop_bin', sp + 1, 0, deep=0.9, pictures={'top': PROMO % 'new', 'top_b': PROMO % 'new'})
+    B.put('rt_shop_bin', sp + 1, 0, deep=0.9, pictures={'top': B.promo('new'), 'top_b': B.promo('new')})
 
 
 def diagonal(B, cats, door=2):
@@ -108,7 +107,7 @@ def diagonal(B, cats, door=2):
     for j in range(1, B.depth - 1):
         for i in range(B.w):
             if (i + j) % 2 == 0:
-                h = HDR % cats[(i + j) // 2 % len(cats)]
+                h = B.hdr(cats[(i + j) // 2 % len(cats)])
                 m = 'rt_shop_gondola_picked' if (i, j) in ((1, 3), (4, 2)) else 'rt_shop_gondola'   # (raided)
                 B.put(m, i, j, B.deep_face(), blocks=True, turn=45, pictures={'top': h, 'top_b': h})
             elif i in (0, B.w - 1):                    # wall shelving, only beside a free cell
@@ -165,7 +164,7 @@ def mixed(B, cats, doors=(3, 5)):
     B.run_deep(1, 1, B.depth - 2, cats[:2], tall=True)
     for n, i in enumerate((0, 2)):
         B.put('rt_shop_marker', i, 1, 'front', across=1.5 if i == 0 else -1.5, deep=-1.2,
-              pictures={'top': 'pictures/rt_aisle_%d.png' % (n + 1), 'top_b': 'pictures/rt_aisle_%d.png' % (n + 1)})
+              pictures={'top': B.aisle(n + 1), 'top_b': B.aisle(n + 1)})
     for k, (m, i, j, a, d, t) in enumerate((('rt_shop_rail_round', 3, 1, 1.2, 0.4, 0), ('rt_shop_table', 4, 2, 0.0, 1.1, 15),
                                             ('rt_shop_rail', 5, 1, -1.1, 0.6, 30), ('rt_shop_rail_round', 3, 3, 1.0, -0.6, 0),
                                             ('rt_shop_plinths', 5, 3, -1.0, -0.4, -20), ('rt_shop_table', 4, 4, 0.0, 1.2, -10))):
@@ -175,14 +174,14 @@ def mixed(B, cats, doors=(3, 5)):
     B.checkout_kiosk(4, 3, 'front', blocks=True)                     # the department's own
     B.wall_run('right', [(B.w - 1, j) for j in (1, 2)], cats[2])
     B.on_wall('rt_shop_cabinet', B.w - 1, 3, 'right', holds=['rt_drive', 'rt_scanner'])
-    B.on_wall('rt_shop_print_bar', 7, B.depth - 1, 'back', pictures={'top': HDR % 'print'})
+    B.on_wall('rt_shop_print_bar', 7, B.depth - 1, 'back', pictures={'top': B.hdr('print')})
     for i, t in ((6, 20), (8, -20)):
         B.put('rt_shop_fabricator', i, B.depth - 1, 'front', blocks=True, turn=t)
     B.put('rt_shop_case', 7, 2, 'front', blocks=True, holds=['rt_drive', 'rt_multitool', 'rt_scanner'])
     B.put('rt_shop_tower', 6, 3, across=-0.9, deep=0.3)
     for i in (1, B.w - 2):
         B.checkout_island(i, 0)
-    B.put('rt_shop_endcap', 4, 0, 'front', deep=1.0, pictures={'top': PROMO % 'deal', 'top_b': PROMO % 'deal'})
+    B.put('rt_shop_endcap', 4, 0, 'front', deep=1.0, pictures={'top': B.promo('deal'), 'top_b': B.promo('deal')})
 
 
 LAYOUTS = {'grid': grid, 'loop': loop, 'free_flow': free_flow, 'herringbone': herringbone, 'diagonal': diagonal,

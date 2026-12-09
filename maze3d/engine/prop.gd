@@ -40,7 +40,9 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	_lockmat = StandardMaterial3D.new()
 	_lockmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_glow(Door.OPEN_COLOR)
-	inst = LM.spawn_model(kit, e["prop"], {"lock": _lockmat})
+	var dress := LM.scheme(kit, e["prop"], str(e.get("scheme", "")))     # a shop's colours (the kit's schemes)
+	dress["lock"] = _lockmat
+	inst = LM.spawn_model(kit, e["prop"], dress)
 	add_child(inst)
 	if e.has("tip"):
 		_tip(e["tip"])

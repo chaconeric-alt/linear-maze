@@ -20,10 +20,7 @@ MATS = {
 }
 ATLAS = {'rt_gd_' + n: ('rt_goods', GA.swatch(n)) for n, _ in GA.COLOURS}
 
-LOUD = ['pink', 'cyan', 'yellow', 'orange', 'red', 'lime', 'green', 'violet', 'blue', 'magenta', 'coral', 'mint', 'sky',
-        'teal', 'hazard', 'purple']
-DULL = ['white', 'cream', 'grey', 'charcoal', 'black', 'silver', 'kraft', 'sand', 'navy', 'olive', 'brown', 'copper',
-        'gold', 'lilac', 'peach', 'rust']
+LOUD, DULL = GA.LOUD, GA.DULL          # the goods' loud colours and their neutrals (teal is the pinstripe's)
 KINDS = ('box', 'box', 'can', 'bottle', 'gadget', 'jar')
 SHELF_T = 0.025                   # a shelf's thickness
 LIP = 0.035                       # the lit price rail along a shelf's lip: its height

@@ -322,6 +322,78 @@
   "rough": 0.5,
   "texture": "art/rt_goods.png"
  },
+ "rt_goods_boutique": {
+  "color": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rough": 0.5,
+  "texture": "art/rt_goods_boutique.png"
+ },
+ "rt_goods_coolant": {
+  "color": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rough": 0.5,
+  "texture": "art/rt_goods_coolant.png"
+ },
+ "rt_goods_couture": {
+  "color": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rough": 0.5,
+  "texture": "art/rt_goods_couture.png"
+ },
+ "rt_goods_custodial": {
+  "color": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rough": 0.5,
+  "texture": "art/rt_goods_custodial.png"
+ },
+ "rt_goods_department": {
+  "color": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rough": 0.5,
+  "texture": "art/rt_goods_department.png"
+ },
+ "rt_goods_everything": {
+  "color": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rough": 0.5,
+  "texture": "art/rt_goods_everything.png"
+ },
+ "rt_goods_fab": {
+  "color": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rough": 0.5,
+  "texture": "art/rt_goods_fab.png"
+ },
+ "rt_goods_pawn": {
+  "color": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "rough": 0.5,
+  "texture": "art/rt_goods_pawn.png"
+ },
  "rt_ink": {
   "color": [
    0.35,
@@ -445,6 +517,670 @@
   ],
   "metal": 0.2,
   "rough": 0.4
+ },
+ "rt_sc_boutique_accent": {
+  "color": [
+   0.788,
+   0.635,
+   0.29
+  ],
+  "grime": 0.675,
+  "metal": 0.4,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "rt_sc_boutique_base": {
+  "color": [
+   0.071,
+   0.071,
+   0.078
+  ],
+  "grime": 0.9,
+  "metal": 0.3,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "rt_sc_boutique_body": {
+  "color": [
+   0.914,
+   0.886,
+   0.816
+  ],
+  "grime": 0.9,
+  "metal": 0.1,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "rt_sc_boutique_light": {
+  "color": [
+   1.0,
+   0.902,
+   0.69
+  ],
+  "emit": [
+   1.0,
+   0.902,
+   0.69
+  ],
+  "energy": 4.0,
+  "shader": "glow"
+ },
+ "rt_sc_boutique_light2": {
+  "color": [
+   1.0,
+   0.753,
+   0.376
+  ],
+  "emit": [
+   1.0,
+   0.753,
+   0.376
+  ],
+  "energy": 3.5,
+  "shader": "glow"
+ },
+ "rt_sc_boutique_metal": {
+  "color": [
+   0.788,
+   0.635,
+   0.29
+  ],
+  "grime": 0.9,
+  "metal": 1.0,
+  "rough": 0.22,
+  "shader": "worn"
+ },
+ "rt_sc_boutique_trim": {
+  "color": [
+   0.788,
+   0.635,
+   0.29
+  ],
+  "grime": 0.9,
+  "metal": 1.0,
+  "rough": 0.22,
+  "shader": "worn"
+ },
+ "rt_sc_coolant_accent": {
+  "color": [
+   0.722,
+   1.0,
+   0.18
+  ],
+  "grime": 0.375,
+  "metal": 0.4,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "rt_sc_coolant_base": {
+  "color": [
+   0.165,
+   0.071,
+   0.251
+  ],
+  "grime": 0.5,
+  "metal": 0.3,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "rt_sc_coolant_body": {
+  "color": [
+   0.094,
+   0.078,
+   0.122
+  ],
+  "grime": 0.5,
+  "metal": 0.1,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "rt_sc_coolant_light": {
+  "color": [
+   0.878,
+   0.235,
+   1.0
+  ],
+  "emit": [
+   0.878,
+   0.235,
+   1.0
+  ],
+  "energy": 4.0,
+  "shader": "glow"
+ },
+ "rt_sc_coolant_light2": {
+  "color": [
+   0.722,
+   1.0,
+   0.18
+  ],
+  "emit": [
+   0.722,
+   1.0,
+   0.18
+  ],
+  "energy": 3.5,
+  "shader": "glow"
+ },
+ "rt_sc_coolant_metal": {
+  "color": [
+   0.165,
+   0.149,
+   0.188
+  ],
+  "grime": 0.5,
+  "metal": 0.8,
+  "rough": 0.2,
+  "shader": "worn"
+ },
+ "rt_sc_coolant_trim": {
+  "color": [
+   0.227,
+   0.204,
+   0.251
+  ],
+  "grime": 0.5,
+  "metal": 0.8,
+  "rough": 0.2,
+  "shader": "worn"
+ },
+ "rt_sc_couture_accent": {
+  "color": [
+   0.788,
+   0.561,
+   0.478
+  ],
+  "grime": 0.22499999999999998,
+  "metal": 0.4,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "rt_sc_couture_base": {
+  "color": [
+   0.204,
+   0.188,
+   0.227
+  ],
+  "grime": 0.3,
+  "metal": 0.3,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "rt_sc_couture_body": {
+  "color": [
+   0.949,
+   0.831,
+   0.843
+  ],
+  "grime": 0.3,
+  "metal": 0.1,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "rt_sc_couture_light": {
+  "color": [
+   1.0,
+   0.62,
+   0.769
+  ],
+  "emit": [
+   1.0,
+   0.62,
+   0.769
+  ],
+  "energy": 4.0,
+  "shader": "glow"
+ },
+ "rt_sc_couture_light2": {
+  "color": [
+   0.78,
+   0.627,
+   1.0
+  ],
+  "emit": [
+   0.78,
+   0.627,
+   1.0
+  ],
+  "energy": 3.5,
+  "shader": "glow"
+ },
+ "rt_sc_couture_metal": {
+  "color": [
+   0.831,
+   0.627,
+   0.565
+  ],
+  "grime": 0.3,
+  "metal": 0.9,
+  "rough": 0.25,
+  "shader": "worn"
+ },
+ "rt_sc_couture_trim": {
+  "color": [
+   0.831,
+   0.627,
+   0.565
+  ],
+  "grime": 0.3,
+  "metal": 0.9,
+  "rough": 0.25,
+  "shader": "worn"
+ },
+ "rt_sc_custodial_accent": {
+  "color": [
+   0.18,
+   0.373,
+   0.749
+  ],
+  "grime": 0.44999999999999996,
+  "metal": 0.4,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "rt_sc_custodial_base": {
+  "color": [
+   0.169,
+   0.176,
+   0.192
+  ],
+  "grime": 0.6,
+  "metal": 0.3,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "rt_sc_custodial_body": {
+  "color": [
+   0.949,
+   0.761,
+   0.188
+  ],
+  "grime": 0.6,
+  "metal": 0.1,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "rt_sc_custodial_light": {
+  "color": [
+   1.0,
+   0.69,
+   0.0
+  ],
+  "emit": [
+   1.0,
+   0.69,
+   0.0
+  ],
+  "energy": 4.0,
+  "shader": "glow"
+ },
+ "rt_sc_custodial_light2": {
+  "color": [
+   1.0,
+   0.416,
+   0.102
+  ],
+  "emit": [
+   1.0,
+   0.416,
+   0.102
+  ],
+  "energy": 3.5,
+  "shader": "glow"
+ },
+ "rt_sc_custodial_metal": {
+  "color": [
+   0.541,
+   0.565,
+   0.588
+  ],
+  "grime": 0.6,
+  "metal": 0.7,
+  "rough": 0.55,
+  "shader": "worn"
+ },
+ "rt_sc_custodial_trim": {
+  "color": [
+   0.227,
+   0.235,
+   0.251
+  ],
+  "grime": 0.6,
+  "metal": 0.8,
+  "rough": 0.2,
+  "shader": "worn"
+ },
+ "rt_sc_department_accent": {
+  "color": [
+   0.949,
+   0.42,
+   0.357
+  ],
+  "grime": 0.30000000000000004,
+  "metal": 0.4,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "rt_sc_department_base": {
+  "color": [
+   0.059,
+   0.298,
+   0.361
+  ],
+  "grime": 0.4,
+  "metal": 0.3,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "rt_sc_department_body": {
+  "color": [
+   0.961,
+   0.933,
+   0.863
+  ],
+  "grime": 0.4,
+  "metal": 0.1,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "rt_sc_department_light": {
+  "color": [
+   1.0,
+   0.941,
+   0.816
+  ],
+  "emit": [
+   1.0,
+   0.941,
+   0.816
+  ],
+  "energy": 4.0,
+  "shader": "glow"
+ },
+ "rt_sc_department_light2": {
+  "color": [
+   0.949,
+   0.42,
+   0.357
+  ],
+  "emit": [
+   0.949,
+   0.42,
+   0.357
+  ],
+  "energy": 3.5,
+  "shader": "glow"
+ },
+ "rt_sc_department_metal": {
+  "color": [
+   0.722,
+   0.706,
+   0.659
+  ],
+  "grime": 0.4,
+  "metal": 0.75,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "rt_sc_department_trim": {
+  "color": [
+   0.784,
+   0.659,
+   0.353
+  ],
+  "grime": 0.4,
+  "metal": 0.9,
+  "rough": 0.3,
+  "shader": "worn"
+ },
+ "rt_sc_everything_accent": {
+  "color": [
+   0.851,
+   0.192,
+   0.169
+  ],
+  "grime": 0.22499999999999998,
+  "metal": 0.4,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "rt_sc_everything_base": {
+  "color": [
+   0.122,
+   0.31,
+   0.749
+  ],
+  "grime": 0.3,
+  "metal": 0.3,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "rt_sc_everything_body": {
+  "color": [
+   0.957,
+   0.957,
+   0.941
+  ],
+  "grime": 0.3,
+  "metal": 0.1,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "rt_sc_everything_light": {
+  "color": [
+   0.91,
+   0.957,
+   1.0
+  ],
+  "emit": [
+   0.91,
+   0.957,
+   1.0
+  ],
+  "energy": 4.0,
+  "shader": "glow"
+ },
+ "rt_sc_everything_light2": {
+  "color": [
+   1.0,
+   0.824,
+   0.122
+  ],
+  "emit": [
+   1.0,
+   0.824,
+   0.122
+  ],
+  "energy": 3.5,
+  "shader": "glow"
+ },
+ "rt_sc_everything_metal": {
+  "color": [
+   0.784,
+   0.8,
+   0.816
+  ],
+  "grime": 0.3,
+  "metal": 0.5,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "rt_sc_everything_trim": {
+  "color": [
+   0.847,
+   0.863,
+   0.878
+  ],
+  "grime": 0.3,
+  "metal": 1.0,
+  "rough": 0.12,
+  "shader": "worn"
+ },
+ "rt_sc_fab_accent": {
+  "color": [
+   0.482,
+   0.247,
+   0.949
+  ],
+  "grime": 0.30000000000000004,
+  "metal": 0.4,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "rt_sc_fab_base": {
+  "color": [
+   0.11,
+   0.11,
+   0.133
+  ],
+  "grime": 0.4,
+  "metal": 0.3,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "rt_sc_fab_body": {
+  "color": [
+   0.847,
+   0.847,
+   0.831
+  ],
+  "grime": 0.4,
+  "metal": 0.1,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "rt_sc_fab_light": {
+  "color": [
+   0.627,
+   0.439,
+   1.0
+  ],
+  "emit": [
+   0.627,
+   0.439,
+   1.0
+  ],
+  "energy": 4.0,
+  "shader": "glow"
+ },
+ "rt_sc_fab_light2": {
+  "color": [
+   0.714,
+   0.949,
+   0.247
+  ],
+  "emit": [
+   0.714,
+   0.949,
+   0.247
+  ],
+  "energy": 3.5,
+  "shader": "glow"
+ },
+ "rt_sc_fab_metal": {
+  "color": [
+   0.353,
+   0.365,
+   0.388
+  ],
+  "grime": 0.4,
+  "metal": 0.75,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "rt_sc_fab_trim": {
+  "color": [
+   0.165,
+   0.169,
+   0.188
+  ],
+  "grime": 0.4,
+  "metal": 0.8,
+  "rough": 0.2,
+  "shader": "worn"
+ },
+ "rt_sc_pawn_accent": {
+  "color": [
+   0.831,
+   0.663,
+   0.227
+  ],
+  "grime": 0.44999999999999996,
+  "metal": 0.4,
+  "rough": 0.35,
+  "shader": "worn"
+ },
+ "rt_sc_pawn_base": {
+  "color": [
+   0.118,
+   0.302,
+   0.208
+  ],
+  "grime": 0.6,
+  "metal": 0.3,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "rt_sc_pawn_body": {
+  "color": [
+   0.906,
+   0.89,
+   0.812
+  ],
+  "grime": 0.6,
+  "metal": 0.1,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "rt_sc_pawn_light": {
+  "color": [
+   0.235,
+   1.0,
+   0.541
+  ],
+  "emit": [
+   0.235,
+   1.0,
+   0.541
+  ],
+  "energy": 4.0,
+  "shader": "glow"
+ },
+ "rt_sc_pawn_light2": {
+  "color": [
+   1.0,
+   0.816,
+   0.29
+  ],
+  "emit": [
+   1.0,
+   0.816,
+   0.29
+  ],
+  "energy": 3.5,
+  "shader": "glow"
+ },
+ "rt_sc_pawn_metal": {
+  "color": [
+   0.722,
+   0.573,
+   0.227
+  ],
+  "grime": 0.6,
+  "metal": 0.9,
+  "rough": 0.3,
+  "shader": "worn"
+ },
+ "rt_sc_pawn_trim": {
+  "color": [
+   0.831,
+   0.663,
+   0.227
+  ],
+  "grime": 0.6,
+  "metal": 1.0,
+  "rough": 0.22,
+  "shader": "worn"
  },
  "rt_steel": {
   "color": [

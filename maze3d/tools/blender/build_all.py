@@ -63,7 +63,7 @@ def conv_meta(meta):
     return out
 
 
-def build_kit(kit_id, tile_fns, prop_fns, tile_meta, materials):
+def build_kit(kit_id, tile_fns, prop_fns, tile_meta, materials, schemes=None):
     kit = os.path.join(ROOT, 'kits', kit_id)
     os.makedirs(os.path.join(kit, 'models'), exist_ok=True)
     gen_path = os.path.join(kit, 'generated.json')
@@ -89,6 +89,8 @@ def build_kit(kit_id, tile_fns, prop_fns, tile_meta, materials):
         mz.export(os.path.join(kit, 'models', name + '.glb'))
         gen['models'][name] = dict(model='models/%s.glb' % name, **conv_meta(r['meta']))
         print('model', kit_id, name)
+    if schemes:                                  # a kit's colour schemes (the Robotorium's shops), SPEC 2.3
+        gen['schemes'] = schemes
     json.dump(gen, open(gen_path, 'w'), indent=1, sort_keys=True)
     mats = {}
     for k, v in materials.items():
@@ -133,7 +135,7 @@ def main():
             continue
         mz.define_materials(k['mats'])
         mz.ATLAS = k.get('atlas', {})
-        build_kit(kid, k['tiles'], k['props'], k['meta'], k['mats'])
+        build_kit(kid, k['tiles'], k['props'], k['meta'], k['mats'], k.get('schemes'))
         mz.ATLAS = {}
     if just:
         print('done')

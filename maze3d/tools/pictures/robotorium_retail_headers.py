@@ -8,20 +8,30 @@ fixtures' headers (kits_robotorium_retail*.py), drawn with Pillow (vapor_kit.py)
     rt_bay_<layout>.png       560 x 400: the marker inside a test bay's door: its number and its layout
 
 Navy enamel and the mall's teal pinstripe (the fixtures' own), a coloured tab for the category with its sign in it; the
-promotions loud. Drawn from fixed numbers, so a rebuild draws the same pictures.
+promotions loud. And each shop scheme's own (tools/blender/robotorium_schemes.py, Eric, 9 Dec: "stores will have
+different branding and colors"): every header, promotion and aisle number again in the scheme's base, accent and text
+colours, its tabs and neon from its own colours, three quarters the size, `rt_hdr_<category>_<scheme>.png`,
+`rt_promo_<kind>_<scheme>.png`, `rt_aisle_<n>_<scheme>.png`. Drawn from fixed numbers, so a rebuild draws the same
+pictures.
 
     python3 tools/pictures/robotorium_retail_headers.py
 """
 import math
 import os
+import sys
 
 from PIL import Image, ImageDraw
 
 from vapor_kit import font, fit, mix, neon, sparkle, PINK, CYAN, YELLOW, ORANGE, WHITE, MINT, PURPLE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'blender'))
+import robotorium_schemes as SC                                                 # (the shops' colour schemes)
+
 OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'games', 'havenot', 'pictures'))
 NAVY, NAVY_D, TEAL, CREAM = (22, 30, 74), (12, 16, 40), (30, 150, 150), (236, 224, 196)
+HOUSE = dict(ground=NAVY, dark=NAVY_D, accent=TEAL, text=CREAM, tabs=None, neon=None)
+SCHEME_SCALE = 0.75                                                             # a scheme's pictures: 3/4 the size
 
 # category: (name, line, tab colour, sign)
 CATEGORIES = {
@@ -41,7 +51,7 @@ PROMOS = {'sale': ('SALE', PINK, YELLOW), 'new': ('NEW!', CYAN, WHITE), 'checkou
 
 
 # ---------------------------------------------------------------------------------------------------- the signs
-def sign(d, kind, cx, cy, s, c):
+def sign(d, kind, cx, cy, s, c, hole=NAVY):
     """A category's sign, drawn in `c` on the tab, about s across."""
     w = max(3, int(s * 0.09))
     if kind == 'cell':
@@ -57,7 +67,7 @@ def sign(d, kind, cx, cy, s, c):
             a = k * math.pi / 4
             d.line([(cx, cy), (cx + s * 0.46 * math.cos(a), cy + s * 0.46 * math.sin(a))], fill=c, width=int(s * 0.16))
         d.ellipse([cx - s * 0.34, cy - s * 0.34, cx + s * 0.34, cy + s * 0.34], fill=c)
-        d.ellipse([cx - s * 0.13, cy - s * 0.13, cx + s * 0.13, cy + s * 0.13], fill=NAVY)
+        d.ellipse([cx - s * 0.13, cy - s * 0.13, cx + s * 0.13, cy + s * 0.13], fill=hole)
     elif kind == 'spark':
         sparkle(d._image, cx, cy, s * 0.48, c)
         sparkle(d._image, cx + s * 0.3, cy - s * 0.3, s * 0.18, c)
@@ -88,51 +98,69 @@ def sign(d, kind, cx, cy, s, c):
         d.line([(cx, cy - s * 0.3), (cx - s * 0.42, cy + s * 0.2), (cx + s * 0.42, cy + s * 0.2), (cx, cy - s * 0.3)], fill=c, width=w)
 
 
-def _frame(im):
+def _frame(im, P=HOUSE):
     d = ImageDraw.Draw(im)
     w, h = im.size
-    for t, col in ((6, TEAL), (14, NAVY_D)):
+    for t, col in ((6, P['accent']), (14, P['dark'])):
         d.rectangle([t, t, w - 1 - t, h - 1 - t], outline=col, width=3)
     return d
 
 
 # ---------------------------------------------------------------------------------------------------- the pictures
-def header(key):
+def palette(scheme):
+    """A scheme's colours for its pictures: its base for the ground, its accent for the frame and rules, its text
+    colour for the words, its loud colours for the tabs, its lights for the neon."""
+    S = SC.SCHEMES[scheme]
+    hx = lambda c: tuple(int(c.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
+    base = hx(S['base'])
+    return dict(ground=base, dark=mix(base, (0, 0, 0), 0.45), accent=hx(S['accent']), text=hx(S['text']),
+                tabs=[hx(c) for c in S['loud']], neon=[hx(S['light2']), hx(S['accent']), hx(S['light'])])
+
+
+def _light(c):
+    return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] > 150
+
+
+def header(key, P=HOUSE):
     name, line, tab, kind = CATEGORIES[key]
+    if P['tabs']:
+        tab = P['tabs'][list(CATEGORIES).index(key) % len(P['tabs'])]
     w, h = 1536, 256
-    im = Image.new('RGB', (w, h), NAVY)
+    im = Image.new('RGB', (w, h), P['ground'])
     d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, 300, h], fill=mix(tab, NAVY, 0.15))
-    d.polygon([(300, 0), (360, 0), (300, h)], fill=mix(tab, NAVY, 0.15))
-    sign(d, kind, 150, 128, 170, NAVY_D)
-    d = _frame(im)
+    d.rectangle([0, 0, 300, h], fill=mix(tab, P['ground'], 0.15))
+    d.polygon([(300, 0), (360, 0), (300, h)], fill=mix(tab, P['ground'], 0.15))
+    sign(d, kind, 150, 128, 170, P['dark'] if P['tabs'] is None or _light(tab) else P['text'], hole=P['ground'])
+    d = _frame(im, P)
     f = fit(name, 'tall', 150, w - 470)
-    d.text((410, 112), name, font=f, fill=CREAM, anchor='lm')
+    d.text((410, 112), name, font=f, fill=P['text'], anchor='lm')
     d.text((414, 205), line, font=fit(line, 'pixel', 34, w - 500), fill=mix(tab, WHITE, 0.3), anchor='lm')
-    d.line([(410, 182), (w - 60, 182)], fill=TEAL, width=3)
+    d.line([(410, 182), (w - 60, 182)], fill=P['accent'], width=3)
     return im
 
 
-def promo(key):
+def promo(key, P=HOUSE):
     word, c, core = PROMOS[key]
+    if P['neon']:
+        c, core = P['neon'][list(PROMOS).index(key) % len(P['neon'])], WHITE
     w, h = 768, 256
-    im = Image.new('RGB', (w, h), NAVY_D)
+    im = Image.new('RGB', (w, h), P['dark'])
     d = ImageDraw.Draw(im)
     for k in range(-4, 16):                                                      # loud diagonal stripes
         x = k * 70
-        d.polygon([(x, 0), (x + 30, 0), (x - 70, h), (x - 100, h)], fill=mix(c, NAVY_D, 0.78))
-    _frame(im)
+        d.polygon([(x, 0), (x + 30, 0), (x - 70, h), (x - 100, h)], fill=mix(c, P['dark'], 0.78))
+    _frame(im, P)
     neon(im, word, fit(word, 'wide', 140, w - 120), (w // 2, h // 2), c, core=core)
     return im
 
 
-def aisle(n):
+def aisle(n, P=HOUSE):
     w, h = 560, 400
-    im = Image.new('RGB', (w, h), NAVY)
-    d = _frame(im)
-    d.text((w // 2, 78), 'AISLE', font=font('wide', 64), fill=CREAM, anchor='mm')
-    d.ellipse([w // 2 - 130, 130, w // 2 + 130, 390 - 20], fill=TEAL)
-    d.text((w // 2, 252), str(n), font=font('tall', 220), fill=WHITE, anchor='mm')
+    im = Image.new('RGB', (w, h), P['ground'])
+    d = _frame(im, P)
+    d.text((w // 2, 78), 'AISLE', font=font('wide', 64), fill=P['text'], anchor='mm')
+    d.ellipse([w // 2 - 130, 130, w // 2 + 130, 390 - 20], fill=P['accent'])
+    d.text((w // 2, 252), str(n), font=font('tall', 220), fill=WHITE if not _light(P['accent']) else P['dark'], anchor='mm')
     return im
 
 
@@ -161,7 +189,25 @@ def main():
         aisle(n).save(os.path.join(OUT, 'rt_aisle_%d.png' % n))
     for number, key, word in BAYS:
         bay(number, word).save(os.path.join(OUT, 'rt_bay_%s.png' % key))
-    print('wrote %d headers, %d promotions, 6 aisle numbers to %s' % (len(CATEGORIES), len(PROMOS), OUT))
+    for sc in SC.SCHEMES:                                                        # each shop scheme's own
+        P = palette(sc)
+        for k in CATEGORIES:
+            _save(header(k, P), 'rt_hdr_%s_%s.png' % (k, sc))
+        for k in PROMOS:
+            _save(promo(k, P), 'rt_promo_%s_%s.png' % (k, sc), flat=False)
+        for n in range(1, 5):
+            _save(aisle(n, P), 'rt_aisle_%d_%s.png' % (n, sc))
+    print('wrote %d headers, %d promotions, 6 aisle numbers, and each of %d schemes\' own, to %s'
+          % (len(CATEGORIES), len(PROMOS), len(SC.SCHEMES), OUT))
+
+
+def _save(im, file, flat=True):
+    """A scheme's picture, three quarters the size; a flat one (a header, a number) in 256 colours, which it has room
+    for and which halves the file; the neon keeps its glow."""
+    im = im.resize((int(im.width * SCHEME_SCALE), int(im.height * SCHEME_SCALE)), Image.LANCZOS)
+    if flat:
+        im = im.quantize(256, dither=Image.Dither.NONE)
+    im.save(os.path.join(OUT, file), optimize=True)
 
 
 if __name__ == '__main__':

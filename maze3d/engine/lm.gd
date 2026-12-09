@@ -204,6 +204,23 @@ func dress(node: Node, kit_id: String, world_space := false, overrides := {}) ->
 		dress(c, kit_id, world_space, overrides)
 
 
+## A placement's colour scheme (its "scheme", SPEC 2.3): the kit's `schemes` map the model's material names to the
+## kit's materials it wears instead (one shop fixture in every shop's colours), as the overrides `dress` takes. The
+## scheme is looked for in the level's kit, then the model's own; an unknown one leaves the model as it is.
+func scheme(kit_id: String, model_id: String, name: String) -> Dictionary:
+	var out := {}
+	if name == "":
+		return out
+	var home := home_kit(kit_id, model_id)
+	var map: Variant = kits.get(kit_id, {}).get("schemes", {}).get(name, kits.get(home, {}).get("schemes", {}).get(name))
+	if map is Dictionary:
+		for from in map:
+			var m := material(home, str(map[from]), false)
+			if m != null:
+				out[from] = m
+	return out
+
+
 ## The kit whose materials a model wears: its own, even when another kit borrows it.
 func home_kit(kit_id: String, model_id: String) -> String:
 	var kit: Dictionary = kits.get(kit_id, {})

@@ -24,6 +24,7 @@ import kits_robotorium_retail as RETAIL
 import kits_robotorium_retail2 as RETAIL2
 import kits_robotorium_retail3 as RETAIL3
 import robotorium_retail_parts as RETAIL_PARTS
+import robotorium_schemes as SCHEMES
 
 MATS = {k: palette.MATERIALS[k] for k in ('hull', 'hull_dark', 'trim', 'accent', 'accent2', 'hazard', 'rubber', 'copper',
                                           'gold', 'chrome', 'glass', 'screen', 'glow_cyan', 'glow_amber', 'glow_red',
@@ -373,5 +374,7 @@ MATS.update(VITRINE.MATS)
 for _r in (RETAIL, RETAIL2, RETAIL3):           # the shop fixtures, their goods on one picture (kits_robotorium_retail*.py)
     PROPS.update(_r.PROPS)
 MATS.update(RETAIL_PARTS.MATS)
+MATS.update(SCHEMES.materials())                # the shops' colour schemes: their materials, and the kit's `schemes`
 
-KITS = {'robotorium': dict(mats=MATS, tiles={}, meta={}, props=PROPS, atlas=RETAIL_PARTS.ATLAS)}
+KITS = {'robotorium': dict(mats=MATS, tiles={}, meta={}, props=PROPS, atlas=RETAIL_PARTS.ATLAS,
+                           schemes=SCHEMES.kit_schemes())}

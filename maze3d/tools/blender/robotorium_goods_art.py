@@ -1,6 +1,8 @@
 """robotorium_goods_art.py - paints kits/robotorium/art/rt_goods.png, the flat colours every piece of stock on the
 Robotorium's shop fixtures is coloured from (robotorium_retail_parts.py; Eric, 9 Dec: "consider putting small, simple
-items on shelves or in cabinets").
+items on shelves or in cabinets"), and each shop scheme's own, rt_goods_<scheme>.png (robotorium_schemes.py): the same
+32 swatches in the same places, each moved into the brand's family (its loud colours for the loud ones, its neutrals
+for the dull, its accent for the fixtures' pinstripe), so a gondola stocked once is stocked in every shop's colours.
 
     python3 tools/blender/robotorium_goods_art.py
 
@@ -8,8 +10,10 @@ A shelf of goods is hundreds of little boxes, cans and bottles in thirty colours
 thirty draws a fixture; instead each is a swatch here (mz.ATLAS), and all the goods on a fixture are one material,
 `rt_goods`, their UVs on their colour's swatch. 32 px swatches, eight to a row, four rows. Fixed colours: the same file
 every time."""
+import colorsys
 import os
 from PIL import Image
+import robotorium_schemes as SC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'kits', 'robotorium', 'art', 'rt_goods.png'))
@@ -27,6 +31,13 @@ COLOURS = [
     ('rust', (140, 60, 30)), ('sand', (210, 190, 140)), ('teal', (25, 140, 140)), ('hazard', (235, 175, 20)),
 ]
 
+# which swatches the goods take as their loud colours and which as their neutrals (robotorium_retail_parts.stock);
+# teal is neither: it is the fixtures' pinstripe, the scheme's accent
+LOUD = ['pink', 'cyan', 'yellow', 'orange', 'red', 'lime', 'green', 'violet', 'blue', 'magenta', 'coral', 'mint', 'sky',
+        'hazard', 'purple']
+DULL = ['white', 'cream', 'grey', 'charcoal', 'black', 'silver', 'kraft', 'sand', 'navy', 'olive', 'brown', 'copper',
+        'gold', 'lilac', 'peach', 'rust']
+
 
 def swatch(name):
     """The middle of a colour's swatch, as (u, v)."""
@@ -35,15 +46,44 @@ def swatch(name):
     return (x / W, 1 - y / H)
 
 
-def paint():
+def _shade(rgb, k):
+    """A colour a little lighter or darker (k: -1, 0, 1), so a brand's few colours still tell products apart."""
+    h, l, s = colorsys.rgb_to_hls(*[c / 255.0 for c in rgb])
+    l = min(0.92, max(0.06, l + 0.12 * k))
+    return tuple(int(round(c * 255)) for c in colorsys.hls_to_rgb(h, l, s))
+
+
+def _hex(h):
+    return tuple(int(h.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def scheme_colours(scheme):
+    """The 32 swatches in a scheme's family: the n-th loud swatch its n-th loud colour (round again lighter, then
+    darker), the dull ones its neutrals the same way, the pinstripe its accent."""
+    S = SC.SCHEMES[scheme]
+    out = []
+    for name, rgb in COLOURS:
+        for pool, names in ((S['loud'], LOUD), (S['dull'], DULL)):
+            if name in names:
+                i = names.index(name)
+                rgb = _shade(_hex(pool[i % len(pool)]), (0, 1, -1)[(i // len(pool)) % 3])
+        if name == 'teal':
+            rgb = _hex(S['accent'])
+        out.append((name, rgb))
+    return out
+
+
+def paint(colours, out):
     im = Image.new('RGB', (W, H), (0, 0, 0))
-    for i, (_, rgb) in enumerate(COLOURS):
+    for i, (_, rgb) in enumerate(colours):
         x, y = (i % 8) * S, (i // 8) * S
         im.paste(rgb, (x, y, x + S, y + S))
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    im.save(OUT)
-    print('wrote', OUT)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    im.save(out)
+    print('wrote', out)
 
 
 if __name__ == '__main__':
-    paint()
+    paint(COLOURS, OUT)
+    for sc in SC.SCHEMES:
+        paint(scheme_colours(sc), OUT.replace('rt_goods.png', 'rt_goods_%s.png' % sc))

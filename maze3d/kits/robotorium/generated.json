@@ -1702,5 +1702,87 @@
    "type": "item"
   }
  },
+ "schemes": {
+  "boutique": {
+   "chrome": "rt_sc_boutique_trim",
+   "glow_cyan": "rt_sc_boutique_light",
+   "rt_cream": "rt_sc_boutique_body",
+   "rt_glow_pk": "rt_sc_boutique_light2",
+   "rt_goods": "rt_goods_boutique",
+   "rt_navy": "rt_sc_boutique_base",
+   "rt_steel": "rt_sc_boutique_metal",
+   "rt_teal": "rt_sc_boutique_accent"
+  },
+  "coolant": {
+   "chrome": "rt_sc_coolant_trim",
+   "glow_cyan": "rt_sc_coolant_light",
+   "rt_cream": "rt_sc_coolant_body",
+   "rt_glow_pk": "rt_sc_coolant_light2",
+   "rt_goods": "rt_goods_coolant",
+   "rt_navy": "rt_sc_coolant_base",
+   "rt_steel": "rt_sc_coolant_metal",
+   "rt_teal": "rt_sc_coolant_accent"
+  },
+  "couture": {
+   "chrome": "rt_sc_couture_trim",
+   "glow_cyan": "rt_sc_couture_light",
+   "rt_cream": "rt_sc_couture_body",
+   "rt_glow_pk": "rt_sc_couture_light2",
+   "rt_goods": "rt_goods_couture",
+   "rt_navy": "rt_sc_couture_base",
+   "rt_steel": "rt_sc_couture_metal",
+   "rt_teal": "rt_sc_couture_accent"
+  },
+  "custodial": {
+   "chrome": "rt_sc_custodial_trim",
+   "glow_cyan": "rt_sc_custodial_light",
+   "rt_cream": "rt_sc_custodial_body",
+   "rt_glow_pk": "rt_sc_custodial_light2",
+   "rt_goods": "rt_goods_custodial",
+   "rt_navy": "rt_sc_custodial_base",
+   "rt_steel": "rt_sc_custodial_metal",
+   "rt_teal": "rt_sc_custodial_accent"
+  },
+  "department": {
+   "chrome": "rt_sc_department_trim",
+   "glow_cyan": "rt_sc_department_light",
+   "rt_cream": "rt_sc_department_body",
+   "rt_glow_pk": "rt_sc_department_light2",
+   "rt_goods": "rt_goods_department",
+   "rt_navy": "rt_sc_department_base",
+   "rt_steel": "rt_sc_department_metal",
+   "rt_teal": "rt_sc_department_accent"
+  },
+  "everything": {
+   "chrome": "rt_sc_everything_trim",
+   "glow_cyan": "rt_sc_everything_light",
+   "rt_cream": "rt_sc_everything_body",
+   "rt_glow_pk": "rt_sc_everything_light2",
+   "rt_goods": "rt_goods_everything",
+   "rt_navy": "rt_sc_everything_base",
+   "rt_steel": "rt_sc_everything_metal",
+   "rt_teal": "rt_sc_everything_accent"
+  },
+  "fab": {
+   "chrome": "rt_sc_fab_trim",
+   "glow_cyan": "rt_sc_fab_light",
+   "rt_cream": "rt_sc_fab_body",
+   "rt_glow_pk": "rt_sc_fab_light2",
+   "rt_goods": "rt_goods_fab",
+   "rt_navy": "rt_sc_fab_base",
+   "rt_steel": "rt_sc_fab_metal",
+   "rt_teal": "rt_sc_fab_accent"
+  },
+  "pawn": {
+   "chrome": "rt_sc_pawn_trim",
+   "glow_cyan": "rt_sc_pawn_light",
+   "rt_cream": "rt_sc_pawn_body",
+   "rt_glow_pk": "rt_sc_pawn_light2",
+   "rt_goods": "rt_goods_pawn",
+   "rt_navy": "rt_sc_pawn_base",
+   "rt_steel": "rt_sc_pawn_metal",
+   "rt_teal": "rt_sc_pawn_accent"
+  }
+ },
  "tiles": {}
 }

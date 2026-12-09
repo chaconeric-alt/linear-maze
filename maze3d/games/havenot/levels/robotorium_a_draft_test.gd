@@ -12,6 +12,9 @@ extends SelfTestPart
 ##   Every bay has somewhere to pay; the big ones (the loop, the department store) more than one.
 ##   The goods put in cases, cabinets and on plinths sit on their places; the towers' carousels and the
 ##     fabricators' plates turn.
+##   Each shop wears its colour scheme (Eric, 9 Dec: "stores will have different branding and colors"): its fixtures'
+##     navy, cream, steel, lights and goods dressed in the scheme's materials, none left in the house's; two shops'
+##     gondolas look different; the plaques, not a shop's, stay the house's.
 
 const BAYS := {"a1": "grid", "a2": "loop", "a3": "free_flow", "a4": "herringbone", "a5": "diagonal", "a6": "boutique",
 	"a7": "angular", "a8": "mixed"}
@@ -35,6 +38,7 @@ func run() -> void:
 	_ends()
 	_checkouts()
 	_goods()
+	_schemes()
 	await _turning()
 	Game.hud.begin_play()
 	go(Vector2i(3, 9))
@@ -209,3 +213,40 @@ func _turning() -> void:
 	await frames(30)
 	var still: Array = parts.filter(func(q: Array) -> bool: return (q[0] as Node3D).global_transform.basis.is_equal_approx(q[1]))
 	say(parts.size() >= 10 and still.is_empty(), "the towers' carousels and the fabricators' plates turn (%d turning, %d still)" % [parts.size(), still.size()])
+
+
+## The names of the materials a prop's surfaces wear (an override where there is one).
+func _worn(n: Node, out: Dictionary) -> Dictionary:
+	if n is MeshInstance3D and (n as MeshInstance3D).mesh != null:
+		var mi := n as MeshInstance3D
+		for i in mi.mesh.get_surface_count():
+			var m: Material = mi.get_surface_override_material(i)
+			if m == null:
+				m = mi.mesh.surface_get_material(i)
+			if m != null:
+				out[m.resource_name] = true
+	for c in n.get_children():
+		_worn(c, out)
+	return out
+
+
+func _schemes() -> void:
+	var house := ["rt_navy", "rt_cream", "rt_steel", "glow_cyan", "rt_goods"]
+	var looks := {}
+	for key in BAYS:
+		var n := 0
+		var bad: Array = []
+		var scheme := ""
+		for p in _props(key):
+			scheme = str(p.e.get("scheme", ""))
+			var worn := _worn(p.inst, {})
+			var left: Array = house.filter(func(m: String) -> bool: return worn.has(m))
+			if scheme == "" or not worn.has("rt_sc_%s_base" % scheme) or not left.is_empty():
+				bad.append("%s at %s (%s)" % [p.e["prop"], p.e["at"], left])
+			n += 1
+			if str(p.e["prop"]) == "rt_shop_gondola" or str(p.e["prop"]) == "rt_shop_wall_bay":
+				looks[scheme] = worn.keys()
+		say(n > 5 and bad.is_empty(), "bay %s wears its scheme, %s: %d fixtures, none in the house's colours (wrong: %s)" % [key, scheme, n, bad])
+	var plaque: Prop = _props("a1_plaque")[0]
+	say(looks.size() >= 6 and looks.get("custodial", []) != looks.get("coolant", []) and _worn(plaque.inst, {}).has("rt_navy"),
+		"two shops' shelves look different (%d schemes seen); the plaques stay the house's" % looks.size())

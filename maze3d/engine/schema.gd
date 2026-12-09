@@ -59,7 +59,7 @@ const THING_KINDS := {
 		"roam", "greet", "faction", "patrol", "keep_to", "hail"],
 	"prop": ["prop", "use", "hp", "loot", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
 		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip", "broken",
-		"breaks", "unstable", "glide", "pictures", "remake"],
+		"breaks", "unstable", "glide", "pictures", "remake", "scheme"],
 	"item": ["item", "y", "rest", "placed"],           # and any item def key, to override it for this one
 	"rebuild": ["rebuild", "as"],
 	"trap": ["trap", "off", "phase", "ignore", "cycle", "heights", "damage", "axis", "period", "on", "color", "hear", "quiet",
