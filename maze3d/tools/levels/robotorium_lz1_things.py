@@ -8,6 +8,7 @@ from robotorium_kit import W, msg, fx, KICK, CYAN, RED, PINK, STENCIL, ENAMEL, D
 from robotorium_kit import NAVY_PLATE, RED_PLATE, YELLOW_PLATE
 from asylum_kit import read
 import robotorium_lz1_talk as T
+import robotorium_a_talk as A
 
 AMBER = (1.0, 0.65, 0.2)
 
@@ -24,6 +25,14 @@ def cache(F, model, at, wall, key, loot, **kw):
     """A container that opens and throws out what is in it (its words: prompt.<key>, text.<key>)."""
     return F.put(model, at, wall, use=dict(type='cache', prompt=w('prompt.' + key), text=w('text.' + key),
                                           loot=[dict(item=i) for i in loot]), **kw)
+
+
+def staff_to_a():
+    """The Staff Lockers' staff door into Concourse A's Receiving, for whoever has a Staff Badge."""
+    from robotorium_kit import opt, panel
+    return panel(w('prompt.staff_a'), w('staff_a.title'), w('staff_a.text'), [
+        opt(w('staff_a.go'), [fx('travel', level='robotorium_a', arrive='receiving')], when='rt_staff_badge', close=True),
+        opt(w('staff_a.no'), result=w('staff_a.no_r'), unless='rt_staff_badge')], kicker=KICK)
 
 
 def sign(F, key, at, face, size=30, y=3.2, color=ENAMEL, **kw):
@@ -122,13 +131,16 @@ def east(F):
     sign(F, 'sign.a_shutter', (31, 8), 'w', 26, 3.3, AMBER)
     sign(F, 'sign.pest', (31, 10), 'w', 24, 2.2, STENCIL, painted=True)
     F.actor('rt_hfm_yellow', (27, 9), tag='hfm_hall')
-    # behind the shutter: the bay, choked with fallen kiosks; the way on to Concourse A is not built yet
+    # behind the shutter: the bay, choked with fallen kiosks; the way on, the inner shutter into Concourse A
+    # (robotorium_a.py), and where the way back from it comes out
     F.put('rt_mall_kiosk', (33, 8), None, face='w', tip=[80, 10], solid=False, pictures=brand('nibbles'))
     F.put('rt_mall_kiosk', (34, 9), None, face='s', tip=[-75, 0], solid=False, pictures=brand('palm'))
     F.put('rt_mall_kiosk', (33, 10), None, face='w', tip=[10, 85], solid=False)
     F.put('debris', (34, 8), None)
     F.put('debris', (34, 10), None)
-    sign(F, 'sign.footfall', (34, 9), 'w', 24, 3.2, RED, count={"from": 41227918, "per_sec": 3})
+    sign(F, 'sign.footfall', (34, 8), 'w', 24, 3.2, RED, count={"from": 41227918, "per_sec": 3})
+    F.put('shutter_roller', (34, 9), 'e', tag='into_a', use=A.from_lz1())
+    F.T.add({"start": "a", "at": [33, 9], "face": "w"})
     F.item('fuel_cell', (33, 9))
     for at in ((34, 8), (33, 10)):
         F.actor('roach', at, perch='ceiling', faction='monsters')
@@ -245,6 +257,9 @@ def staff(F):
     F.put('locker_bad', (2, 6), 's', rattle=True, use=dict(type='locker', actor='roach', count=1, text=w('text.locker_bad')))
     F.put('mp_bench', (2, 4), None, face='e')
     sign(F, 'sign.lockers', (3, 3), 'w', 22, 2.9, STENCIL, plate=NAVY_PLATE)
+    # the staff door to Concourse A's Receiving (the Staff Badge opens it), and where the way back from it comes out
+    F.put('shutter_roller', (1, 4), 'w', tag='staff_to_a', use=staff_to_a())
+    F.T.add({"start": "lockers", "at": [2, 4], "face": "w"})
     # the Charging Bay: two Knife Fighters docked (Eric, 7 Dec: the Greeter's jingle wakes them)
     for x in (21, 23):
         F.T.add({"station": "rb_station_knife", "actor": "drone", "at": [x, 4], "face": "s", "shut": True, "tag": "knives"})

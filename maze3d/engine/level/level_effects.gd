@@ -170,9 +170,10 @@ func spawn(ef: Dictionary, ctx: Dictionary) -> void:
 
 ## An alarm with a radius is heard as far as that, through the level's air from where the player is (LevelPerception).
 ## With "tag" it is a klaxon sounded at that tagged cell instead: a noise there, "radius" (60) metres loud, that whatever
-## hears it goes to look at, so a console can lure a pack down an armed corridor (the Carbon House, 4 Dec).
+## hears it goes to look at, so a console can lure a pack down an armed corridor (the Carbon House, 4 Dec). "sound": what
+## is heard (the klaxon, "alarm", unless it is a telephone ringing in the player's pocket: Concourse A's warranty calls).
 func alarm(ef: Dictionary, _ctx: Dictionary) -> void:
-	LM.sound("alarm")
+	LM.sound(str(ef.get("sound", "alarm")))
 	if ef.has("tag"):
 		var s := int(ef.get("level", 0))
 		for p in level.tags.get(str(ef["tag"]), []):

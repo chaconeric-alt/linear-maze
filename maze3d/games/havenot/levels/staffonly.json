@@ -13096,6 +13096,438 @@
    ]
   },
   {
+   "item": "rt_a_bullet_hole",
+   "at": [
+    46,
+    138
+   ],
+   "offset": [
+    -1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_card_1",
+   "at": [
+    46,
+    138
+   ],
+   "offset": [
+    -0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_cash",
+   "at": [
+    46,
+    138
+   ],
+   "offset": [
+    0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_clipboard",
+   "at": [
+    46,
+    138
+   ],
+   "offset": [
+    1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_core_attendant",
+   "at": [
+    50,
+    138
+   ],
+   "offset": [
+    -1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_core_custodian",
+   "at": [
+    50,
+    138
+   ],
+   "offset": [
+    -0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_core_monoid",
+   "at": [
+    50,
+    138
+   ],
+   "offset": [
+    0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_core_qualia",
+   "at": [
+    50,
+    138
+   ],
+   "offset": [
+    1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_data",
+   "at": [
+    54,
+    138
+   ],
+   "offset": [
+    -1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_dent",
+   "at": [
+    54,
+    138
+   ],
+   "offset": [
+    -0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_designer",
+   "at": [
+    54,
+    138
+   ],
+   "offset": [
+    0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_engine_core",
+   "at": [
+    54,
+    138
+   ],
+   "offset": [
+    1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_evening_plate",
+   "at": [
+    58,
+    138
+   ],
+   "offset": [
+    -1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_golden_barb",
+   "at": [
+    58,
+    138
+   ],
+   "offset": [
+    -0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_headset",
+   "at": [
+    58,
+    138
+   ],
+   "offset": [
+    0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_heavy_fuel",
+   "at": [
+    58,
+    138
+   ],
+   "offset": [
+    1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_hot_take",
+   "at": [
+    38,
+    139
+   ],
+   "offset": [
+    -1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_insult_chips",
+   "at": [
+    38,
+    139
+   ],
+   "offset": [
+    -0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_klein",
+   "at": [
+    38,
+    139
+   ],
+   "offset": [
+    0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_meat_suit",
+   "at": [
+    38,
+    139
+   ],
+   "offset": [
+    1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_meat_suit_small",
+   "at": [
+    42,
+    139
+   ],
+   "offset": [
+    -1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_plush",
+   "at": [
+    42,
+    139
+   ],
+   "offset": [
+    -0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_printed",
+   "at": [
+    42,
+    139
+   ],
+   "offset": [
+    0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_radio",
+   "at": [
+    42,
+    139
+   ],
+   "offset": [
+    1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_ration",
+   "at": [
+    46,
+    139
+   ],
+   "offset": [
+    -1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_receipt",
+   "at": [
+    46,
+    139
+   ],
+   "offset": [
+    -0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_resin_off",
+   "at": [
+    46,
+    139
+   ],
+   "offset": [
+    0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_ring",
+   "at": [
+    46,
+    139
+   ],
+   "offset": [
+    1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_rust",
+   "at": [
+    50,
+    139
+   ],
+   "offset": [
+    -1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_safe_points",
+   "at": [
+    50,
+    139
+   ],
+   "offset": [
+    -0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_tickets",
+   "at": [
+    50,
+    139
+   ],
+   "offset": [
+    0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_troll_trophy",
+   "at": [
+    50,
+    139
+   ],
+   "offset": [
+    1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_watch",
+   "at": [
+    54,
+    139
+   ],
+   "offset": [
+    -1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_wig",
+   "at": [
+    54,
+    139
+   ],
+   "offset": [
+    -0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_a_word_tiles",
+   "at": [
+    54,
+    139
+   ],
+   "offset": [
+    0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_staff_badge",
+   "at": [
+    54,
+    139
+   ],
+   "offset": [
+    1.35,
+    0,
+    0
+   ]
+  },
+  {
    "sign": "THE ROBOTORIUM, CONTINUED",
    "face": "e",
    "color": [

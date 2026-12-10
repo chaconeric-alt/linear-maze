@@ -57,7 +57,7 @@ def lay(S):
                    pieces=[n for n in S.kit_furniture(k) if not in_later_wing(k, n)] if later else None)
         for i, aid in enumerate(a for a in S.LATE_ACTORS if S.KIT_OF.get(a, S.actors[a].get('kit')) == k):
             S.put(aid, S.wander_spots[rooms_of[i % len(rooms_of)]].pop(-1))
-        _things(S, rooms_of, sorted(n for n in S.LATE_ITEMS if S.KIT_OF.get(n) == k))
+        _things(S, rooms_of, sorted((n for n in S.LATE_ITEMS if S.KIT_OF.get(n) == k), key=_brought))
     for k, wings in MORE.items():
         if k in S.LATE_KITS:
             for i, (styles, takes) in enumerate(wings):
@@ -65,17 +65,27 @@ def lay(S):
                            pieces=[n for n in S.kit_furniture(k) if takes(n)])
 
 
+LATER = ('rt_a_', 'rt_staff_badge')                         # Concourse A's things (10 Dec), after the ones before them
+
+
+def _brought(n):
+    """Things in name order, but those a later area brought after the rest, so adding them moved nothing."""
+    return (n.startswith(LATER), n)
+
+
 def _things(S, rooms_of, ids):
     """`ids` on the floor of the wing's rooms: the row under the north wall, inside the side walls, three to a cell
     (four, 0.9 m apart, once the Robotorium's wing had a room more and so narrower ones: SVELTE's, 7 Dec); what that
-    row has no floor for goes on the row in front of it (Landing Zone 1's things, 7 Dec)."""
-    cells, more = [], []
+    row has no floor for goes on the row in front of it (Landing Zone 1's things, 7 Dec), and then the row in front of
+    that (Concourse A's, 10 Dec)."""
+    cells, more, third = [], [], []
     for st in rooms_of:
         x, y, w, h = S.home_of[st]
         cells += [(cx, y + 1) for cx in range(x + 1, x + w - 1)]
         more += [(cx, y + 2) for cx in range(x + 1, x + w - 1)] if h > 3 else []
+        third += [(cx, y + 3) for cx in range(x + 1, x + w - 1)] if h > 4 else []
     per, gap = (3, 1.2) if len(ids) <= 3 * len(cells) else (4, 0.9)
-    cells += more
+    cells += more + third
     if len(ids) > per * len(cells):
         raise SystemExit("staffonly_late.py: more things than the wing's rooms have floor for")
     for j, n in enumerate(ids):

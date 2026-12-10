@@ -43,5 +43,6 @@ robotorium_ground | --level=robotorium_ground --selftest
 robotorium_lz1  | --level=robotorium_lz1 --selftest
 robotorium_a_draft | --level=robotorium_a_draft --selftest
 robotorium_a_wreck | --level=robotorium_a_wreck --selftest
+robotorium_a     | --level=robotorium_a --selftest
 bench           | --bench=check --repeatable
 bench_diagnose  | --bench=check --diagnose --repeatable

@@ -1656,7 +1656,7 @@
    "sign": "@rt.lz1.sign.footfall",
    "at": [
     34,
-    9
+    8
    ],
    "face": "w",
    "size": 24,
@@ -1670,6 +1670,36 @@
     "from": 41227918,
     "per_sec": 3
    }
+  },
+  {
+   "prop": "shutter_roller",
+   "at": [
+    34,
+    9
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "into_a",
+   "use": {
+    "type": "effects",
+    "prompt": "@rt.lz1.prompt.into_a",
+    "sound": "door_heavy",
+    "effects": [
+     {
+      "type": "travel",
+      "level": "robotorium_a",
+      "arrive": "lz1"
+     }
+    ]
+   }
+  },
+  {
+   "start": "a",
+   "at": [
+    33,
+    9
+   ],
+   "face": "w"
   },
   {
    "item": "fuel_cell",
@@ -3523,6 +3553,50 @@
     0.09,
     0.2
    ]
+  },
+  {
+   "prop": "shutter_roller",
+   "at": [
+    1,
+    4
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "staff_to_a",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz1.prompt.staff_a",
+    "kicker": "@rt.ground.kicker",
+    "title": "@rt.lz1.staff_a.title",
+    "text": "@rt.lz1.staff_a.text",
+    "options": [
+     {
+      "label": "@rt.lz1.staff_a.go",
+      "effects": [
+       {
+        "type": "travel",
+        "level": "robotorium_a",
+        "arrive": "receiving"
+       }
+      ],
+      "when": "rt_staff_badge",
+      "close": true
+     },
+     {
+      "label": "@rt.lz1.staff_a.no",
+      "result": "@rt.lz1.staff_a.no_r",
+      "unless": "rt_staff_badge"
+     }
+    ]
+   }
+  },
+  {
+   "start": "lockers",
+   "at": [
+    2,
+    4
+   ],
+   "face": "w"
   },
   {
    "station": "rb_station_knife",
