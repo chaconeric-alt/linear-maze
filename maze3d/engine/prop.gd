@@ -54,14 +54,16 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	if meta.has("solid") and e.get("solid", true):
 		_add_solid()
 	var l: Light3D = null
-	if meta.has("light") and e.get("lit", true):
+	var powered: bool = meta.has("dark") or meta.get("hum") is Dictionary
+	var dead: bool = e.get("broken", false) and not powered          # burnt out and on no power of the level's: never lit
+	if meta.has("light") and e.get("lit", true) and not dead:
 		l = level.make_light(meta["light"], global_transform, level.room_at(level.cell_of(global_position)), 0.0, false)
 		l.set_meta("prop", true)
-	if meta.has("dark") or meta.get("hum") is Dictionary:      # it runs on the level's power (grand architecture)
+	if powered:                                                # it runs on the level's power (grand architecture)
 		power = PropPower.new(self, inst, meta, l)
 		if e.get("broken", false):
 			power.set_on(false)
-	for name in meta.get("spin", {}):
+	for name in ({} if dead else meta.get("spin", {})):        # (and its turning parts stand still)
 		var n := LM.find_node(inst, name)
 		if n:
 			_spin.append([n, deg_to_rad(meta["spin"][name])])

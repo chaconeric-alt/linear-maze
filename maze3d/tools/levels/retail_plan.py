@@ -29,8 +29,16 @@ COLOURS = [                                          # (the start of a model's i
 ]
 
 
+WRECKED = ('_looted', '_fallen', '_smashed', '_wrecked')       # the wreckage (retail_wreck.py): darker than it was
+CEILING = ('rt_wreck_ceiling_hole', 'rt_wreck_lamp_dangling', 'rt_wreck_tiles_hanging', 'rt_wreck_cables')
+DEBRIS = (150, 110, 70)
+
+
 def colour(model):
-    return next((c for p, c in COLOURS if model.startswith(p)), (150, 150, 150))
+    if model.startswith('rt_wreck_'):
+        return DEBRIS
+    c = next((c for p, c in COLOURS if model.startswith(p)), (150, 150, 150))
+    return tuple(int(v * 0.55) for v in c) if model.endswith(WRECKED) else c
 
 
 def footprint(t, meta, cell):
@@ -62,7 +70,7 @@ def draw(level_id, out, px=32):
             if ch == '#':
                 d.rectangle(box, fill=(55, 55, 62))
             elif spec.get('window'):
-                d.rectangle(box, fill=(70, 150, 170))
+                d.rectangle(box, fill=(150, 60, 60) if spec['window'] == 'rt_window_smashed' else (70, 150, 170))
             else:
                 d.rectangle(box, fill=(225, 222, 212), outline=(205, 202, 192))
     k = px / cell
@@ -70,7 +78,13 @@ def draw(level_id, out, px=32):
         if 'prop' not in t or t['prop'] not in meta or t.get('level'):
             continue
         pts = [(x * k, z * k) for x, z in footprint(t, meta[t['prop']], cell)]
+        if t['prop'] in CEILING:                                    # overhead: its outline only, drawn over the rest
+            continue
         d.polygon(pts, fill=colour(t['prop']), outline=(20, 20, 30))
+    for t in L['things']:
+        if t.get('prop') in CEILING and t['prop'] in meta:
+            pts = [(x * k, z * k) for x, z in footprint(t, meta[t['prop']], cell)]
+            d.polygon(pts, outline=(220, 50, 50), width=max(1, px // 16))
     for t in L['things']:
         if 'actor' in t:
             x, y = (t['at'][0] + 0.5) * px, (t['at'][1] + 0.5) * px
@@ -81,12 +95,12 @@ def draw(level_id, out, px=32):
         while size > 10 and d.textlength(r['name'], font=ImageFont.truetype(FONT, size)) > w * px - 8:
             size -= 1
         d.text(((x + w / 2) * px, (y + 0.08) * px), r['name'], font=ImageFont.truetype(FONT, size), fill=(20, 20, 30), anchor='ma')
-    im = _legend(im, px)
+    im = _legend(im, px, any(t.get('prop', '').startswith('rt_wreck_') for t in L['things']))
     im.save(out)
     print('wrote', out, im.size)
 
 
-def _legend(im, px):
+def _legend(im, px, wreck=False):
     """A strip under the plan: what each colour is."""
     names = [('gondola', 'rt_shop_gondola'), ('wall shelving', 'rt_shop_wall_bay'), ('checkout', 'rt_shop_checkout'),
              ('fabricator', 'rt_shop_fabricator'), ('case, tower', 'rt_shop_case'), ('cabinet', 'rt_shop_cabinet'),
@@ -94,15 +108,20 @@ def _legend(im, px):
              ('promotion, bin', 'rt_shop_bin'), ('marker, poster', 'rt_shop_marker'),
              ('clothes rack', 'rt_shop_arch_rack'), ('fitting room', 'rt_shop_fitting_room'),
              ('dress forms', 'rt_shop_dress_forms'), ('mirror', 'rt_shop_mirror')]
-    out = Image.new('RGB', (im.width, im.height + 2 * px), (24, 24, 30))
+    if wreck:
+        names += [('wrecked (darker)', 'rt_shop_gondola_looted'), ('debris', 'rt_wreck_trash'),
+                  ('ceiling damage (outline), smashed window', 'rt_window_smashed')]
+    out = Image.new('RGB', (im.width, im.height + (3 if wreck else 2) * px), (24, 24, 30))
     out.paste(im, (0, 0))
     d = ImageDraw.Draw(out)
     f = ImageFont.truetype(FONT, max(10, px // 2))
     x, y = px // 2, im.height + px // 4
     for label, model in names + [('shopper', None)]:
-        if x + px + d.textlength(label, font=f) > im.width:             # the next row
+        if x + px + d.textlength(label, font=f) > out.width:            # the next row
             x, y = px // 2, y + px
-        if model:
+        if model == 'rt_window_smashed':
+            d.rectangle([x, y, x + px // 2, y + px // 2], outline=(220, 50, 50), fill=(150, 60, 60), width=2)
+        elif model:
             d.rectangle([x, y, x + px // 2, y + px // 2], fill=colour(model))
         else:
             d.ellipse([x, y, x + px // 2, y + px // 2], fill=(230, 60, 50))

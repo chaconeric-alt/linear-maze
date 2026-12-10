@@ -122,7 +122,8 @@ class Bay:
         at = self.cell(i, 0)
         return self.F.put('rt_shop_marker', at, None, face=self.front, offset=self.off(1.3, 0.9), tag=self.key + '_plaque',
                           pictures={'top': picture, 'top_b': picture},
-                          use=read(W('bay.prompt', self.area), W(title, self.area), W(text, self.area)))
+                          use=read(W('bay.prompt', self.area), W(title, self.area), W(text, self.area),
+                                   kicker=W('bay.kicker', self.area)))
 
     # ------------------------------------------------------------------------------------------ fixtures
     def put(self, model, i, j, face=None, across=0.0, deep=0.0, turn=0, blocks=False, **kw):

@@ -137,7 +137,7 @@ for k in [k for k in kit_wings if len(kit_furniture(k)) > WING_HOLDS]:
     kit_wings.insert(kit_wings.index(k) + 1, k + '+')       # a second wing for the rest
 # west and east of the spine, north to south. The break room and the range are in the middle.
 order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT'] + LATER + LATE_KITS
-order += [k + '+' for k in staffonly_late.SECOND if k in LATE_KITS]      # a late kit's second wing (the shop fixtures)
+order += staffonly_late.more_wings(LATE_KITS)      # a late kit's further wings (the shop fixtures; their wreckage)
 if len(order) % 2:
     order.append('SPARE')
 NB = len(order) // 2
@@ -264,7 +264,7 @@ def split(n, total=RW):
 # ------------------------------------------------------------------ a kit's wing: a room in each style, its furniture round the walls
 def kit_wing(b, side, kid, more=False, styles=None, pieces=None):
     """A kit's wing; `more`: its second, for the pieces the first had no room for (the Asylum's). `styles` and
-    `pieces`: only those rooms and that furniture (a late kit's two wings, staffonly_late.SECOND)."""
+    `pieces`: only those rooms and that furniture (a late kit's wings, staffonly_late.MORE)."""
     k = KITS[kid]
     hall = HALLS[kid]
     x0, y0 = corridor(b, side, hall, k['name'] + (', continued' if more else ''))
@@ -320,7 +320,7 @@ vault_free, later = [], {}
 for i, what in enumerate(order):
     b, side = i // 2, i % 2
     x0, y0 = wing_x(side), band_y(b)
-    if what in LATER or what in LATE_KITS or (what.endswith('+') and what[:-1] in LATE_KITS):
+    if what in LATER or what in LATE_KITS or what.rstrip('+') in LATE_KITS:
         later[what] = (b, side)                   # the Fittings, Grand Architecture, the slant, Aftermath, Curios, late kits: below
     elif what.endswith('+') and what[:-1] in KITS:
         kit_wing(b, side, what[:-1], more=True)

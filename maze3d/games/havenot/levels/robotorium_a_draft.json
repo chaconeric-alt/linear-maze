@@ -2195,7 +2195,7 @@
    "use": {
     "type": "read",
     "prompt": "@rt.adraft.bay.prompt",
-    "kicker": "The Artilect Asylum",
+    "kicker": "@rt.adraft.bay.kicker",
     "title": "@rt.adraft.bay.a1.title",
     "text": "@rt.adraft.bay.a1.text"
    }
@@ -2920,7 +2920,7 @@
    "use": {
     "type": "read",
     "prompt": "@rt.adraft.bay.prompt",
-    "kicker": "The Artilect Asylum",
+    "kicker": "@rt.adraft.bay.kicker",
     "title": "@rt.adraft.bay.a2.title",
     "text": "@rt.adraft.bay.a2.text"
    }
@@ -3452,7 +3452,7 @@
    "use": {
     "type": "read",
     "prompt": "@rt.adraft.bay.prompt",
-    "kicker": "The Artilect Asylum",
+    "kicker": "@rt.adraft.bay.kicker",
     "title": "@rt.adraft.bay.a3.title",
     "text": "@rt.adraft.bay.a3.text"
    }
@@ -3701,7 +3701,7 @@
    "use": {
     "type": "read",
     "prompt": "@rt.adraft.bay.prompt",
-    "kicker": "The Artilect Asylum",
+    "kicker": "@rt.adraft.bay.kicker",
     "title": "@rt.adraft.bay.a4.title",
     "text": "@rt.adraft.bay.a4.text"
    }
@@ -4201,7 +4201,7 @@
    "use": {
     "type": "read",
     "prompt": "@rt.adraft.bay.prompt",
-    "kicker": "The Artilect Asylum",
+    "kicker": "@rt.adraft.bay.kicker",
     "title": "@rt.adraft.bay.a5.title",
     "text": "@rt.adraft.bay.a5.text"
    }
@@ -4637,7 +4637,7 @@
    "use": {
     "type": "read",
     "prompt": "@rt.adraft.bay.prompt",
-    "kicker": "The Artilect Asylum",
+    "kicker": "@rt.adraft.bay.kicker",
     "title": "@rt.adraft.bay.a6.title",
     "text": "@rt.adraft.bay.a6.text"
    }
@@ -5064,7 +5064,7 @@
    "use": {
     "type": "read",
     "prompt": "@rt.adraft.bay.prompt",
-    "kicker": "The Artilect Asylum",
+    "kicker": "@rt.adraft.bay.kicker",
     "title": "@rt.adraft.bay.a7.title",
     "text": "@rt.adraft.bay.a7.text"
    }
@@ -5775,7 +5775,7 @@
    "use": {
     "type": "read",
     "prompt": "@rt.adraft.bay.prompt",
-    "kicker": "The Artilect Asylum",
+    "kicker": "@rt.adraft.bay.kicker",
     "title": "@rt.adraft.bay.a8.title",
     "text": "@rt.adraft.bay.a8.text"
    }

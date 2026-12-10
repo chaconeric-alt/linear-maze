@@ -91,7 +91,8 @@
   "levels/faces.json",
   "levels/robotorium_ground.json",
   "levels/robotorium_lz1.json",
-  "levels/robotorium_a_draft.json"
+  "levels/robotorium_a_draft.json",
+  "levels/robotorium_a_wreck.json"
  ],
  "looks": {
   "exalted_cup": {
@@ -433,6 +434,7 @@
   "carbon_house",
   "robotorium",
   "robotorium_a_draft",
+  "robotorium_a_wreck",
   "anomalous",
   "deepworks",
   "menagerie",

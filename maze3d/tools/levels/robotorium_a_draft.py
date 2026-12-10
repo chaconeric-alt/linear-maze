@@ -34,7 +34,6 @@ from retail_layouts import LAYOUTS
 from robotorium_g_kiosks import brand
 
 A = 'adraft'
-F = K.Floor(30, 19)
 
 # key, room, layout, x0, y0, w, depth, front, style, the categories on its headers, its colour scheme
 BAYS = (
@@ -52,42 +51,60 @@ BAYS = (
 
 OPTIONS = {'a3': dict(clothes=True)}                     # A3 a clothes shop: free-flow with the clothing fixtures
 
-F.room('Concourse A', 1, 8, 28, 3, 'rt_lobby', lamps=2)
-bays = {}
-for key, name, layout, x0, y0, w, depth, front, style, cats, scheme in BAYS:
-    B = Bay(F, key, name, x0, y0, w, depth, front, style, area=A, scheme=scheme)
-    LAYOUTS[layout](B, cats, **OPTIONS.get(key, {}))
-    B.fascia(0, 'shop.' + key)
-    door_i = [i for i in range(w) if B.cell(i, 0)[0] == B.doors[0][0]][0]
-    B.plaque(door_i, 'pictures/rt_bay_%s.png' % layout, 'bay.%s.title' % key, 'bay.%s.text' % key)
-    F.tag(key + '_cells', *[B.cell(i, j) for i in range(w) for j in range(depth)])
-    F.tag(key + '_door', *B.doors)
-    bays[key] = B
 
-# ---------------------------------------------------------------- the concourse
-F.T.add({"start": True, "at": [1, 9], "face": "e"})
-for x, b in ((8, 'volt'), (18, 'palm'), (24, 'nibbles')):
-    F.put('rt_mall_kiosk', (x, 9), None, face='s' if x % 2 else 'n', blocks=True, pictures=brand(b), tag='concourse')
-for x in (4, 13, 21, 27):
-    F.put('mp_bench', (x, 9), None, face='n', offset=[0, 0, 0.9], tag='concourse')
-F.T.sign(W('sign.lz1', A), [1, 9], 'e', 40, 3.2, list(K.ENAMEL), plate=K.NAVY_PLATE)
-F.T.sign(W('sign.lz2', A), [28, 9], 'w', 40, 3.2, list(K.ENAMEL), plate=K.NAVY_PLATE)
+def build(level_id, title, wreck=None, intro=(A, 'intro')):
+    """Lay the concourse and its eight bays out and write the level. `wreck`, a function of a Bay (retail_wreck.py
+    bound to each bay's state), is laid over each bay once it is furnished, and its wear collected for the level."""
+    F = K.Floor(30, 19)
+    F.room('Concourse A', 1, 8, 28, 3, 'rt_lobby', lamps=2)
+    bays, wear = {}, []
+    for key, name, layout, x0, y0, w, depth, front, style, cats, scheme in BAYS:
+        B = Bay(F, key, name, x0, y0, w, depth, front, style, area=A, scheme=scheme)
+        LAYOUTS[layout](B, cats, **OPTIONS.get(key, {}))
+        B.fascia(0, 'shop.' + key)
+        door_i = [i for i in range(w) if B.cell(i, 0)[0] == B.doors[0][0]][0]
+        B.plaque(door_i, 'pictures/rt_bay_%s.png' % layout, 'bay.%s.title' % key, 'bay.%s.text' % key)
+        F.tag(key + '_cells', *[B.cell(i, j) for i in range(w) for j in range(depth)])
+        F.tag(key + '_door', *B.doors)
+        if wreck:
+            wear.append(wreck(B))
+        bays[key] = B
 
-# ---------------------------------------------------------------- shoppers, for scale
-for (x, y, face) in ((3, 4, 'n'), (11, 2, 'e'), (20, 3, 's'), (26, 3, 'n'), (4, 13, 's'), (10, 15, 'w'), (16, 14, 'n'),
-                     (22, 13, 'e'), (14, 9, 's')):
-    F.actor('monoid', (x, y), off_duty=True, lounge='none', face=face, tag='shopper')
+    # ---------------------------------------------------------------- the concourse
+    F.T.add({"start": True, "at": [1, 9], "face": "e"})
+    for x, b in ((8, 'volt'), (18, 'palm'), (24, 'nibbles')):
+        F.put('rt_mall_kiosk', (x, 9), None, face='s' if x % 2 else 'n', blocks=True, pictures=brand(b), tag='concourse')
+    for x in (4, 13, 21, 27):
+        F.put('mp_bench', (x, 9), None, face='n', offset=[0, 0, 0.9], tag='concourse')
+    F.T.sign(W('sign.lz1', A), [1, 9], 'e', 40, 3.2, list(K.ENAMEL), plate=K.NAVY_PLATE)
+    F.T.sign(W('sign.lz2', A), [28, 9], 'w', 40, 3.2, list(K.ENAMEL), plate=K.NAVY_PLATE)
 
-L = {"id": "robotorium_a_draft", "name": "The Robotorium: Concourse A (draft bays)", "kit": "robotorium",
-     "style": "rt_lobby", "intro": W('intro', A), "ambient_energy": 0.5, "threat": 1,
-     "factions": {"neutral": {"name": "Neutral", "hostile": []}}}
-L["legend"] = dict(F.legend)
-L["map"] = K.lk.rows(F.g)
-L["rooms"] = F.rooms
-L["tags"] = F.tags
-L["things"] = F.T
-L["triggers"] = F.triggers
-F.check(L)
-K.lk.write(L, ensure_ascii=False)
-print('\n'.join(L["map"]))
-print('wrote robotorium_a_draft: %d things' % len(F.T))
+    # ---------------------------------------------------------------- shoppers, for scale
+    for (x, y, face) in ((3, 4, 'n'), (11, 2, 'e'), (20, 3, 's'), (26, 3, 'n'), (4, 13, 's'), (10, 15, 'w'), (16, 14, 'n'),
+                         (22, 13, 'e'), (14, 9, 's')):
+        F.actor('monoid', (x, y), off_duty=True, lounge='none', face=face, tag='shopper')
+
+    L = {"id": level_id, "name": title, "kit": "robotorium",
+         "style": "rt_lobby", "intro": W(*reversed(intro)), "ambient_energy": 0.5, "threat": 1,
+         "factions": {"neutral": {"name": "Neutral", "hostile": []}}}
+    return F, L, bays, [w for w in wear if w]
+
+
+def write(F, L, wear=()):
+    L["legend"] = dict(F.legend)
+    L["map"] = K.lk.rows(F.g)
+    L["rooms"] = F.rooms
+    L["tags"] = F.tags
+    L["things"] = F.T
+    L["triggers"] = F.triggers
+    if wear:
+        L["wear"] = list(wear)
+    F.check(L)
+    K.lk.write(L, ensure_ascii=False)
+    print('\n'.join(L["map"]))
+    print('wrote %s: %d things' % (L["id"], len(F.T)))
+
+
+if __name__ == '__main__':
+    F, L, _, _ = build("robotorium_a_draft", "The Robotorium: Concourse A (draft bays)")
+    write(F, L)

@@ -1,0 +1,9266 @@
+{
+ "id": "robotorium_a_wreck",
+ "name": "The Robotorium: Concourse A (wrecked bays)",
+ "kit": "robotorium",
+ "style": "rt_lobby",
+ "intro": "@rt.awreck.intro",
+ "ambient_energy": 0.5,
+ "threat": 1,
+ "factions": {
+  "neutral": {
+   "name": "Neutral",
+   "hostile": []
+  }
+ },
+ "legend": {
+  "A": {
+   "window": true
+  },
+  "B": {
+   "window": "rt_window_smashed"
+  },
+  "C": {
+   "window": "rt_shopfront"
+  }
+ },
+ "map": [
+  "##############################",
+  "#.......#.........#.....#...##",
+  "#.......#.........#.....#...##",
+  "#.......#.........#.....#...##",
+  "#.......#.........#.....#...##",
+  "#.......#.........#.....#...##",
+  "#.......#.........#.....#...##",
+  "#ABB.BBB#BBB.B.BAB#AA.AA#A.A##",
+  "#............................#",
+  "#............................#",
+  "#............................#",
+  "#BBB.BA#CC.CC#AB.BA#ABA.B.BAB#",
+  "#......#.....#.....#.........#",
+  "#......#.....#.....#.........#",
+  "#......#.....#.....#.........#",
+  "#......#.....#.....#.........#",
+  "#......#.....#.....#.........#",
+  "#......#.....#.....#.........#",
+  "##############################"
+ ],
+ "rooms": [
+  {
+   "name": "Concourse A",
+   "rect": [
+    1,
+    8,
+    28,
+    3
+   ],
+   "style": "rt_lobby",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1,
+    "dead": 0.3,
+    "flicker": 0.3
+   }
+  },
+  {
+   "name": "A1 Custodial Supply Co.",
+   "rect": [
+    1,
+    1,
+    7,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1,
+    "tint": [
+     1.0,
+     0.69,
+     0.0,
+     0.15
+    ],
+    "dead": 0.45,
+    "flicker": 0.35
+   },
+   "trim": {
+    "color": [
+     0.18,
+     0.373,
+     0.749
+    ],
+    "base": 0.3,
+    "top": 0.15,
+    "glow": 0
+   }
+  },
+  {
+   "name": "A2 Everything Mart",
+   "rect": [
+    9,
+    1,
+    9,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1,
+    "tint": [
+     0.91,
+     0.957,
+     1.0,
+     0.15
+    ],
+    "dead": 0.75,
+    "flicker": 0.5
+   },
+   "trim": {
+    "color": [
+     0.851,
+     0.192,
+     0.169
+    ],
+    "base": 0.3,
+    "top": 0.15,
+    "glow": 0
+   }
+  },
+  {
+   "name": "A3 Chassis Couture",
+   "rect": [
+    19,
+    1,
+    5,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1,
+    "tint": [
+     1.0,
+     0.62,
+     0.769,
+     0.15
+    ]
+   },
+   "trim": {
+    "color": [
+     0.788,
+     0.561,
+     0.478
+    ],
+    "base": 0.3,
+    "top": 0.15,
+    "glow": 0
+   }
+  },
+  {
+   "name": "A4 While-U-Wait Fabrication",
+   "rect": [
+    25,
+    1,
+    3,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1,
+    "tint": [
+     0.627,
+     0.439,
+     1.0,
+     0.15
+    ],
+    "dead": 0.15,
+    "flicker": 0.15
+   },
+   "trim": {
+    "color": [
+     0.482,
+     0.247,
+     0.949
+    ],
+    "base": 0.3,
+    "top": 0.15,
+    "glow": 0
+   }
+  },
+  {
+   "name": "A5 Coolant Sticks & Tagger Guns",
+   "rect": [
+    1,
+    12,
+    6,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0,
+    "tint": [
+     0.878,
+     0.235,
+     1.0,
+     0.15
+    ],
+    "dead": 0.75,
+    "flicker": 0.5
+   },
+   "trim": {
+    "color": [
+     0.722,
+     1.0,
+     0.18
+    ],
+    "base": 0.3,
+    "top": 0.15,
+    "glow": 0
+   }
+  },
+  {
+   "name": "A6 Distressed Chassis Boutique",
+   "rect": [
+    8,
+    12,
+    5,
+    6
+   ],
+   "style": "rt_boutique",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0,
+    "tint": [
+     1.0,
+     0.902,
+     0.69,
+     0.15
+    ],
+    "dead": 0.15,
+    "flicker": 0.15
+   },
+   "trim": {
+    "color": [
+     0.788,
+     0.635,
+     0.29
+    ],
+    "base": 0.3,
+    "top": 0.15,
+    "glow": 0
+   }
+  },
+  {
+   "name": "A7 Cash 4 Cores",
+   "rect": [
+    14,
+    12,
+    5,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0,
+    "tint": [
+     0.235,
+     1.0,
+     0.541,
+     0.15
+    ],
+    "dead": 0.75,
+    "flicker": 0.5
+   },
+   "trim": {
+    "color": [
+     0.831,
+     0.663,
+     0.227
+    ],
+    "base": 0.3,
+    "top": 0.15,
+    "glow": 0
+   }
+  },
+  {
+   "name": "A8 The Department Store",
+   "rect": [
+    20,
+    12,
+    9,
+    6
+   ],
+   "style": "rt_store",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0,
+    "tint": [
+     1.0,
+     0.941,
+     0.816,
+     0.15
+    ],
+    "dead": 0.45,
+    "flicker": 0.35
+   },
+   "trim": {
+    "color": [
+     0.949,
+     0.42,
+     0.357
+    ],
+    "base": 0.3,
+    "top": 0.15,
+    "glow": 0
+   }
+  }
+ ],
+ "tags": {
+  "a1_cells": [
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    7,
+    5
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    7,
+    1
+   ]
+  ],
+  "a1_door": [
+   [
+    4,
+    7
+   ]
+  ],
+  "a2_cells": [
+   [
+    9,
+    6
+   ],
+   [
+    9,
+    5
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    9,
+    3
+   ],
+   [
+    9,
+    2
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    10,
+    5
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    11,
+    5
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    11,
+    3
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    11,
+    1
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    12,
+    3
+   ],
+   [
+    12,
+    2
+   ],
+   [
+    12,
+    1
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    13,
+    3
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    13,
+    1
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    14,
+    5
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    14,
+    3
+   ],
+   [
+    14,
+    2
+   ],
+   [
+    14,
+    1
+   ],
+   [
+    15,
+    6
+   ],
+   [
+    15,
+    5
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    15,
+    3
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    15,
+    1
+   ],
+   [
+    16,
+    6
+   ],
+   [
+    16,
+    5
+   ],
+   [
+    16,
+    4
+   ],
+   [
+    16,
+    3
+   ],
+   [
+    16,
+    2
+   ],
+   [
+    16,
+    1
+   ],
+   [
+    17,
+    6
+   ],
+   [
+    17,
+    5
+   ],
+   [
+    17,
+    4
+   ],
+   [
+    17,
+    3
+   ],
+   [
+    17,
+    2
+   ],
+   [
+    17,
+    1
+   ]
+  ],
+  "a2_door": [
+   [
+    12,
+    7
+   ],
+   [
+    14,
+    7
+   ]
+  ],
+  "a3_cells": [
+   [
+    19,
+    6
+   ],
+   [
+    19,
+    5
+   ],
+   [
+    19,
+    4
+   ],
+   [
+    19,
+    3
+   ],
+   [
+    19,
+    2
+   ],
+   [
+    19,
+    1
+   ],
+   [
+    20,
+    6
+   ],
+   [
+    20,
+    5
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    20,
+    3
+   ],
+   [
+    20,
+    2
+   ],
+   [
+    20,
+    1
+   ],
+   [
+    21,
+    6
+   ],
+   [
+    21,
+    5
+   ],
+   [
+    21,
+    4
+   ],
+   [
+    21,
+    3
+   ],
+   [
+    21,
+    2
+   ],
+   [
+    21,
+    1
+   ],
+   [
+    22,
+    6
+   ],
+   [
+    22,
+    5
+   ],
+   [
+    22,
+    4
+   ],
+   [
+    22,
+    3
+   ],
+   [
+    22,
+    2
+   ],
+   [
+    22,
+    1
+   ],
+   [
+    23,
+    6
+   ],
+   [
+    23,
+    5
+   ],
+   [
+    23,
+    4
+   ],
+   [
+    23,
+    3
+   ],
+   [
+    23,
+    2
+   ],
+   [
+    23,
+    1
+   ]
+  ],
+  "a3_door": [
+   [
+    21,
+    7
+   ]
+  ],
+  "a4_cells": [
+   [
+    25,
+    6
+   ],
+   [
+    25,
+    5
+   ],
+   [
+    25,
+    4
+   ],
+   [
+    25,
+    3
+   ],
+   [
+    25,
+    2
+   ],
+   [
+    25,
+    1
+   ],
+   [
+    26,
+    6
+   ],
+   [
+    26,
+    5
+   ],
+   [
+    26,
+    4
+   ],
+   [
+    26,
+    3
+   ],
+   [
+    26,
+    2
+   ],
+   [
+    26,
+    1
+   ],
+   [
+    27,
+    6
+   ],
+   [
+    27,
+    5
+   ],
+   [
+    27,
+    4
+   ],
+   [
+    27,
+    3
+   ],
+   [
+    27,
+    2
+   ],
+   [
+    27,
+    1
+   ]
+  ],
+  "a4_door": [
+   [
+    26,
+    7
+   ]
+  ],
+  "a5_cells": [
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    6,
+    15
+   ],
+   [
+    6,
+    16
+   ],
+   [
+    6,
+    17
+   ],
+   [
+    5,
+    12
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    5,
+    14
+   ],
+   [
+    5,
+    15
+   ],
+   [
+    5,
+    16
+   ],
+   [
+    5,
+    17
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    4,
+    14
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    4,
+    17
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    3,
+    15
+   ],
+   [
+    3,
+    16
+   ],
+   [
+    3,
+    17
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    2,
+    16
+   ],
+   [
+    2,
+    17
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    14
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    1,
+    17
+   ]
+  ],
+  "a5_door": [
+   [
+    4,
+    11
+   ]
+  ],
+  "a6_cells": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    12,
+    16
+   ],
+   [
+    12,
+    17
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    11,
+    15
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    11,
+    17
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    10,
+    16
+   ],
+   [
+    10,
+    17
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    9,
+    14
+   ],
+   [
+    9,
+    15
+   ],
+   [
+    9,
+    16
+   ],
+   [
+    9,
+    17
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    8,
+    13
+   ],
+   [
+    8,
+    14
+   ],
+   [
+    8,
+    15
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    8,
+    17
+   ]
+  ],
+  "a6_door": [
+   [
+    10,
+    11
+   ]
+  ],
+  "a7_cells": [
+   [
+    18,
+    12
+   ],
+   [
+    18,
+    13
+   ],
+   [
+    18,
+    14
+   ],
+   [
+    18,
+    15
+   ],
+   [
+    18,
+    16
+   ],
+   [
+    18,
+    17
+   ],
+   [
+    17,
+    12
+   ],
+   [
+    17,
+    13
+   ],
+   [
+    17,
+    14
+   ],
+   [
+    17,
+    15
+   ],
+   [
+    17,
+    16
+   ],
+   [
+    17,
+    17
+   ],
+   [
+    16,
+    12
+   ],
+   [
+    16,
+    13
+   ],
+   [
+    16,
+    14
+   ],
+   [
+    16,
+    15
+   ],
+   [
+    16,
+    16
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    15,
+    12
+   ],
+   [
+    15,
+    13
+   ],
+   [
+    15,
+    14
+   ],
+   [
+    15,
+    15
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    14,
+    12
+   ],
+   [
+    14,
+    13
+   ],
+   [
+    14,
+    14
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    14,
+    17
+   ]
+  ],
+  "a7_door": [
+   [
+    16,
+    11
+   ]
+  ],
+  "a8_cells": [
+   [
+    28,
+    12
+   ],
+   [
+    28,
+    13
+   ],
+   [
+    28,
+    14
+   ],
+   [
+    28,
+    15
+   ],
+   [
+    28,
+    16
+   ],
+   [
+    28,
+    17
+   ],
+   [
+    27,
+    12
+   ],
+   [
+    27,
+    13
+   ],
+   [
+    27,
+    14
+   ],
+   [
+    27,
+    15
+   ],
+   [
+    27,
+    16
+   ],
+   [
+    27,
+    17
+   ],
+   [
+    26,
+    12
+   ],
+   [
+    26,
+    13
+   ],
+   [
+    26,
+    14
+   ],
+   [
+    26,
+    15
+   ],
+   [
+    26,
+    16
+   ],
+   [
+    26,
+    17
+   ],
+   [
+    25,
+    12
+   ],
+   [
+    25,
+    13
+   ],
+   [
+    25,
+    14
+   ],
+   [
+    25,
+    15
+   ],
+   [
+    25,
+    16
+   ],
+   [
+    25,
+    17
+   ],
+   [
+    24,
+    12
+   ],
+   [
+    24,
+    13
+   ],
+   [
+    24,
+    14
+   ],
+   [
+    24,
+    15
+   ],
+   [
+    24,
+    16
+   ],
+   [
+    24,
+    17
+   ],
+   [
+    23,
+    12
+   ],
+   [
+    23,
+    13
+   ],
+   [
+    23,
+    14
+   ],
+   [
+    23,
+    15
+   ],
+   [
+    23,
+    16
+   ],
+   [
+    23,
+    17
+   ],
+   [
+    22,
+    12
+   ],
+   [
+    22,
+    13
+   ],
+   [
+    22,
+    14
+   ],
+   [
+    22,
+    15
+   ],
+   [
+    22,
+    16
+   ],
+   [
+    22,
+    17
+   ],
+   [
+    21,
+    12
+   ],
+   [
+    21,
+    13
+   ],
+   [
+    21,
+    14
+   ],
+   [
+    21,
+    15
+   ],
+   [
+    21,
+    16
+   ],
+   [
+    21,
+    17
+   ],
+   [
+    20,
+    12
+   ],
+   [
+    20,
+    13
+   ],
+   [
+    20,
+    14
+   ],
+   [
+    20,
+    15
+   ],
+   [
+    20,
+    16
+   ],
+   [
+    20,
+    17
+   ]
+  ],
+  "a8_door": [
+   [
+    25,
+    11
+   ],
+   [
+    23,
+    11
+   ]
+  ]
+ },
+ "things": [
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    1,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    2,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    3,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    4,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    5,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    6,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    7,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    1,
+    5
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    1,
+    4
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    1,
+    3
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    1,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    7,
+    5
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    7,
+    4
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    7,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    7,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_looted",
+   "at": [
+    2,
+    4
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png",
+    "top_b": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_looted",
+   "at": [
+    2,
+    3
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_parts_custodial.png",
+    "top_b": "pictures/rt_hdr_parts_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_looted",
+   "at": [
+    2,
+    2
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_organic_custodial.png",
+    "top_b": "pictures/rt_hdr_organic_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_looted",
+   "at": [
+    4,
+    4
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_parts_custodial.png",
+    "top_b": "pictures/rt_hdr_parts_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_looted",
+   "at": [
+    4,
+    3
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_organic_custodial.png",
+    "top_b": "pictures/rt_hdr_organic_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_looted",
+   "at": [
+    4,
+    2
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png",
+    "top_b": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_end",
+   "at": [
+    6,
+    4
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_organic_custodial.png",
+    "top_b": "pictures/rt_hdr_organic_custodial.png",
+    "end": "pictures/rt_promo_new_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_gondola_tall",
+   "at": [
+    6,
+    3
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_cleaning_custodial.png",
+    "top_b": "pictures/rt_hdr_cleaning_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_looted",
+   "at": [
+    6,
+    2
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_parts_custodial.png",
+    "top_b": "pictures/rt_hdr_parts_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    1,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_aisle_1_custodial.png",
+    "top_b": "pictures/rt_aisle_1_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial",
+   "offset": [
+    1.5,
+    0,
+    1.0
+   ]
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    3,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_aisle_2_custodial.png",
+    "top_b": "pictures/rt_aisle_2_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial",
+   "offset": [
+    1.5,
+    0,
+    1.0
+   ]
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    5,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_aisle_3_custodial.png",
+    "top_b": "pictures/rt_aisle_3_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial",
+   "offset": [
+    -1.5,
+    0,
+    1.0
+   ]
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    7,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_aisle_4_custodial.png",
+    "top_b": "pictures/rt_aisle_4_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial",
+   "offset": [
+    -1.5,
+    0,
+    1.0
+   ]
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    2,
+    6
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial",
+   "broken": true
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    6,
+    6
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial",
+   "broken": true
+  },
+  {
+   "prop": "rt_shop_bin",
+   "at": [
+    3,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_sale_custodial.png",
+    "top_b": "pictures/rt_promo_sale_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial",
+   "offset": [
+    0.0,
+    0,
+    -1.0
+   ]
+  },
+  {
+   "prop": "rt_shop_bin",
+   "at": [
+    5,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_sale_custodial.png",
+    "top_b": "pictures/rt_promo_sale_custodial.png"
+   },
+   "tag": "a1",
+   "scheme": "custodial",
+   "offset": [
+    0.0,
+    0,
+    -1.0
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    4,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.35
+   ],
+   "tag": "a1_front",
+   "scheme": "custodial"
+  },
+  {
+   "sign": "@rt.adraft.shop.a1",
+   "at": [
+    4,
+    7
+   ],
+   "face": "s",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    0.949,
+    0.761,
+    0.188
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    4,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    1.3,
+    0,
+    -0.9
+   ],
+   "tag": "a1_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_grid.png",
+    "top_b": "pictures/rt_bay_grid.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "@rt.adraft.bay.kicker",
+    "title": "@rt.adraft.bay.a1.title",
+    "text": "@rt.awreck.ransacked"
+   }
+  },
+  {
+   "mark": "leak",
+   "at": [
+    5,
+    1
+   ],
+   "wall": "n",
+   "size": 2.1
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    1,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "turn": 180
+  },
+  {
+   "prop": "rt_wreck_ceiling_hole",
+   "at": [
+    7,
+    3
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "turn": 180
+  },
+  {
+   "prop": "rt_wreck_rubble",
+   "at": [
+    7,
+    3
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "turn": 215
+  },
+  {
+   "prop": "rt_wreck_lamp_dangling",
+   "at": [
+    7,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "turn": 90
+  },
+  {
+   "light": {
+    "color": [
+     0.8,
+     0.92,
+     1.0
+    ],
+    "energy": 0.55,
+    "range": 5.0
+   },
+   "at": [
+    7,
+    1
+   ],
+   "y": 2.7,
+   "flicker": 0.85,
+   "tag": "a1_wreck"
+  },
+  {
+   "prop": "rt_wreck_tiles_hanging",
+   "at": [
+    1,
+    2
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial"
+  },
+  {
+   "prop": "rt_wreck_boards",
+   "at": [
+    7,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    0.87,
+    0,
+    -0.5
+   ],
+   "turn": 83
+  },
+  {
+   "prop": "rt_wreck_glass",
+   "at": [
+    5,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    -1.17,
+    0,
+    -1.26
+   ],
+   "turn": 354
+  },
+  {
+   "prop": "rt_wreck_lamp_fallen",
+   "at": [
+    1,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    -0.65,
+    0,
+    -0.04
+   ],
+   "turn": 258
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    7,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    -0.39,
+    0,
+    -0.51
+   ],
+   "turn": 271
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    6,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    -0.25,
+    0,
+    -0.25
+   ],
+   "turn": 241
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    5,
+    2
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    -1.08,
+    0,
+    -0.41
+   ],
+   "turn": 313
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    6,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    0.04,
+    0,
+    0.04
+   ],
+   "turn": 249
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    5,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    -0.81,
+    0,
+    0.08
+   ],
+   "turn": 192
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    5,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    0.71,
+    0,
+    -0.5
+   ],
+   "turn": 321
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    1,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    -0.53,
+    0,
+    -1.26
+   ],
+   "turn": 144
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    7,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    0.37,
+    0,
+    -0.37
+   ],
+   "turn": 135
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    1,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    0.57,
+    0,
+    1.15
+   ],
+   "turn": 246
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    5,
+    4
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    -1.28,
+    0,
+    0.36
+   ],
+   "turn": 145
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    3,
+    3
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    0.42,
+    0,
+    -0.43
+   ],
+   "turn": 45
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    7,
+    2
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    -0.34,
+    0,
+    1.03
+   ],
+   "turn": 205
+  },
+  {
+   "prop": "rt_wreck_trolley",
+   "at": [
+    7,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a1_wreck",
+   "scheme": "custodial",
+   "offset": [
+    0.8,
+    0,
+    0.65
+   ],
+   "turn": 263
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    9,
+    5
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    9,
+    4
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    9,
+    3
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    9,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    17,
+    5
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    17,
+    4
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    17,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    17,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    9,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    10,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    11,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    12,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    13,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    14,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    15,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    16,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    17,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_fallen",
+   "at": [
+    10,
+    4
+   ],
+   "blocks": true,
+   "face": "n",
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    11,
+    4
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant_everything.png",
+    "top_b": "pictures/rt_hdr_coolant_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    12,
+    4
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_power_everything.png",
+    "top_b": "pictures/rt_hdr_power_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    13,
+    4
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant_everything.png",
+    "top_b": "pictures/rt_hdr_coolant_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    14,
+    4
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_power_everything.png",
+    "top_b": "pictures/rt_hdr_power_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    15,
+    4
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant_everything.png",
+    "top_b": "pictures/rt_hdr_coolant_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_fallen",
+   "at": [
+    16,
+    4
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_fallen",
+   "at": [
+    10,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_fallen",
+   "at": [
+    11,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    12,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_hdr_chassis_everything.png",
+    "top_b": "pictures/rt_hdr_chassis_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_fallen",
+   "at": [
+    13,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_fallen",
+   "at": [
+    14,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_fallen",
+   "at": [
+    15,
+    2
+   ],
+   "blocks": true,
+   "face": "n",
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    16,
+    2
+   ],
+   "blocks": true,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_hdr_chassis_everything.png",
+    "top_b": "pictures/rt_hdr_chassis_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    10,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "scheme": "everything",
+   "broken": true
+  },
+  {
+   "prop": "rt_shop_table",
+   "at": [
+    11,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "scheme": "everything",
+   "turn": 90
+  },
+  {
+   "prop": "rt_shop_case_smashed",
+   "at": [
+    12,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "scheme": "everything",
+   "holds": [
+    "rt_locket"
+   ]
+  },
+  {
+   "prop": "rt_shop_plinths",
+   "at": [
+    13,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "scheme": "everything",
+   "holds": [
+    "rt_coolant"
+   ]
+  },
+  {
+   "prop": "rt_shop_case_smashed",
+   "at": [
+    14,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "scheme": "everything",
+   "holds": [
+    "rt_coolant"
+   ]
+  },
+  {
+   "prop": "rt_shop_table",
+   "at": [
+    15,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "scheme": "everything",
+   "turn": 90
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    16,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a2",
+   "scheme": "everything",
+   "broken": true
+  },
+  {
+   "prop": "rt_shop_checkout_wrecked",
+   "at": [
+    10,
+    6
+   ],
+   "blocks": true,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout_everything.png",
+    "top_b": "pictures/rt_promo_checkout_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_shop_checkout_wrecked",
+   "at": [
+    16,
+    6
+   ],
+   "blocks": true,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout_everything.png",
+    "top_b": "pictures/rt_promo_checkout_everything.png"
+   },
+   "tag": "a2",
+   "scheme": "everything"
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    12,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.35
+   ],
+   "tag": "a2_front",
+   "scheme": "everything"
+  },
+  {
+   "sign": "@rt.adraft.shop.a2",
+   "at": [
+    12,
+    7
+   ],
+   "face": "s",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    12,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    1.3,
+    0,
+    -0.9
+   ],
+   "tag": "a2_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_loop.png",
+    "top_b": "pictures/rt_bay_loop.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "@rt.adraft.bay.kicker",
+    "title": "@rt.adraft.bay.a2.title",
+    "text": "@rt.awreck.ruined"
+   }
+  },
+  {
+   "mark": "leak",
+   "at": [
+    12,
+    1
+   ],
+   "wall": "n",
+   "size": 2.3
+  },
+  {
+   "mark": "leak",
+   "at": [
+    17,
+    1
+   ],
+   "wall": "n",
+   "size": 1.9
+  },
+  {
+   "mark": "scorch",
+   "at": [
+    14,
+    4
+   ],
+   "size": 2.5,
+   "strength": 0.8
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    12,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "turn": 90
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    14,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "turn": 270
+  },
+  {
+   "prop": "rt_wreck_ceiling_hole",
+   "at": [
+    12,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "turn": 180
+  },
+  {
+   "prop": "rt_wreck_rubble",
+   "at": [
+    12,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "turn": 334
+  },
+  {
+   "prop": "rt_wreck_ceiling_hole",
+   "at": [
+    14,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "turn": 270
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    14,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "turn": 74
+  },
+  {
+   "prop": "rt_wreck_ceiling_hole",
+   "at": [
+    17,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "turn": 180
+  },
+  {
+   "prop": "rt_wreck_rubble",
+   "at": [
+    17,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "turn": 15
+  },
+  {
+   "prop": "rt_wreck_lamp_dangling",
+   "at": [
+    9,
+    4
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything"
+  },
+  {
+   "light": {
+    "color": [
+     0.8,
+     0.92,
+     1.0
+    ],
+    "energy": 0.55,
+    "range": 5.0
+   },
+   "at": [
+    9,
+    4
+   ],
+   "y": 2.7,
+   "flicker": 0.85,
+   "tag": "a2_wreck"
+  },
+  {
+   "prop": "rt_wreck_lamp_dangling",
+   "at": [
+    14,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything"
+  },
+  {
+   "light": {
+    "color": [
+     0.8,
+     0.92,
+     1.0
+    ],
+    "energy": 0.55,
+    "range": 5.0
+   },
+   "at": [
+    14,
+    5
+   ],
+   "y": 2.7,
+   "flicker": 0.85,
+   "tag": "a2_wreck"
+  },
+  {
+   "prop": "rt_wreck_lamp_dangling",
+   "at": [
+    17,
+    4
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "turn": 90
+  },
+  {
+   "light": {
+    "color": [
+     0.8,
+     0.92,
+     1.0
+    ],
+    "energy": 0.55,
+    "range": 5.0
+   },
+   "at": [
+    17,
+    4
+   ],
+   "y": 2.7,
+   "flicker": 0.85,
+   "tag": "a2_wreck"
+  },
+  {
+   "prop": "rt_wreck_tiles_hanging",
+   "at": [
+    9,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "turn": 270
+  },
+  {
+   "prop": "rt_wreck_tiles_hanging",
+   "at": [
+    16,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "turn": 270
+  },
+  {
+   "prop": "rt_wreck_tiles_hanging",
+   "at": [
+    16,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "turn": 180
+  },
+  {
+   "prop": "rt_wreck_boards",
+   "at": [
+    13,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -1.17,
+    0,
+    -0.69
+   ],
+   "turn": 137
+  },
+  {
+   "prop": "rt_wreck_boards",
+   "at": [
+    15,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -1.04,
+    0,
+    0.01
+   ],
+   "turn": 310
+  },
+  {
+   "prop": "rt_wreck_boards",
+   "at": [
+    15,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    0.71,
+    0,
+    -0.1
+   ],
+   "turn": 297
+  },
+  {
+   "prop": "rt_wreck_boards",
+   "at": [
+    9,
+    2
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -0.74,
+    0,
+    0.76
+   ],
+   "turn": 131
+  },
+  {
+   "prop": "rt_wreck_glass",
+   "at": [
+    16,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -0.06,
+    0,
+    0.04
+   ],
+   "turn": 344
+  },
+  {
+   "prop": "rt_wreck_glass",
+   "at": [
+    11,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    0.64,
+    0,
+    0.18
+   ],
+   "turn": 347
+  },
+  {
+   "prop": "rt_wreck_lamp_fallen",
+   "at": [
+    13,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -0.73,
+    0,
+    0.78
+   ],
+   "turn": 192
+  },
+  {
+   "prop": "rt_wreck_lamp_fallen",
+   "at": [
+    17,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -0.51,
+    0,
+    0.47
+   ],
+   "turn": 294
+  },
+  {
+   "prop": "rt_wreck_lamp_fallen",
+   "at": [
+    9,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -0.84,
+    0,
+    -0.51
+   ],
+   "turn": 336
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    13,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    0.64,
+    0,
+    -0.93
+   ],
+   "turn": 101
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    17,
+    3
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    0.02,
+    0,
+    -0.08
+   ],
+   "turn": 79
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    15,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -1.11,
+    0,
+    -0.54
+   ],
+   "turn": 228
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    14,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    0.09,
+    0,
+    0.18
+   ]
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    17,
+    4
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    0.17,
+    0,
+    -0.76
+   ],
+   "turn": 6
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    9,
+    2
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    1.03,
+    0,
+    -1.05
+   ],
+   "turn": 163
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    9,
+    4
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -0.16,
+    0,
+    0.85
+   ],
+   "turn": 19
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    10,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    1.22,
+    0,
+    0.7
+   ],
+   "turn": 296
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    12,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    0.02,
+    0,
+    1.09
+   ],
+   "turn": 64
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    9,
+    3
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -0.31,
+    0,
+    0.08
+   ],
+   "turn": 353
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    9,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -0.37,
+    0,
+    -1.18
+   ],
+   "turn": 141
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    11,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    0.22,
+    0,
+    1.02
+   ],
+   "turn": 147
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    12,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -1.0,
+    0,
+    -0.69
+   ],
+   "turn": 117
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    10,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -1.23,
+    0,
+    -0.71
+   ],
+   "turn": 321
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    9,
+    4
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    0.49,
+    0,
+    -1.02
+   ],
+   "turn": 267
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    15,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -0.76,
+    0,
+    1.17
+   ],
+   "turn": 24
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    12,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -0.7,
+    0,
+    -0.21
+   ],
+   "turn": 352
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    9,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -1.25,
+    0,
+    0.63
+   ],
+   "turn": 254
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    14,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    1.18,
+    0,
+    1.18
+   ],
+   "turn": 14
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    11,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -0.87,
+    0,
+    -0.52
+   ],
+   "turn": 48
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    12,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    0.77,
+    0,
+    0.38
+   ],
+   "turn": 133
+  },
+  {
+   "prop": "rt_wreck_trolley",
+   "at": [
+    16,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    -0.9,
+    0,
+    -1.16
+   ],
+   "turn": 6
+  },
+  {
+   "prop": "rt_wreck_trolley",
+   "at": [
+    15,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    0.78,
+    0,
+    -0.1
+   ],
+   "turn": 260
+  },
+  {
+   "prop": "rt_wreck_trolley",
+   "at": [
+    10,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a2_wreck",
+   "scheme": "everything",
+   "offset": [
+    0.51,
+    0,
+    -0.26
+   ],
+   "turn": 118
+  },
+  {
+   "prop": "rt_shop_gallery_rail",
+   "at": [
+    19,
+    5
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.52,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_evening_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_wardrobe",
+   "at": [
+    19,
+    4
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.59,
+    0,
+    -0.95
+   ],
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_wardrobe",
+   "at": [
+    19,
+    4
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.59,
+    0,
+    0.95
+   ],
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_gallery_rail",
+   "at": [
+    19,
+    3
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.52,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_outerwear_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_wardrobe",
+   "at": [
+    19,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.59,
+    0,
+    -0.95
+   ],
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_wardrobe",
+   "at": [
+    19,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.59,
+    0,
+    0.95
+   ],
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_gallery_rail",
+   "at": [
+    23,
+    5
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.52,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_evening_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_wardrobe",
+   "at": [
+    23,
+    4
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.59,
+    0,
+    -0.95
+   ],
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_wardrobe",
+   "at": [
+    23,
+    4
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.59,
+    0,
+    0.95
+   ],
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_gallery_rail",
+   "at": [
+    23,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.52,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_outerwear_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_wardrobe",
+   "at": [
+    23,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.59,
+    0,
+    -0.95
+   ],
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_wardrobe",
+   "at": [
+    23,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.59,
+    0,
+    0.95
+   ],
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_gallery_rail",
+   "at": [
+    20,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.52
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_outerwear_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    21,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_accessories_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_gallery_rail",
+   "at": [
+    22,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.52
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_evening_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_fitting_room",
+   "at": [
+    19,
+    1
+   ],
+   "blocks": true,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_fitting_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture",
+   "offset": [
+    -0.9,
+    0,
+    -0.9
+   ]
+  },
+  {
+   "prop": "rt_shop_mirror",
+   "at": [
+    19,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "a3",
+   "scheme": "couture",
+   "offset": [
+    -0.4,
+    0,
+    -1.2
+   ]
+  },
+  {
+   "prop": "rt_shop_fitting_room",
+   "at": [
+    23,
+    1
+   ],
+   "blocks": true,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_fitting_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture",
+   "offset": [
+    0.9,
+    0,
+    -0.9
+   ]
+  },
+  {
+   "prop": "rt_shop_mirror",
+   "at": [
+    23,
+    2
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "a3",
+   "scheme": "couture",
+   "offset": [
+    0.4,
+    0,
+    -1.2
+   ]
+  },
+  {
+   "prop": "rt_shop_dress_forms",
+   "at": [
+    21,
+    4
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "a3",
+   "scheme": "couture"
+  },
+  {
+   "prop": "rt_shop_arch_rack",
+   "at": [
+    20,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "a3",
+   "scheme": "couture",
+   "offset": [
+    0.3,
+    0,
+    -0.2
+   ],
+   "turn": 30
+  },
+  {
+   "prop": "rt_shop_waterfall",
+   "at": [
+    20,
+    3
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_new_couture.png",
+    "top_b": "pictures/rt_promo_new_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture",
+   "offset": [
+    0.5,
+    0,
+    -0.0
+   ],
+   "turn": 20
+  },
+  {
+   "prop": "rt_shop_arch_rack",
+   "at": [
+    22,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "a3",
+   "scheme": "couture",
+   "offset": [
+    -0.3,
+    0,
+    -0.2
+   ],
+   "turn": -30
+  },
+  {
+   "prop": "rt_shop_waterfall",
+   "at": [
+    22,
+    3
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_new_couture.png",
+    "top_b": "pictures/rt_promo_new_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture",
+   "offset": [
+    -0.5,
+    0,
+    -0.0
+   ],
+   "turn": -20
+  },
+  {
+   "prop": "rt_shop_rail_round",
+   "at": [
+    21,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "a3",
+   "scheme": "couture",
+   "offset": [
+    0.0,
+    0,
+    0.4
+   ]
+  },
+  {
+   "prop": "rt_shop_poster_stand",
+   "at": [
+    20,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "poster": "pictures/rt_look_evening_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture",
+   "offset": [
+    -0.6,
+    0,
+    0.9
+   ]
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    23,
+    6
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout_couture.png"
+   },
+   "tag": "a3",
+   "scheme": "couture",
+   "offset": [
+    0.0,
+    0,
+    -0.6
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    21,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.35
+   ],
+   "tag": "a3_front",
+   "scheme": "couture"
+  },
+  {
+   "sign": "@rt.adraft.shop.a3",
+   "at": [
+    21,
+    7
+   ],
+   "face": "s",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    0.949,
+    0.831,
+    0.843
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    21,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    1.3,
+    0,
+    -0.9
+   ],
+   "tag": "a3_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_free_flow.png",
+    "top_b": "pictures/rt_bay_free_flow.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "@rt.adraft.bay.kicker",
+    "title": "@rt.adraft.bay.a3.title",
+    "text": "@rt.awreck.spared"
+   }
+  },
+  {
+   "prop": "rt_shop_print_bar",
+   "at": [
+    26,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.57
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_print_fab.png"
+   },
+   "tag": "a4",
+   "scheme": "fab"
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    25,
+    1
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a4",
+   "scheme": "fab",
+   "turn": 25
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    25,
+    5
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_print_fab.png",
+    "top_b": "pictures/rt_hdr_print_fab.png"
+   },
+   "tag": "a4",
+   "scheme": "fab",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    25,
+    4
+   ],
+   "blocks": true,
+   "face": "e",
+   "tag": "a4",
+   "scheme": "fab",
+   "turn": -30
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    25,
+    3
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_parts_fab.png",
+    "top_b": "pictures/rt_hdr_parts_fab.png"
+   },
+   "tag": "a4",
+   "scheme": "fab",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    25,
+    2
+   ],
+   "blocks": true,
+   "face": "e",
+   "tag": "a4",
+   "scheme": "fab",
+   "turn": -30
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    27,
+    1
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "a4",
+   "scheme": "fab",
+   "turn": -25
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    27,
+    5
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_print_fab.png",
+    "top_b": "pictures/rt_hdr_print_fab.png"
+   },
+   "tag": "a4",
+   "scheme": "fab",
+   "turn": -45
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    27,
+    4
+   ],
+   "blocks": true,
+   "face": "w",
+   "tag": "a4",
+   "scheme": "fab",
+   "turn": 30
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "at": [
+    27,
+    3
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_parts_fab.png",
+    "top_b": "pictures/rt_hdr_parts_fab.png"
+   },
+   "tag": "a4",
+   "scheme": "fab",
+   "turn": -45
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    27,
+    2
+   ],
+   "blocks": true,
+   "face": "w",
+   "tag": "a4",
+   "scheme": "fab",
+   "turn": 30
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    25,
+    6
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout_fab.png"
+   },
+   "tag": "a4",
+   "scheme": "fab"
+  },
+  {
+   "prop": "rt_shop_bin",
+   "at": [
+    27,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "top": "pictures/rt_promo_new_fab.png",
+    "top_b": "pictures/rt_promo_new_fab.png"
+   },
+   "tag": "a4",
+   "scheme": "fab",
+   "offset": [
+    0.0,
+    0,
+    -0.9
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    26,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.35
+   ],
+   "tag": "a4_front",
+   "scheme": "fab"
+  },
+  {
+   "sign": "@rt.adraft.shop.a4",
+   "at": [
+    26,
+    7
+   ],
+   "face": "s",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    0.847,
+    0.847,
+    0.831
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    26,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    1.3,
+    0,
+    -0.9
+   ],
+   "tag": "a4_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_herringbone.png",
+    "top_b": "pictures/rt_bay_herringbone.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "@rt.adraft.bay.kicker",
+    "title": "@rt.adraft.bay.a4.title",
+    "text": "@rt.awreck.touched"
+   }
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    26,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a4_wreck",
+   "scheme": "fab",
+   "offset": [
+    0.23,
+    0,
+    0.46
+   ],
+   "turn": 259
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    26,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a4_wreck",
+   "scheme": "fab",
+   "offset": [
+    -0.88,
+    0,
+    -1.04
+   ],
+   "turn": 168
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    6,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    5,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    4,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    3,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    2,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    1,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    6,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    5,
+    13
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades_coolant.png",
+    "top_b": "pictures/rt_hdr_upgrades_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    3,
+    13
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_coolant.png",
+    "top_b": "pictures/rt_hdr_snacks_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    1,
+    13
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant_coolant.png",
+    "top_b": "pictures/rt_hdr_coolant_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola_fallen",
+   "at": [
+    6,
+    14
+   ],
+   "blocks": true,
+   "face": "w",
+   "tag": "a5",
+   "scheme": "coolant",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    4,
+    14
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_coolant.png",
+    "top_b": "pictures/rt_hdr_snacks_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola_fallen",
+   "at": [
+    2,
+    14
+   ],
+   "blocks": true,
+   "face": "w",
+   "tag": "a5",
+   "scheme": "coolant",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    1,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    6,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    5,
+    15
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_coolant.png",
+    "top_b": "pictures/rt_hdr_snacks_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    3,
+    15
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_coolant_coolant.png",
+    "top_b": "pictures/rt_hdr_coolant_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    1,
+    15
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades_coolant.png",
+    "top_b": "pictures/rt_hdr_upgrades_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola_fallen",
+   "at": [
+    6,
+    16
+   ],
+   "blocks": true,
+   "face": "w",
+   "tag": "a5",
+   "scheme": "coolant",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola_fallen",
+   "at": [
+    4,
+    16
+   ],
+   "blocks": true,
+   "face": "w",
+   "tag": "a5",
+   "scheme": "coolant",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_gondola_looted",
+   "at": [
+    2,
+    16
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades_coolant.png",
+    "top_b": "pictures/rt_hdr_upgrades_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant",
+   "turn": 45
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    1,
+    16
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_shop_checkout_wrecked",
+   "at": [
+    2,
+    12
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout_coolant.png",
+    "top_b": "pictures/rt_promo_checkout_coolant.png"
+   },
+   "tag": "a5",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    6,
+    12
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_volt_cola"
+   ],
+   "tag": "a5",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_shop_case_smashed",
+   "at": [
+    5,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "holds": [
+    "rt_coolant"
+   ],
+   "tag": "a5",
+   "scheme": "coolant",
+   "offset": [
+    -0.0,
+    0,
+    -0.9
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    4,
+    11
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    -0.35
+   ],
+   "tag": "a5_front",
+   "scheme": "coolant"
+  },
+  {
+   "sign": "@rt.adraft.shop.a5",
+   "at": [
+    4,
+    11
+   ],
+   "face": "n",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    0.722,
+    1.0,
+    0.18
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    4,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    -1.3,
+    0,
+    0.9
+   ],
+   "tag": "a5_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_diagonal.png",
+    "top_b": "pictures/rt_bay_diagonal.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "@rt.adraft.bay.kicker",
+    "title": "@rt.adraft.bay.a5.title",
+    "text": "@rt.awreck.ruined"
+   }
+  },
+  {
+   "mark": "leak",
+   "at": [
+    4,
+    17
+   ],
+   "wall": "s",
+   "size": 2.3
+  },
+  {
+   "mark": "leak",
+   "at": [
+    3,
+    17
+   ],
+   "wall": "s",
+   "size": 2.4
+  },
+  {
+   "mark": "scorch",
+   "at": [
+    5,
+    13
+   ],
+   "size": 2.5,
+   "strength": 0.8
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    4,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "turn": 270
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    1,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "turn": 270
+  },
+  {
+   "prop": "rt_wreck_ceiling_hole",
+   "at": [
+    3,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_wreck_rubble",
+   "at": [
+    3,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "turn": 328
+  },
+  {
+   "prop": "rt_wreck_ceiling_hole",
+   "at": [
+    4,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant"
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    4,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "turn": 276
+  },
+  {
+   "prop": "rt_wreck_lamp_dangling",
+   "at": [
+    6,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "turn": 180
+  },
+  {
+   "light": {
+    "color": [
+     0.8,
+     0.92,
+     1.0
+    ],
+    "energy": 0.55,
+    "range": 5.0
+   },
+   "at": [
+    6,
+    15
+   ],
+   "y": 2.7,
+   "flicker": 0.85,
+   "tag": "a5_wreck"
+  },
+  {
+   "prop": "rt_wreck_lamp_dangling",
+   "at": [
+    6,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "turn": 270
+  },
+  {
+   "light": {
+    "color": [
+     0.8,
+     0.92,
+     1.0
+    ],
+    "energy": 0.55,
+    "range": 5.0
+   },
+   "at": [
+    6,
+    12
+   ],
+   "y": 2.7,
+   "flicker": 0.85,
+   "tag": "a5_wreck"
+  },
+  {
+   "prop": "rt_wreck_tiles_hanging",
+   "at": [
+    6,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "turn": 180
+  },
+  {
+   "prop": "rt_wreck_tiles_hanging",
+   "at": [
+    2,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "turn": 180
+  },
+  {
+   "prop": "rt_wreck_boards",
+   "at": [
+    4,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    0.72,
+    0,
+    1.21
+   ],
+   "turn": 90
+  },
+  {
+   "prop": "rt_wreck_boards",
+   "at": [
+    6,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    0.74,
+    0,
+    0.88
+   ],
+   "turn": 49
+  },
+  {
+   "prop": "rt_wreck_boards",
+   "at": [
+    5,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    0.01,
+    0,
+    -0.34
+   ]
+  },
+  {
+   "prop": "rt_wreck_glass",
+   "at": [
+    5,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    -1.14,
+    0,
+    0.52
+   ],
+   "turn": 68
+  },
+  {
+   "prop": "rt_wreck_glass",
+   "at": [
+    2,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    -0.57,
+    0,
+    -0.37
+   ],
+   "turn": 190
+  },
+  {
+   "prop": "rt_wreck_lamp_fallen",
+   "at": [
+    6,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    0.51,
+    0,
+    -0.65
+   ],
+   "turn": 233
+  },
+  {
+   "prop": "rt_wreck_lamp_fallen",
+   "at": [
+    2,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    -0.62,
+    0,
+    -0.15
+   ],
+   "turn": 158
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    5,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    0.93,
+    0,
+    -0.76
+   ],
+   "turn": 227
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    1,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    0.99,
+    0,
+    -0.51
+   ],
+   "turn": 18
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    3,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    0.01,
+    0,
+    0.22
+   ],
+   "turn": 273
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    1,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    -0.49,
+    0,
+    -0.04
+   ],
+   "turn": 344
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    3,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    0.34,
+    0,
+    -1.24
+   ],
+   "turn": 327
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    6,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    0.63,
+    0,
+    -1.25
+   ],
+   "turn": 17
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    3,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    -1.04,
+    0,
+    1.13
+   ],
+   "turn": 123
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    5,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    -0.52,
+    0,
+    0.6
+   ],
+   "turn": 343
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    1,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    0.04,
+    0,
+    -1.05
+   ],
+   "turn": 18
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    4,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    0.87,
+    0,
+    0.41
+   ],
+   "turn": 148
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    2,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    0.76,
+    0,
+    -0.26
+   ],
+   "turn": 193
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    6,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    -0.34,
+    0,
+    1.05
+   ],
+   "turn": 75
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    3,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    1.08,
+    0,
+    1.01
+   ],
+   "turn": 220
+  },
+  {
+   "prop": "rt_wreck_trolley",
+   "at": [
+    4,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    -0.73,
+    0,
+    -0.62
+   ],
+   "turn": 231
+  },
+  {
+   "prop": "rt_wreck_trolley",
+   "at": [
+    2,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a5_wreck",
+   "scheme": "coolant",
+   "offset": [
+    -0.92,
+    0,
+    -0.39
+   ],
+   "turn": 254
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    12,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_coins"
+   ],
+   "tag": "a6",
+   "scheme": "boutique"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    12,
+    14
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.53,
+    0,
+    0.0
+   ],
+   "tag": "a6",
+   "scheme": "boutique"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    12,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_volt_cola"
+   ],
+   "tag": "a6",
+   "scheme": "boutique"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    12,
+    16
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.53,
+    0,
+    0.0
+   ],
+   "tag": "a6",
+   "scheme": "boutique"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    8,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_coins"
+   ],
+   "tag": "a6",
+   "scheme": "boutique"
+  },
+  {
+   "prop": "rt_shop_rail",
+   "at": [
+    8,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.53,
+    0,
+    0.0
+   ],
+   "tag": "a6",
+   "scheme": "boutique"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    8,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_volt_cola"
+   ],
+   "tag": "a6",
+   "scheme": "boutique"
+  },
+  {
+   "prop": "rt_shop_rail_fallen",
+   "at": [
+    8,
+    16
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.53,
+    0,
+    0.0
+   ],
+   "tag": "a6",
+   "scheme": "boutique",
+   "solid": false
+  },
+  {
+   "prop": "rt_shop_wall_bay_short",
+   "at": [
+    11,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_chassis_boutique.png"
+   },
+   "tag": "a6",
+   "scheme": "boutique"
+  },
+  {
+   "prop": "rt_shop_wall_bay_short",
+   "at": [
+    10,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_chassis_boutique.png"
+   },
+   "tag": "a6",
+   "scheme": "boutique"
+  },
+  {
+   "prop": "rt_shop_wall_bay_short",
+   "at": [
+    9,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_chassis_boutique.png"
+   },
+   "tag": "a6",
+   "scheme": "boutique"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    12,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a6",
+   "scheme": "boutique"
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    8,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a6",
+   "scheme": "boutique"
+  },
+  {
+   "prop": "rt_shop_plinths",
+   "at": [
+    10,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "holds": [
+    "rt_locket",
+    "rt_coolant"
+   ],
+   "tag": "a6",
+   "scheme": "boutique",
+   "turn": -20
+  },
+  {
+   "prop": "rt_shop_dress_forms",
+   "at": [
+    10,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a6",
+   "scheme": "boutique",
+   "turn": 20
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    11,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a6",
+   "scheme": "boutique",
+   "offset": [
+    -0.0,
+    0,
+    0.9
+   ]
+  },
+  {
+   "prop": "rt_shop_rail_round",
+   "at": [
+    11,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a6",
+   "scheme": "boutique",
+   "offset": [
+    1.2,
+    0,
+    0.4
+   ]
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    9,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a6",
+   "scheme": "boutique",
+   "offset": [
+    -0.0,
+    0,
+    0.9
+   ],
+   "tip": [
+    -90,
+    0
+   ],
+   "solid": false
+  },
+  {
+   "prop": "rt_shop_rail_round",
+   "at": [
+    9,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a6",
+   "scheme": "boutique",
+   "offset": [
+    -1.2,
+    0,
+    0.4
+   ]
+  },
+  {
+   "prop": "rt_shop_mirror",
+   "at": [
+    9,
+    16
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "a6",
+   "scheme": "boutique",
+   "offset": [
+    -0.6,
+    0,
+    0.6
+   ],
+   "tip": [
+    0,
+    -90
+   ],
+   "solid": false
+  },
+  {
+   "prop": "rt_shop_poster_stand",
+   "at": [
+    11,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "poster": "pictures/rt_look_season_boutique.png"
+   },
+   "tag": "a6",
+   "scheme": "boutique",
+   "offset": [
+    0.8,
+    0,
+    -0.9
+   ]
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    8,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout_boutique.png"
+   },
+   "tag": "a6",
+   "scheme": "boutique",
+   "offset": [
+    -0.0,
+    0,
+    0.5
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    10,
+    11
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    -0.35
+   ],
+   "tag": "a6_front",
+   "scheme": "boutique"
+  },
+  {
+   "sign": "@rt.adraft.shop.a6",
+   "at": [
+    10,
+    11
+   ],
+   "face": "n",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    0.788,
+    0.635,
+    0.29
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    10,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    -1.3,
+    0,
+    0.9
+   ],
+   "tag": "a6_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_boutique.png",
+    "top_b": "pictures/rt_bay_boutique.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "@rt.adraft.bay.kicker",
+    "title": "@rt.adraft.bay.a6.title",
+    "text": "@rt.awreck.touched"
+   }
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    9,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a6_wreck",
+   "scheme": "boutique",
+   "offset": [
+    -1.0,
+    0,
+    1.21
+   ],
+   "turn": 257
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    11,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a6_wreck",
+   "scheme": "boutique",
+   "offset": [
+    -0.78,
+    0,
+    1.14
+   ],
+   "turn": 46
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    12,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a6_wreck",
+   "scheme": "boutique",
+   "offset": [
+    -0.05,
+    0,
+    -1.04
+   ],
+   "turn": 231
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    8,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a6_wreck",
+   "scheme": "boutique",
+   "offset": [
+    0.54,
+    0,
+    -1.3
+   ],
+   "turn": 334
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    8,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a6_wreck",
+   "scheme": "boutique",
+   "offset": [
+    0.24,
+    0,
+    -1.17
+   ],
+   "turn": 131
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    18,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_coins"
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    18,
+    14
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_locket"
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    18,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_volt_cola"
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    18,
+    16
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_coolant"
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    14,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_multitool"
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    14,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_scanner"
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    14,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_drive"
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    14,
+    16
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_coins"
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    18,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    17,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    16,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    15,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    14,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.65
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_case_smashed",
+   "at": [
+    17,
+    13
+   ],
+   "blocks": true,
+   "face": "n",
+   "holds": [
+    "rt_drive"
+   ],
+   "tag": "a7",
+   "scheme": "pawn",
+   "turn": 30
+  },
+  {
+   "prop": "rt_shop_case_smashed",
+   "at": [
+    15,
+    13
+   ],
+   "blocks": true,
+   "face": "n",
+   "holds": [
+    "rt_drive"
+   ],
+   "tag": "a7",
+   "scheme": "pawn",
+   "turn": -30
+  },
+  {
+   "prop": "rt_shop_case_smashed",
+   "at": [
+    16,
+    15
+   ],
+   "blocks": true,
+   "face": "n",
+   "holds": [
+    "rt_coins"
+   ],
+   "tag": "a7",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_shop_case_smashed",
+   "at": [
+    17,
+    16
+   ],
+   "blocks": true,
+   "face": "n",
+   "holds": [
+    "rt_drive"
+   ],
+   "tag": "a7",
+   "scheme": "pawn",
+   "turn": -30
+  },
+  {
+   "prop": "rt_shop_case_smashed",
+   "at": [
+    15,
+    16
+   ],
+   "blocks": true,
+   "face": "n",
+   "holds": [
+    "rt_drive",
+    "rt_drive"
+   ],
+   "tag": "a7",
+   "scheme": "pawn",
+   "turn": 30
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    18,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a7",
+   "scheme": "pawn",
+   "offset": [
+    -0.0,
+    0,
+    0.8
+   ],
+   "broken": true
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    14,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a7",
+   "scheme": "pawn",
+   "offset": [
+    -0.0,
+    0,
+    0.8
+   ],
+   "broken": true
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    15,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout_pawn.png"
+   },
+   "tag": "a7",
+   "scheme": "pawn",
+   "offset": [
+    -0.4,
+    0,
+    0.0
+   ],
+   "broken": true
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    16,
+    11
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    -0.35
+   ],
+   "tag": "a7_front",
+   "scheme": "pawn"
+  },
+  {
+   "sign": "@rt.adraft.shop.a7",
+   "at": [
+    16,
+    11
+   ],
+   "face": "n",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    0.906,
+    0.816,
+    0.541
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    16,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    -1.3,
+    0,
+    0.9
+   ],
+   "tag": "a7_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_angular.png",
+    "top_b": "pictures/rt_bay_angular.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "@rt.adraft.bay.kicker",
+    "title": "@rt.adraft.bay.a7.title",
+    "text": "@rt.awreck.ruined"
+   }
+  },
+  {
+   "mark": "leak",
+   "at": [
+    17,
+    17
+   ],
+   "wall": "s",
+   "size": 1.9
+  },
+  {
+   "mark": "leak",
+   "at": [
+    14,
+    17
+   ],
+   "wall": "s",
+   "size": 1.9
+  },
+  {
+   "mark": "scorch",
+   "at": [
+    15,
+    16
+   ],
+   "size": 2.5,
+   "strength": 0.8
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    15,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "turn": 270
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    17,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "turn": 90
+  },
+  {
+   "prop": "rt_wreck_ceiling_hole",
+   "at": [
+    18,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn"
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    18,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "turn": 219
+  },
+  {
+   "prop": "rt_wreck_ceiling_hole",
+   "at": [
+    16,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "turn": 270
+  },
+  {
+   "prop": "rt_wreck_rubble",
+   "at": [
+    16,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "turn": 149
+  },
+  {
+   "prop": "rt_wreck_lamp_dangling",
+   "at": [
+    17,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "turn": 180
+  },
+  {
+   "light": {
+    "color": [
+     0.8,
+     0.92,
+     1.0
+    ],
+    "energy": 0.55,
+    "range": 5.0
+   },
+   "at": [
+    17,
+    12
+   ],
+   "y": 2.7,
+   "flicker": 0.85,
+   "tag": "a7_wreck"
+  },
+  {
+   "prop": "rt_wreck_tiles_hanging",
+   "at": [
+    17,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "turn": 270
+  },
+  {
+   "prop": "rt_wreck_tiles_hanging",
+   "at": [
+    15,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "turn": 90
+  },
+  {
+   "prop": "rt_wreck_boards",
+   "at": [
+    18,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    0.77,
+    0,
+    0.5
+   ],
+   "turn": 1
+  },
+  {
+   "prop": "rt_wreck_boards",
+   "at": [
+    15,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    0.41,
+    0,
+    -0.21
+   ],
+   "turn": 39
+  },
+  {
+   "prop": "rt_wreck_glass",
+   "at": [
+    17,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    0.72,
+    0,
+    0.25
+   ],
+   "turn": 299
+  },
+  {
+   "prop": "rt_wreck_glass",
+   "at": [
+    16,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    -0.52,
+    0,
+    -0.71
+   ],
+   "turn": 331
+  },
+  {
+   "prop": "rt_wreck_lamp_fallen",
+   "at": [
+    18,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    0.85,
+    0,
+    -0.87
+   ],
+   "turn": 259
+  },
+  {
+   "prop": "rt_wreck_lamp_fallen",
+   "at": [
+    16,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    1.02,
+    0,
+    1.28
+   ],
+   "turn": 177
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    18,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    -1.25,
+    0,
+    -0.33
+   ],
+   "turn": 100
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    16,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    1.26,
+    0,
+    1.27
+   ],
+   "turn": 249
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    18,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    1.25,
+    0,
+    1.0
+   ],
+   "turn": 137
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    16,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    -0.88,
+    0,
+    -0.74
+   ],
+   "turn": 65
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    14,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    0.15,
+    0,
+    -1.03
+   ],
+   "turn": 131
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    18,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    0.68,
+    0,
+    -0.58
+   ],
+   "turn": 257
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    17,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    -1.19,
+    0,
+    1.2
+   ],
+   "turn": 10
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    18,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    -0.51,
+    0,
+    0.82
+   ],
+   "turn": 255
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    17,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    -1.1,
+    0,
+    0.1
+   ],
+   "turn": 65
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    18,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    0.51,
+    0,
+    -0.64
+   ],
+   "turn": 54
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    18,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    -0.77,
+    0,
+    1.27
+   ],
+   "turn": 58
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    14,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    -0.17,
+    0,
+    0.79
+   ],
+   "turn": 23
+  },
+  {
+   "prop": "rt_wreck_trolley",
+   "at": [
+    18,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a7_wreck",
+   "scheme": "pawn",
+   "offset": [
+    -0.88,
+    0,
+    -0.94
+   ],
+   "turn": 210
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    28,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_power_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    28,
+    14
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_power_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    28,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_power_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    28,
+    16
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_power_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    28,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    27,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    26,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    25,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    24,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    23,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_looted",
+   "at": [
+    27,
+    13
+   ],
+   "blocks": true,
+   "face": "e",
+   "pictures": {
+    "top": "pictures/rt_hdr_power_department.png",
+    "top_b": "pictures/rt_hdr_power_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_looted",
+   "at": [
+    27,
+    14
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_department.png",
+    "top_b": "pictures/rt_hdr_snacks_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_looted",
+   "at": [
+    27,
+    15
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_power_department.png",
+    "top_b": "pictures/rt_hdr_power_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_gondola_tall_looted",
+   "at": [
+    27,
+    16
+   ],
+   "blocks": true,
+   "face": "w",
+   "pictures": {
+    "top": "pictures/rt_hdr_snacks_department.png",
+    "top_b": "pictures/rt_hdr_snacks_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    28,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_aisle_1_department.png",
+    "top_b": "pictures/rt_aisle_1_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    -1.5,
+    0,
+    -1.2
+   ]
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    26,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_aisle_2_department.png",
+    "top_b": "pictures/rt_aisle_2_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    1.5,
+    0,
+    -1.2
+   ]
+  },
+  {
+   "prop": "rt_shop_arch_rack",
+   "at": [
+    25,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    -0.6,
+    0,
+    0.4
+   ],
+   "turn": 20
+  },
+  {
+   "prop": "rt_shop_table",
+   "at": [
+    24,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    -0.0,
+    0,
+    1.1
+   ],
+   "turn": 15,
+   "tip": [
+    -90,
+    0
+   ],
+   "solid": false
+  },
+  {
+   "prop": "rt_shop_waterfall",
+   "at": [
+    23,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    0.8,
+    0,
+    0.6
+   ],
+   "turn": -20,
+   "pictures": {
+    "top": "pictures/rt_promo_new_department.png",
+    "top_b": "pictures/rt_promo_new_department.png"
+   },
+   "tip": [
+    0,
+    -90
+   ],
+   "solid": false
+  },
+  {
+   "prop": "rt_shop_rail_round",
+   "at": [
+    25,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    -1.0,
+    0,
+    -0.6
+   ],
+   "tip": [
+    0,
+    90
+   ],
+   "solid": false
+  },
+  {
+   "prop": "rt_shop_plinths",
+   "at": [
+    23,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    1.0,
+    0,
+    -0.4
+   ],
+   "turn": -20,
+   "holds": [
+    "rt_locket",
+    "rt_coolant"
+   ]
+  },
+  {
+   "prop": "rt_shop_table",
+   "at": [
+    24,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    -0.0,
+    0,
+    1.2
+   ],
+   "turn": -10
+  },
+  {
+   "prop": "rt_shop_dress_forms",
+   "at": [
+    24,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    -0.0,
+    0,
+    -0.9
+   ]
+  },
+  {
+   "prop": "rt_shop_checkout_one",
+   "at": [
+    24,
+    15
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    20,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_wall_bay_looted",
+   "at": [
+    20,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.62,
+    0,
+    0.0
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_upgrades_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    20,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.65,
+    0,
+    0.0
+   ],
+   "holds": [
+    "rt_drive"
+   ],
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_print_bar",
+   "at": [
+    21,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.57
+   ],
+   "pictures": {
+    "top": "pictures/rt_hdr_print_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    22,
+    17
+   ],
+   "blocks": true,
+   "face": "n",
+   "tag": "a8",
+   "scheme": "department",
+   "turn": 20,
+   "broken": true
+  },
+  {
+   "prop": "rt_shop_fabricator",
+   "at": [
+    20,
+    17
+   ],
+   "blocks": true,
+   "face": "n",
+   "tag": "a8",
+   "scheme": "department",
+   "turn": -20,
+   "broken": true
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    21,
+    14
+   ],
+   "blocks": true,
+   "face": "n",
+   "holds": [
+    "rt_drive",
+    "rt_scanner"
+   ],
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_tower",
+   "at": [
+    22,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    0.9,
+    0,
+    0.3
+   ],
+   "broken": true
+  },
+  {
+   "prop": "rt_shop_checkout_wrecked",
+   "at": [
+    27,
+    12
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout_department.png",
+    "top_b": "pictures/rt_promo_checkout_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_queue",
+   "at": [
+    27,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    -1.7,
+    0,
+    -0.4
+   ]
+  },
+  {
+   "prop": "rt_shop_checkout_wrecked",
+   "at": [
+    21,
+    12
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_checkout_department.png",
+    "top_b": "pictures/rt_promo_checkout_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_shop_queue",
+   "at": [
+    21,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    -1.7,
+    0,
+    -0.4
+   ],
+   "tip": [
+    0,
+    -90
+   ],
+   "solid": false
+  },
+  {
+   "prop": "rt_shop_endcap",
+   "at": [
+    24,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_promo_deal_department.png",
+    "top_b": "pictures/rt_promo_deal_department.png"
+   },
+   "tag": "a8",
+   "scheme": "department",
+   "offset": [
+    -0.0,
+    0,
+    1.0
+   ]
+  },
+  {
+   "prop": "rt_fascia",
+   "at": [
+    25,
+    11
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    -0.35
+   ],
+   "tag": "a8_front",
+   "scheme": "department"
+  },
+  {
+   "sign": "@rt.adraft.shop.a8",
+   "at": [
+    25,
+    11
+   ],
+   "face": "n",
+   "size": 84,
+   "y": 3.38,
+   "color": [
+    0.961,
+    0.933,
+    0.863
+   ],
+   "painted": true,
+   "over": true,
+   "out": 0.48
+  },
+  {
+   "prop": "rt_shop_marker",
+   "at": [
+    25,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    -1.3,
+    0,
+    0.9
+   ],
+   "tag": "a8_plaque",
+   "pictures": {
+    "top": "pictures/rt_bay_mixed.png",
+    "top_b": "pictures/rt_bay_mixed.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@rt.adraft.bay.prompt",
+    "kicker": "@rt.adraft.bay.kicker",
+    "title": "@rt.adraft.bay.a8.title",
+    "text": "@rt.awreck.ransacked"
+   }
+  },
+  {
+   "mark": "leak",
+   "at": [
+    28,
+    17
+   ],
+   "wall": "s",
+   "size": 2.4
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    26,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    23,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "turn": 90
+  },
+  {
+   "prop": "rt_wreck_ceiling_hole",
+   "at": [
+    25,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department"
+  },
+  {
+   "prop": "rt_wreck_rubble",
+   "at": [
+    25,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "turn": 117
+  },
+  {
+   "prop": "rt_wreck_lamp_dangling",
+   "at": [
+    25,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "turn": 90
+  },
+  {
+   "light": {
+    "color": [
+     0.8,
+     0.92,
+     1.0
+    ],
+    "energy": 0.55,
+    "range": 5.0
+   },
+   "at": [
+    25,
+    14
+   ],
+   "y": 2.7,
+   "flicker": 0.85,
+   "tag": "a8_wreck"
+  },
+  {
+   "prop": "rt_wreck_lamp_dangling",
+   "at": [
+    28,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "turn": 270
+  },
+  {
+   "light": {
+    "color": [
+     0.8,
+     0.92,
+     1.0
+    ],
+    "energy": 0.55,
+    "range": 5.0
+   },
+   "at": [
+    28,
+    15
+   ],
+   "y": 2.7,
+   "flicker": 0.85,
+   "tag": "a8_wreck"
+  },
+  {
+   "prop": "rt_wreck_tiles_hanging",
+   "at": [
+    23,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "turn": 180
+  },
+  {
+   "prop": "rt_wreck_tiles_hanging",
+   "at": [
+    23,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "turn": 180
+  },
+  {
+   "prop": "rt_wreck_boards",
+   "at": [
+    26,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    -0.22,
+    0,
+    -1.29
+   ],
+   "turn": 113
+  },
+  {
+   "prop": "rt_wreck_boards",
+   "at": [
+    20,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    -0.49,
+    0,
+    -0.75
+   ],
+   "turn": 262
+  },
+  {
+   "prop": "rt_wreck_glass",
+   "at": [
+    28,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    -1.08,
+    0,
+    1.3
+   ],
+   "turn": 66
+  },
+  {
+   "prop": "rt_wreck_glass",
+   "at": [
+    28,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    0.33,
+    0,
+    -1.19
+   ],
+   "turn": 311
+  },
+  {
+   "prop": "rt_wreck_lamp_fallen",
+   "at": [
+    23,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    -1.07,
+    0,
+    -0.58
+   ],
+   "turn": 124
+  },
+  {
+   "prop": "rt_wreck_lamp_fallen",
+   "at": [
+    20,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    1.03,
+    0,
+    -0.21
+   ],
+   "turn": 153
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    23,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    0.7,
+    0,
+    -1.17
+   ],
+   "turn": 68
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    22,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    -0.22,
+    0,
+    -0.23
+   ],
+   "turn": 51
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    22,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    0.75,
+    0,
+    0.53
+   ],
+   "turn": 338
+  },
+  {
+   "prop": "rt_wreck_spill",
+   "at": [
+    28,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    1.12,
+    0,
+    1.22
+   ],
+   "turn": 157
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    22,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    0.47,
+    0,
+    1.23
+   ],
+   "turn": 58
+  },
+  {
+   "prop": "rt_wreck_tiles",
+   "at": [
+    27,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    1.09,
+    0,
+    -0.56
+   ],
+   "turn": 213
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    25,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    0.22,
+    0,
+    1.02
+   ],
+   "turn": 292
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    28,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    -0.49,
+    0,
+    0.11
+   ],
+   "turn": 240
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    25,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    0.23,
+    0,
+    -0.65
+   ],
+   "turn": 214
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    22,
+    14
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    -1.21,
+    0,
+    0.06
+   ],
+   "turn": 87
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    20,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    0.88,
+    0,
+    -0.11
+   ],
+   "turn": 113
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    22,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    -0.05,
+    0,
+    -0.9
+   ],
+   "turn": 189
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    24,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    -0.55,
+    0,
+    -0.46
+   ],
+   "turn": 177
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    22,
+    12
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    1.02,
+    0,
+    -0.52
+   ],
+   "turn": 56
+  },
+  {
+   "prop": "rt_wreck_trolley",
+   "at": [
+    26,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    -0.74,
+    0,
+    -0.65
+   ],
+   "turn": 44
+  },
+  {
+   "prop": "rt_wreck_trolley",
+   "at": [
+    26,
+    16
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a8_wreck",
+   "scheme": "department",
+   "offset": [
+    -0.69,
+    0,
+    -0.68
+   ],
+   "turn": 280
+  },
+  {
+   "start": true,
+   "at": [
+    1,
+    9
+   ],
+   "face": "e"
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    8,
+    9
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_brand_volt_top.png",
+    "base": "pictures/rt_brand_volt_base.png",
+    "screen": "pictures/rt_brand_volt_screen.png"
+   },
+   "tag": "concourse"
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    18,
+    9
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_brand_palm_top.png",
+    "base": "pictures/rt_brand_palm_base.png",
+    "screen": "pictures/rt_brand_palm_screen.png"
+   },
+   "tag": "concourse",
+   "broken": true
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    24,
+    9
+   ],
+   "blocks": true,
+   "face": "n",
+   "pictures": {
+    "top": "pictures/rt_brand_nibbles_top.png",
+    "base": "pictures/rt_brand_nibbles_base.png",
+    "screen": "pictures/rt_brand_nibbles_screen.png"
+   },
+   "tag": "concourse"
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    4,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    0.9
+   ],
+   "tag": "concourse"
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    13,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    0.9
+   ],
+   "tag": "concourse"
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    21,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    0.9
+   ],
+   "tag": "concourse"
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    27,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    0.9
+   ],
+   "tag": "concourse"
+  },
+  {
+   "sign": "@rt.adraft.sign.lz1",
+   "at": [
+    1,
+    9
+   ],
+   "face": "e",
+   "size": 40,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "sign": "@rt.adraft.sign.lz2",
+   "at": [
+    28,
+    9
+   ],
+   "face": "w",
+   "size": 40,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    3,
+    4
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "n",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    11,
+    2
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "e",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    20,
+    3
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "s",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    26,
+    3
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "n",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    4,
+    13
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "s",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    10,
+    15
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "w",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    16,
+    14
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "n",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    22,
+    13
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "e",
+   "tag": "shopper"
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    14,
+    9
+   ],
+   "off_duty": true,
+   "lounge": "none",
+   "face": "s",
+   "tag": "shopper"
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    6,
+    8
+   ],
+   "blocks": false,
+   "face": "n",
+   "turn": 222,
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    11,
+    10
+   ],
+   "blocks": false,
+   "face": "n",
+   "turn": 47,
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    16,
+    8
+   ],
+   "blocks": false,
+   "face": "n",
+   "turn": 232,
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "prop": "rt_wreck_trash_b",
+   "at": [
+    22,
+    10
+   ],
+   "blocks": false,
+   "face": "n",
+   "turn": 94,
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    27,
+    10
+   ],
+   "blocks": false,
+   "face": "n",
+   "turn": 279,
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    3,
+    10
+   ],
+   "blocks": false,
+   "face": "n",
+   "turn": 111,
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "prop": "rt_wreck_trolley",
+   "at": [
+    14,
+    10
+   ],
+   "blocks": false,
+   "face": "w",
+   "turn": 25,
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "prop": "rt_wreck_glass",
+   "at": [
+    9,
+    8
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "prop": "rt_wreck_ceiling_hole",
+   "at": [
+    19,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "prop": "rt_wreck_rubble",
+   "at": [
+    19,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "turn": 40,
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "prop": "rt_wreck_tiles_hanging",
+   "at": [
+    11,
+    9
+   ],
+   "blocks": false,
+   "face": "e",
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    5,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "prop": "rt_wreck_lamp_dangling",
+   "at": [
+    25,
+    9
+   ],
+   "blocks": false,
+   "face": "s",
+   "solid": false,
+   "tag": "concourse_wreck"
+  },
+  {
+   "light": {
+    "color": [
+     0.8,
+     0.92,
+     1.0
+    ],
+    "energy": 0.55,
+    "range": 5.0
+   },
+   "at": [
+    25,
+    9
+   ],
+   "y": 2.7,
+   "flicker": 0.85,
+   "tag": "concourse_wreck"
+  }
+ ],
+ "triggers": [],
+ "wear": [
+  {
+   "rect": [
+    1,
+    1,
+    7,
+    6
+   ],
+   "spill": 0,
+   "decay": 0.55,
+   "water": 0.1,
+   "line": 0.3
+  },
+  {
+   "rect": [
+    9,
+    1,
+    9,
+    6
+   ],
+   "spill": 0,
+   "decay": 0.9,
+   "burn": 0.15,
+   "water": 0.15,
+   "line": 0.4
+  },
+  {
+   "rect": [
+    25,
+    1,
+    3,
+    6
+   ],
+   "spill": 0,
+   "decay": 0.25
+  },
+  {
+   "rect": [
+    1,
+    12,
+    6,
+    6
+   ],
+   "spill": 0,
+   "decay": 0.9,
+   "burn": 0.15,
+   "water": 0.15,
+   "line": 0.4
+  },
+  {
+   "rect": [
+    8,
+    12,
+    5,
+    6
+   ],
+   "spill": 0,
+   "decay": 0.25
+  },
+  {
+   "rect": [
+    14,
+    12,
+    5,
+    6
+   ],
+   "spill": 0,
+   "decay": 0.9,
+   "burn": 0.15,
+   "water": 0.15,
+   "line": 0.4
+  },
+  {
+   "rect": [
+    20,
+    12,
+    9,
+    6
+   ],
+   "spill": 0,
+   "decay": 0.55,
+   "water": 0.1,
+   "line": 0.3
+  },
+  {
+   "rect": [
+    1,
+    8,
+    28,
+    3
+   ],
+   "decay": 0.45,
+   "spill": 0
+  }
+ ]
+}

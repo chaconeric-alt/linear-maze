@@ -813,6 +813,7 @@
  "rt.adraft.shop.a7": "CASH 4 CORES",
  "rt.adraft.shop.a8": "THE DEPARTMENT STORE",
  "rt.adraft.bay.prompt": "Read the bay plan",
+ "rt.adraft.bay.kicker": "The Robotorium · Concourse A",
  "rt.adraft.bay.a1.title": "Bay A1: Grid",
  "rt.adraft.bay.a1.text": "GRID. Runs of shelving front to back, an aisle a cell wide between them, a cross aisle at the front and the back, shelving round the walls. The supermarket's layout: the most goods on the floor, and the shopper walks every aisle. Checkouts by the door.\n\nHERE: 7 x 6 cells. Three runs of tall gondolas (2.1 m, you cannot see over them), each three cells long with an end unit at both ends. Aisles: 4.5 m between a run and the wall shelving, 5.8 m between two runs. Aisle markers at the front of each aisle; two self-checkout kiosks either side of the door; dump bins by it.",
  "rt.adraft.bay.a2.title": "Bay A2: Loop",
@@ -828,5 +829,10 @@
  "rt.adraft.bay.a7.title": "Bay A7: Angular",
  "rt.adraft.bay.a7.text": "ANGULAR. Display cases at angles and lit cabinets all round the walls: the high end's layout, a jeweller's or a pawnbroker's. Every case is in reach of the counter.\n\nHERE: 5 x 6 cells. Five counters set in a chevron toward the door and another back toward it (30 degrees), memory cores in them; thirteen cabinets round the walls; towers in the front corners; a kiosk beside the door.",
  "rt.adraft.bay.a8.title": "Bay A8: Mixed",
- "rt.adraft.bay.a8.text": "MIXED. A department store: its zones each laid out its own way, the way that suits what it sells.\n\nHERE: 9 x 6 cells. On the left a grid (a tall run, wall shelving, two aisles with markers); in the middle free-flow clothes (rails, tables, plinths) with its own department kiosk; on the right a print and gadget corner (fabricators, the print bar, a counter, cabinets). Three places to pay: a checkout island at each door (with its queue line) and the department kiosk."
+ "rt.adraft.bay.a8.text": "MIXED. A department store: its zones each laid out its own way, the way that suits what it sells.\n\nHERE: 9 x 6 cells. On the left a grid (a tall run, wall shelving, two aisles with markers); in the middle free-flow clothes (rails, tables, plinths) with its own department kiosk; on the right a print and gadget corner (fabricators, the print bar, a counter, cabinets). Three places to pay: a checkout island at each door (with its queue line) and the department kiosk.",
+ "rt.awreck.intro": "Concourse A, after. The same eight shops, each as the end of the world left it: one spared, two picked at, two ransacked, three ruined. A marker inside each door says which (press E).",
+ "rt.awreck.spared": "SPARED. Nobody came for evening gowns. Everything is where it was put, lit and stocked, as on the clean draft.",
+ "rt.awreck.touched": "TOUCHED. Picked at, not stripped. Some shelves looted and a cabinet or two smashed; a few things knocked over; litter. A ceiling tile hanging, a light down. A little decay. One light in six is out and some flicker.\n\nUse it where a place was left early and closed up: something is still worth taking.",
+ "rt.awreck.ransacked": "RANSACKED. Most shelving stripped, glass smashed, a gondola pushed over, the small pieces knocked flat, the fabricators dead, a window or two put in. Litter and spilled goods everywhere; shelving brought down; a trolley on its side. Holes in the ceiling, lights hanging by their cables. Decay and a leak. Nearly half the lights are out.\n\nUse it where the looters came through in a hurry: what is left is in the cabinets they did not finish.",
+ "rt.awreck.ruined": "RUINED. Everything looted or smashed, the gondolas over, most of the windows in. Rubble under holes in the ceiling, its tiles, lights and cables hanging; heavy decay, soot from someone's fire, the line an old flood left, leaks. Three lights in four are out and the rest are failing.\n\nUse it where nobody has been for years but the things that live here now."
 }
