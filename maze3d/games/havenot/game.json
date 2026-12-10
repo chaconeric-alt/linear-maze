@@ -419,6 +419,7 @@
   }
  },
  "start": "deepworks",
+ "culling": {"per_metre": 25, "least": 20, "most": 150, "pickups": 30, "actors": 90, "margin": 2, "occlusion": true},
  "bench": {
   "seconds": 30,
   "scenes": [
@@ -426,9 +427,10 @@
    {"level": "atrium", "name": "A hall three storeys high (the Atrium)"},
    {"level": "asylum_1", "name": "Machine halls (the Artilect Asylum)"},
    {"level": "anomalous", "name": "Crowded, on three floors (the Anomalous Structure)"},
+   {"level": "robotorium_a", "name": "A long hall and the rooms behind it (the Robotorium's Concourse A)"},
    {"level": "depot", "name": "A fight: every monster at once (the Depot)", "fight": true}
   ],
-  "diagnose": {"seconds": 15, "levels": ["anomalous", "depot"]}
+  "diagnose": {"seconds": 15, "levels": ["anomalous", "depot", "robotorium_a"]}
  },
  "menu": [
   "home",

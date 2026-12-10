@@ -12,6 +12,7 @@ signal ended(info: Dictionary)
 signal travel_requested(level_id: String, arrive: String, show: String)    # the travel effect: Main carries the expedition there, behind that show
 
 var shadows := "balanced"    # which lights cast shadows: "full", "balanced" (as designed) or "low" (LevelShadows; title screen)
+var culling := "normal"      # what is drawn: "near", "normal", "far" or "all" (LevelCulling; title screen)
 var looks: Array = []        # the game's alternative looks turned on, by id (LevelLooks; title screen, or --looks=a,b)
 var muted := false           # sound off (M, or the pause screen); remembered between sessions
 var easy := false            # easy mode: the player's weapons hit harder and the player takes less (game.json "easy"; title screen, or --easy)
@@ -49,13 +50,14 @@ func _init() -> void:
 	_register_effects()
 
 
-## Easy mode, the Shadows setting, the looks turned on and the sound on or off are remembered between sessions
+## Easy mode, the Shadows and Draw distance settings, the looks turned on and the sound on or off are remembered between sessions
 ## (user://maze3d.cfg).
 func load_settings() -> void:
 	var cf := ConfigFile.new()
 	if cf.load("user://maze3d.cfg") == OK:
 		easy = cf.get_value("play", "easy", false)
 		shadows = cf.get_value("display", "shadows", "balanced")
+		culling = cf.get_value("display", "culling", "normal")
 		looks = cf.get_value("display", "looks", [])
 		muted = cf.get_value("sound", "muted", false)
 		AudioServer.set_bus_mute(0, muted)
@@ -83,6 +85,15 @@ func set_easy(on: bool) -> void:
 
 
 ## The Shadows setting (LevelShadows): "full", "balanced" or "low"; the level being played takes it up at once.
+func set_culling(t: String) -> void:
+	culling = t
+	var cf := ConfigFile.new()
+	cf.load("user://maze3d.cfg")
+	cf.set_value("display", "culling", t)
+	cf.save("user://maze3d.cfg")
+	changed.emit()
+
+
 func set_shadows(t: String) -> void:
 	shadows = t
 	var cf := ConfigFile.new()

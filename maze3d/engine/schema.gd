@@ -47,6 +47,7 @@ const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "fin
 const LEVEL_SYSTEM := ["start", "rooms", "do", "kind", "name", "requires", "trip", "trip_sound", "names"]                   # a level's systems (SPEC.md 5.25)
 const SYSTEM := ["name", "states"]                               # the game's systems
 const LEVEL_THREAT := ["level", "cleared"]                        # a level's threat level (SPEC.md 5.26)
+const CULLING := ["per_metre", "least", "most", "pickups", "actors", "margin", "occlusion"]     # what is not drawn (5.31)
 const LEVEL_WEAR := ["rect", "cells", "level", "burn", "water", "growth", "decay", "line", "spill"]     # a worn part of a level (4.14)
 const SYSTEM_STATE := ["name", "say", "kind", "sound", "lights", "clouds", "refuse"]
 const THING_KINDS := {
@@ -124,6 +125,7 @@ static func check_level(lv: Dictionary) -> Array:
 			for k in systems[n]:
 				if not k in LEVEL_SYSTEM:
 					out.append("level '%s', system %s: %s" % [lv.get("id", "?"), n, unknown(k, LEVEL_SYSTEM)])
+	out += Schema.check_culling("level '%s'" % lv.get("id", "?"), lv.get("culling", {}))
 	for k in (lv["threat"] if lv.get("threat") is Dictionary else {}):
 		if not k in LEVEL_THREAT:
 			out.append("level '%s', its threat: %s" % [lv.get("id", "?"), unknown(k, LEVEL_THREAT)])
@@ -179,6 +181,15 @@ static func _check_programme(lv: Dictionary, entries: Array) -> Array:
 	return out
 
 
+## Problems with a "culling" (the game's, or a level's): keys LevelCulling does not read.
+static func check_culling(where: String, c: Variant) -> Array:
+	var out: Array = []
+	for k in (c if c is Dictionary else {}):
+		if not k in CULLING:
+			out.append("%s, its culling: %s" % [where, unknown(k, CULLING)])
+	return out
+
+
 static func thing_kind(e: Dictionary) -> String:
 	if e.get("trap", "") == "pit":
 		return "pit"
@@ -204,7 +215,7 @@ static func undocumented(spec_text: String) -> Array:
 			said[w.get_string()] = true
 	var all: Array = WEAPON + ACTOR + ITEM + INSTALLATION + ENTRANCE + REGROW + THING + PIT + COLLAPSE + STAT + SKILL + ORIGIN + MUTATION + GIVES \
 		+ PROGRAMME + PROG_SPINE + PROG_ROOM + PROG_WING + PROG_LOCK + PURPOSE + PIECE + PROG_LIFTS + DANGER + LEVEL_SYSTEM + SYSTEM + SYSTEM_STATE \
-		+ PROG_LINK + PROG_RELEASE + LEVEL_THREAT + LEVEL_WEAR + ITEM_ARMOR + SchemaSettings.KEYS
+		+ PROG_LINK + PROG_RELEASE + LEVEL_THREAT + LEVEL_WEAR + ITEM_ARMOR + CULLING + SchemaSettings.KEYS
 	for kind in THING_KINDS:
 		all += THING_KINDS[kind]
 	var out: Array = []

@@ -26,6 +26,7 @@ var triggers: Triggers
 var lights: LevelLights
 var nav_graph: LevelNav
 var shadows: LevelShadows         # which lights cast shadows, by the player's Shadows setting
+var culling: LevelCulling         # what is not drawn: too far off for its size, or behind the shell (Draw distance)
 
 # What the rest of the engine reads. Containers are the parts' own, shared; sizes are fixed once the map is read.
 var data: Dictionary

@@ -43,8 +43,8 @@ var window_before: Dictionary = {}     # the 3D resolution and anti-aliasing, pu
 
 
 ## Start the benchmark or the diagnose run (the title screen's buttons, --bench, --diagnose); null if the game has no
-## bench scenes (or none to diagnose).
-static func begin(m: Node, mode := "title", diag := false) -> Bench:
+## bench scenes (or none to diagnose). `only`: the levels to play of them, if not all (--only=<level>,<level>).
+static func begin(m: Node, mode := "title", diag := false, only: Array = []) -> Bench:
 	var bench: Dictionary = LM.game.get("bench", {})
 	var b := Bench.new()
 	b.name = "Bench"
@@ -53,6 +53,8 @@ static func begin(m: Node, mode := "title", diag := false) -> Bench:
 	b.diagnose = diag
 	b.seconds = float(bench.get("seconds", SECONDS))
 	for e in bench.get("scenes", []):
+		if not only.is_empty() and not only.has(e["level"]):
+			continue
 		if not diag:
 			b.scenes.append(e)
 			b.runs.append([e, ""])

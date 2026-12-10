@@ -20,6 +20,7 @@ const ALL := [
 	["half_res", "3D drawn at half resolution"],
 	["no_effects", "No ambient occlusion, volumetric fog, glow or anti-aliasing"],
 	["frozen", "Monsters frozen (no thinking, no moving)"],
+	["no_culling", "Nothing culled (every thing drawn at any distance, and behind walls: as before 10 Dec)"],
 ]
 
 
@@ -91,6 +92,10 @@ static func apply(id: String, level: Level, vp: Viewport) -> Dictionary:
 				env.glow_enabled = false
 			vp.msaa_3d = Viewport.MSAA_DISABLED
 			return {"effects": 1 if env != null else 0}
+		"no_culling":
+			var before := level.culling.limited()
+			level.culling.force("all")
+			return {"limited": before, "after": level.culling.limited(), "occluders": level.culling.occluding()}
 		"frozen":
 			var n := 0
 			for a in level.actors:

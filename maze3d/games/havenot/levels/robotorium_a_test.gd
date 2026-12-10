@@ -10,8 +10,8 @@ extends SelfTestPart
 ##   Played (robotorium_a_play.gd): the safe rooms' bolts; the Staff Badge both ways; the Insult Factory tripping, then
 ##     stopped and the fire shutter rising; the warranty calls logged and cancelled; Leadership's manager; the feed cut;
 ##     the Display Shelter opened; the memory cores on the reader and the Counting Room's safe.
-##   The standard parts that fit; then the way out: the A shutter to Landing Zone 1, and back in through its inner
-##     shutter.
+##   The standard parts that fit (with the draw distances and the occluders, the culling part); then the way out: the A
+##     shutter to Landing Zone 1, and back in through its inner shutter.
 
 const STATE := {"a1": "ransacked", "a2": "spared", "a3": "ruined", "a4": "ruined", "a5": "ransacked", "a6": "touched",
 	"a7": "ruined", "a8": "spared", "a9": "touched", "a10": "spared", "a11": "ransacked", "a12": "touched",
@@ -42,7 +42,7 @@ func run() -> void:
 	var away := _travel_props()
 	for n in away:                                   # (the standard containers part uses everything usable)
 		n.remove_from_group("usable")
-	for p in ["shadows", "movement", "reach", "pictures", "containers"]:     # (not "identify": it looks for walls
+	for p in ["shadows", "movement", "reach", "pictures", "containers", "culling"]:     # (not "identify": it looks for walls
 		# from the arrival, in the middle of a 112 m hall with shop windows down both sides)
 		await runner.part(p).run()
 	for n in away:

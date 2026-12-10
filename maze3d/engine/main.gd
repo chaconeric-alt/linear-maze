@@ -4,7 +4,7 @@ extends Node3D
 ## the title screen's Restore from save; SavePoint), and carries an expedition from one level to another (travel).
 ## F4 shows how fast the game runs (PerfReadout); the benchmark (Bench) measures it on a fixed tour of the game's levels.
 ## Testing: godot --path maze3d -- --level=<id> [--shot=out.png] [--frames=N] [--god] [--at=x,y] [--yaw=deg] [--looks=id]
-## Measuring: godot --path maze3d -- --bench [--diagnose]
+## Measuring: godot --path maze3d -- --bench [--diagnose] [--only=<level>,<level>]
 
 var hud: Hud
 var perf: PerfReadout            # F4: frames a second, what the graphics card draws, memory (the benchmark writes on it too)
@@ -65,7 +65,8 @@ func _ready() -> void:
 		get_tree().paused = true
 	if _args.has("bench"):                          # --bench: measure, write the report and quit (--bench=check: the test's short run)
 		var mode: String = _args["bench"]
-		(func() -> void: Bench.begin(self, mode, _args.has("diagnose"))).call_deferred()
+		var only: Array = Array(str(_args.get("only", "")).split(",", false))
+		(func() -> void: Bench.begin(self, mode, _args.has("diagnose"), only)).call_deferred()
 
 
 ## The game to boot when neither --game nor Project Settings (maze3d/game) names one: the first folder in games/.
@@ -159,6 +160,8 @@ func begin_load(target: String, back: Dictionary) -> Dictionary:
 		Game.easy = _args["easy"] != "0"
 	if _args.has("shadows"):                         # --shadows=full|balanced|low: for this run only (the title screen's is remembered)
 		Game.shadows = _args["shadows"]
+	if _args.has("culling"):                         # --culling=near|normal|far|all: for this run only, as --shadows
+		Game.culling = _args["culling"]
 	if _args.has("looks"):                           # --looks=id,id (or --looks= for none): for this run only, as --shadows
 		Game.looks = Array(str(_args["looks"]).split(",", false))
 	var data := _level_data(id, back)

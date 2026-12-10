@@ -1,6 +1,6 @@
 extends RefCounted
 ## HudScreens - the full-screen overlays: the title screen (Restore from save and New game, the game's levels and
-## generator themes, the easy-mode, Shadows and alternative-look buttons), the pause screen (with Save), and the end of
+## generator themes, the settings' buttons: HudSettings), the pause screen (with Save), and the end of
 ## a level (dead or out, the stats, the way home). It only builds them; the HUD decides when (its state), and its signals
 ## start levels and save.
 class_name HudScreens
@@ -43,10 +43,12 @@ func title() -> void:
 	tag.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(tag)
 	box.add_child(_save_row())
-	box.add_child(_easy_button(g.get("easy", {})))
-	box.add_child(_shadows_button())
+	var settings := HudSettings.new(style)
+	box.add_child(settings.easy_button(g.get("easy", {})))
+	box.add_child(settings.shadows_button())
+	box.add_child(settings.culling_button())
 	for id in g.get("looks", {}):
-		box.add_child(_look_button(id, g["looks"][id]))
+		box.add_child(settings.look_button(id, g["looks"][id]))
 	box.add_child(style.label("", 8, Color.WHITE))
 	for id in g.get("menu", LM.levels.keys()):
 		if Installations.has(id):                     # an installation, by its usual way in
@@ -111,46 +113,6 @@ func _saved_place(w: Dictionary) -> String:
 	if id.begins_with("gen:"):
 		name = "a random installation: " + GeneratedPlaces.name_of(id, "Mixed")
 	return "%s, day %d" % [name, int(w.get("world", {}).get("day", 0))]
-
-
-## The easy-mode switch, which says what it does to the numbers.
-func _easy_button(ez: Dictionary) -> Button:
-	var eb := style.button("", func(): pass)
-	var name_it := func() -> void:
-		eb.text = "Easy mode: %s   (your weapons ×%s, you take ÷%s)" % ["ON" if Game.easy else "off", String.num(ez.get("deal", 3), 0 if is_equal_approx(ez.get("deal", 3), roundf(ez.get("deal", 3))) else 1), String.num(ez.get("take", 3), 0 if is_equal_approx(ez.get("take", 3), roundf(ez.get("take", 3))) else 1)]
-	name_it.call()
-	eb.pressed.connect(func():
-		Game.set_easy(not Game.easy)
-		name_it.call())
-	return eb
-
-
-## The Shadows setting (LevelShadows), saying what each does; each press the next.
-func _shadows_button() -> Button:
-	var sb := style.button("", func(): pass)
-	var words := {"full": "every shadow, as before 2 Dec: the slowest",
-		"balanced": "monsters cast shadows only near you, spinning things none: as designed",
-		"low": "as Balanced, monsters nearer still, small things none: for a slow computer"}
-	var name_it := func() -> void:
-		sb.text = "Shadows: %s   (%s)" % [Game.shadows.capitalize(), words.get(Game.shadows, "")]
-	name_it.call()
-	sb.pressed.connect(func():
-		var order := ["balanced", "low", "full"]
-		Game.set_shadows(order[(order.find(Game.shadows) + 1) % order.size()])
-		name_it.call())
-	return sb
-
-
-## One of the game's alternative looks (LevelLooks), on or off, saying what it changes; each press turns it over.
-func _look_button(id: String, look: Dictionary) -> Button:
-	var lb := style.button("", func(): pass)
-	var name_it := func() -> void:
-		lb.text = "%s: %s   (%s)" % [look.get("name", id), "On" if Game.looks.has(id) else "Off", look.get("says", "")]
-	name_it.call()
-	lb.pressed.connect(func():
-		Game.set_look(id, not Game.looks.has(id))
-		name_it.call())
-	return lb
 
 
 ## A generator's places (GeneratedPlaces): mixed, and every theme not kept off the title screen; or what the generator

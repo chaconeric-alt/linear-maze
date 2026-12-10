@@ -98,7 +98,7 @@ static func before_things(lv: Level, memory: Dictionary) -> void:
 	lv.wear = LevelWear.new(lv, lv.ld)
 
 
-## Wear laid on, water, the environment, triggers, what is remembered, shadows, the bunker's workings.
+## Wear laid on, water, the environment, triggers, what is remembered, shadows, culling, the bunker's workings.
 static func after(lv: Level, memory: Dictionary) -> void:
 	lv.wear.apply()                                # (before the water: it is not worn)
 	lv.builder.build_fluid()
@@ -113,6 +113,9 @@ static func after(lv: Level, memory: Dictionary) -> void:
 	lv.shadows = LevelShadows.new()                # last: it chooses among the lights and things made above
 	lv.add_child(lv.shadows)
 	lv.shadows.setup(lv)
+	lv.culling = LevelCulling.new()                # ... and what is not drawn, of the same
+	lv.add_child(lv.culling)
+	lv.culling.setup(lv)
 	Game.flag_set.connect(lv.on_flag)
 	if lv.data.get("home", false):
 		lv.home = Home.new()
