@@ -817,7 +817,7 @@
   "#...#....#....#....A...#.....#.....##.....A.....#...#....#....#........#",
   "#...##A####B###....##A##.....#.....##.....#.....##A###A#####A##........#",
   "#...A.........#....#...#.....#.....##.....#.....A.............#........#",
-  "######A##########.####A###A#####A#######A####A########A####A######A#####",
+  "######A##########.####A###A#####A#######A######A######A####A######A#####",
   "#.......#.....#....#.........#............#.........#....#....#.......##",
   "#.......#.....#....#.........#............#.........#....#....#.......##",
   "#.......#.....#....#.........A............A.........#....#....#.......##",
@@ -5267,8 +5267,8 @@
    "face": "s",
    "offset": [
     0,
-    0,
-    0.35
+    0.22,
+    2.0
    ],
    "tag": "a1_front",
    "scheme": "custodial"
@@ -5281,7 +5281,7 @@
    ],
    "face": "s",
    "size": 84,
-   "y": 3.38,
+   "y": 3.6,
    "color": [
     0.949,
     0.761,
@@ -5289,7 +5289,7 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 2.13
   },
   {
    "mark": "leak",
@@ -5704,8 +5704,8 @@
    "face": "s",
    "offset": [
     0,
-    0,
-    0.35
+    0.22,
+    2.0
    ],
    "tag": "a2_front"
   },
@@ -5717,7 +5717,7 @@
    ],
    "face": "s",
    "size": 84,
-   "y": 3.38,
+   "y": 3.6,
    "color": [
     1.0,
     0.8,
@@ -5725,7 +5725,7 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 2.13
   },
   {
    "prop": "debris",
@@ -6704,8 +6704,8 @@
    "face": "s",
    "offset": [
     0,
-    0,
-    0.35
+    0.22,
+    2.0
    ],
    "tag": "a4_front",
    "scheme": "everything"
@@ -6718,7 +6718,7 @@
    ],
    "face": "s",
    "size": 84,
-   "y": 3.38,
+   "y": 3.6,
    "color": [
     1.0,
     1.0,
@@ -6726,7 +6726,7 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 2.13
   },
   {
    "mark": "leak",
@@ -7665,21 +7665,6 @@
   {
    "prop": "rt_shop_case",
    "at": [
-    47,
-    7
-   ],
-   "blocks": true,
-   "face": "s",
-   "holds": [
-    "rt_coins",
-    "rt_spine",
-    "rt_drive"
-   ],
-   "tag": "prize_counter"
-  },
-  {
-   "prop": "rt_shop_case",
-   "at": [
     48,
     7
    ],
@@ -7700,6 +7685,11 @@
    ],
    "blocks": false,
    "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.22
+   ],
    "tag": "photo_booth"
   },
   {
@@ -7742,8 +7732,8 @@
    "face": "s",
    "offset": [
     0,
-    0,
-    0.35
+    0.22,
+    2.0
    ],
    "tag": "a9_front"
   },
@@ -7755,7 +7745,7 @@
    ],
    "face": "s",
    "size": 84,
-   "y": 3.38,
+   "y": 3.6,
    "color": [
     1.0,
     0.8,
@@ -7763,7 +7753,7 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 2.13
   },
   {
    "prop": "rt_wreck_lamp_dangling",
@@ -7884,6 +7874,23 @@
     0.54
    ],
    "turn": 129
+  },
+  {
+   "prop": "rt_wreck_trash",
+   "at": [
+    45,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "solid": false,
+   "tag": "a9_wreck",
+   "offset": [
+    -0.65,
+    0,
+    -0.95
+   ],
+   "turn": 245
   },
   {
    "prop": "rt_wreck_trash",
@@ -8111,8 +8118,8 @@
    "face": "s",
    "offset": [
     0,
-    0,
-    0.35
+    0.22,
+    2.0
    ],
    "tag": "a10_front"
   },
@@ -8124,7 +8131,7 @@
    ],
    "face": "s",
    "size": 84,
-   "y": 3.38,
+   "y": 3.6,
    "color": [
     1.0,
     0.8,
@@ -8132,7 +8139,7 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 2.13
   },
   {
    "prop": "rt_shop_fabricator",
@@ -8314,8 +8321,8 @@
    "face": "s",
    "offset": [
     0,
-    0,
-    0.35
+    0.22,
+    2.0
    ],
    "tag": "a11_front",
    "scheme": "fab"
@@ -8328,7 +8335,7 @@
    ],
    "face": "s",
    "size": 84,
-   "y": 3.38,
+   "y": 3.6,
    "color": [
     0.847,
     0.847,
@@ -8336,7 +8343,7 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 2.13
   },
   {
    "mark": "leak",
@@ -8715,8 +8722,8 @@
    "face": "s",
    "offset": [
     0,
-    0,
-    0.35
+    0.22,
+    2.0
    ],
    "tag": "a12_front"
   },
@@ -8728,7 +8735,7 @@
    ],
    "face": "s",
    "size": 84,
-   "y": 3.38,
+   "y": 3.6,
    "color": [
     1.0,
     0.8,
@@ -8736,7 +8743,7 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 2.13
   },
   {
    "prop": "rt_wreck_lamp_dangling",
@@ -11555,6 +11562,11 @@
    ],
    "blocks": false,
    "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.62
+   ],
    "tag": "snack_bar"
   },
   {
@@ -13708,7 +13720,12 @@
     7
    ],
    "blocks": false,
-   "face": "e",
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.62
+   ],
    "tag": "cage_shelf",
    "holds": [
     "rt_a_resin_off",
@@ -14930,11 +14947,37 @@
    "face": "e",
    "tag": "directory",
    "use": {
-    "type": "read",
+    "type": "terminal",
     "prompt": "@rt.a.prompt.directory",
     "kicker": "@rt.a.kicker",
     "title": "@rt.a.title.directory",
-    "text": "@rt.a.directory.text"
+    "text": "@rt.a.directory.text",
+    "options": [
+     {
+      "label": "@rt.a.directory.west",
+      "result": "@rt.a.directory.west_r"
+     },
+     {
+      "label": "@rt.a.directory.court",
+      "result": "@rt.a.directory.court_r"
+     },
+     {
+      "label": "@rt.a.directory.east",
+      "result": "@rt.a.directory.east_r"
+     }
+    ],
+    "picture": {
+     "file": "pictures/rt_a_plan_w.png",
+     "at": "top",
+     "height": 440
+    },
+    "size": "wide"
+   },
+   "pictures": {
+    "head": "pictures/rt_totem_head.png",
+    "a": "pictures/rt_a_totem_plan_w.png",
+    "b": "pictures/rt_a_totem_west.png",
+    "c": "pictures/rt_a_totem_east.png"
    }
   },
   {
@@ -14947,11 +14990,37 @@
    "face": "w",
    "tag": "directory",
    "use": {
-    "type": "read",
+    "type": "terminal",
     "prompt": "@rt.a.prompt.directory",
     "kicker": "@rt.a.kicker",
     "title": "@rt.a.title.directory",
-    "text": "@rt.a.directory.text"
+    "text": "@rt.a.directory.text",
+    "options": [
+     {
+      "label": "@rt.a.directory.west",
+      "result": "@rt.a.directory.west_r"
+     },
+     {
+      "label": "@rt.a.directory.court",
+      "result": "@rt.a.directory.court_r"
+     },
+     {
+      "label": "@rt.a.directory.east",
+      "result": "@rt.a.directory.east_r"
+     }
+    ],
+    "picture": {
+     "file": "pictures/rt_a_plan_e.png",
+     "at": "top",
+     "height": 440
+    },
+    "size": "wide"
+   },
+   "pictures": {
+    "head": "pictures/rt_totem_head.png",
+    "a": "pictures/rt_a_totem_plan_e.png",
+    "b": "pictures/rt_a_totem_west.png",
+    "c": "pictures/rt_a_totem_east.png"
    }
   },
   {
@@ -16954,6 +17023,11 @@
    ],
    "blocks": false,
    "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.45
+   ],
    "tag": "dressing_mirror"
   },
   {

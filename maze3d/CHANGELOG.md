@@ -2,6 +2,16 @@
 
 What changed and when, newest first. The reference for how things are now is `SPEC.md`; how to work on the code is `CLAUDE.md`.
 
+## 2026-12-11
+
+- **Concourse A, Eric's playtest** (11 Dec: "it is magnificent! notes from playtesting ..."):
+  - **Shop names under the Eye in the Sky**: the north shops' fronts are under the Eye in the Sky's windows, so the ceiling there comes down to the slab (3.2 m) and the fascias at 3.08-3.68 m were half inside it (Custodial Supply Co.'s). `Bay.fascia(..., bulkhead=True)` (`tools/levels/retail_bays.py`) hangs the band and the name on the slab's face over the arcade instead, centred on it; the south row's are as they were.
+  - **Wall pieces on their walls**: Custodial Supply's take-able shelf stood in the middle of its cell; it is on the back wall now (`Bay.on_wall`), and so are the Feed Lounge's snack shelf, the arcade's photo booth and the dressing mirror backstage.
+  - **The bolts in the hex walls**: a wall with something hung on it gets its style's plain wall (`LevelHung`), and a style without a `wall_plain` gets its commonest wall, which for `rt_core` (and the high-tech `lab` it copies, and `vault`) was the hex panels, whose relief swallowed the Counting Room's bolt. Those three styles name `wall_plain_c` as their `wall_plain` now (`kits/robotorium/kit.json`, `kits/hightech/kit.json`): every lever and panel in the back of house (and the Asylum's and the Blueprint's labs) hangs on a flat wall.
+  - **A9's back door** opened onto the side of the East Stair's ramp; it is two cells east now (47, 6), behind a gap in the prize counter.
+  - **The directory**: the totems' panel shows a plan of the public floor (the arcades, the court and what is in it, the shops by number and name in their colours, their entrances, the ways to the landing zones, the escalator, the Troll Farm's deck upstairs; no back of house), YOU ARE HERE at the totem read, and a wing's shops a line apiece when it is chosen. The totems' own faces show the plan and the two arcades' shops. Drawn by `tools/pictures/robotorium_a_pictures.py` from the level's shops and doors (`rt_a_plan_w`/`_e`, `rt_a_totem_plan_w`/`_e`, `rt_a_totem_west`, `rt_a_totem_east`); its words are `rt.a.map.*` and `rt.a.directory.*`. `robotorium_lz1_pictures.listing` draws a totem's list of shops for both.
+  - The level's test checks each of these (`_playtest_notes`).
+
 ## 2026-12-10
 
 - **Concourse A, built** (Eric, 10 Dec: "This is great! Let's build it!", from the design doc's tab "3 Concourse A: area spec"; phase 1 of its build: everything today's models, monsters and engine can do). `robotorium_a` (72 × 32 cells on three storeys, Threat 1 with the far East Arcade's shops at 2), the installation's third level and in the menu after the Robotorium.

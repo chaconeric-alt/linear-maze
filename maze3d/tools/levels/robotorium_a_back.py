@@ -96,7 +96,7 @@ def north_west(F):
 # ---------------------------------------------------------------- north, east of the court
 def north_east(F):
     # Arena backstage: Fred's dressing room and the prize store
-    F.put('rt_shop_mirror', (46, 1), None, face='s', tag='dressing_mirror')
+    F.put('rt_shop_mirror', (46, 1), 'n', tag='dressing_mirror')
     F.put('rt_shop_rail', (43, 1), 'w', tag='human_suits')
     F.put('lt_shelf_hs', (47, 3), 'e', tag='prize_store', holds=['rt_a_plush', 'rt_spine', 'rt_a_tickets'])
     F.put('rt_shop_checkout_one', (46, 3), None, face='w', tag='backstage_till', use=cache('till', 'till', ['chips', 'rt_chit']))

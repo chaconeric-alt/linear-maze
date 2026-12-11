@@ -72,7 +72,7 @@ BOLTED = {               # the safe rooms' doors: (x, y, storey) -> the bolt's t
     (54, 25, 0): 'shelter_vault', (66, 11, 1): 'bolt_retention',
 }
 # the shops' back doors and the other ways between shops and the back of house or the court (the layouts put the fronts)
-BACK = ((6, 6), (22, 6), (26, 6), (45, 6), (54, 6), (59, 6), (66, 6),            # north shops into the corridor's rooms
+BACK = ((6, 6), (22, 6), (26, 6), (47, 6), (54, 6), (59, 6), (66, 6),            # north shops into the corridor's rooms
         (3, 25), (9, 25), (24, 25), (45, 25), (60, 25), (67, 25))                # south shops into their back rooms
 SIDE = ((29, 9), (42, 9), (29, 21), (42, 21), (19, 22))                         # into the court; A7 into A8
 COURT_STAFF = ((32, 6), (40, 6))                                                  # the kitchen and the Footfall Office

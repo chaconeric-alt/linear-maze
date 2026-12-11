@@ -61,8 +61,14 @@ def lz2_staff_door():
         opt(w('staff_door.no_badge'), result=w('staff_door.no_badge_r'), unless='rt_staff_badge')], kicker=w('kicker'))
 
 
-def directory():
-    return reading('directory', 'directory', 'directory.text')
+def directory(end):
+    """A directory totem's panel: the plan of the public floor with YOU ARE HERE at this totem (`end`: 'w' or 'e';
+    tools/pictures/robotorium_a_pictures.py draws it), and each wing's shops a line apiece (Eric, 11 Dec: the shops all
+    in one paragraph were hard to read)."""
+    plan = {"file": "pictures/rt_a_plan_%s.png" % end, "at": "top", "height": 440}
+    return panel(w('prompt.directory'), w('title.directory'), w('directory.text'), [
+        opt(w('directory.' + k), result=w('directory.%s_r' % k)) for k in ('west', 'court', 'east')],
+        kicker=w('kicker'), picture=plan, size='wide')
 
 
 # ---------------------------------------------------------------- the Insult Factory

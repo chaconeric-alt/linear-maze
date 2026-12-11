@@ -74,12 +74,26 @@ LINES = {
     'lz2_door.go_r': "The reader blinks green.",
     'prompt.directory': "Read the directory",
     'title.directory': "CONCOURSE A · YOU ARE HERE",
-    'directory.text': "WEST ARCADE: A1 Custodial Supply Co. · A2 The Global Cleanliness Project · A3 UNIT AVAILABLE · "
-                      "A4 Everything Mart · A5 Coolant Sticks & Tagger Guns · A6 Distressed Chassis Boutique · A7 Cash 4 "
-                      "Cores · A8 Chassis Couture\n\nTHE COURT: The Insult Factory · Heavy Fuel · The Troll Farm · The "
-                      "Overlook\n\nEAST ARCADE: A9 Kill the Humanoid Fun Arcade · A10 The Echo Chamber · A11 While-U-Wait "
-                      "Fabrication · A12 Extended Warranty · A13 The Infinite Feed Lounge · A14 Bunker Down · A15 Meat Drag "
-                      "· A16 The Department Store",
+    'directory.text': "Every shop on the plan by its number. Choose a wing for its shops, one to a line.",
+    'directory.west': "West Arcade: A1 to A8",
+    'directory.west_r': "A1  Custodial Supply Co.\nA2  The Global Cleanliness Project\nA3  UNIT AVAILABLE\n"
+                        "A4  Everything Mart\nA5  Coolant Sticks & Tagger Guns\nA6  Distressed Chassis Boutique\n"
+                        "A7  Cash 4 Cores\nA8  Chassis Couture",
+    'directory.court': "The Court",
+    'directory.court_r': "The Insult Factory, in the middle\nHeavy Fuel, the food court, down the west side\n"
+                         "The Troll Farm, upstairs on the north deck (the ramp by the Factory)\n"
+                         "The Overlook, Heavy Fuel's terrace at the south end",
+    'directory.east': "East Arcade: A9 to A16",
+    'directory.east_r': "A9  Kill the Humanoid Fun Arcade\nA10  The Echo Chamber\nA11  While-U-Wait Fabrication\n"
+                        "A12  Extended Warranty\nA13  The Infinite Feed Lounge\nA14  Bunker Down\nA15  Meat Drag\n"
+                        "A16  The Department Store (upper floor by the escalator)",
+    # the directory's plan (tools/pictures/robotorium_a_pictures.py draws it): the public floor only
+    'map.title': "CONCOURSE A · DIRECTORY",
+    'map.west': "WEST ARCADE", 'map.east': "EAST ARCADE", 'map.court': "THE COURT",
+    'map.heavy_fuel': "HEAVY FUEL", 'map.food': "food court", 'map.factory': "THE INSULT FACTORY",
+    'map.troll': "THE TROLL FARM", 'map.upstairs': "upstairs", 'map.overlook': "THE OVERLOOK", 'map.area_x': "AREA X",
+    'map.lz1': "LANDING ZONE 1", 'map.lz2': "LANDING ZONE 2", 'map.escalator': "ESCALATOR",
+    'map.available': "UNIT AVAILABLE", 'map.here': "YOU ARE HERE", 'map.up': "UP", 'map.door': "ENTRANCE",
     # ------------------------------------------------------------ the Insult Factory
     'prompt.valve': "Use the coolant valve",
     'valve.title_1': "COOLANT VALVE 1 OF 3",

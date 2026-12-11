@@ -4,6 +4,8 @@ extends SelfTestPart
 ## part would use the A shutter and be carried off to Landing Zone 1), then the standard parts that fit.
 ##   Its shape: three storeys; the sixteen shops in their states, the far end of the East Arcade the least looted; every
 ##     open cell of every shop walkable from its door; nothing that lives or lies there stands inside a fixture.
+##   Eric's playtest (11 Dec): the shops' names under the ceiling, the wall pieces on their walls, the bolts on flat
+##     walls, no doorway onto the side of a ramp, the directory's plan and its lists.
 ##   Its back of house: the north corridor bricked across behind A3 and A3's back fallen into the Compactor Room; the
 ##     west rim's floor fallen in; a way from Receiving to the Switchboard that never sets foot in an arcade or the court
 ##     (over the Catwalk), and from the west rim to the east under the court (the Undercroft).
@@ -30,6 +32,7 @@ func run() -> void:
 	_nothing_inside()
 	_bricked()
 	_over_and_under()
+	_playtest_notes()
 	await load("res://games/havenot/levels/robotorium_a_play.gd").new(runner).run()
 	if Game.hud.in_panel():
 		Game.hud.close_panel()
@@ -132,6 +135,92 @@ func _over_and_under() -> void:
 	var south := level.path(level.center(Vector2i(25, 30)), level.center(Vector2i(46, 30)), court)
 	say(not north.is_empty() and not south.is_empty(),
 		"Receiving to the Switchboard by the back of house and the Catwalk alone, and the west rim to the east by the Undercroft")
+
+
+## Eric's playtest (11 Dec): each shop's name shows under the ceiling where it hangs (the north row's on the face of the
+## Eye in the Sky's slab, not inside it); the pieces meant for a wall stand against one; every bolt's lever hangs on the
+## flattest wall its room's style has (the hex panels swallowed one); no doorway opens onto the side of a ramp (A9's
+## back door did); the directory shows its plan and each wing's shops a line apiece.
+func _playtest_notes() -> void:
+	var hidden: Array = []
+	var names := 0
+	var shop_names: Array = STATE.keys().filter(func(k: String) -> bool: return k != "a3").map(
+		func(k: String) -> String: return Words.text("@rt.a.shop." + k))
+	for n in level.get_children():
+		if n is SignBoard and (n as SignBoard).e.get("over", false) and (n as SignBoard).words in shop_names:
+			var b := n as SignBoard
+			var q := level.cell_of(b.global_position)
+			names += 1
+			if b.global_position.y + 0.25 > level.ceiling_y(q.x, q.y, 0) or not level.is_open(q.x, q.y):
+				hidden.append(b.words)
+	say(names == 15 and hidden.is_empty(), "every shop's name over its door hangs under the ceiling where it is (%d; hidden: %s)" % [names, hidden])
+	var hung := LevelHung.find(level.ld)
+	var loose: Array = []
+	for tag in ["cage_shelf", "snack_bar", "photo_booth", "dressing_mirror"]:
+		for p in _props(tag):
+			var c := Vector2i((p as Prop).e["at"][0], (p as Prop).e["at"][1])
+			if not range(4).any(func(d: int) -> bool: return hung.has(Vector4i(c.x, c.y, 0, d))):
+				loose.append(tag)
+	say(loose.is_empty(), "the shelves, the photo booth and the mirror stand against their walls (not %s)" % [loose])
+	var deep: Array = []
+	for p in _props("bolt_panel"):
+		var e: Dictionary = (p as Prop).e
+		var c := Vector2i(e["at"][0], e["at"][1])
+		var s := int(e.get("level", 0))
+		var st: Dictionary = level.kit["styles"][str(level.air(c.x, c.y, s)["style"])]
+		var flat := _relief(LevelHung.plain_wall(st)) <= _flattest(st) + 0.01
+		if not (flat and hung.has(Vector4i(c.x, c.y, s, level.ld.wall_side(c, str(e.get("face", "")), s)))):
+			deep.append("%s %.2f m" % [c, _relief(LevelHung.plain_wall(st))])
+	say(deep.is_empty() and _props("bolt_panel").size() == 4, "the safe rooms' bolts hang on their rooms' flattest walls (not %s)" % [deep])
+	say(_side_on_ramps().is_empty(), "no doorway opens onto the side of a ramp (%s)" % [_side_on_ramps()])
+	var plans: Array = []
+	var lists := 0
+	for p in _props("directory"):
+		var use: Dictionary = (p as Prop).e.get("use", {})
+		var file := str(use.get("picture", {}).get("file", ""))
+		if file != "" and ResourceLoader.exists("res://games/havenot/" + file):
+			plans.append(file)
+		for o in use.get("options", []):
+			lists += 1 if Words.text(o.get("result", "")).split("\n").size() >= 4 else 0
+	say(plans.size() == 2 and plans[0] != plans[1] and lists == 6, "both directories show the plan with their own YOU ARE HERE, and each wing's shops a line apiece (%s, %d lists)" % [plans, lists])
+
+
+## How far a wall tile's face stands out and in where a lever hangs on it (the middle of the tile, from knee to head
+## height): its hex panels or screens, or next to nothing on a plain wall.
+func _relief(tile: String) -> float:
+	var m := LM.tile_mesh(level.kit_id, tile)
+	if not (m is ArrayMesh):
+		return 99.0
+	var lo := 99.0
+	var hi := -99.0
+	for i in (m as ArrayMesh).get_surface_count():
+		for v in (m as ArrayMesh).surface_get_arrays(i)[Mesh.ARRAY_VERTEX]:
+			if absf(v.x) < 1.0 and v.y > 0.8 and v.y < 2.4:
+				lo = minf(lo, v.z)
+				hi = maxf(hi, v.z)
+	return hi - lo if hi >= lo else 99.0
+
+
+func _flattest(st: Dictionary) -> float:
+	var best := 99.0
+	for it in st.get("wall", []):
+		best = minf(best, _relief(it[0] if it is Array else str(it)))
+	return best
+
+
+## Door cells on storey 0 with a ramp beside them running across the way through.
+func _side_on_ramps() -> Array:
+	var bad: Array = []
+	for y in level.h:
+		for x in level.w:
+			if level.cell(x, y)["door"] == "":
+				continue
+			for d in 4:
+				var n: Vector2i = Vector2i(x, y) + LevelData.DIRS[d]
+				var r: Dictionary = level.air(n.x, n.y, 0).get("ramp", {})
+				if not r.is_empty() and LevelData.DIR_NAMES.get(r.get("dir", "n"), 0) % 2 != d % 2:
+					bad.append(Vector2i(x, y))
+	return bad
 
 
 func _travel_props() -> Array:
