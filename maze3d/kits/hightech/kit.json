@@ -77,6 +77,7 @@
    }
   },
   "lab": {
+   "wall_plain": "wall_plain_c",
    "floor": [
     [
      "floor_glow",
@@ -265,6 +266,7 @@
    "wall_plain": "wall_plain_a"
   },
   "vault": {
+   "wall_plain": "wall_plain_c",
    "floor": [
     [
      "floor_glow",

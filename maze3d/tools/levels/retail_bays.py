@@ -30,6 +30,8 @@ import robotorium_schemes as SC                                                 
 
 TURN = {'n': 0, 'e': 1, 's': 2, 'w': 3}
 FACES = 'nesw'
+HALF = 2.0              # half a cell: from a cell's middle to its edge, where a slab over it ends
+BULKHEAD_UP = 0.22      # the fascia's band (3.08-3.68 m) raised to the middle of a slab's face (3.2-4.0 m)
 
 
 def turned(face, k):
@@ -104,17 +106,22 @@ class Bay:
             else:
                 F.window((x, yf), model=window)
 
-    def fascia(self, door, name_key):
+    def fascia(self, door, name_key, bulkhead=False):
         """The mall's plain fascia over the doorway (its three cells), the shop's name painted on it, read from the
-        concourse (as Guest Services' in Landing Zone 1)."""
+        concourse (as Guest Services' in Landing Zone 1). `bulkhead`: a room upstairs over the shop's front row (a
+        walkway along the concourse) brings the ceiling there down to the slab, which would hide a fascia at its usual
+        height (Eric, 11 Dec: Custodial Supply's name behind the Eye in the Sky); the band goes on the slab's face over
+        the concourse instead, where malls put their shop names under a gallery."""
         at = self.doors[door]
-        out = 0.35 if self.front == 's' else -0.35
-        e = self.F.put('rt_fascia', at, None, face=self.front, offset=[0, 0, out], tag=self.key + '_front')
+        way = 1 if self.front == 's' else -1
+        out, up = (HALF, BULKHEAD_UP) if bulkhead else (0.35, 0)
+        e = self.F.put('rt_fascia', at, None, face=self.front, offset=[0, up, way * out], tag=self.key + '_front')
         colour = list(ENAMEL)
         if self.scheme:                              # the fascia in the shop's colours, its name in its lettering
             e['scheme'] = self.scheme
             colour = list(SC.rgb(SC.SCHEMES[self.scheme]['text']))
-        self.F.T.sign(W(name_key, self.area), list(at), self.front, 84, 3.38, colour, painted=True, over=True, out=0.48)
+        self.F.T.sign(W(name_key, self.area), list(at), self.front, 84, 3.38 + up, colour, painted=True, over=True,
+                      out=out + 0.13)
 
     def plaque(self, i, picture, title, text):
         """The bay's marker just inside its door: its number and layout on a lit panel, and, used, what the layout is

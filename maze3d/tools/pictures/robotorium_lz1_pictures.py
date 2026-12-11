@@ -82,9 +82,15 @@ def shops(key):
 
 
 def concourse(key, accent, path, h=693):
+    title, rows = shops(key)
+    return listing(title, rows, accent, h)
+
+
+def listing(title, rows, accent, h=693):
+    """A totem's panel of shops: the heading on a band of `accent`, then each (name, tagline) in one column or two
+    (Concourse A's own totems use it too, robotorium_a_pictures.py)."""
     w = 1024
     im, d = panel(w, h)
-    title, rows = shops(key)
     d.rectangle([6, 6, w - 7, 112], fill=accent)
     d.text((w // 2, 60), title, font=fit(d, title, BOLD, 84, w - 80), fill=NAVY, anchor='mm')
     n = len(rows)

@@ -90,7 +90,7 @@ def arcade(B, cats):
         B.on_wall('aw_intertain', 8, j, 'right')
     for i in (3, 4, 5):
         B.put('rt_shop_case', i, 5, 'front', blocks=True, holds=['rt_coins', 'rt_spine', 'rt_drive'], tag='prize_counter')
-    B.put('cu_eval_booth', 1, 5, 'front', tag='photo_booth')
+    B.on_wall('cu_eval_booth', 1, 5, 'back', tag='photo_booth')
     for i in (2, 6):
         B.put('mp_seats', i, 3, 'right' if i == 2 else 'left')
     B.put('debris', 4, 2)
@@ -126,7 +126,7 @@ def feed(B, cats):
             B.put('cu_recliner', i, j, 'back', tag='feed_pod', use=cache('pod', 'pod', ['rt_coolant'] if (i + j) % 3 else ['cells']))
     for i in (1, 5):
         B.on_wall('an_tv', i, 5, 'back', tag='feed_screen')
-    B.put('lt_shelf_mp', 3, 5, 'front', tag='snack_bar')
+    B.on_wall('lt_shelf_mp', 3, 5, 'back', tag='snack_bar')
 
 
 def cache(prompt, text, loot):
@@ -144,8 +144,8 @@ def shops(F):
         y0 = 7 if front == 's' else 19
         B = Bay(F, key, name, x0, y0, w, 6, front, style, area=A, scheme=scheme)
         RECIPES[recipe](B, cats, **opts)
-        if B.doors and key != 'a3':
-            B.fascia(0, 'shop.' + key)
+        if B.doors and key != 'a3':                  # (the north row's fronts are under the Eye in the Sky)
+            B.fascia(0, 'shop.' + key, bulkhead=front == 's')
         F.tag(key + '_cells', *[B.cell(i, j) for i in range(w) for j in range(6)])
         F.tag(key + '_door', *B.doors)
         if THREAT.get(key):

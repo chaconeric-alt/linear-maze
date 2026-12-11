@@ -57,7 +57,8 @@ def west(F, b):
     # A1 Custodial Supply: Resin-Off in the cage office, sanitizer, a stack of WET FLOOR signs by the door
     B = b['a1']
     own(B, 'cu_cage', 6, 5, 'front', blocks=True, tag='cage_office')
-    own(B, 'lt_shelf_hs', 0, 5, 'right', tag='cage_shelf', holds=['rt_a_resin_off', 'rt_sanitizer', 'rt_sanitizer'])
+    clear(F, B.cell(0, 5))                           # its back to the back wall (Eric, 11 Dec: it stood out in the room)
+    B.on_wall('lt_shelf_hs', 0, 5, 'back', tag='cage_shelf', holds=['rt_a_resin_off', 'rt_sanitizer', 'rt_sanitizer'])
     for k in range(4):
         F.item('rt_wet_floor_sign', B.cell(2, 0), offset=B.off(-0.6 + k * 0.4, 0.5))
     # A2 The Global Cleanliness Project: the evidence bags, the slogan

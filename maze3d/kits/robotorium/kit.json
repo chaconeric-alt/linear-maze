@@ -165,6 +165,7 @@
    }
   },
   "rt_core": {
+   "wall_plain": "wall_plain_c",
    "floor": [
     [
      "floor_glow",
