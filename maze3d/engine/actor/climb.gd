@@ -89,7 +89,7 @@ func fall_tick(dt: float, flat: Vector3) -> void:
 	a.velocity.y -= Actor.G * dt
 	a.velocity.x = move_toward(a.velocity.x, 0, 4 * dt)
 	a.velocity.z = move_toward(a.velocity.z, 0, 4 * dt)
-	a.move_and_slide()
+	a.pace.slide()
 	var f := flat if flat.length() > 0.1 else Vector3(a.basis.z.x, 0, a.basis.z.z)
 	_orient(Vector3.UP, f if f.length() > 0.05 else Vector3.BACK, 9 * dt)
 	if not (a.is_on_floor() or a.position.y <= a.level.f_min * a.level.H + 0.02):
@@ -240,6 +240,6 @@ func _approach_tick(dt: float) -> void:
 		a.velocity.x = w.x
 		a.velocity.z = w.z
 		a.move.fall(dt)
-		a.move_and_slide()
+		a.pace.slide()
 		a.move.turn_to(gap2, dt, 10.0)
 		a.play("walk", d.get("walk_rate", 1.0))

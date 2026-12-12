@@ -29,9 +29,9 @@ func run() -> void:
 				print("INFO  unreachable: ", n.get_class(), " at ", c)
 	say(unreachable == 0, "every thing on the map can be reached (%d cannot)" % unreachable)
 	var upstairs := 0                                # things on balconies: there has to be a way up that can be walked
-	var stranded := 0
-	for n in level.get_children():
-		if (n is Prop or n is Pickup or n is Actor) and absf(n.global_position.y) > 2.0 and not (n is Actor and (n.surf != 0 or n.d.get("mount", "") == "ceiling" or n.move.fly)):
+	var stranded := 0                                # (not a climber: on a wall, or stepped off one onto a shelf's top on
+	for n in level.get_children():                   # the way down, it climbs where it likes; nor a flyer, nor a thing on the ceiling)
+		if (n is Prop or n is Pickup or n is Actor) and absf(n.global_position.y) > 2.0 and not (n is Actor and (n.surf != 0 or n.climb != null or n.d.get("mount", "") == "ceiling" or n.move.fly)):
 			upstairs += 1
 			var got: bool = level.reach(start, n.global_position)
 			if not got and n is Prop:                # on a wall: it is reached from in front of it

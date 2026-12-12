@@ -63,6 +63,7 @@ func boot(game_id: String) -> void:
 func _check_schema() -> void:
 	var problems := Schema.check_defs(defs)
 	problems += Schema.check_culling("game.json", game.get("culling", {}))
+	problems += Schema.check_thinking(game.get("thinking", {}))
 	for id in levels:
 		problems += Schema.check_level(levels[id])
 		problems += PanelPicture.missing(levels[id])        # a panel's picture that is not in the game's files

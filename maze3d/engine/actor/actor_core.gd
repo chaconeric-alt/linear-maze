@@ -65,6 +65,7 @@ var steal: ActorSteal             # a thief ("steals"): it takes things lying ab
 var lured: ActorLure              # drawn to a bait (Bait): added the first time one lures it
 var aloof: ActorAloof             # keeping its distance from the player ("aloof")
 var afflictions: Afflictions      # burning, poisoned, stunned: added the first time it is
+var pace: ActorPace               # how often it thinks: every tick, or every few when far off and calm (always)
 # shared state the components read and write
 var surf := 0                     # 0 floor · 1 on a wall · 2 on the ceiling · 3 falling off · 4 on foot, heading for a wall
 var wall_n := Vector3.ZERO        # the wall's normal, pointing into the room
@@ -85,6 +86,7 @@ func setup(lv: Level, def: Dictionary, entry: Dictionary) -> void:
 	level = lv
 	d = def
 	e = entry
+	pace = ActorPace.new(self)
 	tag = e.get("tag", "")
 	hp = d.get("hp", 30.0) * e.get("hp_mul", 1.0) * Threat.actor_scale(lv, e)      # (tougher at a higher threat level)
 	max_hp = hp
@@ -216,6 +218,9 @@ func eye() -> Vector3:
 
 # ------------------------------------------------------------------ every tick
 func _physics_process(dt: float) -> void:
+	dt = pace.due(dt)                                # far off and calm, it thinks every few ticks (ActorPace)
+	if dt <= 0.0:
+		return
 	if _flash_t > 0.0:
 		_flash_t -= dt
 		if _flash_t <= 0.0:

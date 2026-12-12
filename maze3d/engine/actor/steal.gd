@@ -68,7 +68,7 @@ func _grabbing(dt: float, g: Dictionary, at: Vector3) -> bool:
 	a.velocity.x = move_toward(a.velocity.x, 0, 30 * dt)
 	a.velocity.z = move_toward(a.velocity.z, 0, 30 * dt)
 	a.move.fall(dt)
-	a.move_and_slide()
+	a.pace.slide()
 	a.move.turn_to(Vector3(at.x - a.global_position.x, 0, at.z - a.global_position.z), dt, 8.0)
 	a.play(str(g.get("clip", "grab")))
 	if _grab >= float(g.get("at", 0.5)) and carrying.is_empty():

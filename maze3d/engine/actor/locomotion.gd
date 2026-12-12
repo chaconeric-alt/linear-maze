@@ -159,7 +159,7 @@ func hunt(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 	fall(dt)
 	if fly:
 		a.velocity.y = _hover_vy(way.air_height(pl))
-	a.move_and_slide()
+	a.pace.slide()
 	steer.track(dt, 0.0 if a.attacking() else want.length() * speed)
 	var hv := Vector3(a.velocity.x, 0, a.velocity.z)
 	if a.senses.see and (d.get("behavior", "") == "skirmisher" or dist < 5.0):
@@ -239,7 +239,7 @@ func stunned_tick(dt: float) -> void:
 	a.velocity.x = move_toward(a.velocity.x, 0, 30 * dt)
 	a.velocity.z = move_toward(a.velocity.z, 0, 30 * dt)
 	fall(dt)
-	a.move_and_slide()
+	a.pace.slide()
 
 
 ## Pottering about near home: a slow step now and then, back toward home if it has strayed.
@@ -260,7 +260,7 @@ func wander_tick(dt: float) -> void:
 	a.velocity.x = move_toward(a.velocity.x, _wander.x * sp, 10 * dt)
 	a.velocity.z = move_toward(a.velocity.z, _wander.z * sp, 10 * dt)
 	fall(dt)
-	a.move_and_slide()
+	a.pace.slide()
 	if _wander != Vector3.ZERO:
 		turn_to(_wander, dt, 3.0)
 		a.play("walk", 0.5)
@@ -308,7 +308,7 @@ func dance_tick(dt: float) -> void:
 	a.velocity.x = move_toward(a.velocity.x, go.x, 12 * dt)
 	a.velocity.z = move_toward(a.velocity.z, go.z, 12 * dt)
 	fall(dt)
-	a.move_and_slide()
+	a.pace.slide()
 	turn_to(Vector3(mid.x - a.global_position.x, 0, mid.z - a.global_position.z), dt, 4.0)      # facing its partner, or the middle of its own circle
 	a.play("idle")
 
@@ -319,7 +319,7 @@ func stand(dt: float, move := true) -> void:
 	a.velocity.z = move_toward(a.velocity.z, 0, 30 * dt)
 	if move:
 		fall(dt)
-		a.move_and_slide()
+		a.pace.slide()
 	a.play("idle")
 
 
@@ -345,7 +345,7 @@ func follow(dt: float, pace: float) -> bool:
 	fall(dt)
 	if fly:
 		a.velocity.y = _hover_vy()
-	a.move_and_slide()
+	a.pace.slide()
 	steer.track(dt, speed)
 	var hv := Vector3(a.velocity.x, 0, a.velocity.z)
 	if hv.length() > 0.3:
@@ -364,7 +364,7 @@ func go(dt: float, dest: Vector3, pace: float, direct := false) -> void:
 		a.velocity.x = move_toward(a.velocity.x, left.normalized().x * speed, d.get("accel", 30.0) * dt)
 		a.velocity.z = move_toward(a.velocity.z, left.normalized().z * speed, d.get("accel", 30.0) * dt)
 		fall(dt)
-		a.move_and_slide()
+		a.pace.slide()
 		turn_to(left, dt, 6.0)
 		a.play("walk", 0.6 * d.get("walk_rate", 1.0))
 		return

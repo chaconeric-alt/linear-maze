@@ -48,6 +48,7 @@ const LEVEL_SYSTEM := ["start", "rooms", "do", "kind", "name", "requires", "trip
 const SYSTEM := ["name", "states"]                               # the game's systems
 const LEVEL_THREAT := ["level", "cleared"]                        # a level's threat level (SPEC.md 5.26)
 const CULLING := ["per_metre", "least", "most", "pickups", "actors", "margin", "occlusion"]     # what is not drawn (5.31)
+const THINKING := ["near", "far", "mid_every", "far_every"]     # how often far, calm monsters think (5.32)
 const LEVEL_WEAR := ["rect", "cells", "level", "burn", "water", "growth", "decay", "line", "spill"]     # a worn part of a level (4.14)
 const SYSTEM_STATE := ["name", "say", "kind", "sound", "lights", "clouds", "refuse"]
 const THING_KINDS := {
@@ -187,6 +188,17 @@ static func check_culling(where: String, c: Variant) -> Array:
 	for k in (c if c is Dictionary else {}):
 		if not k in CULLING:
 			out.append("%s, its culling: %s" % [where, unknown(k, CULLING)])
+	return out
+
+
+## Problems with the game's "thinking": keys ActorPace does not read, or ones that are not numbers.
+static func check_thinking(t: Variant) -> Array:
+	var out: Array = []
+	for k in (t if t is Dictionary else {}):
+		if not k in THINKING:
+			out.append("game.json, its thinking: %s" % unknown(k, THINKING))
+		elif not (t[k] is float or t[k] is int) or float(t[k]) < 1.0:
+			out.append("game.json, its thinking: %s should be a number, at least 1" % k)
 	return out
 
 

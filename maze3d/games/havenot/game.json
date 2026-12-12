@@ -419,6 +419,7 @@
   }
  },
  "start": "deepworks",
+ "thinking": {"near": 20, "far": 40, "mid_every": 2, "far_every": 4},
  "culling": {"per_metre": 25, "least": 20, "most": 150, "pickups": 30, "actors": 90, "margin": 2, "occlusion": true},
  "bench": {
   "seconds": 30,

@@ -128,7 +128,7 @@ func tick(dt: float) -> void:
 	a.velocity.x = move_toward(a.velocity.x, 0, 6 * dt)
 	a.velocity.z = move_toward(a.velocity.z, 0, 6 * dt)
 	var vy := a.velocity.y
-	a.move_and_slide()
+	a.pace.slide()
 	a.vis.rotation.x = move_toward(a.vis.rotation.x, 0.0, 3.0 * dt)
 	if not (a.is_on_floor() or a.position.y <= a.level.f_min * a.level.H + 0.02):
 		_air_t = 0.0

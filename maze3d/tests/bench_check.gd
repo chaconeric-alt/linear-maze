@@ -71,6 +71,8 @@ func _changed(s: BenchStats) -> bool:
 			return s.facts.get("frozen", 0) > 0
 		"no_culling":
 			return s.facts.get("limited", 0) > 0 and s.facts.get("after", -1) == 0 and not s.facts.get("occluders", true)
+		"every_tick":
+			return s.facts.get("monsters", 0) > 0
 	return false
 
 

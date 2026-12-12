@@ -175,7 +175,7 @@ func _charge(dt: float, pl: Node3D, flat: Vector3) -> void:
 	a.velocity.x = _dir.x * speed
 	a.velocity.z = _dir.z * speed
 	a.move.fall(dt)
-	a.move_and_slide()
+	a.pace.slide()
 	a.play("walk", 2.0)
 	if not _hit and a.global_position.distance_to(pl.global_position) < float(d.get("radius", 0.5)) + 1.0:
 		_hit = true
@@ -220,7 +220,7 @@ func _still(dt: float) -> void:
 	a.velocity.x = move_toward(a.velocity.x, 0, 30 * dt)
 	a.velocity.z = move_toward(a.velocity.z, 0, 30 * dt)
 	a.move.fall(dt)
-	a.move_and_slide()
+	a.pace.slide()
 
 
 func _info(kind: String, from := true, knock := -1.0) -> Dictionary:

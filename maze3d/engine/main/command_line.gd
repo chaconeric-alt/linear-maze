@@ -158,6 +158,7 @@ static func switches(_args: Dictionary) -> void:
 	Debug.no_ao = _args.has("noao")
 	Debug.ssil = _args.has("ssil")
 	Debug.no_vfog = _args.has("novfog")
+	Debug.think_always = _args.get("thinking", "") == "all"
 	Debug.print_prompts = _args.has("prompts")
 	Debug.trace_events = _args.get("trace", "") == "events"
 	if Debug.memory_profile:

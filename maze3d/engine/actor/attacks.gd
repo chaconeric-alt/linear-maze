@@ -129,7 +129,7 @@ func _under_way(dt: float, pl: Node3D, flat: Vector3, dist: float) -> bool:
 		a.velocity.x = move_toward(a.velocity.x, 0, 30 * dt)
 		a.velocity.z = move_toward(a.velocity.z, 0, 30 * dt)
 		a.move.fall(dt)
-		a.move_and_slide()
+		a.pace.slide()
 		return false
 	return true
 
@@ -279,7 +279,7 @@ func _pounce_tick(dt: float, pl: Node3D, to: Vector3, dist: float) -> void:
 		return
 	_leap_t += dt
 	a.velocity.y -= Actor.G * dt
-	a.move_and_slide()
+	a.pace.slide()
 	var hv := Vector3(a.velocity.x, 0, a.velocity.z)
 	if hv.length() > 1.0:
 		a.rotation.y = atan2(hv.x, hv.z)
@@ -307,7 +307,7 @@ func _gather(dt: float, at: Dictionary, pl: Node3D, to: Vector3, dist: float) ->
 	if a.surf == 0:
 		a.move.turn_to(Vector3(to.x, 0, to.z), dt, 10.0)
 		a.move.fall(dt)
-		a.move_and_slide()
+		a.pace.slide()
 	if _atk_t < at.get("windup", 0.4):
 		return
 	_leap = true
@@ -334,7 +334,7 @@ func _grab_tick(dt: float, pl: Node3D) -> void:
 	a.velocity.x = 0
 	a.velocity.z = 0
 	a.move.fall(dt)
-	a.move_and_slide()
+	a.pace.slide()
 	if not is_instance_valid(pl) or pl.dead or pl.held_by != a or Game.calm:     # (calm: nothing notices them, so nothing holds them)
 		_let_go(false)
 		return

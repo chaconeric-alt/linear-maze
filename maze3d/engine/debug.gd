@@ -17,6 +17,7 @@ static var repeatable := false          # --repeatable: random numbers from a fi
 static var trace_events := false        # --trace=events: print every event as it is emitted (engine/events.gd)
 static var record_events := false       # keep every event emitted (Events.recorded): the self-test's events part reads them
 static var carry_anything := false      # no carrying limits (Carrying): the self-test takes everything, as before them, but in its carrying part
+static var think_always := false        # --thinking=all: every monster thinks every tick, far or near (ActorPace)
 static var quick_shows := false         # a travel show (TravelShow) ends as soon as the level is built: the self-test
 
 

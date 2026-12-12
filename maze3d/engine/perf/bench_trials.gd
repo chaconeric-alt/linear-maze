@@ -21,6 +21,7 @@ const ALL := [
 	["no_effects", "No ambient occlusion, volumetric fog, glow or anti-aliasing"],
 	["frozen", "Monsters frozen (no thinking, no moving)"],
 	["no_culling", "Nothing culled (every thing drawn at any distance, and behind walls: as before 10 Dec)"],
+	["every_tick", "Every monster thinks every tick, far or near (as before 11 Dec)"],
 ]
 
 
@@ -58,12 +59,14 @@ static func words(id: String) -> String:
 
 
 ## What the window draws with now, to be put back after a trial that changes it: its 3D scale, anti-aliasing, and its
-## shadow atlas (the store every light's shadow is kept in: its size, and how many places each quarter is cut into).
+## shadow atlas (the store every light's shadow is kept in: its size, and how many places each quarter is cut into);
+## and whether every monster thinks every tick (Debug.think_always), which "every_tick" turns on for its run.
 static func window(vp: Viewport) -> Dictionary:
 	var cuts: Array = []
 	for q in 4:
 		cuts.append(vp.get_positional_shadow_atlas_quadrant_subdiv(q))
-	return {"scale": vp.scaling_3d_scale, "msaa": vp.msaa_3d, "atlas": vp.positional_shadow_atlas_size, "cuts": cuts}
+	return {"scale": vp.scaling_3d_scale, "msaa": vp.msaa_3d, "atlas": vp.positional_shadow_atlas_size, "cuts": cuts,
+		"think_always": Debug.think_always}
 
 
 static func restore(vp: Viewport, was: Dictionary) -> void:
@@ -72,6 +75,7 @@ static func restore(vp: Viewport, was: Dictionary) -> void:
 	vp.positional_shadow_atlas_size = was["atlas"]
 	for q in 4:
 		vp.set_positional_shadow_atlas_quadrant_subdiv(q, was["cuts"][q])
+	Debug.think_always = was.get("think_always", false)
 
 
 ## A bigger shadow store: each quarter of the atlas cut into 64 places (256 in all, against the game's 16 a quarter, 64),
@@ -113,6 +117,9 @@ static func apply(id: String, level: Level, vp: Viewport) -> Dictionary:
 			var before := level.culling.limited()
 			level.culling.force("all")
 			return {"limited": before, "after": level.culling.limited(), "occluders": level.culling.occluding()}
+		"every_tick":
+			Debug.think_always = true
+			return {"monsters": level.actors.filter(func(x): return is_instance_valid(x) and not x.dead).size()}
 		"frozen":
 			var n := 0
 			for a in level.actors:
