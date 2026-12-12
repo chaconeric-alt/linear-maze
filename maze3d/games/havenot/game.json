@@ -428,6 +428,7 @@
    {"level": "asylum_1", "name": "Machine halls (the Artilect Asylum)"},
    {"level": "anomalous", "name": "Crowded, on three floors (the Anomalous Structure)"},
    {"level": "robotorium_a", "name": "A long hall and the rooms behind it (the Robotorium's Concourse A)"},
+   {"level": "carbon_house", "name": "Seven burned sectors in the dark (the Carbon House)"},
    {"level": "depot", "name": "A fight: every monster at once (the Depot)", "fight": true}
   ],
   "diagnose": {"seconds": 15, "levels": ["anomalous", "depot", "robotorium_a"]}
