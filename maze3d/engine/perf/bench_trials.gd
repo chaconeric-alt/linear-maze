@@ -31,6 +31,23 @@ const ALL := [
 const PRIME := "prime"
 
 
+## Whether a change found nothing to act on in this level, so that measuring it would only measure the level as it is
+## again: lights to unshadow where no light casts a shadow (the Carbon House as it starts: its lamps cast none). The
+## diagnose run leaves such a change out of that level and says why (`idle_why`).
+static func idle(id: String, facts: Dictionary) -> bool:
+	match id:
+		"no_shadows", "half_shadows":
+			return int(facts.get("lights", 0)) == 0
+	return false
+
+
+static func idle_why(id: String) -> String:
+	match id:
+		"no_shadows", "half_shadows":
+			return "not tried: no light here casts a shadow"
+	return "not tried: nothing here for it to change"
+
+
 static func words(id: String) -> String:
 	if id == PRIME:
 		return "Warming the level up (not counted)"

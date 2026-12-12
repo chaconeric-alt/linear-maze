@@ -28,6 +28,7 @@ var diagnose := false            # the diagnose run (BenchTrials) rather than th
 var scenes: Array = []           # the game's bench entries played: {"level", "name", "fight"}
 var runs: Array = []             # [entry, trial]: what is played, in order (trial "" in the benchmark)
 var done: Array = []             # BenchStats, one per run
+var left_out: Array = []         # BenchStats of the diagnose changes that found nothing to change (BenchTrials.idle)
 var report := ""
 var report_path := ""
 var seconds := SECONDS
@@ -120,6 +121,11 @@ func _next() -> void:
 			_stats.cuts += 1 if p[2] else 0
 	if _stats.trial != "":
 		_stats.facts = BenchTrials.apply(_stats.trial, main.level, get_viewport())
+		if BenchTrials.idle(_stats.trial, _stats.facts):     # nothing here for it to change: said so, not measured
+			left_out.append(_stats)
+			BenchTrials.restore(get_viewport(), window_before)
+			call_deferred("_next")
+			return
 	_t = 0.0
 	_phase = "warm"
 
@@ -181,7 +187,7 @@ func _finish() -> void:
 	var when: Array = BenchReport.stamps()
 	var settings := PerfFacts.settings(get_viewport(), PerfFacts.environment_of(main.level))
 	var title := str(LM.game.get("title", "maze3d")) + (" diagnose run" if diagnose else " benchmark")
-	report = BenchReport.text(title, settings, done, when[0]) if not diagnose else BenchReport.trials_text(title, settings, done, when[0])
+	report = BenchReport.text(title, settings, done, when[0]) if not diagnose else BenchReport.trials_text(title, settings, done, when[0], left_out)
 	report_path = BenchReport.save(report, BenchReport.csv(done), when[1])
 	print(report)
 	print("BENCH report written to %s (and the frames beside it, .csv)" % report_path)

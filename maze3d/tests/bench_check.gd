@@ -12,7 +12,8 @@ extends RefCounted
 func run(b: Bench) -> void:
 	var fails := 0
 	var counted: int = b.runs.filter(func(r): return r[1] != BenchTrials.PRIME).size()
-	fails += _say(b.done.size() == counted, "every run was built and measured (%d of %d)" % [b.done.size(), counted])
+	var idle: bool = b.left_out.all(func(st): return BenchTrials.idle(st.trial, st.facts))
+	fails += _say(b.done.size() + b.left_out.size() == counted and idle, "every run was built and measured, or left out with nothing to change (%d of %d measured, %d left out: %s)" % [b.done.size(), counted, b.left_out.size(), b.left_out.map(func(st): return "%s %s" % [st.scene.get("level", ""), st.trial])])
 	var frames := 0
 	for st in b.done:
 		var s: BenchStats = st

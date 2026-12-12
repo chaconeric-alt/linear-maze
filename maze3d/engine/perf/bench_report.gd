@@ -28,7 +28,7 @@ static func text(title: String, settings: String, scenes: Array, when: String) -
 
 ## The diagnose run's report: for each level, a line to each change, and how far each moved the 95% frame time from
 ## the level as it is (the frames that make a stutter: the average hides them).
-static func trials_text(title: String, settings: String, runs: Array, when: String) -> String:
+static func trials_text(title: String, settings: String, runs: Array, when: String, left_out: Array = []) -> String:
 	var out := PackedStringArray(["%s · %s" % [title, when]])
 	out.append_array(PerfFacts.machine())
 	out.append("Drawn at: %s" % settings)
@@ -54,6 +54,9 @@ static func trials_text(title: String, settings: String, runs: Array, when: Stri
 				moved.append([s["p95"] - base["p95"], BenchTrials.words(st.trial), vs])
 			out.append("  %-72s %6.1f %6.1f %6.1f %6.1f %6.1f %7d %9s %5.1f %5.1f %7.1f %8s" % [BenchTrials.words(st.trial), s["fps"], s["median"], s["p95"], s["p99"],
 				s["low1"], roundi(s["draws"]), PerfReadout.millions(s["triangles"]), s["gpu_ms"], s["cpu_ms"], s["logic_ms"], vs])
+		for st in left_out:                          # the changes with nothing to change in this level
+			if st.scene == e:
+				out.append("  %-72s %s" % [BenchTrials.words(st.trial), BenchTrials.idle_why(st.trial)])
 		moved.sort_custom(func(a, b): return a[0] < b[0])
 		var best := PackedStringArray()
 		for m in moved.slice(0, 3):

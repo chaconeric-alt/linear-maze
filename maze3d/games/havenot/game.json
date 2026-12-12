@@ -431,7 +431,7 @@
    {"level": "carbon_house", "name": "Seven burned sectors in the dark (the Carbon House)"},
    {"level": "depot", "name": "A fight: every monster at once (the Depot)", "fight": true}
   ],
-  "diagnose": {"seconds": 15, "levels": ["anomalous", "depot", "robotorium_a"]}
+  "diagnose": {"seconds": 15, "levels": ["anomalous", "depot", "robotorium_a", "carbon_house"]}
  },
  "menu": [
   "home",
